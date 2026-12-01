@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Salt-Road Apprentice | Trans-Saharan Expedition Simulator (1335 CE)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #1c1611;
+    color: #f5ebd6;
+  }
+  h1, h2, h3, .font-display {
+    font-family: 'Cinzel', serif;
+  }
+  .parchment-card {
+    background: linear-gradient(145deg, #2a2118 0%, #201912 100%);
+    border: 1px solid #59442b;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6);
+  }
+  .gold-glow {
+    box-shadow: 0 0 18px rgba(217, 155, 38, 0.25);
+  }
+  input[type="range"] {
+    accent-color: #d99b26;
+  }
+  .route-node {
+    transition: all 0.35s ease;
+  }
+</style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-amber-600 selection:text-white">
+
+  <!-- Top Header -->
+  <header class="border-b border-amber-900/60 bg-[#140f0b]/95 sticky top-0 z-20 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-amber-600/20 border border-amber-500/50 flex items-center justify-center text-amber-400 text-xl font-bold">
+          ✦
+        </div>
+        <div>
+          <h1 class="text-lg md:text-xl font-bold text-amber-400 tracking-wide">THE SALT-ROAD APPRENTICE</h1>
+          <p class="text-xs text-stone-400">1335 CE • Geology, Ethnography &amp; Political Economy of the Sahara</p>
+        </div>
+      </div>
+
+      <!-- Core Resource HUD -->
+      <div id="hud-bar" class="flex flex-wrap items-center gap-3 md:gap-5 text-xs md:text-sm">
+        <div class="bg-stone-900/90 border border-stone-700 px-3 py-1.5 rounded-md flex items-center gap-2" title="Camel & Crew Hydration / Health">
+          <span class="text-sky-400">💧 Water:</span>
+          <span id="hud-water" class="font-bold text-sky-200">400 L</span>
+        </div>
+        <div class="bg-stone-900/90 border border-stone-700 px-3 py-1.5 rounded-md flex items-center gap-2" title="Rock Salt Slabs from Taghaza">
+          <span class="text-stone-300">🧂 Salt:</span>
+          <span id="hud-salt" class="font-bold text-white">0 kg</span>
+        </div>
+        <div class="bg-stone-900/90 border border-stone-700 px-3 py-1.5 rounded-md flex items-center gap-2" title="Alluvial Gold Dust & Dinars">
+          <span class="text-amber-400">🪙 Gold:</span>
+          <span id="hud-gold" class="font-bold text-amber-300">200 g</span>
+        </div>
+        <div class="bg-stone-900/90 border border-stone-700 px-3 py-1.5 rounded-md flex items-center gap-2" title="Cross-Cultural Honor & Guild Standing">
+          <span class="text-emerald-400">🤝 Honor:</span>
+          <span id="hud-honor" class="font-bold text-emerald-300">50 / 100</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1 flex flex-col gap-6">
+
+    <!-- Interactive Geological Cross-Section & Route Tracker -->
+    <section class="parchment-card rounded-xl p-4 md:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-3">
+          <span class="text-xs uppercase tracking-widest text-amber-400/90 font-semibold">Expedition Progress &amp; Geological Profile</span>
+          <button id="toggle-map-btn" onclick="toggleRouteMap()" class="text-xs px-2.5 py-0.5 rounded bg-stone-800 hover:bg-stone-700 border border-amber-600/40 text-amber-300 transition cursor-pointer">
+            🗺️ Hide Route Map
+          </button>
+        </div>
+        <span id="zone-badge" class="text-xs px-2.5 py-0.5 rounded-full bg-amber-900/50 border border-amber-600/50 text-amber-200">
+          Prologue: Sijilmasa Outfitting
+        </span>
+      </div>
+
+      <!-- Visual Trans-Saharan Route Map -->
+      <div id="route-map-container" class="mb-4 rounded-lg overflow-hidden border border-amber-900/60 bg-[#140f0b] grid grid-cols-1 md:grid-cols-3 gap-0">
+        <div class="md:col-span-2 relative bg-stone-950 flex items-center justify-center">
+          <img
+            src="9365f09b.jpeg"
+            onerror="this.onerror=null; this.src='https://placehold.co/900x500/2a2118/d99b26?text=Trans-Saharan+Route+Map+(Sijilmassa+to+Bure+Goldfields)';"
+            alt="Top-down physical relief map of Northwest Africa illustrating the Trans-Saharan Gold-Salt Trade route from Sijilmassa south through Taghaza, Tanezrouft, and Timbuktu to the Bure Goldfields and back"
+            class="w-full h-56 md:h-64 object-cover"
+          />
+          <div class="absolute bottom-2 left-2 bg-stone-950/85 backdrop-blur px-2.5 py-1 rounded border border-stone-700 text-[11px] text-stone-300 flex items-center gap-3">
+            <span class="flex items-center gap-1"><span class="inline-block w-3 h-0.5 bg-red-600"></span> Southbound (Salt &amp; Goods)</span>
+            <span class="flex items-center gap-1"><span class="inline-block w-3 h-0.5 border-t-2 border-dashed border-red-500"></span> Northbound (Gold Dust)</span>
+          </div>
+        </div>
+        <div class="p-3.5 flex flex-col justify-between bg-stone-900/80 border-t md:border-t-0 md:border-l border-stone-800 text-xs">
+          <div>
+            <div class="text-amber-300 font-semibold uppercase tracking-wider mb-1.5">🧭 Geographic Corridor (~2,500 km)</div>
+            <ul class="space-y-1.5 text-stone-300">
+              <li><strong class="text-amber-200">1. Sijilmassa:</strong> Atlas foothills outfitting &amp; return hub.</li>
+              <li><strong class="text-amber-200">2. Taghaza:</strong> Evaporite basin rock-salt quarry.</li>
+              <li><strong class="text-amber-200">3. Tanezrouft:</strong> Hyper-arid Tuareg desert crossing.</li>
+              <li><strong class="text-amber-200">4. Timbuktu:</strong> Niger bend break-of-bulk &amp; Mali tariff port.</li>
+              <li><strong class="text-amber-200">5. Bure Goldfields:</strong> Greenstone river silent barter terminus.</li>
+            </ul>
+          </div>
+          <div class="mt-2 pt-2 border-t border-stone-800 text-[11px] text-stone-400 italic">
+            Compare terrain colors: snowmelt Maghreb foothills → hyper-arid Sahara dunes → lush Niger &amp; Guinea river basins.
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Zone Visual Transect -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 text-xs">
+        <div id="node-1" class="route-node rounded-lg p-3 border border-amber-500 bg-amber-950/40">
+          <div class="font-bold text-amber-300">I. Atlas &amp; Taghaza</div>
+          <div class="text-stone-400 mt-0.5">Evaporite Salt Basins &amp; Reg Plains</div>
+        </div>
+        <div id="node-2" class="route-node rounded-lg p-3 border border-stone-700 bg-stone-900/50 opacity-60">
+          <div class="font-bold text-stone-300">II. Tanezrouft Erg</div>
+          <div class="text-stone-400 mt-0.5">Hyper-Arid Sand Sea &amp; Tuareg Territory</div>
+        </div>
+        <div id="node-3" class="route-node rounded-lg p-3 border border-stone-700 bg-stone-900/50 opacity-60">
+          <div class="font-bold text-stone-300">III. Sahel &amp; Timbuktu</div>
+          <div class="text-stone-400 mt-0.5">Niger Delta Break-of-Bulk &amp; Mali Tax</div>
+        </div>
+        <div id="node-4" class="route-node rounded-lg p-3 border border-stone-700 bg-stone-900/50 opacity-60">
+          <div class="font-bold text-stone-300">IV. Bure Forest Edge</div>
+          <div class="text-stone-400 mt-0.5">Greenstone Goldfields &amp; Silent Barter</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Stage Area -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 flex-1">
+      
+      <!-- Left / Main Story & Action Panel (2 cols) -->
+      <section id="story-panel" class="lg:col-span-2 parchment-card rounded-xl p-6 md:p-7 flex flex-col justify-between">
+        <!-- Populated dynamically by JS -->
+      </section>
+
+      <!-- Right: Apprentice Field Journal (Geology + Ethnography + Economy) -->
+      <aside class="parchment-card rounded-xl p-5 flex flex-col justify-between gap-4">
+        <div>
+          <h3 class="text-base font-bold text-amber-400 border-b border-stone-700 pb-2 mb-3 flex items-center gap-2">
+            <span>📜</span> Apprentice Field Codex
+          </h3>
+          <div id="codex-content" class="space-y-4 text-xs leading-relaxed text-stone-300">
+            <div class="bg-stone-900/70 p-3 rounded-lg border border-stone-800">
+              <div class="text-amber-300 font-semibold uppercase tracking-wider mb-1">⛰️ Geological Reality</div>
+              <p id="codex-geo">At the foot of the Atlas Mountains, snowmelt feeds Sijilmasa's oases. Ahead lies the hyper-arid Sahara—ancient dried lakes where rock salt lies beneath gravel plains.</p>
+            </div>
+            <div class="bg-stone-900/70 p-3 rounded-lg border border-stone-800">
+              <div class="text-emerald-300 font-semibold uppercase tracking-wider mb-1">⛺ Ethnographic Code</div>
+              <p id="codex-ethno">Berber and Arab merchant houses rely on written credit notes (suftaja) and family reputation. Once inside the open desert, state law ends and nomadic Tuareg kinship rules begin.</p>
+            </div>
+            <div class="bg-stone-900/70 p-3 rounded-lg border border-stone-800">
+              <div class="text-sky-300 font-semibold uppercase tracking-wider mb-1">⚖️ Economic Logic</div>
+              <p id="codex-econ">Every camel carries a maximum payload of 200 kg. Every liter of water (1 kg) you pack for survival displaces rock salt you could trade 1:1 for gold dust in the south.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Master Idris's Log -->
+        <div class="bg-[#16110c] border border-amber-900/50 rounded-lg p-3.5 text-xs">
+          <div class="text-amber-400 font-semibold mb-1">Master Idris’s Ledger Note:</div>
+          <p id="master-note" class="text-stone-400 italic">
+            "A fool counts his gold in Sijilmasa, Tariq. A merchant counts the wells between here and the Niger."
+          </p>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <footer class="border-t border-stone-800/80 py-3 px-4 text-center text-xs text-stone-500">
+    Week 4 Global History Interactive Module • Trans-Saharan Gold-Salt Trade (1335 CE)
+  </footer>
+
+<script>
+  // Game State
+  const state = {
+    water: 400,      // Liters (1 L = 1 kg)
+    salt: 0,         // kg
+    gold: 200,       // grams of gold dust / dinar equivalent
+    honor: 50,       // 0 to 100 cultural standing
+    gifts: 2,        // North African cloth/tea bundles for diplomacy
+    camels: 5,       // 5 camels * 200 kg max = 1000 kg total caravan capacity
+    tuaregAlly: false,
+    wangaraPartner: false,
+    smuggledNugget: false,
+    act: 0
+  };
+
+  const MAX_CAPACITY = 1000; // 5 camels * 200 kg
+
+  function toggleRouteMap() {
+    const container = document.getElementById('route-map-container');
+    const btn = document.getElementById('toggle-map-btn');
+    if (container.classList.contains('hidden')) {
+      container.classList.remove('hidden');
+      btn.textContent = '🗺️ Hide Route Map';
+    } else {
+      container.classList.add('hidden');
+      btn.textContent = '🗺️ Show Route Map';
+    }
+  }
+
+  function updateHUD() {
+    document.getElementById('hud-water').textContent = `${Math.max(0, Math.round(state.water))} L`;
+    document.getElementById('hud-salt').textContent = `${Math.max(0, Math.round(state.salt))} kg`;
+    document.getElementById('hud-gold').textContent = `${Math.max(0, Math.round(state.gold))} g`;
+    document.getElementById('hud-honor').textContent = `${Math.max(0, Math.min(100, Math.round(state.honor)))} / 100`;
+  }
+
+  function highlightNode(actNum, badgeText) {
+    document.getElementById('zone-badge').textContent = badgeText;
+    for (let i = 1; i <= 4; i++) {
+      const el = document.getElementById(`node-${i}`);
+      if (i < actNum) {
+        el.className = "route-node rounded-lg p-3 border border-emerald-700/70 bg-emerald-950/30 opacity-90";
+        el.querySelector('div:first-child').className = "font-bold text-emerald-400";
+      } else if (i === actNum) {
+        el.className = "route-node rounded-lg p-3 border border-amber-500 bg-amber-950/50 gold-glow";
+        el.querySelector('div:first-child').className = "font-bold text-amber-300";
+      } else {
+        el.className = "route-node rounded-lg p-3 border border-stone-700 bg-stone-900/50 opacity-60";
+        el.querySelector('div:first-child').className = "font-bold text-stone-300";
+      }
+    }
+  }
+
+  function updateCodex(geo, ethno, econ, note) {
+    document.getElementById('codex-geo').textContent = geo;
+    document.getElementById('codex-ethno').textContent = ethno;
+    document.getElementById('codex-econ').textContent = econ;
+    document.getElementById('master-note').textContent = `"${note}"`;
+  }
+
+  // Render Prologue
+  function renderPrologue() {
+    state.act = 0;
+    highlightNode(1, "Prologue: Sijilmasa, Morocco (1335 CE)");
+    updateHUD();
+    const panel = document.getElementById('story-panel');
+    panel.innerHTML = `
+      <div class="space-y-4">
+        <div class="inline-block text-xs font-semibold uppercase tracking-widest text-amber-400 bg-amber-950/60 border border-amber-700/50 px-3 py-1 rounded">
+          Apprenticeship Trial • 1335 CE
+        </div>
+        <h2 class="text-2xl md:text-3xl font-bold text-amber-200">The Gate of the Sahara</h2>
+        <p class="text-stone-300 leading-relaxed">
+          You are <strong class="text-amber-300">Tariq</strong>, a 16-year-old apprentice in the walled oasis city of <strong>Sijilmasa</strong>. For four generations, your family has outfitted caravans bound for the West African empires. Ten years ago, Mansa Musa’s legendary pilgrimage flooded Cairo with gold—and now your aging mentor, <strong class="text-amber-300">Master Idris</strong>, is offering you one chance to earn your <em>Merchant’s Seal</em>.
+        </p>
+        <p class="text-stone-300 leading-relaxed">
+          You have been entrusted with <strong>5 pack camels</strong> (1,000 kg total load limit), <strong>200 grams of gold</strong> for expenses, and a directive: march south to the evaporite salt pits of <strong>Taghaza</strong>, cross the waterless <strong>Tanezrouft</strong>, pay the imperial tariffs of <strong>Timbuktu</strong>, and complete a <em>Silent Barter</em> at the edge of the Bure goldfields.
+        </p>
+        <div class="bg-stone-900/80 border-l-4 border-amber-500 p-4 rounded-r-lg text-sm text-stone-300">
+          <strong>Your Three Graduation Pillars:</strong>
+          <ul class="list-disc list-inside mt-1 space-y-1 text-stone-400">
+            <li><strong>Biological Survival:</strong> Never let your water drop to zero across hyper-arid basins.</li>
+            <li><strong>Ethnographic Honor:</strong> Respect Tuareg desert sovereignty and Wangara barter rituals.</li>
+            <li><strong>Imperial Compliance:</strong> Navigate Mali's double-entry taxes and nugget monopoly without ruin.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-6 flex justify-end">
+        <button onclick="renderAct1()" class="px-6 py-3 rounded-lg bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold tracking-wide transition shadow-lg cursor-pointer">
+          Begin Act I: March to Taghaza →
+        </button>
+      </div>
+    `;
+  }
+
+  // ACT I: Taghaza Evaporite Basin & Payload Math
+  function renderAct1() {
+    state.act = 1;
+    highlightNode(1, "Act I: Taghaza Salt Mines (Evaporite Basin)");
+    updateCodex(
+      "Taghaza sits in a dried prehistoric lakebed (evaporite basin). Thick halite rock-salt crusts lie just beneath wind-scoured gravel (Reg) plains. There is zero fresh agriculture here.",
+      "Enslaved laborers quarry 100-kg slabs of rock salt under grueling desert conditions, living in huts built from salt blocks roofed with camel skins.",
+      "Every liter of water weighs 1 kg. Across the upcoming Tanezrouft sand sea, 5 camels will drink at least 350 L of water. Pack too little water and you die; pack too little salt and your journey earns nothing."
+      , "Salt is white gold in the forest south, Tariq—but only if you live long enough to deliver it."
+    );
+
+    const panel = document.getElementById('story-panel');
+    panel.innerHTML = `
+      <div class="space-y-4">
+        <div class="text-xs font-semibold uppercase tracking-widest text-amber-400">Act I • Geology &amp; The Law of Load</div>
+        <h2 class="text-2xl font-bold text-amber-200">The Salt Pits of Taghaza</h2>
+        <p class="text-stone-300 text-sm md:text-base leading-relaxed">
+          After 20 days marching across stony <em>Reg</em> plains, you reach <strong>Taghaza</strong>. The air tastes of brine; even the mosque walls are carved from translucent rock salt. Master Idris hands you the loading tally for the next leg: <strong>750 km across the hyper-arid Tanezrouft basin</strong> to Timbuktu.
+        </p>
+        <p class="text-stone-300 text-sm leading-relaxed">
+          Your 5 camels can carry <strong>1,000 kg total</strong>. You also need <strong>Moroccan cloth &amp; tea bundles</strong> (50 kg each, costing 25g gold) for nomadic diplomacy. Allocate your payload carefully:
+        </p>
+
+        <!-- Interactive Payload Calculator -->
+        <div class="bg-stone-900/90 border border-stone-700 rounded-xl p-4 space-y-4">
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <label for="water-slider" class="text-sky-300 font-semibold">💧 Water Skins (1 kg/L • Free at Oasis Well)</label>
+              <span id="water-val" class="font-bold text-sky-200">450 L (450 kg)</span>
+            </div>
+            <input id="water-slider" type="range" min="200" max="700" step="25" value="450" class="w-full" oninput="recalcAct1()">
+            <p class="text-xs text-stone-400 mt-0.5">Safe crossing baseline: ~400 L (more needed if sandstorms hit).</p>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <label for="gift-slider" class="text-emerald-300 font-semibold">🎁 Tuareg Diplomacy Bundles (50 kg &amp; 25g gold each)</label>
+              <span id="gift-val" class="font-bold text-emerald-200">2 bundles (100 kg / 50g gold)</span>
+            </div>
+            <input id="gift-slider" type="range" min="0" max="4" step="1" value="2" class="w-full" oninput="recalcAct1()">
+          </div>
+
+          <div class="border-t border-stone-700 pt-3 flex flex-wrap justify-between items-center gap-2 text-sm">
+            <div>
+              <span class="text-stone-400">Remaining Capacity for Rock Salt (10g gold per 100 kg):</span>
+              <div id="salt-calc" class="text-lg font-bold text-white mt-0.5">450 kg Salt (Cost: 45g gold)</div>
+            </div>
+            <div class="text-right">
+              <span class="text-stone-400">Total Caravan Weight:</span>
+              <div id="weight-calc" class="text-lg font-bold text-amber-400 mt-0.5">1,000 / 1,000 kg</div>
+            </div>
+          </div>
+          <p id="act1-warning" class="text-xs text-rose-400 hidden"></p>
+        </div>
+      </div>
+
+      <div class="pt-5 flex justify-end">
+        <button id="act1-btn" onclick="commitAct1()" class="px-6 py-3 rounded-lg bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold tracking-wide transition cursor-pointer">
+          Load Camels &amp; Enter the Tanezrouft →
+        </button>
+      </div>
+    `;
+    recalcAct1();
+  }
+
+  function recalcAct1() {
+    const w = parseInt(document.getElementById('water-slider').value, 10);
+    const g = parseInt(document.getElementById('gift-slider').value, 10);
+    const giftWeight = g * 50;
+    const saltWeight = Math.max(0, MAX_CAPACITY - w - giftWeight);
+    const totalCost = (g * 25) + Math.round((saltWeight / 100) * 10);
+
+    document.getElementById('water-val').textContent = `${w} L (${w} kg)`;
+    document.getElementById('gift-val').textContent = `${g} bundles (${giftWeight} kg / ${g * 25}g gold)`;
+    document.getElementById('salt-calc').textContent = `${saltWeight} kg Salt (Cost: ${Math.round((saltWeight / 100) * 10)}g gold)`;
+    document.getElementById('weight-calc').textContent = `${w + giftWeight + saltWeight} / ${MAX_CAPACITY} kg`;
+
+    const warn = document.getElementById('act1-warning');
+    const btn = document.getElementById('act1-btn');
+    if (w + giftWeight > MAX_CAPACITY) {
+      warn.textContent = "Overload! Water and gifts exceed your 1,000 kg camel limit.";
+      warn.classList.remove('hidden');
+      btn.disabled = true;
+      btn.classList.add('opacity-40', 'cursor-not-allowed');
+    } else if (totalCost > state.gold) {
+      warn.textContent = `Insufficient gold! Total cost (${totalCost}g) exceeds your ${state.gold}g purse.`;
+      warn.classList.remove('hidden');
+      btn.disabled = true;
+      btn.classList.add('opacity-40', 'cursor-not-allowed');
+    } else {
+      warn.classList.add('hidden');
+      btn.disabled = false;
+      btn.classList.remove('opacity-40', 'cursor-not-allowed');
+    }
+  }
+
+  function commitAct1() {
+    const w = parseInt(document.getElementById('water-slider').value, 10);
+    const g = parseInt(document.getElementById('gift-slider').value, 10);
+    const saltWeight = MAX_CAPACITY - w - (g * 50);
+    const totalCost = (g * 25) + Math.round((saltWeight / 100) * 10);
+
+    state.water = w;
+    state.gifts = g;
+    state.salt = saltWeight;
+    state.gold -= totalCost;
+    updateHUD();
+    renderAct2();
+  }
+
+  // ACT II: The Tanezrouft Sand Sea & Tuareg Ethnography
+  function renderAct2() {
+    state.act = 2;
+    highlightNode(2, "Act II: Tanezrouft Erg (Tuareg Territory)");
+    updateCodex(
+      "Shifting sand dunes (Ergs) slow camel speed by 40% and double daily evaporation. Sub-surface wells are invisible to outsiders.",
+      "The Tuareg ('People of the Veil') govern the open Sahara through clan kinship, star navigation, and ghafar (customary protection tolls). Coin means nothing where water is scarce.",
+      "Without a Tuareg guide, a sandstorm causes catastrophic dehydration. Hospitality rituals and cloth gifts establish reciprocal alliance."
+      , "Here in the Erg, no sultan rules. Your life rests in the hands of the Kel Tagelmust."
+    );
+
+    // Base water consumption across the Erg
+    state.water -= 280;
+    updateHUD();
+
+    const panel = document.getElementById('story-panel');
+    if (state.water <= 0) {
+      renderGameOver("Catastrophic Dehydration in the Tanezrouft", "You packed too little water for the shifting dunes of the Erg. Three days short of the Araouane well, your water skins ran dry—a grim reminder of why hydration math ruled the Sahara.");
+      return;
+    }
+
+    panel.innerHTML = `
+      <div class="space-y-4">
+        <div class="text-xs font-semibold uppercase tracking-widest text-amber-400">Act II • Nomadic Sovereignty &amp; Survival</div>
+        <h2 class="text-2xl font-bold text-amber-200">The Harmattan Sandstorm</h2>
+        <p class="text-stone-300 text-sm md:text-base leading-relaxed">
+          Ten days into the waterless <strong>Tanezrouft</strong>, a blinding <em>Harmattan</em> sandstorm erases the stars and buries the trail markers. Your camels have consumed <strong>280 L</strong> of water, leaving you with <strong class="text-sky-300">${state.water} L</strong>. Master Idris is feverish from heat exhaustion.
+        </p>
+        <p class="text-stone-300 text-sm md:text-base leading-relaxed">
+          Through the clearing dust, six indigo-veiled <strong>Tuareg</strong> riders appear on swift <em>mehari</em> racing camels. Their leader raises a spear—not in attack, but to demand who crosses their clan's ancestral well-territory without escort. How do you respond?
+        </p>
+
+        <div class="space-y-3 pt-2">
+          <button onclick="resolveAct2('ritual')" class="w-full text-left p-4 rounded-xl border border-stone-700 hover:border-amber-500 bg-stone-900/80 hover:bg-stone-800/90 transition cursor-pointer">
+            <div class="font-bold text-amber-300">1. Invoke Hospitality &amp; Offer Ghafar Tribute (${state.gifts > 0 ? 'Uses 1 Cloth/Tea Bundle' : 'Requires Gift Bundle - Unavailable'})</div>
+            <p class="text-xs text-stone-400 mt-1">Dismount, brew mint tea, present fine Moroccan cloth, and formally request paid escort to the Araouane well.</p>
+          </button>
+
+          <button onclick="resolveAct2('coin')" class="w-full text-left p-4 rounded-xl border border-stone-700 hover:border-amber-500 bg-stone-900/80 hover:bg-stone-800/90 transition cursor-pointer">
+            <div class="font-bold text-stone-200">2. Offer Raw Gold Coin Only (30g Gold)</div>
+            <p class="text-xs text-stone-400 mt-1">Skip the lengthy tea ritual and toss them gold dinars to point toward the nearest oasis.</p>
+          </button>
+
+          <button onclick="resolveAct2('push')" class="w-full text-left p-4 rounded-xl border border-stone-700 hover:border-amber-500 bg-stone-900/80 hover:bg-stone-800/90 transition cursor-pointer">
+            <div class="font-bold text-rose-300">3. Refuse Tribute &amp; Navigate by Compass Alone</div>
+            <p class="text-xs text-stone-400 mt-1">Keep all your goods and push south through the dunes without nomadic guidance.</p>
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  function resolveAct2(choice) {
+    if (choice === 'ritual' && state.gifts <= 0) {
+      alert("You packed 0 diplomacy bundles in Taghaza! Choose another option.");
+      return;
+    }
+
+    if (choice === 'ritual') {
+      state.gifts -= 1;
+      state.honor += 25;
+      state.water += 120; // Guided straight to hidden sub-surface well
+      state.tuaregAlly = true;
+    } else if (choice === 'coin') {
+      state.gold = Math.max(0, state.gold - 30);
+      state.honor -= 5;
+      state.water -= 60; // Pointed in general direction, hard march
+    } else {
+      state.honor -= 20;
+      state.water -= 150; // Lost in dunes for 4 extra days
+      state.salt = Math.max(0, state.salt - 100); // Forced to abandon 100kg salt to save exhausted camel
+    }
+
+    updateHUD();
+    if (state.water <= 0) {
+      renderGameOver("Lost in the Erg Chech Dunes", "Without Tuareg navigation, your caravan wandered in circles after the Harmattan storm until your final waterskins emptied.");
+      return;
+    }
+    renderAct3();
+  }
+
+  // ACT III: Timbuktu & The Mali Empire Break-of-Bulk Bottleneck
+  function renderAct3() {
+    state.act = 3;
+    highlightNode(3, "Act III: Timbuktu & Inland Niger Delta");
+    updateCodex(
+      "At the Niger River bend, desert sand meets seasonal floodplains. Rising humidity and tsetse flies kill desert camels—forcing every caravan to unload onto river canoes.",
+      "Timbuktu is a cosmopolitan hub of Songhai boatmen, Soninke brokers, and Islamic scholars at Sankore Mosque, governed by the imperial bureaucracy of the Mali Empire.",
+      "Because geography forces cargo transfer here, Mali enforces a double-entry tariff (taxing salt entering and leaving) and claims all solid gold nuggets (tibr) as royal property."
+      , "The desert ends where the Niger floods. Here, the Mansa’s tax collectors hold the scales."
+    );
+
+    const panel = document.getElementById('story-panel');
+    panel.innerHTML = `
+      <div class="space-y-4">
+        <div class="text-xs font-semibold uppercase tracking-widest text-amber-400">Act III • Ecological Bottleneck &amp; Imperial Tax</div>
+        <h2 class="text-2xl font-bold text-amber-200">The Desert Port of Timbuktu</h2>
+        <p class="text-stone-300 text-sm md:text-base leading-relaxed">
+          The mud-brick minarets of <strong>Timbuktu</strong> rise above the floodplains of the Niger River. Your camels can go no farther south—the humid river zone and tsetse flies would kill them. You must transfer your <strong class="text-white">${state.salt} kg of rock salt</strong> onto Niger river canoes bound for the southern goldfields.
+        </p>
+        <p class="text-stone-300 text-sm md:text-base leading-relaxed">
+          At the river customs gate, the <em>Farba</em> (Mali Imperial Governor) inspects your manifest. He levies Mali’s standard <strong>20% double-entry salt tariff</strong> and reminds you of imperial law: <em>all solid gold nuggets (tibr) belong strictly to the Mansa; merchants may only trade gold dust.</em> A shady broker whispers an offer to bypass customs and buy smuggled nuggets later.
+        </p>
+
+        <div class="space-y-3 pt-2">
+          <button onclick="resolveAct3('comply')" class="w-full text-left p-4 rounded-xl border border-stone-700 hover:border-amber-500 bg-stone-900/80 hover:bg-stone-800/90 transition cursor-pointer">
+            <div class="font-bold text-amber-300">1. Pay Mali’s 20% Salt Tariff &amp; Hire Licensed Wangara Boatmen</div>
+            <p class="text-xs text-stone-400 mt-1">Follow imperial law, pay ${Math.round(state.salt * 0.2)} kg of salt in tax, and partner with respected Wangara river-traders.</p>
+          </button>
+
+          <button onclick="resolveAct3('smuggle')" class="w-full text-left p-4 rounded-xl border border-stone-700 hover:border-amber-500 bg-stone-900/80 hover:bg-stone-800/90 transition cursor-pointer">
+            <div class="font-bold text-rose-300">2. Bribe a Dock Clerk to Evade Tax &amp; Accept Smuggled Gold Nuggets</div>
+            <p class="text-xs text-stone-400 mt-1">Keep all your salt and acquire illicit <em>tibr</em> nuggets—risking royal confiscation and disgrace if caught.</p>
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  function resolveAct3(choice) {
+    if (choice === 'comply') {
+      const tax = Math.round(state.salt * 0.2);
+      state.salt -= tax;
+      state.honor += 15;
+      state.wangaraPartner = true;
+    } else {
+      state.honor -= 25;
+      state.smuggledNugget = true;
+    }
+    updateHUD();
+    renderAct4();
+  }
+
+  // ACT IV: Bure Forest Edge & Silent Barter
+  function renderAct4() {
+    state.act = 4;
+    highlightNode(4, "Act IV: Bure Greenstone Belt (Silent Barter)");
+    updateCodex(
+      "Precambrian greenstone belts weather into gold-rich alluvial riverbeds, while heavy tropical rains leach sodium from the soil—creating acute dietary salt hunger.",
+      "Forest mining clans guard the exact locations of their gold veins from northern empires. Trade occurs via Silent Barter: goods are left in a clearing, traders retreat, and drums signal offers.",
+      "Because sodium scarcity equals gold abundance here, rock salt trades nearly 1:1 by weight for gold dust—provided ritual trust is never broken."
+      , "Do not look upon the miners' faces, Tariq. Let the drum and the scales speak."
+    );
+
+    const panel = document.getElementById('story-panel');
+    panel.innerHTML = `
+      <div class="space-y-4">
+        <div class="text-xs font-semibold uppercase tracking-widest text-amber-400">Act IV • Mineral Asymmetry &amp; Ritual Trust</div>
+        <h2 class="text-2xl font-bold text-amber-200">Silent Barter at the Forest Edge</h2>
+        <p class="text-stone-300 text-sm md:text-base leading-relaxed">
+          Paddling up a tributary into the humid greenstone hills bordering the <strong>Bure goldfields</strong>, your Wangara guide moors the canoe beside a shaded forest clearing. Here, heavy rainfall washes sodium from the earth, making your <strong class="text-white">${state.salt} kg of Taghaza salt</strong> vital for life—while the river gravels glitter with alluvial gold dust.
+        </p>
+        <p class="text-stone-300 text-sm md:text-base leading-relaxed">
+          You lay out your salt slabs in neat rows, beat the hollowed trade drum, and retreat out of sight into the trees. Minutes later, unseen miners emerge, place small leather pouches of <strong>gold dust</strong> beside each salt slab, beat the drum, and vanish. When you return, the gold dust matches roughly <strong>1:1 in value parity</strong> (${state.wangaraPartner ? 'plus a 15% Wangara guild bonus!' : 'standard parity'}). How do you conclude your final test?
+        </p>
+
+        <div class="space-y-3 pt-2">
+          <button onclick="resolveAct4('fair')" class="w-full text-left p-4 rounded-xl border border-stone-700 hover:border-amber-500 bg-stone-900/80 hover:bg-stone-800/90 transition cursor-pointer">
+            <div class="font-bold text-emerald-300">1. Accept the Fair Exchange, Beat the Drum Twice &amp; Depart</div>
+            <p class="text-xs text-stone-400 mt-1">Take the gold dust, leave the salt untouched, and honor the unspoken pact of the forest edge.</p>
+          </button>
+
+          <button onclick="resolveAct4('spy')" class="w-full text-left p-4 rounded-xl border border-stone-700 hover:border-amber-500 bg-stone-900/80 hover:bg-stone-800/90 transition cursor-pointer">
+            <div class="font-bold text-rose-300">2. Take the Gold Dust AND Slip into the Bush to Map Their Secret Mines</div>
+            <p class="text-xs text-stone-400 mt-1">Attempt to discover the geological source of the Bure gold veins for future conquest.</p>
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  function resolveAct4(choice) {
+    const multiplier = state.wangaraPartner ? 1.15 : 1.0;
+    const goldEarned = Math.round(state.salt * multiplier);
+
+    if (choice === 'spy') {
+      renderGameOver("Ritual Trust Broken at the Forest Edge", "When you crept into the forest to spy on the miners, you violated the foundational law of Silent Barter. The miners immediately halted all trade with your caravan, and your Wangara guides abandoned you for destroying centuries of regional trust.");
+      return;
+    }
+
+    state.gold += goldEarned;
+    state.salt = 0;
+    state.honor += 15;
+    updateHUD();
+
+    // Check Smuggling Consequence on Return through Mali
+    if (state.smuggledNugget) {
+      renderGameOver("Royal Gold Monopoly Violated!", "On your return north through Timbuktu, Mali customs inspectors discovered the illicit solid gold nuggets (tibr) hidden in your saddlebags. Your cargo was confiscated by order of the Mansa, and Master Idris revoked your apprenticeship.");
+      return;
+    }
+
+    renderVictory(goldEarned);
+  }
+
+  function renderVictory(goldEarned) {
+    highlightNode(4, "Epilogue: Return to Sijilmasa");
+    const finalHonor = Math.min(100, state.honor);
+    let rank = "Licensed Caravan Factor";
+    if (finalHonor >= 90 && state.gold >= 500) {
+      rank = "Master Khabir of the Sahara (Highest Honors)";
+    } else if (finalHonor >= 70) {
+      rank = "Full-Fledged Guild Merchant";
+    }
+
+    const panel = document.getElementById('story-panel');
+    panel.innerHTML = `
+      <div class="space-y-4">
+        <div class="inline-block text-xs font-semibold uppercase tracking-widest text-emerald-400 bg-emerald-950/60 border border-emerald-700/50 px-3 py-1 rounded">
+          Expedition Complete • Merchant’s Seal Earned
+        </div>
+        <h2 class="text-2xl md:text-3xl font-bold text-amber-300">${rank}</h2>
+        <p class="text-stone-300 leading-relaxed">
+          Months later, your camels pass once more through the stone gates of <strong>Sijilmasa</strong>. Master Idris weighs your pouches of alluvial gold dust and reads the seals of safe passage from the Tuareg elders and Wangara guilds.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 my-4">
+          <div class="bg-stone-900/90 border border-amber-700/50 p-3.5 rounded-lg">
+            <div class="text-xs text-stone-400">Final Gold Purse</div>
+            <div class="text-xl font-bold text-amber-300 mt-1">${state.gold} g Gold</div>
+            <div class="text-xs text-emerald-400 mt-0.5">+${goldEarned}g from Bure Barter</div>
+          </div>
+          <div class="bg-stone-900/90 border border-emerald-700/50 p-3.5 rounded-lg">
+            <div class="text-xs text-stone-400">Ethnographic Honor</div>
+            <div class="text-xl font-bold text-emerald-300 mt-1">${finalHonor} / 100</div>
+            <div class="text-xs text-stone-400 mt-0.5">${state.tuaregAlly ? 'Tuareg Kinship Ally' : 'Standard Passage'}</div>
+          </div>
+          <div class="bg-stone-900/90 border border-sky-700/50 p-3.5 rounded-lg">
+            <div class="text-xs text-stone-400">Water Reserve Left</div>
+            <div class="text-xl font-bold text-sky-300 mt-1">${state.water} L</div>
+            <div class="text-xs text-stone-400 mt-0.5">All 5 Camels Survived</div>
+          </div>
+        </div>
+
+        <div class="bg-stone-900/80 border-l-4 border-emerald-500 p-4 rounded-r-lg text-xs md:text-sm text-stone-300 space-y-1.5">
+          <strong class="text-emerald-300">Historical Synthesis — What You Mastered:</strong>
+          <p>• <strong>Geology:</strong> Evaporite basins produced Taghaza salt while greenstone belts yielded Bure gold—driving trade across 2,500 km.</p>
+          <p>• <strong>Ethnography:</strong> Nomadic Tuareg navigation and Wangara <em>Silent Barter</em> solved desert survival and cross-cultural trust without shared language.</p>
+          <p>• <strong>Political Economy:</strong> Ecological shifts at the Niger Delta gave the Mali Empire an inescapable chokepoint for tariffs and bullion control.</p>
+        </div>
+      </div>
+
+      <div class="pt-5 flex justify-end">
+        <button onclick="resetGame()" class="px-6 py-3 rounded-lg bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold tracking-wide transition cursor-pointer">
+          Play Another Expedition ↻
+        </button>
+      </div>
+    `;
+  }
+
+  function renderGameOver(title, reason) {
+    const panel = document.getElementById('story-panel');
+    panel.innerHTML = `
+      <div class="space-y-4">
+        <div class="inline-block text-xs font-semibold uppercase tracking-widest text-rose-400 bg-rose-950/60 border border-rose-700/50 px-3 py-1 rounded">
+          Expedition Failed
+        </div>
+        <h2 class="text-2xl md:text-3xl font-bold text-rose-300">${title}</h2>
+        <p class="text-stone-300 leading-relaxed">${reason}</p>
+        <div class="bg-stone-900/80 border-l-4 border-amber-500 p-4 rounded-r-lg text-sm text-stone-300">
+          <strong>Master Idris’s Lesson:</strong> Across the Sahara, profit comes last. First come the laws of water and rock; second come the laws of the clans and the Mansa.
+        </div>
+      </div>
+      <div class="pt-6 flex justify-end">
+        <button onclick="resetGame()" class="px-6 py-3 rounded-lg bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold tracking-wide transition cursor-pointer">
+          Restart Apprenticeship ↻
+        </button>
+      </div>
+    `;
+  }
+
+  function resetGame() {
+    state.water = 400;
+    state.salt = 0;
+    state.gold = 200;
+    state.honor = 50;
+    state.gifts = 2;
+    state.tuaregAlly = false;
+    state.wangaraPartner = false;
+    state.smuggledNugget = false;
+    renderPrologue();
+  }
+
+  // Initialize
+  renderPrologue();
+</script>
+</body>
+</html>
