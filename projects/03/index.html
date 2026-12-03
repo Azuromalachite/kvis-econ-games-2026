@@ -4030,9 +4030,10 @@ body[data-paused=true] .wind-stream-fast,body[data-paused=true] .wind-stream-slo
       // advanceTime can log after the voyage (interest at months 6, 12, 18), so search only this voyage's new entries.
       const entry=state.logs.slice(0,state.logs.length-pre.logs).find(e=>e.includes(' | Events: '))||'';
       const pirateOutcome=pirates?(entry.match(/Corsairs [^;|]*|Paid \d+ D pirate tribute[^;|]*/)?.[0]||''):'';
-      // What the pirates took, from state: a crate of cloves, a lot of ivory, or else the tribute sailTo charges from the cash
-      // held at the piracy draw (the same cap, 75 D).
-      const pirateLoss=!pirates?null:pre.cloves>state.cargo.cloves?{kind:'cloves',qty:pre.cloves-state.cargo.cloves}:pre.ivory>state.cargo.ivory?{kind:'ivory',qty:pre.ivory-state.cargo.ivory}:{kind:'tribute',cash:Math.min(Math.max(0,cashAt[pirateAt]),PIRATE_TRIBUTE_CAP)};
+      // What the pirates took, as sailTo decides it: one crate of cloves if any were aboard, else one lot of ivory, else
+      // the tribute charged from the cash held at the piracy draw (the same cap, 75 D). Read from the cargo before the
+      // voyage, never after it: a voyage that ends the campaign is followed by the liquidation, which sells the rest.
+      const pirateLoss=!pirates?null:pre.cloves>0?{kind:'cloves',qty:1}:pre.ivory>0?{kind:'ivory',qty:1}:{kind:'tribute',cash:Math.min(Math.max(0,cashAt[pirateAt]),PIRATE_TRIBUTE_CAP)};
       lastVoyage={from,to:dest,month:state.monthIndex,port:state.currentPort,storm,pirates,hullLoss:storm?pre.hull-state.hull:0,hullAfter:state.hull,pirateOutcome,pirateLoss};
       paintHazards();
     };
@@ -4347,15 +4348,15 @@ body[data-paused=true] .wind-stream-fast,body[data-paused=true] .wind-stream-slo
   // recorded from the change in cargo and cash around buyCargoQty and sellCargoQty. On the audit page the
   // steps play back on the map, slowly, only when asked; nothing here draws randomness or changes state.
   // ---------------------------------------------------------------------------------------------
-  const history={steps:[],trades:[],all:[],repairs:[],end:null,startMonth:0,startPort:null,startCash:0};
-  const reset=()=>{Object.assign(history,{steps:[],trades:[],all:[],repairs:[],end:null,startMonth:state.monthIndex,startPort:state.currentPort,startCash:state.cash});};
+  const history={steps:[],trades:[],all:[],repairs:[],spends:[],end:null,startMonth:0,startPort:null,startCash:0};
+  const reset=()=>{Object.assign(history,{steps:[],trades:[],all:[],repairs:[],spends:[],end:null,startMonth:state.monthIndex,startPort:state.currentPort,startCash:state.cash});};
   const startOriginal=startSimulation;startSimulation=function(...args){const r=startOriginal.apply(this,args);reset();paintReplay();return r;};
   // Trades: what changed in the hold and the purse, kept until the next voyage or wait leaves port.
   for(const [name,verb] of [['buyCargoQty','bought'],['sellCargoQty','sold']]){
     const original=globalThis[name];
     globalThis[name]=function(id,...rest){
-      const held=state.cargo[id],cash=state.cash,log=state.logs.length;const r=original.call(this,id,...rest);
-      const qty=Math.abs(state.cargo[id]-held);if(qty){const t={verb,id,qty,cash:state.cash-cash,cashAfter:state.cash,port:state.currentPort,month:state.monthIndex,log,step:history.steps.length};history.trades.push(t);history.all.push(t);}
+      const held=state.cargo[id],cash=state.cash,basis=state.costBasis?.[id]??0,log=state.logs.length;const r=original.call(this,id,...rest);
+      const qty=Math.abs(state.cargo[id]-held);if(qty){const t={verb,id,qty,cash:state.cash-cash,margin:verb==='sold'?state.cash-cash-qty*basis:null,cashAfter:state.cash,port:state.currentPort,month:state.monthIndex,log,step:history.steps.length};history.trades.push(t);history.all.push(t);}
       return r;
     };
   }
@@ -4393,6 +4394,16 @@ body[data-paused=true] .wind-stream-fast,body[data-paused=true] .wind-stream-slo
       if(state.hull!==pre.hull||state.cash!==pre.cash)history.repairs.push({cost:pre.cash-state.cash,hullBefore:pre.hull,hullAfter:state.hull,port:state.currentPort,month:state.monthIndex,log:pre.log,cashAfter:state.cash,step:history.steps.length});
       return r;
     };
+    // Hiring a specialist and repaying the loan move cash too; recorded the same way, for the lowest cash level.
+    const HIRED={navigator:'hiring the navigator',marines:'hiring the marines',tarpaulins:'buying the tarpaulins'};
+    for(const [name,label] of [['hireSpecialist',type=>HIRED[type]||'a hire'],['repayDebt',()=>'repaying the loan']]){
+      const original=globalThis[name];if(typeof original!=='function')continue;
+      globalThis[name]=function(...rest){
+        const cash=state.cash,log=state.logs.length;const r=original.apply(this,rest);
+        if(state.cash!==cash)history.spends.push({cost:cash-state.cash,label:label(rest[0]),port:state.currentPort,month:state.monthIndex,log,cashAfter:state.cash,step:history.steps.length});
+        return r;
+      };
+    }
   }
 
   // The panel: above the dated log, never printed and never in the PDF export.
@@ -4533,11 +4544,13 @@ body[data-paused=true] .wind-stream-fast,body[data-paused=true] .wind-stream-slo
   const monthLabel=m=>`month ${Math.min(CAMPAIGN_MONTHS,m+1)} (${MONTHS[m%12]})`;
   const stepLabel=s=>s.kind==='wait'?`${s.months===1?'a month':`${s.months} months`} waiting in ${PORTS[s.from].name}`
     :s.turnedBack?`setting out for ${PORTS[s.to].name} (turned back to ${PORTS[s.from].name})`:`the voyage ${PORTS[s.from].name} → ${PORTS[s.to].name}`;
-  // Every recorded cash level, in order: the start, after each trade and repair, after each voyage or wait, and the end.
+  // Every recorded cash level, in order: the start, after each trade, repair, hire and loan repayment, after each voyage
+  // or wait, and the end.
   const cashPoints=()=>{
     const pts=[{cash:history.startCash,label:'the start of the campaign',step:0,log:0,month:history.startMonth}];
     const ev=[...history.all.map(t=>({cash:t.cashAfter,label:`${t.verb==='bought'?'buying':'selling'} ${t.qty}× ${goodName(t.id)} at ${PORTS[t.port].name}`,step:t.step,log:t.log,month:t.month})),
       ...history.repairs.map(r=>({cash:r.cashAfter,label:`a hull repair at ${PORTS[r.port].name}`,step:r.step,log:r.log,month:r.month})),
+      ...history.spends.map(x=>({cash:x.cashAfter,label:`${x.label} at ${PORTS[x.port].name}`,step:x.step,log:x.log,month:x.month})),
       ...history.steps.map((s,i)=>({cash:s.cashAfter,label:stepLabel(s),step:i,log:s.log,month:s.month}))];
     if(history.end)ev.push({cash:history.end.cashAfter,label:'the liquidation at the end',step:history.steps.length,log:history.end.log,month:Math.min(CAMPAIGN_MONTHS-1,state.monthIndex)});
     return pts.concat(ev.sort((a,b)=>a.log-b.log));
@@ -4550,7 +4563,12 @@ body[data-paused=true] .wind-stream-fast,body[data-paused=true] .wind-stream-slo
     const sales=history.all.filter(t=>t.verb==='sold');
     if(sales.length){
       const big=sales.reduce((a,b)=>b.cash>a.cash?b:a);
-      items.push({kind:'sale',step:big.step,log:big.log,cash:big.cash,text:`Largest single sale: ${big.qty}× ${goodName(big.id)} at ${PORTS[big.port].name} for ${big.cash.toLocaleString()} D, ${monthLabel(big.month)}${net>0?`; ${Math.round(100*big.cash/net)}% of the net gain of ${net.toLocaleString()} D`:`; the campaign ended with a net loss of ${Math.abs(net).toLocaleString()} D`}.`});
+      // Compared with the net gain by its margin (revenue less what the goods cost), never by its revenue.
+      const m=big.margin,D=x=>`${x.toLocaleString()} D`;
+      const share=m<0?`; it sold below cost, a margin of ${D(m)}`:net<=0?`; its margin was ${D(m)}, and the campaign ended with a net loss of ${D(Math.abs(net))}`
+        :m>net?`; its margin of ${D(m)} was more than the whole net gain of ${D(net)}, because other trades and costs took money away`
+        :`; its margin of ${D(m)} (revenue less what the goods cost) was ${Math.round(100*m/net)}% of the net gain of ${D(net)}`;
+      items.push({kind:'sale',step:big.step,log:big.log,cash:big.cash,margin:m,text:`Largest single sale: ${big.qty}× ${goodName(big.id)} at ${PORTS[big.port].name} for ${D(big.cash)}, ${monthLabel(big.month)}${share}.`});
     }
     steps.forEach((s,i)=>{
       if(s.kind!=='voyage')return;
@@ -4581,12 +4599,12 @@ body[data-paused=true] .wind-stream-fast,body[data-paused=true] .wind-stream-slo
       `<div data-measure="turn-backs" data-value="${turned}"><dt>Turned back</dt><dd>${turned}</dd></div>`+
       `<div data-measure="months-waited" data-value="${state.stats.layoverMonths}"><dt>Months waited</dt><dd>${state.stats.layoverMonths}</dd></div>`+
       `<div data-measure="mutinies" data-value="${state.mutinies}"><dt>Mutinies</dt><dd>${state.mutinies}</dd></div></dl>`+
-      `<p class="atlas-chart-note">Lowest cash is the lowest level after any recorded action: a trade, a repair, a voyage, a month waited or the liquidation. Not tracked by the game, so not shown: debt over time (only the loan at the start and its repayment at the end are recorded), and freight delivered (the tonnage above counts cargo loaded at each departure, including voyages that turned back and cargo later lost).</p>`;
+      `<p class="atlas-chart-note">Lowest cash is the lowest level after any recorded action: a trade, a repair, a hire, the loan repayment, a voyage, a month waited or the liquidation. Not tracked by the game, so not shown: debt over time (only the loan at the start and its repayment at the end are recorded), and freight delivered (the tonnage above counts cargo loaded at each departure, including voyages that turned back and cargo later lost).</p>`;
     const items=turningPoints();
     turning.hidden=false;
     turning.innerHTML=`<h3 id="atlas-turning-heading">Turning points</h3>`+
       `<p class="atlas-chart-note">Moments from the replay that moved the result. Each opens its step in the replay and marks its row in the log.</p>`+
-      `<ol class="atlas-turning-list">${items.map(t=>`<li data-kind="${t.kind}" data-step="${t.step}" data-log="${t.log}" data-value="${t.cash}"><span>${t.text}</span> <button type="button" class="atlas-turning-go" data-step="${t.step}" data-log="${t.log}">Step ${t.step+1} in the replay</button></li>`).join('')}</ol>`;
+      `<ol class="atlas-turning-list">${items.map(t=>`<li data-kind="${t.kind}" data-step="${t.step}" data-log="${t.log}" data-value="${t.cash}"${t.margin!==undefined?` data-margin="${t.margin}"`:''}><span>${t.text}</span> <button type="button" class="atlas-turning-go" data-step="${t.step}" data-log="${t.log}">Step ${t.step+1} in the replay</button></li>`).join('')}</ol>`;
   };
   // A turning point opens its step in the replay and marks its own row of the dated log (a trade's row, not the step's).
   const markRow=r=>{const rows=$('audit-log-table')?.children||[];for(let k=0;k<rows.length;k++){const on=k===r;rows[k].classList?.toggle?.('atlas-replay-current',on);if(on)rows[k].setAttribute?.('aria-current','step');else rows[k].removeAttribute?.('aria-current');}
