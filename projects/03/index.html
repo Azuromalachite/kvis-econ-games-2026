@@ -1261,8 +1261,24 @@ body[data-paused=true] .wind-stream-fast,body[data-paused=true] .wind-stream-slo
   .atlas-itcz-sources code{font-family:var(--f-mono)}
 }
 @media screen and (min-width:1100px){.atlas-itcz-grid{grid-template-columns:1fr 1fr}}
-@media screen and (max-width:400px){.atlas-itcz-note{font-size:52px;stroke-width:10px}.atlas-itcz-meridians line{stroke-width:5}.atlas-itcz-equator{stroke-width:3}}
+@media screen and (max-width:400px){.atlas-itcz-note{font-size:52px;stroke-width:10px}.atlas-itcz-meridians line{stroke-width:5}.atlas-itcz-equator{stroke-width:4}}
 @media screen and (max-width:767px){.atlas-itcz{padding:0 12px}.atlas-itcz-frame{margin-inline:-12px;border-radius:0;border-inline:0}.atlas-itcz-frame>.atlas-itcz-strip{padding-inline:12px}.atlas-itcz-grid{padding:10px 0}.atlas-itcz-figure figcaption{padding-inline:12px}.atlas-itcz-plot{margin-right:12px}}
+@media screen{
+  /* Walkthrough link (2026-11-25): a plain link on the setup screen, opening the guide in a new tab. */
+  .atlas-intro .atlas-walkthrough{margin-top:12px;font-size:.9375rem}
+  .atlas-walkthrough a{display:inline-flex;align-items:center;min-height:var(--atlas-control-size,44px);color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+  .atlas-walkthrough span{color:var(--muted);font-size:.8125rem}
+  /* Turning points and measures (2026-11-25): screen only. */
+  .atlas-measures,.atlas-turning{margin:16px 0;padding:14px 16px;border:1px solid var(--line);border-radius:var(--atlas-radius,6px);background:var(--surface);color:var(--ink)}
+  .atlas-measures h3,.atlas-turning h3{font-family:var(--f-display);font-size:1rem;margin:0 0 6px}
+  .atlas-measures-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px 16px;margin:0 0 8px}
+  .atlas-measures-list div{min-width:0}.atlas-measures-list dt{font-size:.75rem;color:var(--muted);font-family:var(--f-mono)}
+  .atlas-measures-list dd{margin:0;font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-weight:700}
+  .atlas-measures .atlas-chart-note,.atlas-turning .atlas-chart-note{color:var(--muted);font-size:.8125rem;margin:4px 0 8px;max-width:72ch}
+  .atlas-turning-list{margin:0;padding-left:1.4em;font-size:.9375rem;line-height:1.5}.atlas-turning-list li+li{margin-top:8px}
+  .atlas-turning-go{display:flex;align-items:center;width:max-content;max-width:100%;min-height:var(--atlas-control-size,44px);margin-top:4px;padding:4px 10px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--ink);font:inherit;font-size:.8125rem;cursor:pointer}
+}
+@media print{#atlas-measures,#atlas-turning{display:none!important}}
 </style>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-950 text-slate-100 selection:bg-cyan-500/30">
@@ -3409,7 +3425,7 @@ body[data-paused=true] .wind-stream-fast,body[data-paused=true] .wind-stream-slo
   document.querySelector('header h1').textContent='Monsoon Navigator';
   document.querySelector('header h1+p').textContent='Global History / Indian Ocean / c. 1000–1450 (a composite period)';
   const intro=document.createElement('section');intro.className='atlas-intro';intro.setAttribute('aria-labelledby','atlas-title');
-  intro.innerHTML=`<div><div class="atlas-eyebrow">An Atlas of Moving Worlds</div><h2 id="atlas-title">The ocean<br>sets <em>the rhythm.</em></h2><p>How did seasonal winds shape what merchants carried, when they sailed, and whom they depended on?</p><div class="atlas-steps" id="atlas-steps"></div><p class="atlas-caption">Five ports. Two vessels. A 24-month venture.<br>A classroom model of a changing maritime world.</p></div><div><div class="atlas-cover">${svg('<rect width="500" height="430" fill="#e9e7d9"/><g stroke="#234a91" stroke-width=".5" opacity=".25"><path d="M0 86H500M0 172H500M0 258H500M0 344H500M100 0V430M200 0V430M300 0V430M400 0V430"/></g><g class="overprint" fill="#234a91" opacity=".88"><path d="M-10 40L102 62L151 131L138 193L105 226L90 348L38 412L-10 419Z"/><path d="M99 0H510V77L437 150L371 137L343 223L315 198L288 123L252 125L236 82L171 90L151 66Z"/><path d="M333 250L375 289L410 339L395 347L359 311Z"/></g><g class="overprint" fill="#bf4838" opacity=".82"><circle cx="265" cy="225" r="117"/><circle cx="265" cy="225" r="83" fill="#e9e7d9"/></g><path d="M77 328Q132 111 243 184T372 291Q431 215 454 106" fill="none" stroke="#bf4838" stroke-width="3" stroke-dasharray="5 5"/><g fill="#bf4838" stroke="#e9e7d9" stroke-width="3"><circle cx="77" cy="328" r="7"/><circle cx="134" cy="166" r="7"/><circle cx="243" cy="184" r="7"/><circle cx="372" cy="291" r="7"/><circle cx="454" cy="106" r="7"/></g><g fill="#192b2c" font-family="monospace" font-size="12"><text x="40" y="355">KILWA</text><text x="109" y="149">ADEN</text><text x="222" y="167">CALICUT</text><text x="340" y="315">MALACCA</text><text x="402" y="88">QUANZHOU</text><text x="178" y="406" letter-spacing="3">INDIAN OCEAN</text></g>','0 0 500 430')}</div><p class="atlas-caption">Schematic network · overlapping seasons and connections</p></div>`;
+  intro.innerHTML=`<div><div class="atlas-eyebrow">An Atlas of Moving Worlds</div><h2 id="atlas-title">The ocean<br>sets <em>the rhythm.</em></h2><p>How did seasonal winds shape what merchants carried, when they sailed, and whom they depended on?</p><div class="atlas-steps" id="atlas-steps"></div><p class="atlas-caption">Five ports. Two vessels. A 24-month venture.<br>A classroom model of a changing maritime world.</p><p class="atlas-walkthrough"><a href="https://azuromalachite.github.io/kvis-econ-games-2026/guides/03/" target="_blank" rel="noopener">New here? Interactive walkthrough</a> <span>(opens in a new tab)</span></p></div><div><div class="atlas-cover">${svg('<rect width="500" height="430" fill="#e9e7d9"/><g stroke="#234a91" stroke-width=".5" opacity=".25"><path d="M0 86H500M0 172H500M0 258H500M0 344H500M100 0V430M200 0V430M300 0V430M400 0V430"/></g><g class="overprint" fill="#234a91" opacity=".88"><path d="M-10 40L102 62L151 131L138 193L105 226L90 348L38 412L-10 419Z"/><path d="M99 0H510V77L437 150L371 137L343 223L315 198L288 123L252 125L236 82L171 90L151 66Z"/><path d="M333 250L375 289L410 339L395 347L359 311Z"/></g><g class="overprint" fill="#bf4838" opacity=".82"><circle cx="265" cy="225" r="117"/><circle cx="265" cy="225" r="83" fill="#e9e7d9"/></g><path d="M77 328Q132 111 243 184T372 291Q431 215 454 106" fill="none" stroke="#bf4838" stroke-width="3" stroke-dasharray="5 5"/><g fill="#bf4838" stroke="#e9e7d9" stroke-width="3"><circle cx="77" cy="328" r="7"/><circle cx="134" cy="166" r="7"/><circle cx="243" cy="184" r="7"/><circle cx="372" cy="291" r="7"/><circle cx="454" cy="106" r="7"/></g><g fill="#192b2c" font-family="monospace" font-size="12"><text x="40" y="355">KILWA</text><text x="109" y="149">ADEN</text><text x="222" y="167">CALICUT</text><text x="340" y="315">MALACCA</text><text x="402" y="88">QUANZHOU</text><text x="178" y="406" letter-spacing="3">INDIAN OCEAN</text></g>','0 0 500 430')}</div><p class="atlas-caption">Schematic network · overlapping seasons and connections</p></div>`;
   $('phase-setup').prepend(intro);
   const setup=$('phase-setup').lastElementChild;
   setup.querySelector('h2').textContent='Charter your voyage';
@@ -3965,7 +3981,7 @@ body[data-paused=true] .wind-stream-fast,body[data-paused=true] .wind-stream-slo
   };
   const pct=p=>`${Math.round(p*100)}%`;
   // The turn-back chance on a headwind leg, and the health lost at sea, as in sailTo.
-  const TURN_BACK=0.35,CREW_PER_MONTH=8,CREW_HAZARD=12;
+  const TURN_BACK=0.35,CREW_PER_MONTH=8,CREW_HAZARD=12,PIRATE_TRIBUTE_CAP=75;
 
   // 1. Storms and pirates that actually happened, decoded from the engine's own draws in sailTo's fixed order:
   //    headwind [damage, turn-back, (jettison if teak aboard and not turned back)]; transition month
@@ -4001,20 +4017,23 @@ body[data-paused=true] .wind-stream-fast,body[data-paused=true] .wind-stream-slo
       const from=state.currentPort,lane=SEA_LANES.find(l=>l.from===from&&l.to===dest);
       if(!lane||state.ended)return original.call(this,dest,...rest);
       const calc=computeTransit(lane),pre={teak:state.cargo.teak,textiles:state.cargo.textiles,tarps:state.specialists.tarpaulins,hull:state.hull,cloves:state.cargo.cloves,ivory:state.cargo.ivory,pirate:pirateChance(dest),logs:state.logs.length};
-      const draws=[],random=Math.random;
-      Math.random=function(){const value=random.apply(this,arguments);draws.push(value);return value;};
+      const draws=[],cashAt=[],random=Math.random;
+      Math.random=function(){const value=random.apply(this,arguments);draws.push(value);cashAt.push(state.cash);return value;};
       try{original.call(this,dest,...rest);}finally{Math.random=random;}
       if(state.monthIndex===undefined)return;
       const turnedBack=state.currentPort===from;let i=0,storm=false,pirates=false;
       if(calc.isHeadwind){i+=2;if(!turnedBack&&pre.teak>0)i++;}
       if(calc.isDeadZone){storm=draws[i++]<calc.stormProbability;if(storm)i++;}
       if(pre.textiles>0&&!pre.tarps&&calc.isDeadZone)i++;
-      if(!turnedBack)pirates=draws[i++]<pre.pirate;
+      let pirateAt=-1;if(!turnedBack){pirateAt=i;pirates=draws[i++]<pre.pirate;}
       // The outcome as the engine reports it (the voyage's own log entry); the marker itself never depends on the log.
       // advanceTime can log after the voyage (interest at months 6, 12, 18), so search only this voyage's new entries.
       const entry=state.logs.slice(0,state.logs.length-pre.logs).find(e=>e.includes(' | Events: '))||'';
       const pirateOutcome=pirates?(entry.match(/Corsairs [^;|]*|Paid \d+ D pirate tribute[^;|]*/)?.[0]||''):'';
-      lastVoyage={from,to:dest,month:state.monthIndex,port:state.currentPort,storm,pirates,hullLoss:storm?pre.hull-state.hull:0,hullAfter:state.hull,pirateOutcome};
+      // What the pirates took, from state: a crate of cloves, a lot of ivory, or else the tribute sailTo charges from the cash
+      // held at the piracy draw (the same cap, 75 D).
+      const pirateLoss=!pirates?null:pre.cloves>state.cargo.cloves?{kind:'cloves',qty:pre.cloves-state.cargo.cloves}:pre.ivory>state.cargo.ivory?{kind:'ivory',qty:pre.ivory-state.cargo.ivory}:{kind:'tribute',cash:Math.min(Math.max(0,cashAt[pirateAt]),PIRATE_TRIBUTE_CAP)};
+      lastVoyage={from,to:dest,month:state.monthIndex,port:state.currentPort,storm,pirates,hullLoss:storm?pre.hull-state.hull:0,hullAfter:state.hull,pirateOutcome,pirateLoss};
       paintHazards();
     };
   }
@@ -4328,15 +4347,15 @@ body[data-paused=true] .wind-stream-fast,body[data-paused=true] .wind-stream-slo
   // recorded from the change in cargo and cash around buyCargoQty and sellCargoQty. On the audit page the
   // steps play back on the map, slowly, only when asked; nothing here draws randomness or changes state.
   // ---------------------------------------------------------------------------------------------
-  const history={steps:[],trades:[],all:[],end:null,startMonth:0,startPort:null,startCash:0};
-  const reset=()=>{Object.assign(history,{steps:[],trades:[],all:[],end:null,startMonth:state.monthIndex,startPort:state.currentPort,startCash:state.cash});};
+  const history={steps:[],trades:[],all:[],repairs:[],end:null,startMonth:0,startPort:null,startCash:0};
+  const reset=()=>{Object.assign(history,{steps:[],trades:[],all:[],repairs:[],end:null,startMonth:state.monthIndex,startPort:state.currentPort,startCash:state.cash});};
   const startOriginal=startSimulation;startSimulation=function(...args){const r=startOriginal.apply(this,args);reset();paintReplay();return r;};
   // Trades: what changed in the hold and the purse, kept until the next voyage or wait leaves port.
   for(const [name,verb] of [['buyCargoQty','bought'],['sellCargoQty','sold']]){
     const original=globalThis[name];
     globalThis[name]=function(id,...rest){
       const held=state.cargo[id],cash=state.cash,log=state.logs.length;const r=original.call(this,id,...rest);
-      const qty=Math.abs(state.cargo[id]-held);if(qty){const t={verb,id,qty,cash:state.cash-cash,port:state.currentPort,month:state.monthIndex,log};history.trades.push(t);history.all.push(t);}
+      const qty=Math.abs(state.cargo[id]-held);if(qty){const t={verb,id,qty,cash:state.cash-cash,cashAfter:state.cash,port:state.currentPort,month:state.monthIndex,log,step:history.steps.length};history.trades.push(t);history.all.push(t);}
       return r;
     };
   }
@@ -4345,13 +4364,13 @@ body[data-paused=true] .wind-stream-fast,body[data-paused=true] .wind-stream-slo
     globalThis.sailTo=function(dest,...rest){
       const from=state.currentPort,lane=SEA_LANES.find(l=>l.from===from&&l.to===dest);
       if(!lane||state.ended)return sail.call(this,dest,...rest);
-      const pre={month:state.monthIndex,cash:state.cash,hull:state.hull,log:state.logs.length,calc:computeTransit(lane)},trades=history.trades.splice(0);
+      const pre={month:state.monthIndex,cash:state.cash,hull:state.hull,crew:state.crewHealth,mutinies:state.mutinies,log:state.logs.length,calc:computeTransit(lane)},trades=history.trades.splice(0);
       sail.call(this,dest,...rest);
       if(state.monthIndex===pre.month){history.trades.unshift(...trades);return;}   // nothing happened
       const v=lastVoyage&&lastVoyage.from===from&&lastVoyage.to===dest?lastVoyage:null;
       history.steps.push({kind:'voyage',from,to:dest,month:pre.month,months:state.monthIndex-pre.month,days:pre.calc.days,wind:windRelation(pre.calc)[0],
         turnedBack:state.currentPort===from,storm:v?!!v.storm:null,pirates:v?!!v.pirates:null,pirateOutcome:v?.pirateOutcome||'',
-        hullBefore:pre.hull,hullAfter:state.hull,cashBefore:pre.cash,cashAfter:history.end&&history.end.log>=pre.log?history.end.cashBefore:state.cash,log:pre.log,trades});
+        hullBefore:pre.hull,hullAfter:state.hull,crewBefore:pre.crew,crewAfter:state.crewHealth,mutinies:state.mutinies-pre.mutinies,pirateLoss:v?v.pirateLoss:null,cashBefore:pre.cash,cashAfter:history.end&&history.end.log>=pre.log?history.end.cashBefore:state.cash,log:pre.log,trades});
       paintReplay();
     };
   }
@@ -4359,11 +4378,20 @@ body[data-paused=true] .wind-stream-fast,body[data-paused=true] .wind-stream-slo
     const wait=globalThis.waitInPort;
     globalThis.waitInPort=function(...rest){
       if(state.ended)return wait.apply(this,rest);
-      const pre={month:state.monthIndex,cash:state.cash,port:state.currentPort,log:state.logs.length},trades=history.trades.splice(0);
+      const pre={month:state.monthIndex,cash:state.cash,crew:state.crewHealth,port:state.currentPort,log:state.logs.length},trades=history.trades.splice(0);
       wait.apply(this,rest);
       if(state.monthIndex===pre.month){history.trades.unshift(...trades);return;}
-      history.steps.push({kind:'wait',from:pre.port,to:pre.port,month:pre.month,months:state.monthIndex-pre.month,cashBefore:pre.cash,cashAfter:history.end&&history.end.log>=pre.log?history.end.cashBefore:state.cash,log:pre.log,trades});
+      history.steps.push({kind:'wait',from:pre.port,to:pre.port,month:pre.month,months:state.monthIndex-pre.month,crewBefore:pre.crew,crewAfter:state.crewHealth,cashBefore:pre.cash,cashAfter:history.end&&history.end.log>=pre.log?history.end.cashBefore:state.cash,log:pre.log,trades});
       paintReplay();
+    };
+  }
+  {
+    // Hull repairs: the engine keeps no count, so they are recorded from state around repairHull, like trades.
+    const repair=globalThis.repairHull;
+    if(typeof repair==='function')globalThis.repairHull=function(...rest){
+      const pre={cash:state.cash,hull:state.hull,log:state.logs.length};const r=repair.apply(this,rest);
+      if(state.hull!==pre.hull||state.cash!==pre.cash)history.repairs.push({cost:pre.cash-state.cash,hullBefore:pre.hull,hullAfter:state.hull,port:state.currentPort,month:state.monthIndex,log:pre.log,cashAfter:state.cash,step:history.steps.length});
+      return r;
     };
   }
 
@@ -4464,6 +4492,13 @@ body[data-paused=true] .wind-stream-fast,body[data-paused=true] .wind-stream-slo
     else if(act==='restart'){stop();go(0);}
   });
   panel.addEventListener('change',event=>{if(event.target?.id==='atlas-replay-speed')speed=+event.target.value||1;});
+  // Collapsed lists are filled from their <template> when opened and emptied when closed ('toggle' does not bubble).
+  panel.addEventListener('toggle',event=>{
+    const d=event.target;if(!d?.hasAttribute?.('data-lazy'))return;
+    const ol=d.querySelector(':scope>ol'),tpl=d.querySelector(':scope>template');if(!ol||!tpl)return;
+    if(d.open){ol.replaceChildren(tpl.content.cloneNode(true));for(const li of ol.querySelectorAll(':scope>li[data-step]'))li.toggleAttribute('data-current',+li.dataset.step===index);}
+    else ol.replaceChildren();
+  },true);
   // The dated log for the screen: each recorded trade row joins its neighbours when groupTrades would; every other row is
   // the engine's line as it is (with the Atlas vessel name), and the liquidation rows sit under "End of campaign".
   function groupedLog(){
@@ -4473,14 +4508,96 @@ body[data-paused=true] .wind-stream-fast,body[data-paused=true] .wind-stream-slo
       const t=byRow.get(r);
       if(t){const run=[t];let k=r+1;while(byRow.get(k)&&logs[k]===logs[r]&&groupTrades([...run,byRow.get(k)]).length===1){run.push(byRow.get(k));k++;}
         const g=groupTrades(run)[0];
-        out.push(run.length>1?`<li data-row="${r}" data-group="${run.length}" data-qty="${g.qty}" data-total="${Math.abs(g.cash)}"><details><summary>${esc(groupText(g))}</summary><ol>${run.map(x=>`<li>${esc(shown(logs[x.log]))}</li>`).join('')}</ol></details></li>`:`<li data-row="${r}">${esc(shown(logs[r]))}</li>`);
+        // The summary carries the same date tag as its raw lines (the first line's own tag); the raw lines wait in a
+        // <template> and fill the list only while it is open, so copying a closed group copies no empty items.
+        const tag=logs[r].match(/^\[M\d+ • \w+\] /)?.[0]||'';
+        out.push(run.length>1?`<li data-row="${r}" data-group="${run.length}" data-qty="${g.qty}" data-total="${Math.abs(g.cash)}"><details data-lazy><summary>${esc(tag+groupText(g))}</summary><ol></ol><template>${run.map(x=>`<li>${esc(shown(logs[x.log]))}</li>`).join('')}</template></details></li>`:`<li data-row="${r}">${esc(shown(logs[r]))}</li>`);
         r=k;continue;}
       const end=history.end&&r>=history.end.log;
       out.push(`<li data-row="${r}"${end?' data-end="true"':''}>${esc(end?`End of campaign (liquidation): ${shown(logs[r]).replace(/^\[M\d+ • \w+\] /,'')}`:shown(logs[r]))}</li>`);r++;
     }
     return `<ol class="atlas-replay-loglist">${out.join('')}</ol>`;
   }
+
+  // Turning points and measures (2026-11-25). Display only, on the audit page, never printed and never in the PDF export.
+  // Both read only the replay's record above (engine state and draws around each call) and engine state at the end; no
+  // log text. Wording stays neutral: what happened and what it cost, never a judgement of a choice.
+  const measures=document.createElement('section');measures.id='atlas-measures';measures.className='atlas-measures';measures.hidden=true;
+  measures.setAttribute('aria-labelledby','atlas-measures-heading');measures.setAttribute('data-html2canvas-ignore','true');
+  $('audit-net-profit')?.parentElement?.parentElement?.after?.(measures);
+  const turning=document.createElement('section');turning.id='atlas-turning';turning.className='atlas-turning';turning.hidden=true;
+  turning.setAttribute('aria-labelledby','atlas-turning-heading');turning.setAttribute('data-html2canvas-ignore','true');
+  panel.before?.(turning);
+  const MUTINY_WAGES=2;   // sailTo settles a mutiny for two months of wages
+  const mutinyFrom=(()=>{for(let h=0;h<=100;h++)if(!(getMutinyRisk(h)>0))return h;return 0;})();
+  const monthLabel=m=>`month ${Math.min(CAMPAIGN_MONTHS,m+1)} (${MONTHS[m%12]})`;
+  const stepLabel=s=>s.kind==='wait'?`${s.months===1?'a month':`${s.months} months`} waiting in ${PORTS[s.from].name}`
+    :s.turnedBack?`setting out for ${PORTS[s.to].name} (turned back to ${PORTS[s.from].name})`:`the voyage ${PORTS[s.from].name} → ${PORTS[s.to].name}`;
+  // Every recorded cash level, in order: the start, after each trade and repair, after each voyage or wait, and the end.
+  const cashPoints=()=>{
+    const pts=[{cash:history.startCash,label:'the start of the campaign',step:0,log:0,month:history.startMonth}];
+    const ev=[...history.all.map(t=>({cash:t.cashAfter,label:`${t.verb==='bought'?'buying':'selling'} ${t.qty}× ${goodName(t.id)} at ${PORTS[t.port].name}`,step:t.step,log:t.log,month:t.month})),
+      ...history.repairs.map(r=>({cash:r.cashAfter,label:`a hull repair at ${PORTS[r.port].name}`,step:r.step,log:r.log,month:r.month})),
+      ...history.steps.map((s,i)=>({cash:s.cashAfter,label:stepLabel(s),step:i,log:s.log,month:s.month}))];
+    if(history.end)ev.push({cash:history.end.cashAfter,label:'the liquidation at the end',step:history.steps.length,log:history.end.log,month:Math.min(CAMPAIGN_MONTHS-1,state.monthIndex)});
+    return pts.concat(ev.sort((a,b)=>a.log-b.log));
+  };
+  const lowestCash=()=>cashPoints().reduce((a,b)=>b.cash<a.cash?b:a);
+  const turningPoints=()=>{
+    const items=[],steps=history.steps,net=state.cash-state.startEquity;
+    const low=lowestCash();
+    items.push({kind:'lowest',step:low.step,log:low.log,cash:low.cash,text:`Lowest cash: ${low.cash.toLocaleString()} D, after ${low.label}, ${monthLabel(low.month)}.`});
+    const sales=history.all.filter(t=>t.verb==='sold');
+    if(sales.length){
+      const big=sales.reduce((a,b)=>b.cash>a.cash?b:a);
+      items.push({kind:'sale',step:big.step,log:big.log,cash:big.cash,text:`Largest single sale: ${big.qty}× ${goodName(big.id)} at ${PORTS[big.port].name} for ${big.cash.toLocaleString()} D, ${monthLabel(big.month)}${net>0?`; ${Math.round(100*big.cash/net)}% of the net gain of ${net.toLocaleString()} D`:`; the campaign ended with a net loss of ${Math.abs(net).toLocaleString()} D`}.`});
+    }
+    steps.forEach((s,i)=>{
+      if(s.kind!=='voyage')return;
+      if(s.storm)items.push({kind:'storm',step:i,log:s.log,cash:s.hullBefore-s.hullAfter,text:`${capital(stormName(s.from,s.to))} on ${stepLabel(s)}, ${monthLabel(s.month)}: hull ${s.hullBefore}% → ${s.hullAfter}%.`});
+      if(s.pirates&&s.pirateLoss){const l=s.pirateLoss,what=l.kind==='cloves'?`${l.qty} crate${l.qty===1?'':'s'} of cloves taken`:l.kind==='ivory'?`${l.qty} lot${l.qty===1?'':'s'} of ivory taken`:`${l.cash.toLocaleString()} D tribute paid`;
+        items.push({kind:'pirates',step:i,log:s.log,cash:l.kind==='tribute'?l.cash:0,text:`Pirates on arrival at ${PORTS[s.to].name}, ${monthLabel(s.month+s.months)}: ${what}.`});}
+      if(s.mutinies>0){const cost=s.mutinies*MUTINY_WAGES*VESSELS[state.vesselKey].upkeep,at=PORTS[s.turnedBack?s.from:s.to].name;
+        items.push({kind:'mutiny',step:i,log:s.log,cash:cost,text:`Mutiny at ${at} after ${stepLabel(s)}: settled for ${cost.toLocaleString()} D.`});}
+    });
+    const dead=steps.map((s,i)=>[s,i]).filter(([s])=>s.kind==='voyage'&&s.wind==='transition');
+    if(dead.length){const [s,i]=dead.reduce((a,b)=>b[0].months>a[0].months?b:a);
+      items.push({kind:'deadzone',step:i,log:s.log,cash:s.months,text:`Longest crossing in a transition month: ${stepLabel(s)}, ${s.months} month${s.months===1?'':'s'} at sea (${s.days} days), from ${monthLabel(s.month)}.`});}
+    const crewIndex=steps.findIndex(s=>s.crewAfter<mutinyFrom);
+    if(crewIndex>=0){const s=steps[crewIndex];
+      items.push({kind:'crew',step:crewIndex,log:s.log,cash:s.crewAfter,text:`Crew health first fell below ${mutinyFrom}%, where a mutiny becomes possible: ${s.crewAfter}% after ${stepLabel(s)}, ${monthLabel(s.month)}.`});}
+    return items;
+  };
+  const paintTurning=()=>{
+    if(!state.ended){measures.hidden=true;turning.hidden=true;return;}
+    const low=lowestCash(),repairs=history.repairs,turned=history.steps.filter(s=>s.turnedBack).length;
+    measures.hidden=false;
+    measures.innerHTML=`<h3 id="atlas-measures-heading">Measures</h3>`+
+      `<dl class="atlas-measures-list">`+
+      `<div data-measure="lowest-cash" data-value="${low.cash}"><dt>Lowest cash</dt><dd>${low.cash.toLocaleString()} D</dd></div>`+
+      `<div data-measure="final-hull" data-value="${state.hull}"><dt>Final hull</dt><dd>${state.hull}%</dd></div>`+
+      `<div data-measure="final-crew" data-value="${state.crewHealth}"><dt>Final crew health</dt><dd>${state.crewHealth}%</dd></div>`+
+      `<div data-measure="repairs" data-value="${repairs.length}" data-cost="${repairs.reduce((a,r)=>a+r.cost,0)}"><dt>Hull repairs</dt><dd>${repairs.length}${repairs.length?` (${repairs.reduce((a,r)=>a+r.cost,0).toLocaleString()} D)`:''}</dd></div>`+
+      `<div data-measure="turn-backs" data-value="${turned}"><dt>Turned back</dt><dd>${turned}</dd></div>`+
+      `<div data-measure="months-waited" data-value="${state.stats.layoverMonths}"><dt>Months waited</dt><dd>${state.stats.layoverMonths}</dd></div>`+
+      `<div data-measure="mutinies" data-value="${state.mutinies}"><dt>Mutinies</dt><dd>${state.mutinies}</dd></div></dl>`+
+      `<p class="atlas-chart-note">Lowest cash is the lowest level after any recorded action: a trade, a repair, a voyage, a month waited or the liquidation. Not tracked by the game, so not shown: debt over time (only the loan at the start and its repayment at the end are recorded), and freight delivered (the tonnage above counts cargo loaded at each departure, including voyages that turned back and cargo later lost).</p>`;
+    const items=turningPoints();
+    turning.hidden=false;
+    turning.innerHTML=`<h3 id="atlas-turning-heading">Turning points</h3>`+
+      `<p class="atlas-chart-note">Moments from the replay that moved the result. Each opens its step in the replay and marks its row in the log.</p>`+
+      `<ol class="atlas-turning-list">${items.map(t=>`<li data-kind="${t.kind}" data-step="${t.step}" data-log="${t.log}" data-value="${t.cash}"><span>${t.text}</span> <button type="button" class="atlas-turning-go" data-step="${t.step}" data-log="${t.log}">Step ${t.step+1} in the replay</button></li>`).join('')}</ol>`;
+  };
+  // A turning point opens its step in the replay and marks its own row of the dated log (a trade's row, not the step's).
+  const markRow=r=>{const rows=$('audit-log-table')?.children||[];for(let k=0;k<rows.length;k++){const on=k===r;rows[k].classList?.toggle?.('atlas-replay-current',on);if(on)rows[k].setAttribute?.('aria-current','step');else rows[k].removeAttribute?.('aria-current');}
+    for(const row of panel.querySelectorAll('.atlas-replay-log [data-row]'))row.toggleAttribute?.('data-current',+row.dataset.row===r);};
+  turning.addEventListener('click',event=>{
+    const b=event.target?.closest?.('.atlas-turning-go');if(!b)return;
+    stop();go(+b.dataset.step);markRow(+b.dataset.log);
+    const h=panel.querySelector('#atlas-replay-heading');if(h){h.tabIndex=-1;h.focus?.();}
+  });
   function paintReplay(){
+    paintTurning();
     if(!state.ended){panel.hidden=true;stop();return;}
     const steps=history.steps,recorded=steps.reduce((n,s)=>n+s.months,0),missing=state.monthIndex-history.startMonth-recorded;
     panel.hidden=false;stop();index=0;progress=1;
@@ -4499,7 +4616,7 @@ body[data-paused=true] .wind-stream-fast,body[data-paused=true] .wind-stream-slo
         `<g id="atlas-replay-ship" aria-hidden="true"><circle r="9" class="atlas-replay-ship"/></g></svg>`+
         `<p id="atlas-replay-line" class="atlas-replay-line" role="status" aria-live="polite"></p>`+
         `<details class="atlas-replay-all atlas-replay-log" open><summary>Log, with repeated trades grouped</summary>${groupedLog()}</details>`+
-        `<details class="atlas-replay-all"><summary>All steps (text)</summary><ol class="atlas-replay-steps">${frames().map((s,i)=>s.kind==='end'?`<li data-step="${i}" data-kind="end">${stepText(s,i)}</li>`:`<li data-step="${i}" data-kind="${s.kind}" data-from="${s.from}" data-to="${s.to}" data-month="${s.month}" data-months="${s.months}" data-turned-back="${!!s.turnedBack}" data-storm="${s.storm}" data-pirates="${s.pirates}" data-log="${s.log}">${stepText(s,i).replace(/^Step \d+ of \d+\. /,'')}</li>`).join('')}</ol></details>`:
+        `<details class="atlas-replay-all" data-lazy><summary>All steps (text)</summary><ol class="atlas-replay-steps"></ol><template>${frames().map((s,i)=>s.kind==='end'?`<li data-step="${i}" data-kind="end">${stepText(s,i)}</li>`:`<li data-step="${i}" data-kind="${s.kind}" data-from="${s.from}" data-to="${s.to}" data-month="${s.month}" data-months="${s.months}" data-turned-back="${!!s.turnedBack}" data-storm="${s.storm}" data-pirates="${s.pirates}" data-log="${s.log}">${stepText(s,i).replace(/^Step \d+ of \d+\. /,'')}</li>`).join('')}</template></details>`:
         `<p>No steps were recorded in this campaign.</p>`);
     if(steps.length){announce(false);paintFrame();}   // highlight the first step, but announce nothing until asked
   }

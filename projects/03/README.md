@@ -62,16 +62,16 @@ Use the [reference prototype and its review notes](https://github.com/Antooooon1
 ## Generated page (approved exception, PR #5, 2026-11-22)
 
 `projects/03/index.html` is built by
-[`scripts/build-prototype.mjs` at `cc9b8c7`](https://github.com/Antooooon125/Week3-monsoon-navigator/blob/cc9b8c7c2e5dd3ea9a5b9fcfa981ab7eac8d323f/scripts/build-prototype.mjs)
-(Antooooon125/Week3-monsoon-navigator, branch `feat/atlas-itcz-overlay`, cut from `80e02da`, which is tagged
-`kvis-atlas-2026-11-24-pilots-notebook`), with the shared
-foundations of this repository's `assets/theme.css` inlined. `cc9b8c7` is to be tagged
-upstream as `kvis-atlas-2026-11-25-itcz`, so the pin survives that branch; until the
+[`scripts/build-prototype.mjs` at `4844034`](https://github.com/Antooooon125/Week3-monsoon-navigator/blob/48440342cdaf4b879bfc001dbcc86b4d8fd3539a/scripts/build-prototype.mjs)
+(Antooooon125/Week3-monsoon-navigator, branch `feat/atlas-turning-points`, cut from `cc9b8c7`, which is tagged
+`kvis-atlas-2026-11-25-itcz`), with the shared
+foundations of this repository's `assets/theme.css` inlined. `4844034` is to be tagged
+upstream as `kvis-atlas-2026-11-25-turning-points`, so the pin survives that branch; until the
 tag exists, the full commit above is the pin. The builder copies the game's inline
 engine verbatim from that tree's `index.html` (the game at `ba2f279`).
 
 The foundation block comes from `assets/theme.css` at KVIS commit `d83fd9f2fea2e0489a8c6b24be6f3594fef0c1d9`.
-Put a checkout of that KVIS commit beside an upstream checkout of `cc9b8c7`, both with
+Put a checkout of that KVIS commit beside an upstream checkout of `4844034`, both with
 LF line endings, and run in the upstream checkout:
 
 ```
@@ -79,7 +79,7 @@ node scripts/build-prototype.mjs --shared-theme ../kvis-econ-games-2026/assets/t
 ```
 
 Commit the resulting `prototype.html` unchanged as `projects/03/index.html`, and record its hash here.
-Generated page SHA-256: `06712e15b3ef55c6438dc9c16bd667992bae343d37dd534ecf03c31176ae5027`
+Generated page SHA-256: `0d306931638796e61688a68087af2359ff0902fecc6a8faebe5b743feac24943`
 
 The packaging test fails unless the page has exactly this hash, so a hand-merged page cannot pass. That test is the real guarantee. `.gitattributes` also marks the page `-merge`, but Git applies that only in a checkout whose `.gitattributes` already has the line; a branch made before it can still merge two builds silently. Resolve any merge of this page by rebuilding.
 

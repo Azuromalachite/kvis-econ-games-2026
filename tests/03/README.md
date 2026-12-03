@@ -19,6 +19,7 @@ node --test tests/03/atlas-decisions.test.mjs
 node --test tests/03/atlas-replay.test.mjs
 node --test tests/03/atlas-notebook.test.mjs
 node --test tests/03/atlas-itcz.test.mjs
+node --test tests/03/atlas-turning.test.mjs
 ```
 
 - **The first command** runs the engine tests. `engine/load-engine.mjs` evaluates the game's inline script unchanged, with a small stand-in for the page, and scripts `Math.random` so each hazard path can be forced. Any unscripted random draw fails the test.
@@ -129,10 +130,28 @@ node --test tests/03/atlas-itcz.test.mjs
     - the pointer to the main map's arrows.
 
     There are no coastal-approach labels, and no claims from parts of Moron et al. that could not be read.
-  - **Colours.** They are on the allow-list. Land is at least 3:1 against the sea, the meridians at least 3:1 against both, and the map's text has a ground-coloured halo.
+  - **Colours.** They are on the allow-list. Land is at least 3:1 against the sea, the meridians at least 3:1 against both, and the map's text has a ground-coloured halo. No band may be drawn in CSS either: no gradient, translucent colour, shadow or mask in the panel's rules, no pseudo-element except the marker's tick, and no background except the panel's own ground.
   - **Opening the panel.** It draws nothing, changes no state, and leaves the game map's content and attributes (a deep serialisation of every map element) unchanged.
 
   It fails on seventeen planted changes, among them a band reintroduced, arrows reintroduced, the latitudes swapped, a marker off its latitude, a sector from 60° E, "warmer hemisphere", the land back at 1.7:1, and the text halo removed. It also fails on the fifteen plants from the independent review of `0afe587`, which passed the first version of this test. They include a band drawn as a path, a thick line or a full-map path; an arrow drawn as a chevron or a glyph; a `setAttribute` on the game map; a state change; and a `getWindState` call deferred to a timer. It also runs the preview-purity test against three planted panels and requires that test to fail on each: one that draws when built, one repainted from the game state, and one that adds to the game map. `engine/preview-purity.test.mjs` now paints every state with the panel closed and then open (160 route paints). It requires that opening the panel draws nothing and changes nothing, that the panel's HTML is the same in every state, and that the game map's layers, content and attributes, are identical with the panel closed and open.
+- **The eleventh command** checks the turning points and measures on the audit page, and the walkthrough link. It plays nine seeded campaigns. The last is easy, with a windfall set in state late on, so that one campaign ends at a net gain. It keeps its own ground truth from engine state and the engine's own draws around every action, and never reads the log:
+  - the cash after each trade, repair, voyage, wait and the liquidation;
+  - each sale;
+  - storms, from the dead-zone roll;
+  - pirates, from the piracy draw, and what they took: the cargo, or the tribute the engine charges from the cash held at that draw;
+  - mutinies, from the engine's counter;
+  - transition-month crossings;
+  - crew health after each step.
+
+  It checks:
+  - every turning point (lowest cash; largest sale and its share of the net result; every storm and pirate hit with its cost; every mutiny with its cost; the longest transition-month crossing; the first step below the mutiny threshold), and its replay step and log row;
+  - every measure, and that debt over time and freight delivered are named as untracked;
+  - that both sections stay hidden until the end;
+  - that no blame word appears;
+  - that both sections are hidden in print and ignored by the PDF export;
+  - that the walkthrough link is on the setup screen with the published absolute URL, opens a new tab with `rel="noopener"`, passes the packaging test, and fails it as a relative URL.
+
+  The campaigns exercise every kind of turning point at least twice. It fails on seventeen planted changes, among them lowest cash ignoring trades, the first sale taken as the largest, a share of the final cash instead of the net gain, the tribute read from the cash at the end of the voyage, a blame word, and turn-backs counting waits. `engine/preview-purity.test.mjs` also opens every turning point's step after a campaign and requires no draw and no state change. The eighth command (the replay) now reads each collapsed list from its `<template>`, as opening it would. It checks that closed lists hold no items, and that each grouped row's summary carries its raw lines' date tag. It fails on three more planted changes: the tag dropped, the tag one month late, and the lines filled while closed.
 
 **Browser check:** serve the repository root (for example `python -m http.server 8000`) and open `http://localhost:8000/tests/03/baseline-check.html`. It compares the game's travel times for all 480 combinations of route, month, ship and navigator against `fixtures/baseline-transit.json`, and reports MATCH or MISMATCH. The snapshot was taken at the original repository's `111acdc`, and the sailing model hasn't changed since.
 

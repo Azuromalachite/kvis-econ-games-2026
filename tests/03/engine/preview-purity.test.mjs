@@ -148,7 +148,8 @@ test("the Atlas pirate warning, sail-or-wait card, calendar, pilot's notebook an
 });
 
 // The audit page's campaign replay (tests/03/atlas-replay.test.mjs checks its steps): after a campaign ends, stepping,
-// restarting and playing it to the end, every animation frame included, must leave the state as it was and draw nothing.
+// restarting and playing it to the end, every animation frame included, and opening each turning point's step, must
+// leave the state as it was and draw nothing.
 test("the Atlas campaign replay leaves state unchanged and draws no random numbers", async () => {
   const { load } = await import("../atlas-harness.mjs");
   const { readFileSync } = await import("node:fs");
@@ -163,6 +164,11 @@ test("the Atlas campaign replay leaves state unchanged and draws no random numbe
   const before = snapshot(), drawn = draws.length;
   const click = replay => panel.listeners.click({ target: { closest: () => ({ dataset: { replay } }) } });
   for (const act of ["forward", "forward", "back", "restart", "play"]) click(act);
+  // The turning points (tests/03/atlas-turning.test.mjs): opening each one's step in the replay draws nothing and changes nothing.
+  const turning = get("atlas-turning");
+  assert.ok(/data-kind="lowest"/.test(turning.innerHTML), "the turning points are painted at the end");
+  for (const [, step, log] of turning.innerHTML.matchAll(/class="atlas-turning-go" data-step="(\d+)" data-log="(\d+)"/g))
+    turning.listeners.click({ target: { closest: sel => (sel === ".atlas-turning-go" ? { dataset: { step, log } } : null) } });
   let time = 0; while (frames.length && time < 60000) frames.shift()(time += 100);
   assert.equal(draws.length, drawn, "the replay drew a random number");
   assert.equal(snapshot(), before, "the replay changed the state");
