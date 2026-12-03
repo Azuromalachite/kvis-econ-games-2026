@@ -10,7 +10,9 @@ A static GitHub Pages site of browser economics games for the classroom. The pla
 games have **no build step, package manager or linter**. Do not run `npm install` or
 `yarn` for the games. Checks use plain Node and, for game 02, Python 3 (its evidence
 checker needs PyYAML in a separate test environment — see `tests/02/README.md`). Test
-dependencies are not game dependencies. There is no CI: run checks by hand (rule 5).
+dependencies are not game dependencies. There is no CI for game checks: run
+them by hand (rule 5). The only workflows are PR linters (title, size warning) in
+`.github/workflows/` — repo hygiene, not game code.
 
 ## Layout
 
@@ -90,9 +92,12 @@ dependencies are not game dependencies. There is no CI: run checks by hand (rule
    the generated `projects/03/index.html` (see that folder's README).
 7. Default branch is `main`. Use a feature branch and PR for nontrivial changes,
    including redesigns, mechanics, historical claims, audits and repository policy.
-   Before merging, get a review from someone other than the author (a person, or an
-   agent that didn't write the change). Push directly to `main` only for trivial
-   fixes: typos, broken links, or wording that changes no rule or claim.
+   Title PRs `feat|enh|fix|chore: <short title>` and follow the template in
+   `.github/pull_request_template.md` for the description; keep commit messages
+   short (one line, same style). Before merging, get a review from someone other
+   than the author (a person, or an agent that didn't write the change). Push
+   directly to `main` only for trivial fixes: typos, broken links, or wording
+   that changes no rule or claim.
 8. **Commit only what the repo needs.** Run scratch work — one-off experiments, ad-hoc
    harnesses, exploratory test cases, screenshots, logs, exported PDFs, `node_modules` —
    **outside the repository**, in a temp directory, and report results in the PR

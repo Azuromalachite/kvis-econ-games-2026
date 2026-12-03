@@ -1,0 +1,24 @@
+name: PR size warn
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions: {}
+
+jobs:
+  size:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Warn on large diffs
+        env:
+          ADDITIONS: ${{ github.event.pull_request.additions }}
+          DELETIONS: ${{ github.event.pull_request.deletions }}
+          FILES: ${{ github.event.pull_request.changed_files }}
+          URL: ${{ github.event.pull_request.html_url }}
+        run: |
+          lines=$((ADDITIONS + DELETIONS))
+          echo "PR: +$ADDITIONS -$DELETIONS ($lines lines) across $FILES files"
+          if [ "$lines" -gt 400 ] || [ "$FILES" -gt 15 ]; then
+            echo "::warning title=Large PR::$lines lines across $FILES files — consider splitting it (rule 7/8). Small PRs review faster and keep agent sprawl visible: $URL"
+          fi
