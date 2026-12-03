@@ -1,0 +1,21 @@
+name: PR title check
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  title:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate PR title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if ! printf '%s' "$PR_TITLE" | grep -Eq '^(feat|enh|fix|chore): .+'; then
+            echo "::error title=Bad PR title::Must match 'feat|enh|fix|chore: <short title>' (lowercase, imperative). Got: '$PR_TITLE'"
+            exit 1
+          fi
