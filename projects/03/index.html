@@ -4565,7 +4565,7 @@ body[data-paused=true] .wind-stream-fast,body[data-paused=true] .wind-stream-slo
       const big=sales.reduce((a,b)=>b.cash>a.cash?b:a);
       // Compared with the net gain by its margin (revenue less what the goods cost), never by its revenue.
       const m=big.margin,D=x=>`${x.toLocaleString()} D`;
-      const share=m<0?`; it sold below cost, a margin of ${D(m)}`:net<=0?`; its margin was ${D(m)}, and the campaign ended with a net loss of ${D(Math.abs(net))}`
+      const share=m<0?`; it sold below cost, a margin of ${D(m)}`:net===0?`; its margin was ${D(m)}, and the campaign broke even (final cash equal to the starting equity)`:net<0?`; its margin was ${D(m)}, and the campaign ended with a net loss of ${D(Math.abs(net))}`
         :m>net?`; its margin of ${D(m)} was more than the whole net gain of ${D(net)}, because other trades and costs took money away`
         :`; its margin of ${D(m)} (revenue less what the goods cost) was ${Math.round(100*m/net)}% of the net gain of ${D(net)}`;
       items.push({kind:'sale',step:big.step,log:big.log,cash:big.cash,margin:m,text:`Largest single sale: ${big.qty}× ${goodName(big.id)} at ${PORTS[big.port].name} for ${D(big.cash)}, ${monthLabel(big.month)}${share}.`});

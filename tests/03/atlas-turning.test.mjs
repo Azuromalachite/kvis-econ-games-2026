@@ -18,7 +18,8 @@
 // Scripted single voyages cover what campaigns rarely produce: pirates on the voyage that ends the campaign (the
 // engine takes one crate; the liquidation sells the rest), a tribute after being becalmed (the cash at the piracy draw,
 // not the first draw), crew health landing exactly on the mutiny threshold (not below it) and one point under, and the
-// lowest cash straight after a hire. Each check fails on planted defects, including the independent review's (rv66).
+// lowest cash straight after a hire or the loan repayment, and a campaign that breaks even exactly. Each check fails on
+// planted defects, including the independent reviews' (rv66).
 //
 // Run: node --test tests/03/atlas-turning.test.mjs   (MONSOON_INDEX=<path> checks a copy)
 import test from "node:test";
@@ -138,7 +139,7 @@ export function problems(page, seed, opts) {
   if (big) {
     // Compared with the net gain by its margin, never its revenue.
     const m = big.margin, D = x => `${x.toLocaleString()} D`;
-    const share = m < 0 ? `sold below cost, a margin of ${D(m)}` : net <= 0 ? `its margin was ${D(m)}, and the campaign ended with a net loss of ${D(Math.abs(net))}`
+    const share = m < 0 ? `sold below cost, a margin of ${D(m)}` : net === 0 ? `its margin was ${D(m)}, and the campaign broke even` : net < 0 ? `its margin was ${D(m)}, and the campaign ended with a net loss of ${D(Math.abs(net))}`
       : m > net ? `its margin of ${D(m)} was more than the whole net gain of ${D(net)}` : `its margin of ${D(m)} (revenue less what the goods cost) was ${Math.round((100 * m) / net)}% of the net gain of ${D(net)}`;
     if (!S || +S["data-value"] !== big.cash || +S["data-margin"] !== m || +S["data-log"] !== big.log || +S["data-step"] !== big.step || !S.text.includes(share)) out.sale.push(`sale ${S?.["data-value"]}/${S?.["data-margin"]} at ${S?.["data-log"]} "${S?.text}", truth ${big.cash}/${m} at ${big.log} (${share})`);
   } else if (S) out.sale.push("a sale shown with none made");
@@ -191,9 +192,9 @@ export function staticProblems(page) {
 }
 // One scripted voyage in the last month, so the campaign ends on arrival and the turning points are painted. `draws` are
 // the values Math.random returns, in order (sailTo's fixed order); `setup` sets state before the voyage.
-export function scenario(page, { port = "calicut", to, month = 23, draws = [], setup = () => {} }) {
+export function scenario(page, { port = "calicut", to, month = 23, draws = [], difficulty = "normal", setup = () => {} }) {
   const h = load(page, 1, constants, { requestAnimationFrame: () => 0, cancelAnimationFrame() {} }), { g, api, get } = h, st = api.state;
-  get("input-start-port").value = port; g.selectVessel("dhow"); g.selectDifficulty("normal"); g.startSimulation();
+  get("input-start-port").value = port; g.selectVessel("dhow"); g.selectDifficulty(difficulty); g.startSimulation();
   st.monthIndex = month; setup(st, api, g);
   const queue = [...draws]; g.__next = () => (queue.length ? queue.shift() : 0.999);
   const log = st.logs.length; g.sailTo(to);
@@ -205,7 +206,7 @@ export function scenario(page, { port = "calicut", to, month = 23, draws = [], s
 // A lane and a month in the campaign's second year (the wind repeats every 12 months) meeting a condition.
 const laneMonth = (api, g, ok) => { for (const lane of api.SEA_LANES) for (let m = 12; m < 24; m++) { const c = g.computeTransit(lane, m); if (ok(c, lane, m)) return { lane, m, c }; } return null; };
 export function scenarioProblems(page) {
-  const out = { finalPirates: [], tribute: [], crewBoundary: [], hireLow: [] };
+  const out = { finalPirates: [], tribute: [], crewBoundary: [], hireLow: [], breakEven: [], repayLow: [] };
   // 1. Pirates on the final voyage, with 4 crates of cloves aboard: the engine takes 1; the liquidation sells the rest.
   {
     const probe = load(page, 1); const { g, api } = probe; probe.get("input-start-port").value = "calicut"; g.startSimulation();
@@ -248,6 +249,25 @@ export function scenarioProblems(page) {
     const L = r.items.find(i => i["data-kind"] === "lowest");
     if (!L || !/Lowest cash: 40 D, after hiring the marines at Calicut/.test(L.text)) out.hireLow.push(`lowest shown as "${L?.text}"`);
   }
+  // 5. Break even: one sale at a profit, then cash set so that the final cash equals the starting equity (the final
+  //    voyage's wages are the only cost left; nothing else draws, nothing is left to liquidate, no loan).
+  {
+    const probe = load(page, 1); const { g, api } = probe; probe.get("input-start-port").value = "calicut"; g.startSimulation();
+    const pick = laneMonth(api, g, (c, l, m) => l.from === "calicut" && !c.isHeadwind && !c.isDeadZone && m + c.months >= 24);
+    const wages = api.VESSELS.dhow.upkeep * pick.c.months;
+    const r = scenario(page, { port: "calicut", to: pick.lane.to, month: pick.m, draws: [0.999, 0.999], setup: (st, api2, g2) => { st.cargo.pepper = 4; st.costBasis.pepper = 10; g2.sellCargoQty("pepper", 4); st.cash = st.startEquity + wages; } });
+    const S = r.items.find(i => i["data-kind"] === "sale");
+    if (r.st.cash !== r.st.startEquity) out.breakEven.push(`scenario did not break even: cash ${r.st.cash}, equity ${r.st.startEquity}`);
+    else if (!S || !/the campaign broke even/.test(S.text) || /net loss of 0 D|net gain of 0 D/.test(S.text)) out.breakEven.push(`break-even shown as "${S?.text}"`);
+  }
+  // 6. The lowest cash comes straight after repaying the loan (hard: a 500 D loan; cash set to 510, then cargo sold).
+  {
+    const probe = load(page, 1); const { g, api } = probe; probe.get("input-start-port").value = "calicut"; g.startSimulation();
+    const pick = laneMonth(api, g, (c, l) => l.from === "calicut" && !c.isHeadwind && !c.isDeadZone);
+    const r = scenario(page, { port: "calicut", to: pick.lane.to, month: pick.m, difficulty: "hard", draws: [0.999, 0.999], setup: (st, api2, g2) => { st.cash = st.debt + 10; st.cargo.pepper = 10; st.costBasis.pepper = 50; g2.repayDebt(); g2.sellCargoQty("pepper", 10); } });
+    const L = r.items.find(i => i["data-kind"] === "lowest");
+    if (!L || !/Lowest cash: 10 D, after repaying the loan at Calicut/.test(L.text)) out.repayLow.push(`lowest shown as "${L?.text}"`);
+  }
   return out;
 }
 const failing = out => Object.entries(out).filter(([, v]) => v.length).map(([k]) => k);
@@ -264,7 +284,7 @@ test("every turning point and measure matches the engine's record, in neutral wo
   for (const [k, n] of Object.entries(seen)) assert.ok(n >= 2, `the campaigns must exercise ${k} (${n})`);
 });
 
-test("scripted cases: pirates on the final voyage, a tribute after being becalmed, crew exactly on the threshold, the lowest cash after a hire", () => {
+test("scripted cases: pirates on the final voyage, a tribute after being becalmed, crew exactly on the threshold, the lowest cash after a hire or the loan repayment, breaking even", () => {
   for (const [k, v] of Object.entries(scenarioProblems(PAGE))) assert.deepEqual(v, [], k);
 });
 
@@ -304,6 +324,9 @@ test("the checks fail on planted defects", () => {
     ["sale log row one late", plant("salelog", "items.push({kind:'sale',step:big.step,log:big.log", "items.push({kind:'sale',step:big.step,log:big.log+1"), "sale"],
     ["storm step one late", plant("stormstep", "if(s.storm)items.push({kind:'storm',step:i", "if(s.storm)items.push({kind:'storm',step:i+1"), "hazards"],
     ["mutiny log row one late", plant("mutlog", "items.push({kind:'mutiny',step:i,log:s.log", "items.push({kind:'mutiny',step:i,log:s.log+1"), "mutiny"],
+    ["crew log row one late (review)", plant("crewlog", "items.push({kind:'crew',step:crewIndex,log:s.log", "items.push({kind:'crew',step:crewIndex,log:s.log+1"), "crew"],
+    ["dead-zone log row one late (review)", plant("deadlog", "items.push({kind:'deadzone',step:i,log:s.log", "items.push({kind:'deadzone',step:i,log:s.log+1"), "deadzone"],
+    ["tribute cap 75 → 80 (review)", plant("cap80", "PIRATE_TRIBUTE_CAP=75", "PIRATE_TRIBUTE_CAP=80"), "hazards"],
     ["tributes dropped", plant("tribmiss", "if(s.pirates&&s.pirateLoss)", "if(s.pirates&&s.pirateLoss&&s.pirateLoss.kind!=='tribute')"), "hazards"],
     ["storm loss off by one", plant("storm", "cash:s.hullBefore-s.hullAfter,text:", "cash:s.hullBefore-s.hullAfter+1,text:"), "hazards"],
     ["tribute from the cash at the end of the voyage", plant("tribute", "{kind:'tribute',cash:Math.min(Math.max(0,cashAt[pirateAt]),PIRATE_TRIBUTE_CAP)}", "{kind:'tribute',cash:Math.min(Math.max(0,state.cash),PIRATE_TRIBUTE_CAP)}"), "hazards"],
@@ -323,6 +346,9 @@ test("the checks fail on planted defects", () => {
     ["pirate cargo read after the liquidation", plant("qty", "pre.cloves>0?{kind:'cloves',qty:1}:pre.ivory>0?{kind:'ivory',qty:1}:", "pre.cloves>state.cargo.cloves?{kind:'cloves',qty:pre.cloves-state.cargo.cloves}:pre.ivory>state.cargo.ivory?{kind:'ivory',qty:pre.ivory-state.cargo.ivory}:"), "finalPirates"],
     ["tribute from the cash at the first draw", plant("trib0", "cash:Math.min(Math.max(0,cashAt[pirateAt]),PIRATE_TRIBUTE_CAP)", "cash:Math.min(Math.max(0,cashAt[0]),PIRATE_TRIBUTE_CAP)"), "tribute"],
     ["lowest cash ignores hires and the loan", plant("spends", "...history.spends.map(x=>(", "...[].map(x=>("), "hireLow"],
+    ["net 0 shown as more than the net gain (review)", plant("net0", "net===0?`; its margin was ${D(m)}, and the campaign broke even", "false?`; its margin was ${D(m)}, and the campaign broke even"), "breakEven"],
+    ["the loan repayment labelled 'a payment' (review)", plant("repay", "['repayDebt',()=>'repaying the loan']", "['repayDebt',()=>'a payment']"), "repayLow"],
+    ["hire labels swapped (review)", plant("hireswap", "marines:'hiring the marines'", "marines:'hiring the navigator'"), "hireLow"],
     ["crew threshold at or below", plant("crewle", "const crewIndex=steps.findIndex(s=>s.crewAfter<mutinyFrom);", "const crewIndex=steps.findIndex(s=>s.crewAfter<=mutinyFrom);"), "crewBoundary"],
   ]) {
     assert.ok(failing(scenarioProblems(page)).includes(which), `${name}: expected the ${which} check to fail, failed: ${failing(scenarioProblems(page)).join(", ") || "none"}`);
