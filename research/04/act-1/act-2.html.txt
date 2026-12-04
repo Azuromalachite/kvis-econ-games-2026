@@ -15,6 +15,8 @@ blockquote[lang=ar]{border-left:0;border-right:2px solid #ad9474;padding:0 13px 
 .button:hover,.button:focus-visible{background:#ddc59e;outline:2px solid #6e3c25;outline-offset:2px}
 .button.primary,.button.primary:hover,.button.primary:focus-visible{background:#31483e;color:white}
 .ledger label{display:block;margin-top:8px}.ledger [data-total]{font-weight:bold}.note:empty{display:none}</style>
+<link rel="stylesheet" href="campaign.css">
+<script src="campaign.js" defer></script>
 <script src="chapter.js" defer></script>
 </head>
 <body data-chapter="2">
@@ -25,7 +27,7 @@ blockquote[lang=ar]{border-left:0;border-right:2px solid #ad9474;padding:0 13px 
 <div class="scene"><div id="place"></div><h2 id="title" tabindex="-1"></h2><div id="text" aria-live="polite"></div><div id="controls" class="choices"></div></div>
 </section>
 <noscript><p>Enable JavaScript to play this chapter.</p></noscript>
-<footer><p><a href="index.html">Game opening</a> · <a href="act-1.html">Act I</a> · <a href="act-2.html">Act II</a> · <a href="act-3.html">Act III</a></p>
+<footer><p><a href="index.html">Game opening</a> · <a href="act-1.html">Act I</a> · <a href="act-2.html">Act II</a> · <a href="act-3.html">Act III</a> · <a href="act-4.html">Act IV</a></p>
 <p>Dialogue, characters, illustrations and ledger values are fictional reconstructions. <a id="arabic-source">Arabic source</a> · <a id="travel-account">Read Ibn Battuta’s journey</a> · <a href="act-2-3-design.md">Design and source notes</a></p></footer>
 </main>
 </body>

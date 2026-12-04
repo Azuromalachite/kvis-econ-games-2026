@@ -1,0 +1,22 @@
+.campaign-nav{display:flex;gap:12px;flex-wrap:wrap}
+.crossing{margin-top:16px;background:#f3e6cc;border:1px solid #cac0a3;padding:12px}
+.crossing h3,.expedition h3{margin:0 0 5px;font-size:1.07rem}
+.crossing p,.expedition p{margin:.42em 0}
+.day-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(27px,1fr));gap:3px;list-style:none;padding:0;margin:10px 0;font:.72rem system-ui}
+.day-strip li{min-width:0;padding:4px 1px;text-align:center;background:var(--water);border-bottom:5px solid var(--vigor);color:#182721}
+.crossing details summary{cursor:pointer}
+.crossing table{border-collapse:collapse;width:100%;font:.82rem/1.35 system-ui}
+.crossing th,.crossing td{text-align:left;border-bottom:1px solid #c8bca2;padding:4px 5px}
+.reflection{margin:12px 0;font:.94rem/1.45 system-ui}
+.reflection label,.reflection textarea{display:block;width:100%}
+.reflection textarea{margin:5px 0 0;min-height:78px;background:#fff8e9;color:#29271f;font:inherit;border:1px solid #9c805d}
+.exp-notes{overflow-wrap:anywhere}
+@media print{
+ @page{margin:12mm}
+ body{background:white;color:#111;font-size:11pt}
+ main{max-width:none;padding:0}
+ header,footer,.art,#place,#title,#controls,#quote-back,.line{display:none!important}
+ .novel{display:block;border:0;background:white}.scene{padding:0}
+ .expedition{display:block!important} .crossing{padding:6px;border:1px solid #555;print-color-adjust:exact}
+ .day-strip{grid-template-columns:repeat(20,1fr);print-color-adjust:exact}
+}

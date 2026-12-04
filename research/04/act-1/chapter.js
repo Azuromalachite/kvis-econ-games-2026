@@ -3,20 +3,14 @@
 const SOURCE_AR="https://www.liriocatolico.com.br/fr_kenny_op/obras/nwafra/nwibnbattuta/";
 const SOURCE_EN="https://sourcebooks.web.fordham.edu/source/1354-ibnbattuta.asp";
 const chapter=Number(document.body.dataset.chapter);
-const params=new URLSearchParams(location.search);
-const offers=[["No salt",0],["One salt slab",1],["Two salt slabs",2],["Three salt slabs",3]];
-const incomingTrial=params.get("kit");
-const fromActI=incomingTrial==="plain"||incomingTrial==="trade";
-const incomingFunds=incomingTrial==="plain"?20:8;
-const taghazaPurse=incomingFunds+24;
-const safelyArrived=params.get("from")==="taghaza";
-const saltFromQuery=Number(params.get("salt"));
-const coinsFromQuery=Number(params.get("coins"));
-const validHandoff=safelyArrived&&params.has("salt")&&params.has("coins")&&
- Number.isInteger(saltFromQuery)&&saltFromQuery>=0&&saltFromQuery<=2&&
- Number.isInteger(coinsFromQuery)&&coinsFromQuery>=6&&coinsFromQuery<=32;
-const carriedSalt=validHandoff?saltFromQuery:2;
-const crossingPurse=14+(validHandoff?coinsFromQuery:8);
+const Campaign=window.SaltRoad;
+const session=new URLSearchParams(location.search).get("run");
+const saved=Campaign.load(session);
+const expected=chapter===2?["taghaza","taghaza-short","taghaza-returned","halt"]:chapter===3?["halt","meeting","missed","returned","walata"]:["walata"];
+const run=saved&&expected.includes(saved.phase)&&!(chapter===2&&saved.attempts>0)?saved:Campaign.practice(chapter);
+const finishUrl=next=>"act-"+next+".html?run="+(run.practice?"practice":"main");
+const PRICE_SOURCE="https://sourcebooks.web.fordham.edu/source/1354-ibnbattuta.asp#:~:text=At%20Iwalatan%20a%20load";
+const KHALDUN_SOURCE="https://ablibrary.net/book_content/b/3402/201?lang=ar";
 
 const acts={
  2:{roman:"II",title:"The Weight of Salt",place:"Taghaza, 1352",
@@ -42,6 +36,26 @@ const acts={
     ["Rendezvous · night seven","The water party arrives","Travelers meet by the water party’s fire.", [["Narrator","On the seventh night, fires appear. The water party has come out from Walata."],["Tariq","We could wait because we kept enough water to go back."]]]
    ]}
 };
+acts[4]={
+ roman:"IV",title:"The Price of a Good Name",place:"Walata, 1352",
+ ar:"ثم وصلنا إلى مدينة إيوالّاتن في غرة شهر ربيع الأول بعد سفر شهرين كاملين من سجلماسة.",
+ en:"Then we reached the town of Iwalatan on the first day of Rabiʿ al-Awwal, after two full months of travel from Sijilmasa.",
+ arabicSource:"https://www.masaha.org/book/view/3965/page/300",
+ alt:["Two travelers and their camels approach the reddish stone and clay town of Walata.","A Walata merchant speaks to Tariq and Idris beside two blocks of salt.","A weighing scale and salt sit on a low market counter.","Tariq writes by lamplight in an enclosed Walata courtyard while Idris sits nearby."],
+ chapters:[
+  ["Walata · arrival","Across the threshold","Walata · painted reconstruction of the caravan town.",[
+   ["Narrator","Reddish walls rise beyond the caravan. Their letter brought the water party out to meet them. Now Tariq can count what has actually arrived."],
+   ["Idris","Our contact arranged a place to unload. Count the slabs together before we go to the market."],
+   ["Tariq","Back home they’ll ask what the road was worth. I can finally open the ledger and answer."]]],
+  ["Unloading yard · morning","A buyer’s offer","The goods are counted in the yard before bargaining.",[
+   ["Merchant","I can offer fifty-two coins for the first slab. If you want me to take a second today, I’ll add forty-three. One is promised to a buyer already. I would have to store the other."],
+   ["Idris","There may be more to be made at Malli, but we must first set aside what it takes to reach the next market."]]],
+  ["Walata market · settlement","Sell here or fund the road","The balance weighs the salt. The ledger weighs the decision.",[
+   ["Narrator","Tariq can accept a sale at Walata, close the account with cargo still held, or use part of the proceeds to fund the onward journey."]]],
+  ["Walata · evening","A letter home","Tariq records the result in the courtyard before dusk.",[
+   ["Narrator","By lamplight, Tariq opens the ledger his mother put in his hands at Sijilmasa. He sets a fresh sheet beside it."]]]
+ ]
+};
 const act=acts[chapter];
 const view=id=>document.getElementById(id);
 const art=view("art");
@@ -49,29 +63,12 @@ const chapterTitle=view("title");
 const text=view("text");
 const controls=view("controls");
 let act2={water:10,salt:1};
-let act3={guide:false,letter:false,water:8};
+let act3={guide:false,letter:false,water:8,rest:false};
 let reply="";
-function secondPlan(water,salt,purse=taghazaPurse){
- const mass=56+5*water+19*salt;
- const cash=purse-(7+(water-5)+5*salt);
- const issues=[];
- if(water<10)issues.push("Pack at least ten nights of crew water. Rain pools are uncertain.");
- if(mass>160)issues.push("The camel is overloaded by "+(mass-160)+" load units.");
- if(cash<6)issues.push("Leave at least six coins in the contingency purse.");
- return {mass,cash,issues};
-}
-function thirdPlan({guide,letter,water},salt=carriedSalt,purse=crossingPurse){
- const mass=56+5*water+19*salt;
- const cash=purse-3-(water-6)-(guide?4:0)-(letter?6:0);
- const issues=[];
- if(!guide)issues.push("Hire a guide to stay with the caravan.");
- if(!letter)issues.push("Hire the takshif and give him the letter to Walata.");
- if(water<8)issues.push("Pack at least eight nights of water: five to the checkpoint and three for the fallback.");
- if(mass>160)issues.push("The camel is overloaded.");
- if(cash<0)issues.push("You cannot fund this departure.");
- return {mass,cash,issues};
-}
-function saltLabel(count){ return count+" salt "+(count===1?"slab":"slabs"); }
+let saleQuantity=run.settlement?.sold??0;
+let onwardRoute=run.settlement?.route??"shared";
+let resumeResults=null;
+const saltLabel=Campaign.formatSalt;
 function button(words,fn,primary=false){
  const el=document.createElement("button");
  el.type="button";el.textContent=words;
@@ -106,12 +103,10 @@ function opening(){
  view("place").textContent="From the Riḥla";
  chapterTitle.textContent=act.title;view("caption").textContent=act.place+" · painted reconstruction";
  text.replaceChildren();controls.replaceChildren();
- const quote=document.createElement("blockquote");quote.textContent="“"+act.en+"”";quote.lang="en";text.append(quote);
- const original=document.createElement("blockquote");original.dir="rtl";original.lang="ar";original.textContent=act.ar;text.append(original);
+ quotePair(act.en,act.ar);
  line("Ibn Battuta","Riḥla · English rendering from the Arabic");
- if(chapter===2&&!fromActI)line("Practice ledger","You begin with 8 trial coins from Act I.");
- if(chapter===3&&!validHandoff)line("Practice ledger","You begin with two salt slabs and 8 coins from Act II.");
- button("Begin Act "+act.roman,chapter===2?arrival:halt,true);
+ if(run.practice)line("Practice ledger","This chapter uses a sample expedition. Begin at Act I to follow your own ledger.");
+ button("Begin Act "+act.roman,{2:resumeTaghaza,3:resumeCrossing,4:resumeWalata}[chapter],true);
 }
 function arrival(){
  showScene(0);
@@ -140,27 +135,95 @@ function status(){
  feedback.className="note";feedback.setAttribute("role","status");
  controls.append(feedback);return feedback;
 }
+function save(){
+ return Campaign.save(run);
+}
+function continueGame(words,chapter){
+ if(save())link(words,finishUrl(chapter),true);
+ else line("Browser storage","This browser could not carry the ledger forward. Reopen the game in a tab that allows session storage.");
+}
+function reflection(place,prompt){
+ const card=document.createElement("div");
+ const label=document.createElement("label");
+ const field=document.createElement("textarea");
+ card.className="reflection";
+ label.textContent=prompt;label.htmlFor="reflection";
+ field.id="reflection";field.maxLength=280;field.value=run.notes[place];
+ field.placeholder="Optional · up to 280 characters";
+ field.addEventListener("input",()=>{run.notes[place]=field.value});
+ card.append(label,field);controls.append(card);
+}
 function loadout(){
  showScene(2);line("Salt worker",reply);
- line("Departure purse",taghazaPurse+" trial coins, including 24 advanced by Idris. Your Act I trial load has been unloaded and does not count toward this new load.");
- const form=ledger('<p>Equipment and provisions: 56 load units and 7 coins. Crew water includes its containers. Each salt slab adds 19 load units and costs 5 coins.</p><label>Water provision<select name="water"><option value="8">8 nights · 3 coins</option><option value="10">10 nights · 5 coins</option><option value="12">12 nights · 7 coins</option></select></label><label>Salt cargo<select name="salt">'+offers.map(([name,i])=>'<option value="'+i+'">'+name+'</option>').join("")+'</select></label><p data-total aria-live="polite"></p>',refresh);
+ const cloth=run.kit==="trade"?" The bundle bought for 12 coins sold here for "+Campaign.profile(run).cloth+".":" No trial merchandise was brought for sale.";
+ line("Departure purse",run.cash+" trial coins, including 24 advanced by Idris."+cloth);
+ line("Camel condition",run.vigor+" / 100. It is tracked separately from crew water.");
+ line("Source and model","Ibn Battuta describes about ten nights beyond Taghaza and rainwater as exceptional. The water allowance, camel condition, weights and costs here are model assumptions.");
+ reflection("taghaza","Who worked to get the salt to the weighing table? What will you protect when you load it?");
+ const form=ledger('<p>Equipment and provisions: 56 load units and 7 coins. Crew water includes the weight of its containers. Each salt slab adds 19 load units and costs 5 coins.</p><label>Water provision<select name="water"><option value="8">8 nights · 3 coins</option><option value="10">10 nights · 5 coins</option><option value="12">12 nights · 7 coins</option></select></label><label>Salt cargo<select name="salt"><option value="0">No salt</option><option value="1">One salt slab</option><option value="2">Two salt slabs</option><option value="3">Three salt slabs</option></select></label><p data-total aria-live="polite"></p>',refresh);
  form.elements.water.value=act2.water;form.elements.salt.value=act2.salt;
  const feedback=status();
  function refresh(){
    act2={water:Number(form.elements.water.value),salt:Number(form.elements.salt.value)};
-   const result=secondPlan(act2.water,act2.salt);
-   form.querySelector("[data-total]").textContent=result.mass+" / 160 load units · "+result.cash+" coins left.";
+   const result=Campaign.saltPlan(run,act2.water,act2.salt);
+   form.querySelector("[data-total]").textContent=result.mass+" / 160 load units · "+result.cash+" coins before any emergency purchase.";
    feedback.textContent="";
    return result;
  }
  refresh();
  button("“Idris, can we leave with this load?”",()=>{
    const plan=refresh();if(plan.issues.length){feedback.textContent="Idris: "+plan.issues.join(" ");return}
-   showScene(3);
-   line("Departure ledger",saltLabel(act2.salt)+" and "+plan.cash+" trial coins carried forward.");
-   link("Continue to Act III","act-3.html?from=taghaza&salt="+act2.salt+"&coins="+plan.cash,true);
-   button("Revisit the weighing table",loadout);
+   if(!Campaign.startTaghaza(run,act2.water,act2.salt))return;
+   save();
+   if(run.phase==="taghaza-short")waterShortage();
+   else goToTisarahla(false);
  },true);
+}
+function resumeTaghaza(){
+ if(run.phase==="taghaza-short")waterShortage();
+ else if(run.phase==="taghaza-returned")closeBeforeTisarahla();
+ else if(run.phase==="halt")goToTisarahla(Boolean(run.emergencyPaid));
+ else arrival();
+}
+function waterShortage(){
+ showScene(3);
+ chapterTitle.textContent="A hot stretch ahead";view("caption").textContent="A fellow traveler can transfer water at the sixth camp.";
+ text.replaceChildren();
+ line("Idris","The heat ahead will use an extra two nights of water. A fellow traveler can spare that much for three coins. We can also go back with a guide to the last caravan cache, three nights away.");
+ line("Expedition ledger",run.water+" nights of crew water remain, with "+run.cash+" coins after loadout. The departure costs are already spent.");
+ line("Model event","The heat, water transfer and return cache are fictional scenario rules.");
+ button("Agree to buy the emergency water · 3 coins",()=>{
+   if(!Campaign.buyEmergencyWater(run))return;
+   goToTisarahla(true);
+ },true);
+ button("Return to the caravan cache",()=>{
+   if(!Campaign.quitTaghaza(run))return;
+   save();closeBeforeTisarahla();
+ });
+}
+function closeBeforeTisarahla(){
+ showScene(3);chapterTitle.textContent="A safe return before Tisarahla";
+ view("place").textContent="Caravan cache · after the return";
+ view("caption").textContent="Tariq closes the expedition before reaching the next market.";
+ text.replaceChildren();
+ line("Tariq","Mother, we found ourselves short of water. We turned back before we lost the chance to reach a supply. The salt is still with us.");
+ expeditionCard("Safe at the caravan cache · Walata not reached",0,0,run.cash,0,run.salt,0);
+ button("Print expedition card",()=>window.print(),true);
+ link("Return to the game opening","index.html");
+}
+function goToTisarahla(emergency){
+ showScene(3);
+ if(emergency)line("Narrator","The water transfer costs three coins and covers the two hot days.");
+ line("Departure ledger",saltLabel(run.salt)+" and "+run.cash+" trial coins at Tisarahla, including 14 advanced there by Idris.");
+ line("Camel condition",run.vigor+" / 100 after the crossing and three rest days.");
+ continueGame("Continue to Act III",3);
+}
+function resumeCrossing(){
+ if(run.phase==="meeting")rendezvous();
+ else if(run.phase==="missed")missed();
+ else if(run.phase==="returned")backAtTisarahla();
+ else if(run.phase==="walata")meetingSuccess();
+ else halt();
 }
 function halt(){
  showScene(0);
@@ -174,45 +237,237 @@ function halt(){
  });
 }
 function agreements(){
- showScene(1);line("Takshif",reply);
- line("Crossing purse",crossingPurse+" trial coins, including 14 set aside by Idris for the final crossing. The caravan still carries "+saltLabel(carriedSalt)+".");
- const form=ledger('<p>Road provisions cost 3 coins. Load includes equipment, salt from Taghaza and water with its containers.</p><label class="check"><input type="checkbox" name="guide"> Hire the guide · 4 coins</label><label class="check"><input type="checkbox" name="letter"> Hire the takshif and send the agreed letter · 6 coins</label><label>Crew water<select name="water"><option value="7">7 nights · 1 coin</option><option value="8">8 nights · 2 coins</option><option value="10">10 nights · 4 coins</option></select></label><p data-total aria-live="polite"></p>',refresh);
- form.elements.guide.checked=act3.guide;form.elements.letter.checked=act3.letter;form.elements.water.value=act3.water;
+ showScene(1);if(reply)line("Takshif",reply);
+ line("Crossing purse",run.cash+" trial coins · "+saltLabel(run.salt)+" · camel condition "+run.vigor+" / 100.");
+ if(run.attempts)line("Ledger","Previous fees and provisions have already been spent. There is no second advance from Idris.");
+ line("Source and model","Ibn Battuta reports paying a Massufa takshif 100 gold mithqals and seeing the water party’s fires on night seven. This trial uses fictional costs and a decision at night five.");
+ reflection("tisarahla","Why does the caravan need both a messenger and a guide? When would you turn back?");
+ const form=ledger('<p>Road provisions cost 3 coins. The load includes equipment, salt and water with its containers.</p><label class="check"><input type="checkbox" name="guide"> Hire the guide · 4 coins</label><label class="check"><input type="checkbox" name="letter"> Hire the takshif and send the letter · 6 coins</label><label class="check"><input type="checkbox" name="rest"> Rest the camels for a day · 2 coins, up to 8 condition restored</label><label>Crew water<select name="water"><option value="7">7 nights · 1 coin</option><option value="8">8 nights · 2 coins</option><option value="10">10 nights · 4 coins</option></select></label><p data-total aria-live="polite"></p>',refresh);
+ form.elements.guide.checked=act3.guide;form.elements.letter.checked=act3.letter;form.elements.water.value=act3.water;form.elements.rest.checked=act3.rest;
  const feedback=status();
  function refresh(){
-   act3={guide:form.elements.guide.checked,letter:form.elements.letter.checked,water:Number(form.elements.water.value)};
-   const plan=thirdPlan(act3);
-   form.querySelector("[data-total]").textContent=plan.mass+" / 160 load units · "+plan.cash+" coins left.";
+   act3={guide:form.elements.guide.checked,letter:form.elements.letter.checked,water:Number(form.elements.water.value),rest:form.elements.rest.checked};
+   const plan=Campaign.agreement(run,act3);
+   form.querySelector("[data-total]").textContent=plan.mass+" / 160 load units · "+plan.cash+" coins after provisions and fees.";
    feedback.textContent="";
    return plan;
  }
  refresh();
  button("Confirm the agreement and depart",()=>{
    const plan=refresh();if(plan.issues.length){feedback.textContent="Idris: "+plan.issues.join(" ");return}
-   rendezvous();
+   Campaign.depart(run,act3);save();rendezvous();
  },true);
+ if(run.phase==="returned")button("Close the expedition here",closeAtHalt);
 }
 function rendezvous(){
+ if(run.event==="on-time"){
+  Campaign.arrive(run);save();meetingSuccess(true);return;
+ }
  showScene(2);
- const water=act3.water-5;
- line("Crew water",water+" nights left. Waiting until night seven costs two. Returning from here needs three.");
+ line("Crew water",run.water+" nights left. Waiting two nights uses two. Returning needs three.");
  const feedback=status();
  button("“Wait at the agreed point until night seven.”",()=>{
-   if(water<5){feedback.textContent="Guide: After waiting we would have only "+(water-2)+" night(s) of water left. We need three to return. Turn back while we can.";return}
-   showScene(3);
-   line("Tariq’s ledger",saltLabel(carriedSalt)+" and "+thirdPlan(act3).cash+" trial coins remain. The party refills its skins for the approach to Walata.");
-   line("Next chapter","Act IV begins at Walata with the choice to sell or continue toward Malli.");
-   button("Replay the crossing agreement",agreements);
-   link("Return to the game opening","index.html");
+  const issue=Campaign.wait(run);
+  if(issue){feedback.textContent="Guide: "+issue+" Turn back while we can.";return}
+  save();if(run.phase==="missed")missed();else meetingSuccess(false);
  },true);
- button("“Turn back with the guide while we have water.”",()=>{
-   showScene(2);chapterTitle.textContent="A safe return";view("place").textContent="The route back";
-   view("caption").textContent="The caravan turns back before losing its return reserve.";
-   text.replaceChildren();controls.replaceChildren();
-   line("Narrator","The guide takes the caravan back to the last water stop. Three nights later the crew can refill. Tariq has postponed the trade and kept the caravan together.");
-   line("Idris","We can make another agreement. Keep today’s decision in your ledger too.");
-   button("Plan another attempt",agreements,true);
+ button("“Turn back with the guide while we have water.”",turnBack);
+}
+function missed(){
+ showScene(2);
+ view("place").textContent="Agreed meeting point · night seven";
+ chapterTitle.textContent="A missed rendezvous";
+ text.replaceChildren();
+ line("Guide","Still no fire. We have "+run.water+" nights of crew water left and need three to return.");
+ line("Idris","We have honored our agreement. Now let’s get everyone back to water.");
+ button("Return to Tisarahla",turnBack,true);
+}
+function turnBack(){
+ if(!Campaign.retreat(run))return;
+ save();backAtTisarahla();
+}
+function backAtTisarahla(){
+ showScene(0);chapterTitle.textContent="A safe return";view("place").textContent="Tisarahla · return";
+ text.replaceChildren();
+ line("Narrator","After three nights on the return leg, the crew can refill at the water stop.");
+ line("Expedition ledger",run.days.length+" days elapsed. "+run.cash+" coins left. Camel condition "+run.vigor+" / 100. Fees and provisions from the attempt remain spent.");
+ button("Plan another attempt",agreements,true);
+ button("Close the expedition here",closeAtHalt);
+}
+function closeAtHalt(){
+ showScene(0);chapterTitle.textContent="Closing the account at Tisarahla";text.replaceChildren();
+ line("Tariq","Mother, we turned back in time. I can still tell you where the money went and who helped bring the caravan back.");
+ expeditionCard("Safe at Tisarahla · Walata not reached",0,0,run.cash,0,run.salt,0);
+ button("Print expedition card",()=>window.print(),true);
+ link("Return to the game opening","index.html");
+}
+function meetingSuccess(early=run.event==="on-time"){
+ showScene(3);
+ if(early){
+  view("place").textContent="Rendezvous · night five";
+  text.replaceChildren();
+  line("Narrator","Fires are already burning at the agreed point. The water party has arrived on time.");
+  line("Tariq","The letter reached the right hands. Now we can refill and go on.");
+ }
+ line("Tariq’s ledger",saltLabel(run.salt)+" and "+run.cash+" trial coins remain on arrival. We have crossed "+run.days.length+" recorded days.");
+ continueGame("Continue to Act IV",4);
+ link("Return to the game opening","index.html");
+}
+function quotePair(en,ar){
+ const english=document.createElement("blockquote");
+ english.lang="en";english.textContent="“"+en+"”";
+ const arabic=document.createElement("blockquote");
+ arabic.lang="ar";arabic.dir="rtl";arabic.textContent=ar;
+ text.append(english,arabic);
+}
+function sourceLink(label,url){
+ const p=document.createElement("p"), a=document.createElement("a");
+ a.href=url;a.textContent=label;p.className="line";p.append(a);text.append(p);
+}
+function resumeWalata(){
+ if(run.settlement)finish(Campaign.market(run,run.settlement.sold,run.settlement.route),run.settlement.onward);
+ else walataGate();
+}
+function walataGate(){
+ showScene(0);
+ line("Arrival tally",saltLabel(run.salt)+", "+run.cash+" trial coins, and the caravan together.");
+ button("Count the cargo and meet the buyer",buyer,true);
+}
+function buyer(){
+ showScene(1);
+ if(run.salt===0)line("Tariq","We arrived without salt for sale. I still want to understand your offer.");
+ button("“Why is the second slab worth less here?”",()=>{
+  reply=["Merchant","I have a buyer for the first. The second takes up space and ties up my money until another customer comes."];
+  market();
  });
+ button("“What would it take to continue to Malli?”",()=>{
+  reply=["Idris","A guide of your own gets you there faster. A shared caravan needs a smaller advance, but the organizer takes a share when the salt sells."];
+  market();
+ });
+}
+function market(){
+ showScene(2);
+ if(reply)line(...reply);
+ line("Source and model","Ibn Battuta reports 8–10 gold mithqals per camel-load at Walata and 20–30 at Malli, sometimes 40. He estimates about 24 days at a brisk pace. All figures in this market card are trial coins per slab or fictional route terms.");
+ sourceLink("Read the price passage in the Riḥla",PRICE_SOURCE);
+ reflection("walata","Would you sell at Walata or carry salt to Malli? Which cost or risk matters most?");
+ const form=ledger('<label>Salt to sell in Walata<select name="sale"></select></label><label>Compare an onward plan<select name="route"><option value="shared">Shared caravan · 18 coins now, 12 per slab from a future sale</option><option value="guided">Hire a guide · 55 coins now, no sales commission</option></select></label><p data-total aria-live="polite"></p><p data-comparison></p>',refresh);
+ const f=form.elements;
+ for(let n=0;n<=run.salt;n++)f.sale.add(new Option(n===0?"No sale":saltLabel(n)+" · "+Campaign.local[n]+" trial coins",n));
+ f.sale.value=saleQuantity;f.route.value=onwardRoute;
+ const feedback=status();
+ function refresh(){
+  saleQuantity=Number(f.sale.value);onwardRoute=f.route.value;
+  const r=Campaign.market(run,saleQuantity,onwardRoute);
+  form.querySelector("[data-total]").textContent=r.revenue+" coins from sale · "+r.cash+" coins at settlement · "+saltLabel(r.unsold)+" held.";
+  form.querySelector("[data-comparison]").textContent=r.unsold?
+   r.route.days+" modeled travel days. Selling the rest here would bring "+r.immediate+" coins. To match that after journey costs, Malli must pay "+Number(r.breakEven.toFixed(1))+" coins per slab on average. At modeled first-slab offers of "+Campaign.quotes[0]+"–"+Campaign.quotes.at(-1)+", going on changes proceeds by "+signed(r.low)+" to "+signed(r.high)+" coins versus selling here."+(r.discount?" The second slab is modeled at a "+r.discount+"-coin discount.":""):
+   "There is no salt held for the onward trade.";
+  feedback.textContent="";
+  return r;
+ }
+ refresh();
+ button("Settle the account at Walata",()=>finish(refresh(),false),true);
+ button("Set aside funds and commit to Malli",()=>{
+  const r=refresh(),issues=[];
+  if(r.unsold<1)issues.push("Keep at least one slab for the onward trade.");
+  if(r.cash<r.route.cost)issues.push("You need "+(r.route.cost-r.cash)+" more coins to fund this route.");
+  if(issues.length){feedback.textContent="Idris: "+issues.join(" ");return}
+  finish(r,true);
+ });
+}
+const signed=n=>n>0?"+"+n:String(n);
+function finish(result,onward){
+ resumeResults={result,onward};
+ run.settlement={sold:result.sold,route:onwardRoute,onward};
+ showScene(3);
+ const reserve=onward?result.route.cost:0;
+ if(onward){
+  line("Idris",result.route.label+" is in the ledger. We have set aside the purse. Write home before we leave.");
+ }else{
+  line("Idris",result.sold?"The Walata bargain is in the ledger. Write home about the cargo and what the road cost us.":"We crossed with the caravan together. Write home about that, and mark the account as it stands.");
+ }
+ expeditionCard("Safe arrival at Walata",run.salt,result.sold,result.cash,result.revenue,result.unsold,reserve,onward?result.route.label+" toward Malli":"Settle at Walata");
+ const familyLine=result.net>0?"There is a little left after what we spent.":result.net<0?"The account is still short of what we put into it.":"We returned exactly what we put into the purse.";
+ line("Tariq",onward
+  ?"Mother, we reached Walata together. I’ve counted what we have and set aside what the next road will cost. I’ll write again when that road is behind us."
+  :"Mother, I’m writing from Walata. "+familyLine+" I can tell you who stood beside me, and I can tell you what every coin cost.");
+ button("Read the closing passage",epilogue,true);
+ button("Print expedition card",()=>window.print());
+ button("Compare another Walata decision",market);
+ save();
+}
+function expeditionCard(arrival,delivered,sold,cash,revenue,unsold,reserve,decision="End the expedition here"){
+ const card=document.createElement("section");card.className="expedition";
+ const ledgerBox=document.createElement("div");ledgerBox.className="ledger final-ledger";
+ const heading=document.createElement("h3");heading.textContent="Expedition card · "+run.seed;
+ const details=document.createElement("dl");
+ for(const [label,value] of [
+  ["Arrival status",arrival],
+  ["Decision",decision],
+  ["Cargo delivered to Walata",saltLabel(delivered)],
+  ["Cargo sold",saltLabel(sold)],
+  ["Unsold cargo held",saltLabel(unsold)],
+  ["Sale proceeds",revenue+" trial coins"],
+  ["Cash at settlement",cash+" trial coins"],
+  ["Opening purse plus Idris’s advances",run.funding+" trial coins"],
+  ["Net cash return",signed(cash-run.funding)+" trial coins"],
+  ["Reserved for onward travel",reserve+" trial coins"],
+  ["Cash available after reserve",cash-reserve+" trial coins"],
+  ["Days recorded",String(run.days.length)]
+ ]){
+  const term=document.createElement("dt"), definition=document.createElement("dd");
+  term.textContent=label;definition.textContent=value;details.append(term,definition);
+ }
+ const note=document.createElement("p");
+ note.textContent="Net cash return subtracts opening funds and advances from cash at settlement. Unsold salt carries no cash value in the ledger. An onward reserve remains cash held for a future trip.";
+ ledgerBox.append(heading,details,note);card.append(ledgerBox,crossingRecord());
+ const notes=document.createElement("div");notes.className="exp-notes";
+ const notesTitle=document.createElement("h3");notesTitle.textContent="Milestone reflections";notes.append(notesTitle);
+ for(const [k,label] of [["taghaza","Taghaza"],["tisarahla","Tisarahla"],["walata","Walata"]]){
+  const p=document.createElement("p");p.textContent=label+" · "+(run.notes[k]||"No reflection entered.");notes.append(p);
+ }
+ card.append(notes);text.append(card);
+}
+function crossingRecord(){
+ const box=document.createElement("section");box.className="crossing";
+ const title=document.createElement("h3");title.textContent="Day-by-day crossing";
+ const legend=document.createElement("p");
+ legend.textContent="Tile fill shows crew water: blue for 4+ nights, pale for 1–3, rust at zero, gray when untracked. The strip below each number shows camel condition: green at 70+, amber at 55–69, rust below 55.";
+ const context=document.createElement("p");
+ context.textContent="Ibn Battuta provides journey timings and a water rendezvous. Daily water, vigor, events and costs are model assumptions. Early-leg daily water is untracked.";
+ const strip=document.createElement("ol");strip.className="day-strip";strip.setAttribute("aria-label","Daily crew water and camel condition");
+ const breakdown=document.createElement("details");
+ const summary=document.createElement("summary");summary.textContent="Read daily entries";
+ const table=document.createElement("table");
+ table.innerHTML="<thead><tr><th>Day</th><th>Stage</th><th>Crew water</th><th>Camel condition</th></tr></thead><tbody></tbody>";
+ const body=table.querySelector("tbody");
+ for(const [i,d] of run.days.entries()){
+  const tile=document.createElement("li");
+  tile.style.setProperty("--water",d.water===null?"#e2ded1":d.water>=4?"#bfdae5":d.water>0?"#e4ece9":"#e6b597");
+  tile.style.setProperty("--vigor",d.vigor>=70?"#426652":d.vigor>=55?"#a57534":"#914b3d");
+  const water=d.water===null?"Untracked":d.water+" nights";
+  tile.textContent=i+1;tile.title="Day "+(i+1)+": "+d.stage+", water "+water+", camel "+d.vigor;
+  tile.setAttribute("aria-label",tile.title);strip.append(tile);
+  const row=body.insertRow();
+  for(const value of [i+1,d.stage,water,d.vigor+" / 100"])row.insertCell().textContent=value;
+ }
+ breakdown.append(summary,table);box.append(title,legend,strip,context,breakdown);
+ return box;
+}
+function epilogue(){
+ showScene(3);
+ view("place").textContent="From the Kitāb al-ʿIbar · Historical epilogue";
+ chapterTitle.textContent="Mansa Musa’s pilgrimage, 1324";
+ view("caption").textContent="Tariq’s fictional ledger in Walata, 1352";
+ text.replaceChildren();
+ quotePair("This king, Mansa Musa, came from his country with eighty loads of uncoined gold, each load weighing three qintars.",
+  "جاء هذا الملك منسا موسى من بلده بثمانين حملا من التبر كل حمل ثلاثة قناطير.");
+ line("Ibn Khaldun","Reporting the words of al-Ḥājj Yūnus. English rendering from the Arabic.");
+ sourceLink("Read the Arabic passage in Kitāb al-ʿIbar",KHALDUN_SOURCE);
+ if(resumeResults)button("Return to the expedition card",()=>finish(resumeResults.result,resumeResults.onward));
+ button("Replay the Walata decision",market);
+ link("Return to the game opening","index.html",true);
 }
 document.title="The Salt-Road Apprentice · Act "+act.roman;
 view("series").textContent="The Salt-Road Apprentice · Act "+act.roman;

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Salt-Road Apprentice</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eee3cd;color:#29271f;font:17px/1.55 Georgia,serif}main{max-width:1120px;margin:auto;padding:clamp(16px,4vw,48px)}header{border-bottom:1px solid #ad9474;margin-bottom:20px;padding-bottom:14px}h1,h2,p,blockquote{margin:0}h1{font-size:clamp(2.1rem,6vw,4.1rem);line-height:1.04;margin:6px 0}.stamp,#place{font:bold .78rem/1.4 system-ui;letter-spacing:.08em;text-transform:uppercase;color:#743d25}
+.novel{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);background:#fff5e3;border:1px solid #bba683}.art{min-width:0;position:relative;background:#655549;align-self:start;aspect-ratio:3/2;overflow:hidden}.art img{position:absolute;width:200%;height:200%;max-width:none;object-fit:fill}.art p{position:absolute;bottom:0;left:0;right:0;background:#27261fe8;color:#fff5e3;padding:7px 14px;font-size:.88rem}.scene{padding:clamp(16px,3vw,34px)}h2{margin:6px 0 16px;font-size:1.7rem;line-height:1.15}.line{margin:0 0 12px}.line b{color:#743d25}.choices{display:grid;gap:9px;margin-top:15px}button{font:inherit;text-align:left;background:#efe1c8;border:1px solid #9c805d;color:#29271f;padding:9px 13px;cursor:pointer}button:hover,button:focus-visible{background:#ddc59e;outline:2px solid #6e3c25;outline-offset:2px}.primary{background:#31483e;color:white}.primary:hover,.primary:focus-visible{background:#435f51}.ledger{font: .91rem/1.45 system-ui;background:#f3e6cc;padding:12px;margin:12px 0}.ledger select{width:100%;font:inherit;margin:5px 0 9px;padding:5px;background:#fff5e3}.ledger dl{display:grid;grid-template-columns:1fr auto;gap:3px 10px;margin:0}.ledger dd{font-weight:bold;margin:0}.note{margin:14px 0 0;color:#743d25}footer{margin-top:18px;font-size:.92rem}a{color:#743d25}@media(max-width:780px){.novel{grid-template-columns:1fr}.art{min-height:0;aspect-ratio:3/2}}
+
+[hidden]{display:none!important}
+blockquote{border-left:2px solid #ad9474;padding-left:13px;margin:12px 0;font-size:1.17rem;line-height:1.46}
+blockquote[lang=ar]{border-left:0;border-right:2px solid #ad9474;padding:0 13px 0 0;font:1.35rem/1.78 "Traditional Arabic","Segoe UI",Tahoma,serif;text-align:start}
+.button{font:inherit;text-align:left;background:#efe1c8;border:1px solid #9c805d;color:#29271f;padding:9px 13px;text-decoration:none;display:block}
+.button:hover,.button:focus-visible{background:#ddc59e;outline:2px solid #6e3c25;outline-offset:2px}
+.button.primary,.button.primary:hover,.button.primary:focus-visible{background:#31483e;color:white}
+.ledger label{display:block;margin-top:8px}.ledger [data-total]{font-weight:bold}.note:empty{display:none}.final-ledger h3{margin:0 0 8px;font-size:1.05rem}
+.final-ledger dd{text-align:right}.final-ledger p{margin-top:9px}
+.final-ledger dl{grid-template-columns:minmax(0,1fr) auto}
+</style>
+<link rel="stylesheet" href="campaign.css">
+<script src="campaign.js" defer></script>
+<script src="chapter.js" defer></script>
+</head>
+<body data-chapter="4">
+<main>
+<header><span class="stamp" id="series">The Salt-Road Apprentice</span><h1 id="act-name"></h1><p id="location"></p></header>
+<section class="novel" aria-label="Visual novel">
+<div class="art"><img id="art" src="act-4-art.png" alt=""><p id="caption"></p></div>
+<div class="scene"><div id="place"></div><h2 id="title" tabindex="-1"></h2><div id="text" aria-live="polite"></div><div id="controls" class="choices"></div></div>
+</section>
+<noscript><p>Enable JavaScript to play this chapter.</p></noscript>
+<footer><p><a href="index.html">Game opening</a> · <a href="act-1.html">Act I</a> · <a href="act-2.html">Act II</a> · <a href="act-3.html">Act III</a> · <a href="act-4.html" aria-current="page">Act IV</a></p>
+<p>Dialogue, characters, illustrations and ledger values are fictional reconstructions. <a id="arabic-source">Arabic source</a> · <a id="travel-account">Read Ibn Battuta’s journey</a> · <a href="act-4-design.md">Design and source notes</a></p></footer>
+</main>
+</body>
+</html>

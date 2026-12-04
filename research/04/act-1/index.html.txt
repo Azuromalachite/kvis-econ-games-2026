@@ -20,8 +20,9 @@ summary:focus-visible,a:focus-visible{outline:2px solid #fff2d7;outline-offset:4
 <section class="panel" aria-labelledby="game-title">
 <p class="label">Prologue</p>
 <h1 id="game-title">The Salt-Road Apprentice</h1>
-<blockquote lang="en">“I dreamed that I was on the wing of a great bird which was flying with me towards Mecca, then to Yemen, then eastwards and thereafter going towards the south, then flying far eastwards and finally landing in a dark and green country, where it left me.”</blockquote>
-<cite>— Ibn Battuta, <span lang="ar" dir="rtl">الرحلة</span> (<i>Riḥla</i>)</cite>
+<blockquote lang="en">“In my dream I seemed to ride the wing of an immense bird. It carried me toward the qibla, veered right, then turned east and south. It flew much farther east, descended into a dark, green land, and left me there.”</blockquote>
+<cite>— Ibn Battuta, <span lang="ar" dir="rtl">الرحلة</span> (<i>Riḥla</i>) · English rendering from the Arabic</cite>
+<p>The qibla is the direction of prayer toward Mecca.</p>
 <details>
 <summary>Original Arabic · <span lang="ar" dir="rtl">النص العربي</span></summary>
 <blockquote lang="ar" dir="rtl">«كأني على جناح طائر عظيم يطير بي في سمت القبلة، يتيامن ثم يشرق، ثم يذهب في ناحية الجنوب، ثم يبعد الطيران في ناحية الشرق، وينزل في أرض مظلمة خضراء، ويتركني بها.»</blockquote>

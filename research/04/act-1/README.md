@@ -1,7 +1,7 @@
-# Week 4 Acts I–III · Contributor prototype
+# Week 4 · Four-act contributor prototype
 
-Preview locally by copying this directory and removing the final .txt suffix from all four HTML files. Open index.html. The files are stored as text in the repository for review.
+Copy this directory locally and remove the final .txt suffix from all five HTML files. Open index.html and play the acts in the same tab so the expedition ledger carries forward. Direct chapter entry uses a practice ledger.
 
-The prologue presents Ibn Battuta’s dream in English and Arabic. In Sijilmasa, Tariq learns about his missing father and his family's debt. Dialogue with Idris leads to a loadout evaluation that checks water reserves, camel capacity and remaining cash. Acts II and III continue through Taghaza and Tisarahla, with dialogue, chapter epigraphs and ledger handoffs. The prototype covers the water rendezvous and a safe return. Trial values and characters are fictional. See [design and source notes](act-2-3-design.md).
+The prototype follows the 1352 route from Sijilmasa through Taghaza and Tisarahla to Walata. It includes the Arabic and English prologue and epigraphs, seeded teaching scenarios, saved crossing costs and reserves, two Malli options, and a printable expedition card. Trial values, characters and dialogue are fictional. Read the [Acts II–III notes](act-2-3-design.md), [Act IV design](act-4-design.md), and [Act IV research](act-4-research.md).
 
-The painted panels and Sahara backdrop are original AI-generated concept illustrations prepared for the contributor. The prologue identifies the Arabic edition and credits H. A. R. Gibb for the contributor-supplied English excerpt. The source register flags translation reuse for release review.
+The original AI-generated paintings are historical reconstructions. The prologue credits Ibn Battuta and uses a fresh English rendering from the Arabic. All files here are a review submission.

@@ -13,6 +13,8 @@ blockquote[lang=ar]{border-left:0;border-right:2px solid #ad9474;padding:0 13px 
 .button:hover,.button:focus-visible{background:#ddc59e;outline:2px solid #6e3c25;outline-offset:2px}
 .button.primary,.button.primary:hover,.button.primary:focus-visible{background:#31483e;color:white}
 .ledger label{display:block;margin-top:8px}.ledger [data-total]{font-weight:bold}.note:empty{display:none}</style>
+<link rel="stylesheet" href="campaign.css">
+<script src="campaign.js"></script>
 <main>
 <header><span class="stamp">The Salt-Road Apprentice · Act I</span><h1>The Name on the Ledger</h1><p>Sijilmasa, 1352</p></header>
 <section class="novel" id="act-opening">
@@ -23,7 +25,10 @@ blockquote[lang=ar]{border-left:0;border-right:2px solid #ad9474;padding:0 13px 
 <blockquote lang="ar" dir="rtl">«فوصلت إلى مدينة سجلماسة، وهي من أحسن المدن، وبها التمر الكثير الطيب.»</blockquote>
 <p>Ibn Battuta · English rendering from the Arabic</p>
 <p><a href="https://www.liriocatolico.com.br/fr_kenny_op/obras/nwafra/nwibnbattuta/">Read the Arabic account</a></p>
-<div class="choices"><button type="button" id="begin" class="primary">Begin Act I</button></div>
+<div class="choices"><label for="route-seed">Expedition seed</label>
+<select id="route-seed"><option value="cedar">Cedar</option><option value="flint">Flint</option><option value="copper">Copper</option></select>
+<p>Reuse a seed to compare strategies against the same route conditions.</p>
+<button type="button" id="begin" class="primary">Begin Act I</button></div>
 </div></section>
 <section class="novel" id="act-story" hidden>
 <div class="art"><img id="art" src="act-1-art.png" alt=""><p id="art-caption"></p></div>
@@ -53,7 +58,7 @@ const approaches=[
  ['“We owe money. I want to learn how to trade without making it worse.”','Then set aside money for trouble before you count a profit.'],
  ['“Tell me what you still remember about my father.”','He used to weigh the water skins before the goods. Take the scale and show me you know why.']
 ];
-const cargo=[{label:'No trade cargo',mass:0,cost:0},{label:'Modest trade bundle',mass:42,cost:12},{label:'Large trade bundle',mass:58,cost:14},{label:'Fine cloth bundle',mass:34,cost:17}];
+const cargo=[{label:'No trade cargo',mass:0,cost:0},{label:'Modest cloth bundle',mass:42,cost:12},{label:'Large trade bundle',mass:58,cost:14},{label:'Fine cloth bundle',mass:34,cost:17}];
 let answer='', reserve=false, goods=0;
 function evaluate(reserve,goods){
  const mass=84+(reserve?24:0)+cargo[goods].mass;
@@ -88,7 +93,7 @@ function show(n,focus=true){
  if(n===2){
   text.prepend(line('Idris',answer));
   const ledger=document.createElement('div');ledger.className='ledger';
-  ledger.innerHTML='<p><b>Required kit</b> · 84 load units and 32 coins, including fees, forage, basic water and containers.</p><label><input id="res" type="checkbox"> Pack reserve water and skins · +24 units, +8 coins</label><br><label for="goods">Trade cargo</label><select id="goods"></select><dl><dt>Loaded</dt><dd id="mass"></dd><dt>Coins remaining</dt><dd id="funds"></dd></dl>';
+  ledger.innerHTML='<p><b>Required kit</b> · 84 load units and 32 coins, including fees, forage, basic water and containers. The modest cloth bundle can be sold at Taghaza. Its offer may be higher or lower than the 12-coin cost.</p><label><input id="res" type="checkbox"> Pack reserve water and skins · +24 units, +8 coins</label><br><label for="goods">Trade cargo</label><select id="goods"></select><dl><dt>Loaded</dt><dd id="mass"></dd><dt>Coins remaining</dt><dd id="funds"></dd></dl>';
   controls.prepend(ledger);const r=byId('res'), g=byId('goods');
   cargo.forEach((c,i)=>g.add(new Option(c.label+' · '+c.mass+' units, '+c.cost+' coins',i)));
   r.checked=reserve;g.value=goods;
@@ -103,7 +108,13 @@ function show(n,focus=true){
   const plan=evaluate(reserve,goods);
   text.append(line('Departure ledger',plan.mass+' of 160 load units · '+plan.funds+' coins held in reserve.'));
   const next=document.createElement('a');
-  next.href='act-2.html?kit='+(goods===0?'plain':'trade');
+  next.href='act-2.html?run=main';
+  next.addEventListener('click',event=>{
+   if(!window.SaltRoad.save(window.SaltRoad.create(byId('route-seed').value,goods===0?'plain':'trade'))){
+    event.preventDefault();
+    text.append(line('Browser storage','The ledger could not be saved. Open the game in a tab that allows session storage.'));
+   }
+  });
   next.className='button primary';next.textContent='Continue to Act II';
   choices.append(next);
   choices.append(btn('Replay Act I',()=>{reserve=false;goods=0;answer='';show(0)}));
