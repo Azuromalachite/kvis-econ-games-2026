@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Salt-Road Apprentice · Act I</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eee3cd;color:#29271f;font:17px/1.55 Georgia,serif}main{max-width:1120px;margin:auto;padding:clamp(16px,4vw,48px)}header{border-bottom:1px solid #ad9474;margin-bottom:20px;padding-bottom:14px}h1,h2,p,blockquote{margin:0}h1{font-size:clamp(2.1rem,6vw,4.1rem);line-height:1.04;margin:6px 0}.stamp,#place{font:bold .78rem/1.4 system-ui;letter-spacing:.08em;text-transform:uppercase;color:#743d25}
+.novel{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);background:#fff5e3;border:1px solid #bba683}.art{min-width:0;position:relative;background:#655549;align-self:start;aspect-ratio:3/2;overflow:hidden}.art img{position:absolute;width:200%;height:200%;max-width:none;object-fit:fill}.art p{position:absolute;bottom:0;left:0;right:0;background:#27261fe8;color:#fff5e3;padding:7px 14px;font-size:.88rem}.scene{padding:clamp(16px,3vw,34px)}h2{margin:6px 0 16px;font-size:1.7rem;line-height:1.15}.line{margin:0 0 12px}.line b{color:#743d25}.choices{display:grid;gap:9px;margin-top:15px}button{font:inherit;text-align:left;background:#efe1c8;border:1px solid #9c805d;color:#29271f;padding:9px 13px;cursor:pointer}button:hover,button:focus-visible{background:#ddc59e;outline:2px solid #6e3c25;outline-offset:2px}.primary{background:#31483e;color:white}.primary:hover,.primary:focus-visible{background:#435f51}.ledger{font: .91rem/1.45 system-ui;background:#f3e6cc;padding:12px;margin:12px 0}.ledger select{width:100%;font:inherit;margin:5px 0 9px;padding:5px;background:#fff5e3}.ledger dl{display:grid;grid-template-columns:1fr auto;gap:3px 10px;margin:0}.ledger dd{font-weight:bold;margin:0}.note{margin:14px 0 0;color:#743d25}footer{margin-top:18px;font-size:.92rem}a{color:#743d25}@media(max-width:780px){.novel{grid-template-columns:1fr}.art{min-height:0;aspect-ratio:3/2}}
+</style>
+<main>
+<header><span class="stamp">The Salt-Road Apprentice · Act I</span><h1>The Name on the Ledger</h1><p>Sijilmasa, 1352</p></header>
+<section class="novel">
+<div class="art"><img id="art" src="act-1-art.png" alt=""><p id="art-caption"></p></div>
+<div class="scene"><div id="place"></div><h2 id="title" tabindex="-1"></h2><div id="text" aria-live="polite"></div><div id="controls"></div></div>
+</section>
+<footer><p><a href="index.html">Return to the prologue</a></p><p>The family, apprenticeship trial, and all trial values are fictional. Ibn Battuta records buying camels and forage at Sijilmasa before departing with a caravan. <a href="https://sourcebooks.web.fordham.edu/source/1354-ibnbattuta.asp">Read the travel account</a>.</p></footer>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+const story=[
+ {place:'Family courtyard · dawn',title:'The debt your father left',alt:'Tariq’s mother opens the family ledger in an earthen courtyard.',art:'Family courtyard · painted reconstruction',lines:[
+ ['Mother','Your father was a famous merchant. At the market, people knew his word before they knew his face. Then he disappeared on the southern route. Nobody brought us a grave, and his creditors brought us this.'],
+ ['Narrator','She opens the ledger. The debts outlast the entries in his hand.'],
+ ['Tariq','I want our family’s name to mean something again.'],
+ ['Mother','Then speak to Idris. He traded with your father. Ask what the road demands before you promise what it will give you.']]},
+ {place:'Caravan yard · morning',title:'Idris hears your request',alt:'Idris meets Tariq in a palm-lined caravan yard.',art:'Caravan yard · date palms and earthen walls',lines:[
+ ['Idris','Your father was my friend. I will hear you because of him. Tell me why I should take you as my apprentice.']]},
+ {place:'Weighing table · before departure',title:'Pack a caravan that can leave',alt:'Water containers and forage sacks sit beside the balance.',art:'Weighing table · containers count toward the load',lines:[
+ ['Idris','Your purse holds 60 trial coins. The camel carries 160 load units. Pay the departure fees, pack reserve water, and leave at least 6 coins for trouble. Show me what you would carry.']]},
+ {place:'South gate · departure',title:'You earn your place',alt:'Tariq and Idris shake hands beside a loaded caravan camel.',art:'South gate · the road to Taghaza',lines:[
+ ['Idris','The load fits. Our departure is paid, and we have water and money in reserve. You can come as my apprentice.'],
+ ['Tariq','I thought I had to bring back my father’s name. Today I have to bring back everyone who leaves with me.'],
+ ['Narrator','Beyond the gate lies the road to Taghaza.']]}
+];
+const approaches=[
+ ['“I want to restore my family’s name.”','A good name is earned by bringing your people and goods through. Show me how you plan to do that.'],
+ ['“We owe money. I want to learn how to trade without making it worse.”','Then set aside money for trouble before you count a profit.'],
+ ['“Tell me what you still remember about my father.”','He used to weigh the water skins before the goods. Take the scale and show me you know why.']
+];
+const cargo=[{label:'No trade cargo',mass:0,cost:0},{label:'Modest trade bundle',mass:42,cost:12},{label:'Large trade bundle',mass:58,cost:14},{label:'Fine cloth bundle',mass:34,cost:17}];
+let answer='', reserve=false, goods=0;
+function evaluate(reserve,goods){
+ const mass=84+(reserve?24:0)+cargo[goods].mass;
+ const funds=60-32-(reserve?8:0)-cargo[goods].cost;
+ const issues=[];
+ if(!reserve)issues.push('Your reserve water is missing. The load must include it and its skins.');
+ if(mass>160)issues.push('The load is '+(mass-160)+' units over capacity. Change your cargo.');
+ if(funds<6)issues.push('You have '+funds+' coins left. Keep at least 6 for trouble.');
+ return {mass,funds,issues};
+}
+function btn(words,fn,primary=false){
+ const b=document.createElement('button');b.type='button';b.textContent=words;
+ if(primary)b.className='primary';b.addEventListener('click',fn);return b;
+}
+function line(who,words){
+ const p=document.createElement('p');p.className='line';
+ const b=document.createElement('b');b.textContent=who+' ';p.append(b,words);return p;
+}
+function show(n,focus=true){
+
+ const scene=story[n],im=byId('art');
+ byId('place').textContent=scene.place;byId('title').textContent=scene.title;
+ byId('art-caption').textContent=scene.art;im.alt=scene.alt;
+ im.style.left=(n%2?-100:0)+'%';im.style.top=(n>=2?-100:0)+'%';
+ const text=byId('text'), controls=byId('controls');
+ text.replaceChildren(...scene.lines.map(([who,words])=>line(who,words)));
+ controls.replaceChildren();
+ const choices=document.createElement('div');choices.className='choices';
+ controls.append(choices);
+ if(n===0)choices.append(btn('Take the ledger to Idris',()=>show(1),true));
+ if(n===1)approaches.forEach(([words,reply])=>choices.append(btn(words,()=>{answer=reply;show(2)})));
+ if(n===2){
+  text.prepend(line('Idris',answer));
+  const ledger=document.createElement('div');ledger.className='ledger';
+  ledger.innerHTML='<p><b>Required kit</b> · 84 load units and 32 coins, including fees, forage, basic water and containers.</p><label><input id="res" type="checkbox"> Pack reserve water and skins · +24 units, +8 coins</label><br><label for="goods">Trade cargo</label><select id="goods"></select><dl><dt>Loaded</dt><dd id="mass"></dd><dt>Coins remaining</dt><dd id="funds"></dd></dl>';
+  controls.prepend(ledger);const r=byId('res'), g=byId('goods');
+  cargo.forEach((c,i)=>g.add(new Option(c.label+' · '+c.mass+' units, '+c.cost+' coins',i)));
+  r.checked=reserve;g.value=goods;
+  const feedback=document.createElement('p');feedback.className='note';feedback.setAttribute('role','status');
+  function update(){reserve=r.checked;goods=Number(g.value);const plan=evaluate(reserve,goods);byId('mass').textContent=plan.mass+' / 160 units';byId('funds').textContent=plan.funds+' / 60';feedback.textContent='';return plan}
+  r.onchange=update;g.onchange=update;update();
+  choices.append(btn('“Idris, check my load.”',()=>{
+   const plan=update();if(plan.issues.length)feedback.textContent='Idris: '+plan.issues.join(' ');else show(3);
+  },true),feedback);
+ }
+ if(n===3){
+  const plan=evaluate(reserve,goods);
+  text.append(line('Departure ledger',plan.mass+' of 160 load units · '+plan.funds+' coins held in reserve.'));
+  choices.append(btn('Replay Act I',()=>{reserve=false;goods=0;answer='';show(0)}));
+ }
+ if(focus)byId('title').focus();
+}
+show(0,false);
+</script>
+</html>

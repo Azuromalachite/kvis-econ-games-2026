@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Salt-Road Apprentice · Prologue</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#141715;color:#fff2d7;font:18px/1.55 Georgia,serif}
+main{min-height:100svh;display:grid;place-items:center;padding:clamp(18px,5vw,72px);background:linear-gradient(180deg,#16191358,#16191379 45%,#10130fe8),url('sahara-opening.webp') center/cover no-repeat}
+.panel{width:min(100%,780px);padding:clamp(20px,4vw,48px);background:#171b17eb;border-top:2px solid #cfa574;box-shadow:0 14px 42px #1119}
+.label,summary,.start{font:650 .8rem/1.4 system-ui,sans-serif;letter-spacing:.07em;color:#f0c895}h1,p,blockquote{margin:0}
+h1{margin:6px 0 20px;font-size:clamp(1.7rem,4.2vw,2.8rem);font-weight:normal;line-height:1.12}
+blockquote{font-size:clamp(1.2rem,3vw,1.85rem);line-height:1.48}
+cite{display:block;margin-top:10px;color:#f0c895;font-size:1.02rem;font-style:normal}
+details{margin-top:17px}summary{cursor:pointer;width:fit-content}
+details blockquote{margin-top:10px;font:clamp(1.35rem,3vw,1.7rem)/1.8 "Traditional Arabic","Segoe UI",Tahoma,serif;text-align:start}
+details a{color:#f0c895;font-size:.9rem}.start{display:inline-block;margin-top:22px;text-decoration:none;padding:11px 16px;background:#e9c292;color:#252019}
+summary:focus-visible,a:focus-visible{outline:2px solid #fff2d7;outline-offset:4px}
+</style>
+<main>
+<section class="panel" aria-labelledby="game-title">
+<p class="label">Prologue</p>
+<h1 id="game-title">The Salt-Road Apprentice</h1>
+<blockquote lang="en">“I dreamed that I was on the wing of a great bird which was flying with me towards Mecca, then to Yemen, then eastwards and thereafter going towards the south, then flying far eastwards and finally landing in a dark and green country, where it left me.”</blockquote>
+<cite>— Ibn Battuta, <span lang="ar" dir="rtl">الرحلة</span> (<i>Riḥla</i>)</cite>
+<details>
+<summary>Original Arabic · <span lang="ar" dir="rtl">النص العربي</span></summary>
+<blockquote lang="ar" dir="rtl">«كأني على جناح طائر عظيم يطير بي في سمت القبلة، يتيامن ثم يشرق، ثم يذهب في ناحية الجنوب، ثم يبعد الطيران في ناحية الشرق، وينزل في أرض مظلمة خضراء، ويتركني بها.»</blockquote>
+<p><a href="https://mansour-library-h5b36.ondigitalocean.app/ar/articles/20015-msr-almmlwkyh-fa-rhlh-abn-btwth-aln-s-althana">Arabic source</a></p>
+</details>
+<a class="start" href="act-1.html">Begin Act I · Sijilmasa, 1352</a>
+</section>
+</main>
+</html>
