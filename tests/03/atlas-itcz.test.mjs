@@ -152,7 +152,15 @@ export function problems(page) {
   // Colours, from the panel's CSS rules.
   // Only the adapter's own stylesheet, split into rules (a regex over the whole page backtracks through the font data).
   const style = page.match(/<style id="atlas-style">([\s\S]*?)<\/style>/)?.[1] ?? "";
-  const css = style.split("}").map(r => r.split("{")).filter(([sel, body]) => body !== undefined && /itcz/.test(sel)).map(([, body]) => body).join(";");
+  const rules = style.split("}").map(r => r.split("{")).filter(p => p.length >= 2).map(p => [p.at(-2).replace(/\/\*[\s\S]*?\*\//g, "").trim(), p.at(-1)]).filter(([sel]) => /itcz/.test(sel));
+  const css = rules.map(([, body]) => body).join(";");
+  // No band drawn in CSS: no gradient, translucent colour or shadow; no pseudo-element except the marker's tick; and a
+  // background only on the panel and its strip (the planner's ground).
+  for (const [sel, body] of rules) {
+    if (/gradient|rgba|hsla|box-shadow|border-image|mask|filter/i.test(body)) out.band.push(`CSS paint in ${sel}`);
+    if (/::?(after|before)/.test(sel) && sel !== ".atlas-itcz-marker::before") out.band.push(`pseudo-element ${sel}`);
+    if (/background/.test(body) && !/^(\.atlas-itcz|\.atlas-itcz-frame>\.atlas-itcz-strip)$/.test(sel)) out.band.push(`background on ${sel}`);
+  }
   const used = new Set((css.match(/#[0-9a-f]{3,6}\b/gi) || []).map(c => c.toLowerCase()));
   const allowed = new Set(["#111c35", "#5b6b86", "#e9e7d9", "#c4cedd", "#53677c"]);
   for (const c of used) if (!allowed.has(c)) out.colour.push(`colour ${c} not on the allow-list`);
@@ -198,6 +206,11 @@ test("the checks fail on planted defects", () => {
     ["meridians in a season green", plant("hue", ".atlas-itcz-meridians line{stroke:#e9e7d9;", ".atlas-itcz-meridians line{stroke:#48b8a0;"), "colour"],
     ["meridians too faint", plant("faint", "stroke-opacity:.95;stroke-width:3;stroke-dasharray:12 9}", "stroke-opacity:.2;stroke-width:3;stroke-dasharray:12 9}"), "colour"],
     ["land back at 1.7:1", plant("land", ".atlas-itcz-land path{fill:#5b6b86;", ".atlas-itcz-land path{fill:#34435c;"), "colour"],
+    ["a band drawn in CSS", plant("cssband", ".atlas-itcz-ground{fill:#111c35}", ".atlas-itcz-ground{fill:#111c35}.atlas-itcz-plot::after{content:\"\";position:absolute;inset:20% 3.5rem 60% 30%;background:rgba(233,231,217,.25)}"), "band"],
+    ["a gradient band on the map", plant("gradient", ".atlas-itcz-ground{fill:#111c35}", ".atlas-itcz-ground{fill:#111c35}.atlas-itcz-svg{background:linear-gradient(transparent 20%,#e9e7d9 20%,#e9e7d9 30%,transparent 30%)}"), "band"],
+    ["a ::after band on the plot (review rv66)", plant("rvafter", ".atlas-itcz-plot{position:relative;padding-right:3.5rem}", ".atlas-itcz-plot{position:relative;padding-right:3.5rem}.atlas-itcz-figure .atlas-itcz-plot::after{content:\"\";position:absolute;left:37%;width:30%;top:24%;height:6%;background:#c4cedd;opacity:.35}"), "band"],
+    ["a gradient band on the summer plot (review rv66)", plant("rvband", ".atlas-itcz-plot{position:relative;padding-right:3.5rem}", ".atlas-itcz-plot{position:relative;padding-right:3.5rem}.atlas-itcz-figure[data-season=summer] .atlas-itcz-plot{background:linear-gradient(transparent 22%,rgba(196,206,221,.35) 22%,rgba(196,206,221,.35) 31%,transparent 31%)}"), "band"],
+    ["a box-shadow band on the map (review rv66)", plant("rvshadow", ".atlas-itcz-plot{position:relative;padding-right:3.5rem}", ".atlas-itcz-plot{position:relative;padding-right:3.5rem}.atlas-itcz-svg{box-shadow:inset 0 -330px 0 -300px #c4cedd}"), "band"],
     ["the text halo removed", plant("halo", ".atlas-itcz-note{fill:#c4cedd;paint-order:stroke;stroke:#111c35;", ".atlas-itcz-note{fill:#c4cedd;"), "colour"],
     ["an unverified Moron claim restored", plant("moron", "before the winds settle [3].</li>", "before the winds settle. In some years the two are completely out of step [3, §4.1].</li>"), "copy"],
     ["the key's latitude-only line dropped", plant("latonly", " The marker gives a latitude only, not a place: it sits beside the map’s edge, outside the sector.", ""), "copy"],

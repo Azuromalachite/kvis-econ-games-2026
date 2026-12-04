@@ -33,6 +33,9 @@ function node(text, data = {}) {
     toggleAttribute: (k, f) => ((f ?? !(k in at)) ? (at[k] = "") : delete at[k], k in at) };
   return n;
 }
+// Collapsed lists keep their items in a <template> and fill the list only while open (so copying a closed list copies
+// no empty items). For reading the items, expand() puts each template's content into its list, as opening it would.
+export const expand = html => html.replace(/<ol([^>]*)><\/ol><template>([\s\S]*?)<\/template>/g, "<ol$1>$2</ol>");
 // The dated log's rows from what the engine wrote into #audit-log-table, kept while its HTML is unchanged; the panel's
 // step items and log-view rows the same way; and every write to the live line counted.
 export function realDom(get) {
@@ -43,9 +46,10 @@ export function realDom(get) {
   let panelHtml = null, steps = [], logRows = [];
   const refresh = () => {
     if (panel.innerHTML === panelHtml) return; panelHtml = panel.innerHTML;
-    const stepList = panelHtml.match(/<ol class="atlas-replay-steps">([\s\S]*?)<\/ol><\/details>/)?.[1] ?? "";
+    const open = expand(panelHtml);
+    const stepList = open.match(/<ol class="atlas-replay-steps">([\s\S]*?)<\/ol><\/details>/)?.[1] ?? "";
     steps = [...stepList.matchAll(/<li ([^>]*)>/g)].map(m => node("", attrs(m[1])));
-    const logList = panelHtml.match(/<ol class="atlas-replay-loglist">([\s\S]*?)<\/ol><\/details>/)?.[1] ?? "";
+    const logList = open.match(/<ol class="atlas-replay-loglist">([\s\S]*?)<\/ol><\/details>/)?.[1] ?? "";
     logRows = [...logList.matchAll(/<li (data-row="\d+"[^>]*)>/g)].map(m => node("", attrs(m[1])));
   };
   panel.querySelectorAll = sel => { refresh(); return sel === ".atlas-replay-steps li" ? steps : sel === ".atlas-replay-log [data-row]" ? logRows : []; };
@@ -109,7 +113,7 @@ export function replayRun(page, seed, opts = {}) {
   if (!api.state.ended) return { problems: [{ kind: "campaign-did-not-end" }], truth };
   const panel = get("atlas-replay");
   if (panel.querySelector("#atlas-replay-line").textContent !== "") problems.push({ kind: "announced-on-first-paint", line: panel.querySelector("#atlas-replay-line").textContent.slice(0, 40) });
-  const list = panel.innerHTML.match(/<ol class="atlas-replay-steps">([\s\S]*?)<\/ol><\/details>/)?.[1] ?? "";
+  const list = expand(panel.innerHTML).match(/<ol class="atlas-replay-steps">([\s\S]*?)<\/ol><\/details>/)?.[1] ?? "";
   const all = [...list.matchAll(/<li ([^>]*)>/g)].map(m => attrs(m[1])), items = all.filter(a => a.kind !== "end");
   if (all.at(-1)?.kind !== "end") problems.push({ kind: "no-end-frame" });
   if (items.length !== truth.length) problems.push({ kind: "step-count", got: items.length, want: truth.length });
@@ -233,16 +237,21 @@ export function fixtureRun(page) {
 
 // Grouping is exact: each grouped row's count, quantity and total equal its raw lines.
 export function groupingProblems(env) {
-  const { api, get } = env, html = get("atlas-replay").innerHTML, problems = [];
-  const groups = [...html.matchAll(/<li data-row="(\d+)" data-group="(\d+)" data-qty="(\d+)" data-total="(\d+)"><details><summary>([^<]*)<\/summary><ol>([\s\S]*?)<\/ol><\/details><\/li>/g)];
-  for (const [, row, n, qty, total, summary, raw] of groups) {
+  const { api, get } = env, closed = get("atlas-replay").innerHTML, html = expand(closed), problems = [];
+  // Closed, the lists hold no items: every grouped row's raw lines and every step wait in a template.
+  if (/<details data-lazy><summary>[^<]*<\/summary><ol><li|<ol class="atlas-replay-steps"><li/.test(closed)) problems.push({ kind: "closed-list-not-empty" });
+  const groups = [...html.matchAll(/<li data-row="(\d+)" data-group="(\d+)" data-qty="(\d+)" data-total="(\d+)"><details data-lazy><summary>([^<]*)<\/summary><ol>([\s\S]*?)<\/ol><\/details><\/li>/g)];
+  for (const [, row, n, qty, total, tagged, raw] of groups) {
     const lines = [...raw.matchAll(/<li>([^<]*)<\/li>/g)].map(m => m[1]);
+    // The summary carries the same date tag as its raw lines.
+    const tag = tagged.match(/^\[M\d+ • \w+\] /)?.[0] ?? "", summary = tagged.slice(tag.length);
+    if (!tag || lines.some(l => !l.startsWith(tag))) problems.push({ kind: "date-tag", row, tag, first: lines[0]?.slice(0, 14) });
     const sum = lines.reduce((a, l) => a + +(l.match(/ for (\d+) D/)?.[1] ?? NaN), 0);
     const units = lines.reduce((a, l) => a + +(l.match(/(?:Sold|Bought) (\d+)×/)?.[1] ?? NaN), 0);
     const said = summary.match(/^(Sold|Bought) (\d+)× .* ([\d,]+) D each, ([\d,]+) D \((\d+) trades\)$/);
     if (!said || lines.length !== +n || +said[5] !== lines.length || +said[2] !== units || +qty !== units || +said[4].replace(/,/g, "") !== sum || +total !== sum || new Set(lines).size !== 1) problems.push({ row, n, qty, total, summary, lines: lines.length, units, sum });
   }
-  return { problems, groups: groups.map(m => ({ n: +m[2], summary: m[5] })) };
+  return { problems, groups: groups.map(m => ({ n: +m[2], summary: m[5].replace(/^\[M\d+ • \w+\] /, ""), tag: m[5].match(/^\[M\d+ • \w+\] /)?.[0] })) };
 }
 
 const RUNS = [];
@@ -274,7 +283,7 @@ test("a campaign shaped like the owner's: trades grouped exactly, the end labell
 export function fixtureCheck(page) {
   const { env, five } = fixtureRun(page), { api, get } = env;
   // The narration is read from the step list's text alternative (the same text the live line speaks).
-  const html = get("atlas-replay").innerHTML;
+  const html = expand(get("atlas-replay").innerHTML);
   assert.ok(five, "the fixture needs a five-month crossing");
   assert.equal(api.state.mutinies, 2, "two mutinies");
   assert.ok(api.state.logs.some(e => /Corsairs raided 1 crate of Moluccan Cloves/.test(e)), "the corsairs took a crate");
@@ -317,6 +326,10 @@ test("the checks fail on planted defects", async () => {
     ["announced on first paint", PAGE.replace("if(steps.length){announce(false);paintFrame();}", "if(steps.length){announce();paintFrame();}"), "replay"],
     ["export keeps the highlight", PAGE.replace("exportAuditPDF=async function(...args){clearHighlight();try{", "exportAuditPDF=async function(...args){try{"), "export"],
     ["group count off by one", PAGE.replace("${g.n>1?` (${g.n} trades)`:''}`;", "${g.n>1?` (${g.n+1} trades)`:''}`;"), "group"],
+    // Added with the turning points (2026-11-25): the grouped row's date tag, and lists filled only when opened.
+    ["grouped rows lose the date tag", PAGE.replace("<summary>${esc(tag+groupText(g))}</summary>", "<summary>${esc(groupText(g))}</summary>"), "group"],
+    ["grouped rows tagged with the next month", PAGE.replace(String.raw`const tag=logs[r].match(/^\[M\d+ • \w+\] /)?.[0]||'';`, "const tag=`[M${Math.min(24,byRow.get(r).month+2)} • ${MONTHS[(byRow.get(r).month+1)%12]}] `;"), "group"],
+    ["grouped lines filled while closed", PAGE.replace("<details data-lazy><summary>${esc(tag+groupText(g))}</summary><ol></ol><template>${run.map(x=>`<li>${esc(shown(logs[x.log]))}</li>`).join('')}</template></details>", "<details data-lazy><summary>${esc(tag+groupText(g))}</summary><ol>${run.map(x=>`<li>${esc(shown(logs[x.log]))}</li>`).join('')}</ol></details>"), "group"],
   ];
   for (const [name, page, which] of plants) {
     assert.notEqual(page, PAGE, `${name}: plant not applied`);
