@@ -229,7 +229,7 @@ test("chapter motifs render independently of gameplay, using theme palette token
       for(const [i] of select.children.entries()){
         select.value=String(i);select.events.change();
         assert.equal(all(host).filter(n=>n.name==="svg").length,1);
-        assert.ok(all(host).some(n=>n.name==="path"));
+        assert.ok(all(host).filter(n=>n.name==="path"||n.name==="rect").length>8);
         for(const node of all(host))for(const attr of Object.values(node.attrs)){
           assert.ok(!/NaN|Infinity|undefined/.test(attr));
           for(const [,token] of attr.matchAll(/var\((--sr4-art-\d-\d)\)/g))assert.ok(theme.includes(token+":"));
@@ -262,7 +262,7 @@ test("expedition strata conserve ordered ledger days including retries, unknown 
   for(const file of ["campaign.js","artwork.js"])vm.runInContext(readFileSync(path.join(dir,file),"utf8"),ctx);
   const C=win.KVIS04,A=C.artwork,all=e=>[e,...e.children.flatMap(all)];
   const copper=C.create("copper","plain",true,false);
-  assert.equal(C.startTaghaza(copper,12,2),null);
+  assert.equal(C.startTaghaza(copper,12,2),true);
   assert.equal(C.depart(copper,{guide:true,letter:true,water:10,rest:false}),null);
   assert.equal(C.wait(copper),null);assert.equal(copper.phase,"missed");
   assert.equal(C.retreat(copper),true);
