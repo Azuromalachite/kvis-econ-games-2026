@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salt Road — Decision Atlas</title>
+<link rel="stylesheet" href="../../../assets/theme.css">
+<link rel="stylesheet" href="explorer.css">
+<script src="../act-1/campaign.js" defer></script>
+<script src="model.js" defer></script>
+<script src="explorer.js" defer></script>
+</head>
+<body>
+<main class="wrap">
+<header><p class="eyebrow">KVIS Econ Games · Week 4 · Research instrument</p>
+<h1>Salt Road — Decision Atlas</h1>
+<p>Explore the actual economic decisions, mandatory requirements and rejected plans in the expanded four-act prototype. Every node carries its own ledger. These are model outcomes, not historical probabilities.</p>
+<p><a href="../act-1/README.md">Campaign documentation</a> · <a href="README.md">Explorer scope and verification</a></p></header>
+<noscript><p>JavaScript is required to explore the campaign transitions.</p></noscript>
+<div class="panel" id="toolbar">
+<label><input type="checkbox" id="show-blocked" checked> Show blocked choices</label>
+<button class="btn ghost" id="reset" type="button">Reset tree</button>
+<p class="sub">Scenario → agreement → apprenticeship → loadout → rendezvous → settlement. Select a node to inspect it; use its separate expand button to reveal continuations.</p>
+</div>
+<div class="atlas-layout">
+<section class="panel tree-panel" aria-labelledby="tree-title">
+<h2 id="tree-title">Decision paths</h2>
+<p class="legend">○ Setting · ↳ Choice · ! Mandatory / automatic · × Blocked · ◆ Terminal</p>
+<div class="tree-scroll"><ul id="tree" class="decision-tree"></ul></div>
+</section>
+<section class="panel inspector" aria-labelledby="inspector-title">
+<h2 id="inspector-title">Selected node</h2>
+<div id="detail" aria-live="polite"></div>
+<h3>Matched financing comparison</h3>
+<p class="sub">Same scenario and action sequence, only the funding agreement changes. Stops at the first blocked or unavailable action; after contract-specific market choices, compare the arrival ledger instead.</p>
+<div id="comparison" aria-live="polite"></div>
+</section>
+</div>
+<footer class="sub">Economic paths only. Dialogue, reflections, rejected-plan revisions, reloads and fresh replays are not counted as separate expedition paths. Malli is a prospective commitment, not a completed voyage.</footer>
+</main>
+</body>
+</html>
