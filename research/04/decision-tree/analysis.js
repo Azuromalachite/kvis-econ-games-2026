@@ -10,13 +10,14 @@ const strictly=(a,b)=>covers(a,b)&&a.some((x,i)=>x>b[i]);
 function frontier(items){
  const groups=new Map();
  for(const item of items){
-  const list=groups.get(item.group)||[];
+  const scope=JSON.stringify([item.seed??null,item.group]);
+  const list=groups.get(scope)||[];
   if(list.some(x=>covers(x.v,item.v)))continue;
-  groups.set(item.group,[...list.filter(x=>!strictly(item.v,x.v)),item]);
+  groups.set(scope,[...list.filter(x=>!strictly(item.v,x.v)),item]);
  }
  return [...groups.values()].flat();
 }
-function setCovers(a,b){return b.every(y=>a.some(x=>x.group===y.group&&covers(x.v,y.v)));}
+function setCovers(a,b){return b.every(y=>a.some(x=>x.seed===y.seed&&x.group===y.group&&covers(x.v,y.v)));}
 function category(issue){
  if(/reserve water and skins|reserve water.*mandatory/i.test(issue))return "Act I mandatory reserve";
  if(/capacity|overload|load limit/i.test(issue))return "Payload capacity";
@@ -52,7 +53,7 @@ function analyze(){
   if(n.kind==="terminal"){
    const group=outcome(n),v=vector(n);
    r.total=1;r.arrival=Number(n.s.phase==="walata");r.positive=Number(r.arrival&&l.net>0);r.onward=Number(!!n.result?.onward);r.early=1-r.arrival;
-   const item={group,v,path:n.path};r.front=[item];if(group==="local")r.best={net:l.net,path:n.path};
+   const item={seed:n.seed,group,v,path:n.path};r.front=[item];if(group==="local")r.best={net:l.net,path:n.path};
    terminals.push({seed:n.seed,deal:n.deal,...item});
   }else{
    internal++;
