@@ -51,7 +51,7 @@ button:disabled{opacity:.5}button:focus-visible,select:focus-visible{outline:2px
 <figure><div class="painting"><img id="live-image" src="../../../projects/04/act-3-art.webp" alt="Tisarahla water halt"></div><figcaption id="live-caption">Act III · Water halt</figcaption></figure>
 <div><p class="eyebrow">World / experience</p><p>The scene follows the current stage; the abstract record retains the chronological history below.</p></div>
 </div>
-<p><b>Reading key:</b> one marked segment or tick per recorded day; broad arc = outbound and onward travel; two possible waiting days are stationary ticks at the checkpoint; a return follows a separate inward, reverse track. Rest is shown at departure, not as distance. Dark-to-light palette indexes chronology/phase, not a historical map. Stroke width encodes camel condition, dashed stroke encodes low or absent water; a dotted stroke means water untracked. The numeric table remains authoritative. Each retry has its own 300° field, never a fabricated completion.</p>
+<p><b>Reading key:</b> one marked segment or tick per recorded day; broad arc = outbound and onward travel; two possible waiting days are stationary ticks at the checkpoint; a return follows a separate inward, reverse track. Rest is shown at departure, not as distance. The palette distinguishes movement, waiting, retreat, and arrival, not a historical map. Stroke width encodes camel condition, dashed stroke encodes low or absent water; a dotted stroke means water untracked. The numeric table remains authoritative. Each retry has its own 300° field, never a fabricated completion.</p>
 <p id="halt"></p><div id="attempts" class="attempts"></div>
 <details open><summary>Exact recorded Act III days</summary><div class="table-wrap"><table><thead><tr><th>Ledger day</th><th>Stage</th><th>Crew water (nights)</th><th>Camel condition /100</th></tr></thead><tbody id="days"></tbody></table></div></details>
 <p class="muted">The day values, resources and checkpoint rules are simulation assumptions. This graphic is a symbolic path, not a geographical map or physical dune model. A stopped lab run is not a game settlement. No player data is persisted. No animation is required.</p>
@@ -61,10 +61,10 @@ button:disabled{opacity:.5}button:focus-visible,select:focus-visible{outline:2px
 "use strict";
 const P=[["#EEE4CF","#315A53"],["#F5F2E8","#DED6C5","#CBBBA1","#998773","#665347"],["#D5AD79","#B18C9C","#827DA8","#50687C","#273A4E"],["#994B32","#EFE2C7"]];
 const acts=[
-{place:"I · Sijilmasa",variants:["Missing center","Displaced component"],scenes:["Earthen courtyard","Apprenticeship scene","Preparation scene","Departure scene"]},
+{place:"I · Sijilmasa",variants:["Missing center","Displaced component"],scenes:["Family courtyard","Caravan yard","Weighing table","South gate"]},
 {place:"II · Taghaza",variants:["Geological section","Localized interference"],scenes:["Arrival","Salt yard","Loading","Departure"]},
 {place:"III · Tisarahla",variants:["T12C · 300° parallel migrations","T12D · 300° evolving passage","T13A · stratified passage","T13B · nocturnal passage"],scenes:["Water halt","Guide and messenger","Empty horizon","Water party"]},
-{place:"IV · Walata",variants:["Curved hierarchy · positive","Curved hierarchy · inverse"],scenes:["Arrival","Market","Settlement","Closing scene"]}
+{place:"IV · Walata",variants:["Curved hierarchy · positive","Curved hierarchy · inverse"],scenes:["Arrival","Unloading yard","Market settlement","Letter home"]}
 ];
 const $=id=>document.getElementById(id);
 const rect=(x,y,w,h,fill)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'"/>';
@@ -145,7 +145,8 @@ function arc(a,b,r){let d="";for(let i=0;i<=20;i++){const x=xy(a+(b-a)*i/20,r);d
 function mark(d,a,b,r,kind){const p=P[2],w=2+d.vigor/18,dash=d.water===null?"1 4":d.water===0?"2 4":d.water<=3?"7 4":"none",color=p[{out:3,wait:2,back:1,arrival:4,rest:2}[kind]];return '<g><title>Ledger day '+d.day+' · '+d.stage+' · water '+(d.water===null?"untracked":d.water)+' · camel '+d.vigor+'</title>'+path(arc(a,b,r),"none",color,w,1,'stroke-linecap="round" stroke-dasharray="'+dash+'"')+'</g>';}
 function attemptGraphic(a,n){
  const p=P[2];let g=rect(0,0,340,340,p[0]);
- for(let j=0;j<30;j++)g+=path(arc(0,1,83+j*1.4),"none",p[2],.45,.12);
+ // The reference track remains faint; ridge texture exists only for recorded travel days.
+ for(const [entries,kind] of [[a.out,"out"],[a.arrival,"arrival"],[a.back,"back"]])entries.forEach((d,i)=>{const start=kind==="out"?i/7:kind==="arrival"?(5+i)/7:(5/7)*(1-i/3),end=kind==="out"?(i+1)/7:kind==="arrival"?(6+i)/7:(5/7)*(1-(i+1)/3),r=kind==="back"?77:112;for(let j=-5;j<=5;j++)g+=path(arc(start+.008*Math.sign(end-start),end-.008*Math.sign(end-start),r+j*2.6),"none",p[kind==="back"?1:2],.55,.42);});
  const checkpoint=5/7;
  g+=path(arc(0,1,112),"none",p[4],.8,.55,'stroke-dasharray="2 5"');
  a.out.forEach((d,i)=>{g+=mark(d,i/7+.006,(i+1)/7-.006,112,"out");});
