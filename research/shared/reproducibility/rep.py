@@ -246,7 +246,8 @@ def reproduce(root, m, output):
         raise ValueError('no approved pilot command')
     rec = dict(study=study, status=m['status'], mode='author-or-operator rerun; not independent certification',
                time_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(), runtime=runtime(), argv=argv,
-               inputs=pre, errors=[])
+               contract_sha256=digest(dump(m).encode('utf-8')),
+               verifier_sha256=digest(Path(__file__).read_bytes()), inputs=pre, errors=[])
     try:
         p = subprocess.run(argv, cwd=root, capture_output=True, timeout=600)
         rec['exit_code'] = p.returncode
