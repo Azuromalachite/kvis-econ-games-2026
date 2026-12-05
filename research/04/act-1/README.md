@@ -13,3 +13,7 @@ The original AI-generated paintings are historical reconstructions. The prologue
 - [Game workflow (PNG)](week-4-workflow.png) · [HTML](week-4-workflow.html)
 - [Dialogue tree (PNG)](week-4-dialogue-tree.png) · [HTML](week-4-dialogue-tree.html)
 - [Bilingual quotation map (PNG)](week-4-quotations.png) · [HTML](week-4-quotations.html)
+
+## Optional expanded edition
+
+This update adds the funding promise, branch-specific paintings, and same-seed replay. Reviewers can merge the simpler four-act build in #70 on its own, or merge #70 and then this follow-up for the more complex edition. The diagrams above describe the base version; the expanded rules are in [Act IV design](act-4-design.md).

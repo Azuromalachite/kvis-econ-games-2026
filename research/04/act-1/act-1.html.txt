@@ -59,7 +59,7 @@ const approaches=[
  ['“Tell me what you still remember about my father.”','He used to weigh the water skins before the goods. Take the scale and show me you know why.']
 ];
 const cargo=[{label:'No trade cargo',mass:0,cost:0},{label:'Modest cloth bundle',mass:42,cost:12},{label:'Large trade bundle',mass:58,cost:14},{label:'Fine cloth bundle',mass:34,cost:17}];
-let answer='', reserve=false, goods=0;
+let answer='', reserve=false, goods=0, deal="independent", motive=0;
 function evaluate(reserve,goods){
  const mass=84+(reserve?24:0)+cargo[goods].mass;
  const funds=60-32-(reserve?8:0)-cargo[goods].cost;
@@ -82,6 +82,7 @@ function show(n,focus=true){
  const scene=story[n],im=byId('art');
  byId('place').textContent=scene.place;byId('title').textContent=scene.title;
  byId('art-caption').textContent=scene.art;im.alt=scene.alt;
+ im.src="act-1-art.png";
  im.style.left=(n%2?-100:0)+'%';im.style.top=(n>=2?-100:0)+'%';
  const text=byId('text'), controls=byId('controls');
  text.replaceChildren(...scene.lines.map(([who,words])=>line(who,words)));
@@ -89,9 +90,23 @@ function show(n,focus=true){
  const choices=document.createElement('div');choices.className='choices';
  controls.append(choices);
  if(n===0)choices.append(btn('Take the ledger to Idris',()=>show(1),true));
- if(n===1)approaches.forEach(([words,reply])=>choices.append(btn(words,()=>{answer=reply;show(2)})));
+ if(n===1)approaches.forEach(([words,reply],index)=>choices.append(btn(words,()=>{answer=reply;motive=index;offerAgreement()})));
+ function offerAgreement(){
+  im.src="branch-scenes.png";im.style.left="0";im.style.top="0";
+  im.alt="Idris sets a pouch of advance money next to the ledger while Tariq considers the offer.";
+  byId("place").textContent="Caravan yard · the advance";
+  byId("art-caption").textContent="Idris puts the agreement in writing.";
+  byId("title").textContent="A promise before departure";
+  byId("title").focus();
+  text.replaceChildren(line("Idris",answer),
+   line("Idris","My buyer in Walata will pay forty-four coins for one slab. Take fourteen now, sealed for use at Taghaza, and collect thirty when you deliver. If you want out at Walata, repay the fourteen and four more. If you don’t reach Walata, you owe the fourteen back, without the fee."),
+   line("Narrator","The agreement and all its prices are fictional game rules. The sealed advance becomes available when the caravan reaches Taghaza."));
+  choices.replaceChildren(
+   btn("“I’ll keep my cargo free to sell.”",()=>{deal="independent";show(2)},true),
+   btn("“I’ll take the advance and promise one slab.”",()=>{deal="pledged";show(2)}));
+ }
  if(n===2){
-  text.prepend(line('Idris',answer));
+  text.prepend(line('Agreement',deal==='pledged'?'One slab promised for 44 coins total. The 14-coin advance is sealed until Taghaza.':'No advance taken. Tariq can sell his salt to any buyer.'));
   const ledger=document.createElement('div');ledger.className='ledger';
   ledger.innerHTML='<p><b>Required kit</b> · 84 load units and 32 coins, including fees, forage, basic water and containers. The modest cloth bundle can be sold at Taghaza. Its offer may be higher or lower than the 12-coin cost.</p><label><input id="res" type="checkbox"> Pack reserve water and skins · +24 units, +8 coins</label><br><label for="goods">Trade cargo</label><select id="goods"></select><dl><dt>Loaded</dt><dd id="mass"></dd><dt>Coins remaining</dt><dd id="funds"></dd></dl>';
   controls.prepend(ledger);const r=byId('res'), g=byId('goods');
@@ -110,17 +125,19 @@ function show(n,focus=true){
   const next=document.createElement('a');
   next.href='act-2.html?run=main';
   next.addEventListener('click',event=>{
-   if(!window.SaltRoad.save(window.SaltRoad.create(byId('route-seed').value,goods===0?'plain':'trade'))){
+   if(!window.SaltRoad.save(window.SaltRoad.create(byId('route-seed').value,goods===0?'plain':'trade',false,deal,motive))){
     event.preventDefault();
     text.append(line('Browser storage','The ledger could not be saved. Open the game in a tab that allows session storage.'));
    }
   });
   next.className='button primary';next.textContent='Continue to Act II';
   choices.append(next);
-  choices.append(btn('Replay Act I',()=>{reserve=false;goods=0;answer='';show(0)}));
+  choices.append(btn('Replay Act I',()=>{reserve=false;goods=0;answer='';deal='independent';motive=0;show(0)}));
  }
  if(focus)byId('title').focus();
 }
+const replaySeed=new URLSearchParams(location.search).get("seed");
+if(window.SaltRoad.seeds.includes(replaySeed))byId("route-seed").value=replaySeed;
 byId('begin').addEventListener('click',()=>{
  byId('act-opening').hidden=true;
  byId('act-story').hidden=false;

@@ -12,11 +12,19 @@ Walata, 1352. The final act begins with Ibn Battuta’s arrival passage, shown i
 
 ## Trial ledger
 
-- **Walata offer.** The first slab brings 52 trial coins and the second adds 43. These fictional values are chosen for the prototype’s economy. Ibn Battuta reports prices per camel-load in gold mithqals and describes a camel carrying two slabs. The game shows these figures separately as historical context. [Riḥla price passage](https://sourcebooks.web.fordham.edu/source/1354-ibnbattuta.asp#:~:text=At%20Iwalatan%20a%20load)
+- **Walata offer.** The offer depends on the expedition seed. On Cedar, the first slab brings 52 trial coins and the second adds 43. On Flint or Copper, the figures differ. These are fictional trial values. Ibn Battuta reports prices per camel-load in gold mithqals and describes a camel carrying two slabs. The game shows these figures separately as historical context. [Riḥla price passage](https://sourcebooks.web.fordham.edu/source/1354-ibnbattuta.asp#:~:text=At%20Iwalatan%20a%20load)
 - **Onward decision.** Carry at least one unsold slab and fund either a guided route (55 trial coins set aside, 24 modeled days) or a shared caravan (18 set aside, 30 modeled days, plus a hypothetical 12-coin commission per slab sold in Malli). The break-even price compares the hypothetical onward proceeds with the local revenue forgone. The offer range is for the first slab. A second Malli slab is modeled at a 15-coin discount. Both price inputs and route terms are teaching assumptions. The final ledger stops at Walata, with future prices and commissions kept out of realized returns.
 - **Settlement.** The campaign funds are 60 opening coins and advances of 24 and 14 at the relevant stages. Net cash return subtracts funds actually received from cash at settlement. Unsold salt stays in inventory without a cash valuation. An onward reserve remains counted in cash at settlement and is subtracted only from available cash.
 - **Scenario illustration.** With two slabs and five coins at Walata, one local sale raises cash to 57 and leaves one slab. The next slab would add 43 locally. The guided route’s break-even is 98 per slab (43 of forgone local revenue plus 55 of modeled route cost). The shared caravan’s break-even is 73 (43 plus 18 of cost and 12 of commission). These are decision aids; no Malli proceeds are assumed.
 - **Debrief.** The printable expedition card lists arrival, delivered cargo and cash return, then shows the crossing mosaic and three milestone reflections. The epilogue links back to the card.
+
+## The promise from Sijilmasa
+
+Idris offers to arrange an independent journey or a fixed sale to his Walata contact. The buyer pays 14 trial coins in advance, available at Taghaza. Tariq must carry one slab and receives 30 more if he delivers it. In Walata, he can instead return the 14 and pay another 4 to release that slab before entering the open market. A safe early end leaves the advance refundable without a release fee. The expedition card lists the unsettled obligation and adjusts the available cash.
+
+The settlement counts the advance when received and the remainder when delivered. On Flint, the fixed sale earns 44 in total against the 40-coin first-slab open offer. On Copper, the open first-slab offer is 64, but the early advance can help fund the crossing or a second attempt. The contract terms, spot offers and buyer dialogue are fictional.
+
+Four additional paintings appear for the agreement, the emergency water offer, a return to Tisarahla, and delivery of the promised slab. The final letter recalls the motive selected when Tariq first spoke to Idris. The expedition card can restart Act I with the same seed selected for comparison.
 
 ## Sources and art
 
