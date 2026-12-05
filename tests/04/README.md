@@ -19,4 +19,6 @@ node tests/04/planted-defects.mjs
 
 `node --test tests/04/resource-rules.test.mjs` guards ORTH03/POL-R01: matched resource perturbations, threshold cases, oracle recursion, compact rules and exact replay parity. See [resource and rule audit](../../research/04/current-atlas/resource-rules.md) for the registered runner and findings.
 
+`node --test tests/04/resource-beliefs.test.mjs` guards ORTH03-R02/R03: exhaustive reachable-state coverage, observation-only belief partition, finite-ensemble recursion, resource thresholds and oracle bounds. See [reachable-state and belief audit](../../research/04/current-atlas/resource-beliefs.md) for the registered runner and findings.
+
 `node --test tests/04/risk-sensitive.test.mjs` guards POL-R03A/RISK-R01–R05: fractional lower-tail utility, exact arrival-count convolution, unsupported nondominated points, observation-only policy replay and independent synthetic CVaR comparison. See [risk-sensitive policy study](../../research/04/current-atlas/risk-sensitive.md) for the registered reproduction command and limitations.
