@@ -19,7 +19,7 @@ function addLedger(parent,n){
  ["Cash (trial coins)",l.cash],["Crew water (nights)",l.water],["Camel condition / 100",l.vigor],
  [n.result?"Unsold salt (slabs)":"Salt held (slabs)",l.salt],["Elapsed days",l.days],["Crossing attempts",l.attempts],
  ["Buyer advance outstanding",l.obligation],["Available after obligations and reserve",l.available],["Salt delivered to Walata",l.delivered],
- ["Onward reserve",l.reserve],["Net cash return at close",l.net]];
+ ["Onward reserve",l.reserve],["Unfunded obligations",l.unfunded],["Net cash return at close",l.net]];
  for(const [label,value] of entries){
   dl.append(el("dt",label),el("dd",value==null?"—":String(value)));
  }
@@ -48,6 +48,7 @@ function showDetail(n){
  if(n.kind==="blocked")detail.append(el("p","This proposal is rejected; the ledger below is the unchanged parent state. Select another proposal to revise it.","small"));
  if(n.s?.event&&["meeting","missed"].includes(n.stage))detail.append(el("p",`Engine scenario event: ${n.s.event}. This research tool reveals future conditions; the game does not.`,"small"));
  if(n.kind==="terminal")detail.append(el("p",n.result?.onward?"Walata reached; funds reserved for a future journey. No Malli proceeds realized.":n.s.phase==="walata"?"Walata account settled.":"Safe early closure; any buyer advance remains refundable."));
+ if(n.result){const r=n.result;detail.append(el("p",`Sold: ${r.sold} slabs · received at Walata: ${r.revenue} coins · refund: ${r.refund} · release fee: ${r.fee}.`));if(r.onward)detail.append(el("p",`Modeled onward route: ${r.route.days} days · break-even average price: ${r.breakEven.toFixed(1)} coins per slab · modeled gain relative to selling here: ${r.low} to ${r.high} coins. No future cash is booked.`));}
  addIssues(detail,n);addLedger(detail,n);
  comparison.replaceChildren();
  const match=A.compare(n);
