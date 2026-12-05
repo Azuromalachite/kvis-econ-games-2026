@@ -149,3 +149,34 @@ test("Act III feasibility map exactly covers engine agreement guards and does no
   const chapter=readFileSync(path.join(dir,"chapter.js"),"utf8");
   assert.ok(chapter.includes("Campaign.feasibility.mount(controls, { cash: run.cash, vigor: run.vigor, salt: run.salt });"));
 });
+
+test("feasibility aid opens lazily and resets hypothetical resources without changing the ledger", () => {
+  // Minimal DOM contract test, not a browser rendering test.
+  const make=name=>({
+    name,children:[],attrs:{},events:{},textContent:"",value:"",open:false,
+    append(...nodes){this.children.push(...nodes);},
+    replaceChildren(...nodes){this.children=nodes;},
+    setAttribute(k,v){this.attrs[k]=v;},
+    addEventListener(k,fn){this.events[k]=fn;}
+  });
+  const doc={createElement:make,createElementNS:(_ns,name)=>make(name)},win={};
+  const ctx=vm.createContext({window:win,document:doc});
+  for(const file of ["campaign.js","feasibility.js"])vm.runInContext(readFileSync(path.join(dir,file),"utf8"),ctx);
+  const C=win.KVIS04,host=make("div"),actual=Object.freeze({cash:20,vigor:60,salt:2});
+  const before=JSON.stringify(actual),detail=C.feasibility.mount(host,actual);
+  const all=e=>[e,...e.children.flatMap(all)],find=(name)=>all(detail).filter(e=>e.name===name);
+  assert.equal(host.children.length,1);
+  assert.equal(detail.open,false);assert.equal(find("svg").length,0);
+  detail.open=true;detail.events.toggle();assert.equal(find("svg").length,1);
+  detail.events.toggle();assert.equal(find("svg").length,1);
+  const [cash,vigor]=find("input"),status=all(detail).find(e=>e.attrs.role==="status");
+  assert.equal(status.textContent,"2 of 4 hypothetical plans feasible.");
+  cash.value="15";vigor.value="65";cash.events.input();
+  assert.equal(status.textContent,"1 of 4 hypothetical plans feasible.");
+  find("button")[0].events.click();
+  assert.equal(cash.value,"20");assert.equal(vigor.value,"60");
+  assert.equal(status.textContent,"2 of 4 hypothetical plans feasible.");
+  assert.equal(JSON.stringify(actual),before);
+  assert.equal(find("circle").length,1);
+  assert.equal(find("path").length,1);
+});
