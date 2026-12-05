@@ -19,7 +19,7 @@ Evidence register for *The Salt-Road Apprentice* (`projects/04`), structured per
 ## 2. Visual & text rights checklist
 
 - **Gibb (1929) translation (resolved for v1):** PR #70 replaced verbatim Gibb quotes with fresh English renderings from the medieval Arabic (`S07`, `S08`), removing the Gibb copyright blocker for in-game text.
-- **Week 4 panel illustrations (`sahara-opening.webp`, `act-1..4-art.webp`):** AI-generated **fictional reconstructions** supplied by collaborator Amnuayvit Thitibordin (`@Antooooon125`) (converted from contributor PNG sprite sheets to WebP for web delivery). Confirm generator tool/model and licence terms alongside Week 4's `LICENSE.md` entry.
+- **Week 4 panel illustrations (`sahara-opening.webp`, `act-1..4-art.webp`):** AI-generated **fictional reconstructions** supplied by collaborator Amnuayvit Thitibordin (`@Antooooon125`) (converted from contributor PNG sprite sheets to WebP for web delivery). The four original PNG sheets contain C2PA metadata identifying ChatGPT / `gpt-image` and OpenAI Media Service API (embedded strings inspected, signatures not verified); see [illustration provenance](../illustration/provenance.md). Exact model revision, prompts, opening-image generator and reuse terms remain unresolved alongside Week 4's `LICENSE.md` entry.
 - **BnF manuscript imagery** (e.g., Catalan Atlas, 1375, `BnF Espagnol 30`, [BnF record](https://www.bnf.fr/fr/mediatheque/atlas-catalan-1375)): BnF's free reuse terms are non-commercial only and incompatible with a Commercial Derivative Exception unless explicitly excluded; not bundled.
 - **Closed PR #64 assets:** The contributor relief map (`salt-road-concept-map.png`) has unverified creator/relief provenance and omits Tisarahla and Walata; excluded from `projects/04/`.
 
