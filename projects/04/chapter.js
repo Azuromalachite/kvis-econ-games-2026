@@ -449,7 +449,6 @@ function agreements() {
     return plan;
   }
   refresh();
-  Campaign.feasibility.mount(controls, { cash: run.cash, vigor: run.vigor, salt: run.salt });
 
   button("Confirm the agreement and depart", () => {
     const plan = refresh();
@@ -462,6 +461,7 @@ function agreements() {
     rendezvous();
   }, true);
   if (run.phase === "returned") button("Close the expedition here", closeAtHalt);
+  if (Campaign.feasibility) Campaign.feasibility.mount(controls, { cash: run.cash, vigor: run.vigor, salt: run.salt });
 }
 
 function rendezvous() {
