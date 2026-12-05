@@ -1,6 +1,6 @@
 # The Salt-Road Apprentice (`projects/04`) — Design Note
 
-**Status:** Pre-code design note (no playable `index.html` yet; hub card and `LICENSE.md` entry will be added when a playable build is ready). Consolidates [Issue #63](https://github.com/Azuromalachite/kvis-econ-games-2026/issues/63) and the pre-code UX review.
+**Status:** Reconciled design contract for the four-act playable build (hub card and `LICENSE.md` entry added alongside `projects/04/index.html`). Consolidates [Issue #63](https://github.com/Azuromalachite/kvis-econ-games-2026/issues/63), the merged baseline (#67), and the EGM review of PR #70.
 
 ## Teaching question
 
@@ -8,34 +8,38 @@
 
 ## Scope and historical framing (1352 CE)
 
-- **First playable itinerary:** **Sijilmasa → Taghaza → Tisarahla (Gibb: *Tasarahla*) → Walata (Iwalatan)**, closing with a decision to **sell at Walata** or **continue toward Malli** (the exact location of Mali's capital is historically unresolved; see [`../../research/04/literature/source-register.md`](../../research/04/literature/source-register.md)).
-- **Deferred extensions:** Timbuktu, the Bure goldfields, and a northbound return loop require separate research and are out of scope for the first playable release.
-- **Fiction vs. source boundary:** The apprentice persona (*Tariq*), mentor (*Idris*), and illness framing are fictional teaching devices and must be labeled as such. Earlier eleventh-century Ghana duties (al-Bakri), Tadmekka gold-refining archaeology, and Mansa Musa's 1324 Cairo pilgrimage (al-Umari) may appear only as dated comparison panels—never merged into 1352 Mali rules.
-- **Explicitly dropped from the submitted prototype:** 1335 Timbuktu–Bure loop, equal-weight salt-for-gold parity, mandatory silent barter, uniform escort tolls, an unsupported `20%` tariff, and remote Tailwind/unverified image links.
+- **First playable itinerary (4 acts + prologue):** **Sijilmasa (Act I) → Taghaza (Act II) → Tisarahla (Gibb: *Tasarahla*, Act III) → Walata / Iwalatan (Act IV)**, closing with a decision to **sell at Walata** or **commit onward toward Malli** (the exact location of Mali's capital is historically unresolved; see [`../../research/04/literature/source-register.md`](../../research/04/literature/source-register.md)).
+- **Deferred extensions:** Timbuktu, the Bure goldfields, a northbound return loop, multi-camel fleet scaling, and pre-departure forward-sale contracts require separate research/pre-registration and are out of scope for the first playable release.
+- **Fiction vs. source boundary:** The apprentice persona (*Tariq*), mentor (*Idris*), debt/apprenticeship framing, and AI-generated painted scenes are fictional teaching devices and must be labeled as such. Earlier eleventh-century Ghana duties (al-Bakri), Tadmekka gold-refining archaeology, and Mansa Musa's 1324 Cairo pilgrimage (al-ʿUmari / Ibn Khaldun) may appear only as dated comparison panels or epilogues—never merged into 1352 Mali rules.
+- **Explicitly dropped from the earlier 1335 submission:** 1335 Timbuktu–Bure loop, equal-weight salt-for-gold parity, mandatory silent barter, uniform escort tolls, an unsupported `20%` tariff, and remote Tailwind/unverified map links.
 
-## Core mechanical baseline (built in from day one)
+## Core mechanical baseline (reconciled for v1)
 
-1. **Keyed random draws:** Seeded/keyed event streams so different student strategies face the exact same desert and rendezvous draws.
-2. **Human water reserves separate from camel condition (vigor):**
-   - Count containers, water, salt slabs, and forage inside camel payload capacity.
-   - Distinguish watering at a well from carrying reserve water.
-   - Pushing camels at full load/pace without rest degrades camel vigor; pacing or resting preserves them.
-3. **Scaling costs:** Water consumption, forage, and fees scale explicitly with camels, people, and days.
-4. **Funded-departure guard & contingency choices:** Block any departure that cannot fund its water and fees; allow students to respond to unreliable supply by resupplying, shedding cargo, or turning back.
-5. **Negotiated access & advance rendezvous:** On the Tisarahla–Walata leg, players hire a Massufa guide, dispatch a `100`-mithqal *takshif* advance messenger, and plan backup for a missed or delayed water rendezvous. Explain how negotiated access, reputation, and advance arrangements sustain a stateless desert crossing using plain static HTML/JS interactions.
-6. **Load-dependent sale prices & one terminal rule:** Sale prices at Walata/Malli decline with the number of salt loads sold per visit (anchored qualitatively to Ibn Battuta's `8–10` vs. `20–30`/`40` mithqal range, with the slope labeled as a simulation assumption). State one clear end-of-campaign settlement rule for unsold cargo and unpaid fees.
-7. **State-driven UI:** All displays, meters, and reports read structured game state directly—never by scraping log text.
+1. **Keyed seeded draws & same-seed replay:** Named route seeds (`cedar`, `flint`, `copper`, plus `?seed=` replay) drive deterministic keyed event draws so students can compare strategies under identical route conditions without deterministic mod-3 retry exploits or trivial zero-tension seeds.
+2. **1-camel apprenticeship scale & units:**
+   - v1 models a single apprentice camel (`160` load units, `0–2` salt slabs) with gameplay accounting in **fictional trial coins**, while every decision card quotes Ibn Battuta's figures in **original gold mithqals** (`100` mithqals *takshif*, `8–10` mithqals/load at Iwalatan, `20–30`/`40` at Malli, `2` slabs = `1` camel-load).
+   - Count containers, water, salt slabs, and forage inside the `160`-unit payload; update carried load dynamically as water is consumed or resupplied.
+3. **Human water reserves separate from camel condition (vigor):**
+   - Distinguish watering at a well/halt from carrying reserve water.
+   - Heavy loads and dry/hot stretches degrade camel condition enough that the Act III **Rest day** is genuinely reachable and mechanically meaningful (never dead code).
+4. **Funded-departure guard & contingency choices:** Block any departure that cannot fund its provisions and fees; allow resupplying (with accurate post-consumption load checks), turning back safely, or closing the ledger early.
+5. **Negotiated access & advance rendezvous:** On the Tisarahla–Walata leg, players contract separately with a guide (route & fallback) and a *takshif* advance messenger (carrying a letter to Walata contacts), and manage water reserves at a night-five checkpoint if the water party is late or misses rendezvous.
+6. **Load-dependent sale prices & one terminal rule:** Walata offers decline on the second slab (`52` then `43` trial coins). Malli onward comparisons must report break-even consistently with any second-slab discount. State one clear terminal settlement rule (unsold salt carries no cash value in `Net cash return`; onward reserves stay set aside as cash).
+7. **State-driven architecture (`AGENTS.md` Rules 1 & 4):**
+   - Plain HTML, CSS, and `<script src defer>` files in `projects/04/` (`index.html`, `act-1..4.html`, `campaign.css`, `campaign.js`, `act-1.js`, `chapter.js`), linking `../../assets/theme.css` first with zero hardcoded colors and exposing at most **`window.KVIS04`**.
+   - Inter-page state uses `sessionStorage` keys prefixed `kvis04:` wrapped in `try/catch`, checking a `version` field + settlement invariants, and **clearing `kvis04:*` keys on restart and completion**. Opening any later page directly in a fresh tab falls back cleanly to a labeled Practice Ledger.
 
-## UX and debrief direction
+## UX, visual assets, and debrief
 
-- **Anti-gamification editorial UI (`assets/theme.css`):** Calm parchment/ink folio styling and quiet meters rather than RPG gold-glow, emojis, or arcade alerts.
-- **Day-by-day Crossing Mosaic:** A ~60-cell daily strip (reflecting ~25 days to Taghaza, 10 days there, and the crossing via Tisarahla to Iwalatan in two months) shaded by human water reserve and camel vigor so desert duration and rendezvous delays are immediately legible.
-- **Inline 1-line source-vs-assumption notes:** Inside each decision card, include one concise line separating Ibn Battuta's documented figures from simulation parameters rather than burying sources in a footer.
-- **Three quiet milestone pauses:** Pause briefly at **Taghaza**, **Tisarahla**, and **Walata** for one source-anchored reflection prompt (including Taghaza's enslaved salt-mining labor, treated matter-of-factly rather than as spectacle); save each student line for the debrief.
-- **Printable Expedition Card:** Report **safe arrival, delivered cargo, and net return separately** (no single composite "Merchant's Seal" score), paired with the Crossing Mosaic, the three pause notes, and the source-vs-assumption key.
+- **Editorial visual-novel UI (`assets/theme.css`):** Calm parchment/ink folio layout in light and dark modes, with an in-game collapsible glossary (`mithqal`, `takshif`, `Tisarahla`/`Tasarahla`, `Walata`/`Iwalatan`, `Massufa`, `Malli`, `qintar`, `Riḥla`, `2 slabs = 1 camel-load`).
+- **Visual assets:** `sahara-opening.webp` and `act-1..4-art.webp` (compressed from contributor PNG sheets) are AI-generated **fictional reconstructions** supplied by Amnuayvit Thitibordin (`@Antooooon125`); provenance and reuse confirmation are tracked in `source-register.md` §2.
+- **Day-by-day Crossing Mosaic:** Daily strip shaded via theme tokens by crew water and camel condition, with a print-expanded daily table and visible closing letter.
+- **Inline 1-line source-vs-assumption notes:** Inside **every** decision card (Acts I–IV), separate Ibn Battuta's documented figures from simulation parameters.
+- **Three quiet milestone pauses:** Reflection prompts at **Taghaza** (including enslaved Massufa salt-mining labor, treated matter-of-factly), **Tisarahla**, and **Walata**, persisted on input and printed on the Expedition Card.
+- **Printable Expedition Card:** Reports **safe arrival, delivered cargo, and net cash return separately**, alongside the Crossing Mosaic, milestone reflections, and source-vs-assumption key.
 
-## Pre-code gates
+## Release and research gates
 
-1. Complete and review [`../../research/04/literature/source-register.md`](../../research/04/literature/source-register.md), resolving copyright/reuse terms for translations and visual assets (Gibb 1929 copyright status, BnF non-commercial terms, and concept-map provenance).
-2. Write a pre-registration in `research/04/pre-registrations/` before running the first strategy sweep.
-3. Build `tests/04/` checks covering keyed-draw determinism, container-inclusive capacity, human vs. camel provisioning, successful and missed water rendezvous, turnback, funded-departure guard, load-dependent sale repricing, and settlement before publishing `projects/04/index.html`.
+1. Maintain [`../../research/04/literature/source-register.md`](../../research/04/literature/source-register.md) with reading statuses and rights clearance (fresh Arabic-to-English renderings replace verbatim Gibb 1929 text; confirm AI-art tool/licence with `@Antooooon125`).
+2. Ship `tests/04/` checks (`page.test.mjs`, `engine.test.mjs`, `planted-defects.mjs`) covering theme/namespace/`sessionStorage` hygiene, keyed-draw determinism, container-inclusive capacity, reachable camel vigor & Rest-day utility, emergency-water load math, rendezvous & turnback, load-dependent Walata/Malli pricing, and settlement before merging `projects/04/index.html`.
+3. Write a dated pre-registration in `research/04/pre-registrations/` *before* running any strategy sweep or financing extension.
