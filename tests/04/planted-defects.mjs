@@ -79,6 +79,16 @@ const DEFECTS = [
     file: "campaign.js",
     mutate: s => s.replace('if (s.phase !== "meeting" || (s.event !== "on-time" && s.event !== "late")) return false;', ""),
   },
+  {
+    name: "sessionStorage read leaked into feasibility.js",
+    file: "feasibility.js",
+    mutate: s => s.replace('"use strict";', '"use strict"; const leak = typeof sessionStorage !== "undefined" && sessionStorage.getItem("kvis04:main");'),
+  },
+  {
+    name: "feasibility.js loaded before campaign.js in act-3.html",
+    file: "act-3.html",
+    mutate: s => s.replace('<script src="campaign.js" defer></script>\n<script src="feasibility.js" defer></script>', '<script src="feasibility.js" defer></script>\n<script src="campaign.js" defer></script>'),
+  },
 ];
 
 let caught = 0;
