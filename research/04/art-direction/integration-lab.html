@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 4 · Painted scenes and traversal studies</title>
+<link rel="stylesheet" href="../../../assets/theme.css">
+<style>
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.5}
+main{max-width:1100px;margin:auto;padding:clamp(16px,4vw,40px)}
+h1,h2,h3,p{margin:0 0 .8rem}h1{font-size:clamp(1.8rem,4vw,3rem)}h2{margin-top:1.8rem}
+small,.muted{color:var(--muted)}.eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:.75rem;font-weight:700}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:18px}
+.study,.attempt{border:1px solid var(--line);padding:16px;background:var(--surface);min-width:0}
+.pair{display:grid;grid-template-columns:3fr 2fr;gap:10px;align-items:center}
+figure{margin:0;min-width:0}figcaption{font-size:.8rem;margin-top:6px}
+.painting{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--line)}
+.painting img{position:absolute;width:200%;height:200%;max-width:none;object-fit:fill}
+.graphic svg,.attempt svg{display:block;width:100%;height:auto}
+label{font-size:.9rem;display:inline-block;margin:8px 6px 0 0}
+select,button{font:inherit;padding:7px 10px;min-height:44px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:3px}
+button:disabled{opacity:.5}button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.attempts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line)}
+#status{min-height:1.5em}a{color:var(--ink)}
+@media(max-width:440px){.pair{grid-template-columns:1fr}.graphic{max-width:220px;margin:auto}}
+@media print{.controls,select,label{display:none}.study,.attempt{break-inside:avoid}svg{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<script src="../../../projects/04/campaign.js" defer></script>
+</head>
+<body><main>
+<p class="eyebrow">Research preview · INT-02 / INT-04 · not release artwork</p>
+<h1>Between the painting and the passage</h1>
+<p>Compare the original painted scenes with a separate geometric interpretation. Neither image is overlaid, recolored, or replaced. Choose individual source frames to evaluate visual continuity. The selected palettes remain unchanged.</p>
+<h2>INT-02 · Paired specimens</h2>
+<div id="pairs" class="pairs"></div>
+<p class="muted">Paintings: contributor-supplied AI-generated fictional reconstructions by Amnuayvit Thitibordin (@Antooooon125), existing WebP sheets. See <a href="../literature/source-register.md">source register</a> for outstanding reuse confirmation. Geometry: original procedural studies based on <a href="refinement-brief.md">refinement brief</a> and <a href="visual-grammar.md">visual grammar</a>. The new pairings are exploratory, not owner-approved designs.</p>
+<h2>INT-04 · Traversal as a record</h2>
+<p>The actual campaign engine supplies the ordered daily entries. This lab starts with a valid Act I plain-cargo loadout and one slab at Taghaza, with 12 nights of water for that leg; it does not read or save a player's campaign. Explore a late or missed rendezvous, return, and retry. No dates or route distances are inferred from the graphic.</p>
+<div class="controls">
+<label for="seed">Preset</label><select id="seed"><option>cedar</option><option>flint</option><option>copper</option></select>
+<button id="reset">Reset scenario</button>
+<label for="water">Departure water</label><select id="water"><option>8</option><option selected>10</option><option>12</option></select>
+<label><input id="rest" type="checkbox"> Rest before departure</label>
+<button id="depart">Depart / retry</button><button id="wait">Wait for water party</button><button id="return">Return to Tisarahla</button>
+<button id="close">Stop recording</button>
+</div>
+<p id="status" role="status"></p><p id="summary"></p>
+<div class="pair" style="max-width:660px;margin:0 0 16px">
+<figure><div class="painting"><img id="live-image" src="../../../projects/04/act-3-art.webp" alt="Tisarahla water halt"></div><figcaption id="live-caption">Act III · Water halt</figcaption></figure>
+<div><p class="eyebrow">World / experience</p><p>The scene follows the current stage; the abstract record retains the chronological history below.</p></div>
+</div>
+<p><b>Reading key:</b> one marked segment or tick per recorded day; broad arc = outbound and onward travel; two possible waiting days are stationary ticks at the checkpoint; a return follows a separate inward, reverse track. Rest is shown at departure, not as distance. The palette distinguishes movement, waiting, retreat, and arrival, not a historical map. Stroke width encodes camel condition, dashed stroke encodes low or absent water; a dotted stroke means water untracked. The numeric table remains authoritative. Each retry has its own 300° field, never a fabricated completion.</p>
+<p id="halt"></p><div id="attempts" class="attempts"></div>
+<details open><summary>Exact recorded Act III days</summary><div class="table-wrap"><table><thead><tr><th>Ledger day</th><th>Stage</th><th>Crew water (nights)</th><th>Camel condition /100</th></tr></thead><tbody id="days"></tbody></table></div></details>
+<p class="muted">The day values, resources and checkpoint rules are simulation assumptions. This graphic is a symbolic path, not a geographical map or physical dune model. A stopped lab run is not a game settlement. No player data is persisted. No animation is required.</p>
+<p><a href="../../../projects/04/index.html">Open unchanged playable campaign</a></p>
+</main>
+<script>
+"use strict";
+const P=[["#EEE4CF","#315A53"],["#F5F2E8","#DED6C5","#CBBBA1","#998773","#665347"],["#D5AD79","#B18C9C","#827DA8","#50687C","#273A4E"],["#994B32","#EFE2C7"]];
+const acts=[
+{place:"I · Sijilmasa",variants:["Missing center","Displaced component"],scenes:["Family courtyard","Caravan yard","Weighing table","South gate"]},
+{place:"II · Taghaza",variants:["Geological section","Localized interference"],scenes:["Arrival","Salt yard","Loading","Departure"]},
+{place:"III · Tisarahla",variants:["T12C · 300° parallel migrations","T12D · 300° evolving passage","T13A · stratified passage","T13B · nocturnal passage"],scenes:["Water halt","Guide and messenger","Empty horizon","Water party"]},
+{place:"IV · Walata",variants:["Curved hierarchy · positive","Curved hierarchy · inverse"],scenes:["Arrival","Unloading yard","Market settlement","Letter home"]}
+];
+const $=id=>document.getElementById(id);
+const rect=(x,y,w,h,fill)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'"/>';
+const path=(d,fill,stroke="none",width=1,opacity=1,extra="")=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'" opacity="'+opacity+'" '+extra+'/>';
+const svg=(w,h,content,label)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+label+'">'+content+'</svg>';
+const point=(x,y)=>x.toFixed(2)+','+y.toFixed(2);
+function star(x,y,r1,r2){return Array.from({length:16},(_,i)=>{const a=i*Math.PI/8-Math.PI/2,r=i%2?r2:r1;return (i?"L":"M")+point(x+r*Math.cos(a),y+r*Math.sin(a));}).join(" ")+"Z";}
+function specimen(act,v){
+ const p=P[act];let out="";
+ if(act===0){
+  out=rect(0,0,180,180,p[0]);
+  for(let r=0;r<3;r++)for(let c=0;c<3;c++){
+   if(r===1&&c===1&&v===0)continue;
+   const x=34+56*c+(v===1&&r===1&&c===1?10:0),y=34+56*r+(v===1&&r===1&&c===1?-9:0);
+   out+=path(star(x,y,26,19),p[1])+path(star(x,y,14,10),p[0])+path("M"+x+" "+(y-5.657)+" L"+(x+5.657)+" "+y+" L"+x+" "+(y+5.657)+" L"+(x-5.657)+" "+y+"Z",p[1]);
+  }
+  for(const x of [62,118])for(const y of [62,118])out+=path("M"+(x-7)+" "+y+" H"+(x+7)+" M"+x+" "+(y-7)+" V"+(y+7),"none",p[1],3);
+  return svg(180,180,out,"Sijilmasa eight-pointed assembly study");
+ }
+ if(act===1){
+  out=rect(0,0,320,248,p[0])+rect(0,0,320,32,p[2]);const weights=Array.from({length:28},(_,i)=>.35+2.5*(.5+.5*Math.sin(2.17*i))**2),sum=weights.reduce((a,b)=>a+b,0);let y=32;const cycle=[2,3,1,0,2,4,1,0,3,2,0];
+  weights.forEach((w,i)=>{const h=w*105/sum;const x=192+12*Math.sin(.45*i);out+=path("M0 "+y+" H"+x+" l14 4 H320 V"+(y+h+4)+" H"+(x+14)+" l-14 -4 H0Z",p[cycle[i%cycle.length]]);y+=h;});
+  out+=rect(0,137,320,15,p[3])+rect(0,152,320,55,p[1])+rect(0,207,320,13,p[4])+rect(0,220,320,28,p[2]);
+  for(let x=25;x<320;x+=25)out+=path("M"+x+" 152 v55","none",p[2],1);
+  if(v){out+='<defs><clipPath id="ii-plane"><path d="M92 48L237 48L273 130L117 130Z"/></clipPath></defs><g clip-path="url(#ii-plane)" opacity=".69">';for(let x=-100;x<440;x+=7.5)out+=path("M"+x+" 0 v248","none",p[4],1.15);out+='<g transform="rotate(-19 160 124)">';for(let x=-100;x<440;x+=8.025)out+=path("M"+x+" 0 v248","none",p[0],1.2);out+='</g></g>';}
+  return svg(320,248,out,"Taghaza geological section study");
+ }
+ if(act===2&&v<2){
+  const n=v===0?36:48,spread=v===0?75:65,asym=v===0?35:20,taper=v===0?45:60,size=v===0?75:70,align=v===0?.95:.85,rot=v===0?1:2,alpha=v===0?.24:.29;
+  function xy(t,k){let a=(t-.5)*300*Math.PI/180;return [186-(105+k*spread*.19)*Math.cos(a)+asym*.4*(t-.5),170+(105+k*spread*.14)*Math.sin(a)+asym*.21*Math.sin(Math.PI*t)];}
+  out=rect(0,0,340,340,p[0])+'<g transform="rotate('+(v===0?-30:-15)+' 170 170)">';
+  for(const k of v===0?[-1,0,1]:[0])for(let i=0;i<n;i++){const t=i/(n-1),a=xy(t,k),l=xy(t-.0001,0),r=xy(t+.0001,0),angle=Math.atan2(r[1]-l[1],r[0]-l[0])*180/Math.PI*align+(i-(n-1)/2)*rot,scale=size/100*(1-taper/100*.75*(1-Math.sin(Math.PI*t)))*(v===0?.85:.65+.55*t);
+    out+='<g transform="translate('+a.join(" ")+') rotate('+angle+') scale('+scale+')" opacity="'+alpha+'">'+(v===0?rect(-23,-34,46,68,p[(i+k+5)%5]):path("M-35 -45 L0 "+(-31+9*t)+" L35 -45 V31 L0 "+(45-7*t)+" L-35 31Z",p[Math.min(4,Math.floor(5*t))]))+'</g>';}
+  return svg(340,340,out+'</g>',"T12 300-degree trajectory reconstruction");
+ }
+ if(act===2){
+  const night=v===3;out=rect(0,0,280,280,p[night?4:0]);
+  for(let i=0;i<40;i++){let d="";for(let j=0;j<80;j++){const t=j/79,a=(t-.5)*3.9,k=(i-19.5)*1.65*Math.sin(Math.PI*t);d+=(j?"L":"M")+point(152-(89+k)*Math.cos(a),140+(100+k*.55)*Math.sin(a));}out+=path(d,"none",p[night?3-Math.floor(i/10):1+Math.floor(i/10)],i%7===0?2.3:.85,.75);}
+  for(let i=0;i<25;i++){const t=i/24,a=(t-.5)*3.9;out+='<g transform="translate('+point(152-88*Math.cos(a),140+100*Math.sin(a))+') rotate('+(90-(t-.5)*225+i*.8)+') scale('+(.4+.6*Math.sin(Math.PI*t))+')">'+path("M-20 -25 L0 -16 L20 -25 V16 L0 25 L-20 16Z",p[night?4-Math.floor(i/5):Math.floor(i/5)],"none",1,.26)+'</g>';}
+  return svg(280,280,out,"T13 original ridge-and-chevron recipe");
+ }
+ out=rect(0,0,180,180,p[v?0:1]);
+ for(let i=0;i<4;i++){const z=72-i*16,q=.592*z;out+=path("M90 "+(90-z)+" Q"+(90+q)+" "+(90-q)+" "+(90+z)+" 90 Q"+(90+q)+" "+(90+q)+" 90 "+(90+z)+" Q"+(90-q)+" "+(90+q)+" "+(90-z)+" 90 Q"+(90-q)+" "+(90-q)+" 90 "+(90-z)+"Z",p[(i+v)%2]);}
+ out+=path("M90 82 L98 90 L90 98 L82 90Z",p[v?1:0]);return svg(180,180,out,"Walata experimental curved hierarchy");
+}
+function setFrame(img,i){img.style.left=(i%2?-100:0)+"%";img.style.top=(i>1?-100:0)+"%";}
+function pairs(){acts.forEach((a,i)=>{
+ const card=document.createElement("article");card.className="study";card.innerHTML='<h3>'+a.place+'</h3><div class="pair"><figure><div class="painting"><img src="../../../projects/04/act-'+(i+1)+'-art.webp" alt=""></div><figcaption>Original scene sheet · selected quadrant</figcaption></figure><figure class="graphic"><div></div><figcaption>Geometric specimen · research</figcaption></figure></div><label>Painted frame <select>'+a.scenes.map((s,j)=>'<option value="'+j+'">Frame '+(j+1)+' · '+s+'</option>').join("")+'</select></label><label>Artwork <select>'+a.variants.map((s,j)=>'<option value="'+j+'">'+s+'</option>').join("")+'</select></label>';
+ const img=card.querySelector("img"),[frame,variant]=card.querySelectorAll("select"),g=card.querySelector(".graphic div");
+ function update(){setFrame(img,+frame.value);img.alt=a.place+" · "+a.scenes[+frame.value]+" (fictional reconstruction)";g.innerHTML=specimen(i,+variant.value);}
+ frame.addEventListener("change",update);variant.addEventListener("change",update);update();$("pairs").append(card);
+ });}
+function project(days){
+  const result={halt:[],attempts:[],other:[]};
+  let attempt=null, pending=[], previous="";
+  for(let i=0;i<days.length;i++){
+    const d={...days[i],day:i+1};
+    switch(d.stage){
+      case "Tisarahla stop":result.halt.push(d);break;
+      case "Rest at Tisarahla":pending.push(d);break;
+      case "Tisarahla → meeting point":
+        if(previous!=="Tisarahla → meeting point"){
+          attempt={rest:pending,out:[],wait:[],back:[],arrival:[]};pending=[];result.attempts.push(attempt);
+        }
+        attempt.out.push(d);break;
+      case "Waiting for the water party":case "Return to Tisarahla":case "Water party → Walata":
+        if(!attempt)throw Error("Crossing entry without departure");
+        attempt[{"Waiting for the water party":"wait","Return to Tisarahla":"back","Water party → Walata":"arrival"}[d.stage]].push(d);break;
+      default:result.other.push(d);break;
+    }
+    previous=d.stage;
+  }
+  result.pending=pending;return result;
+}
+const angle=t=>(-240+300*t)*Math.PI/180;
+function xy(t,r){return [170+r*Math.cos(angle(t)),170+r*Math.sin(angle(t))];}
+function arc(a,b,r){let d="";for(let i=0;i<=20;i++){const x=xy(a+(b-a)*i/20,r);d+=(i?"L":"M")+point(...x);}return d;}
+function mark(d,a,b,r,kind){const p=P[2],w=2+d.vigor/18,dash=d.water===null?"1 4":d.water===0?"2 4":d.water<=3?"7 4":"none",color=p[{out:3,wait:2,back:1,arrival:4,rest:2}[kind]];return '<g><title>Ledger day '+d.day+' · '+d.stage+' · water '+(d.water===null?"untracked":d.water)+' · camel '+d.vigor+'</title>'+path(arc(a,b,r),"none",color,w,1,'stroke-linecap="round" stroke-dasharray="'+dash+'"')+'</g>';}
+function attemptGraphic(a,n){
+ const p=P[2];let g=rect(0,0,340,340,p[0]);
+ // The reference track remains faint; ridge texture exists only for recorded travel days.
+ for(const [entries,kind] of [[a.out,"out"],[a.arrival,"arrival"],[a.back,"back"]])entries.forEach((d,i)=>{const start=kind==="out"?i/7:kind==="arrival"?(5+i)/7:(5/7)*(1-i/3),end=kind==="out"?(i+1)/7:kind==="arrival"?(6+i)/7:(5/7)*(1-(i+1)/3),r=kind==="back"?77:112;for(let j=-5;j<=5;j++)g+=path(arc(start+.008*Math.sign(end-start),end-.008*Math.sign(end-start),r+j*2.6),"none",p[kind==="back"?1:2],.55,.42);});
+ const checkpoint=5/7;
+ g+=path(arc(0,1,112),"none",p[4],.8,.55,'stroke-dasharray="2 5"');
+ a.out.forEach((d,i)=>{g+=mark(d,i/7+.006,(i+1)/7-.006,112,"out");});
+ a.wait.forEach((d,i)=>{g+=mark(d,checkpoint-.012,checkpoint+.012,99-i*12,"wait");});
+ a.back.forEach((d,i)=>{g+=mark(d,checkpoint*(1-i/3)-.006,checkpoint*(1-(i+1)/3)+.006,77,"back");});
+ a.arrival.forEach((d,i)=>{g+=mark(d,(5+i)/7+.006,(6+i)/7-.006,112,"arrival");});
+ a.rest.forEach((d,i)=>{g+=mark(d,0,.012,98-i*10,"rest");});
+ for(const [t,label] of [[0,"Depart"],[checkpoint,"Checkpoint"],[1,"Walata"]]){const [x,y]=xy(t,145);g+='<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="9" fill="'+p[4]+'">'+label+'</text>';}
+ g+='<text x="170" y="165" text-anchor="middle" font-size="12" fill="'+p[4]+'">ATTEMPT '+n+'</text><text x="170" y="184" text-anchor="middle" font-size="10" fill="'+p[4]+'">'+(a.out.length+a.wait.length+a.back.length+a.arrival.length+a.rest.length)+' recorded days</text>';
+ return svg(340,340,g,"Attempt "+n+": daily crossing marks; numeric details in table");
+}
+let run,stopped=false;const engine=()=>window.KVIS04;
+function render(message=""){
+ const r=project(run.days);$("status").textContent=message;$("summary").textContent="Phase: "+run.phase+" · Cash: "+run.cash+" trial coins · Water: "+run.water+" nights · Camel condition: "+run.vigor+"/100"+(stopped?" · Recording stopped":"");
+ $("halt").textContent=r.halt.length+" recorded Tisarahla halt days (water untracked); "+r.attempts.length+" crossing attempts.";
+ $("attempts").replaceChildren();
+ r.attempts.forEach((a,i)=>{const el=document.createElement("figure");el.className="attempt";el.innerHTML=attemptGraphic(a,i+1)+'<figcaption>Attempt '+(i+1)+' · '+a.out.length+' outbound / '+a.wait.length+' waiting / '+a.back.length+' return / '+a.arrival.length+' onward / '+a.rest.length+' rest days</figcaption>'; $("attempts").append(el);});
+ const rows=[...r.halt,...r.attempts.flatMap(a=>[...a.rest,...a.out,...a.wait,...a.back,...a.arrival]),...r.pending].sort((a,b)=>a.day-b.day);
+ $("days").replaceChildren();for(const d of rows){const tr=$("days").insertRow();for(const val of [d.day,d.stage,d.water===null?"Untracked":d.water,d.vigor])tr.insertCell().textContent=val;}
+ const frame={halt:0,returned:0,meeting:2,missed:2,walata:3}[run.phase]??0;
+ setFrame($("live-image"),frame);$("live-image").alt="Act III · "+acts[2].scenes[frame]+" (fictional reconstruction)";$("live-caption").textContent=$("live-image").alt;
+ $("depart").disabled=stopped||!["halt","returned"].includes(run.phase);
+ $("wait").disabled=stopped||run.phase!=="meeting";
+ $("return").disabled=stopped||!["meeting","missed"].includes(run.phase);
+ $("close").disabled=stopped||run.phase==="walata";
+}
+function reset(){stopped=false;run=engine().create($("seed").value,"plain",true,false);if(!engine().startTaghaza(run,12,1))throw Error("Fixture rejected by campaign engine");render("Fresh engine-generated scenario.");}
+document.addEventListener("DOMContentLoaded",()=>{pairs();$("reset").onclick=reset;$("depart").onclick=()=>{const p=engine().depart(run,{guide:true,letter:true,water:+$("water").value,rest:$("rest").checked});render(p.issues.join(" ")||"Departure recorded.");};$("wait").onclick=()=>render(engine().wait(run)||"Water-party outcome recorded.");$("return").onclick=()=>render(engine().retreat(run)?"Return recorded.":"Return blocked by engine.");$("close").onclick=()=>{stopped=true;render("Recording stopped; no settlement implied.");};reset();});
+</script>
+</body></html>
