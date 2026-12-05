@@ -34,3 +34,14 @@ a{color:var(--ice)}
 .blocked-note{color:var(--bad)}
 @media(max-width:800px){.atlas-layout{grid-template-columns:minmax(0,1fr)}.tree-scroll{max-height:55vh}.decision-tree ul{margin-left:6px;padding-left:4px}}
 @media print{.tree-scroll{max-height:none;overflow:visible}#toolbar,.expand,.jump{display:none}.atlas-layout{display:block}.panel{break-inside:auto}}
+
+#analysis-view{min-height:var(--kvis-control-min-size);font:inherit;max-width:100%;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:4px}
+.node-row[data-analysis="good"] .select-node{color:var(--good)}
+.node-row[data-analysis="bad"] .select-node{color:var(--bad)}
+#node-analysis,#analysis-summary{display:grid;gap:10px;min-width:0}
+#node-analysis p,#node-analysis h4,#analysis-summary p{margin:0}
+.analysis-table{overflow:auto;max-width:100%}
+.analysis-table table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.analysis-table th,.analysis-table td{padding:7px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.analysis-table thead th{background:var(--bg)}
+.analysis-table .jump{font-size:13px;text-align:left;overflow-wrap:anywhere}
