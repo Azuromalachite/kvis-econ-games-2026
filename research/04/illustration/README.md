@@ -60,3 +60,7 @@ Original PNGs fetched and inspected in the repository connector, with chunk fram
 ### crisp-v1 rendering follow-up
 
 The supplied initial T4 archive contained three successful 768×512, 15-step generations for Sijilmasa. The candidates showed smoother surfaces, softer backgrounds and weaker departure-scene adherence than the reference panels. The revision tests crisp material detail and background edge clarity, explicit scene conditioning in both text encoders, and suppression of haze/soft focus. It adds background edge, background texture and action-adherence scores and common-scale upper-field crops (not background masks). No artificial sharpening or literal pixel-art filter is applied. The prompt intervention and joint resolution/steps intervention are separately crossed, but resolution and steps are not individually identified. The inspected Sijilmasa holdout is now a diagnostic comparator, not an independent validation set. Revised outputs have not yet been generated or assessed.
+
+## Follow-up: crisp-v2 (ILL-R07, R08, R14, R15)
+
+[Open crisp-v2 in Colab](https://colab.research.google.com/github/Azuromalachite/kvis-econ-games-2026/blob/research/04-illustration-colab/research/04/illustration/crisp-v2-colab.ipynb) · [Experimental design, crop register, metrics and limitations](crisp-v2.md). The original notebook remains the crisp-v1 baseline. Default six-arm matched experiment and optional VAE diagnostic; full mode 48 images. New GPU results and independent review pending; CSD not implemented.
