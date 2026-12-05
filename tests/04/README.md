@@ -18,3 +18,5 @@ node tests/04/planted-defects.mjs
 `node --test tests/04/current-atlas.test.mjs` checks the v3 decision adapter, named-seed structural counts, observation boundary, parent immutability and policy invariants. See [current atlas](../../research/04/current-atlas/README.md) for the registered sweep and reproduction command. This does not replace the game release checks above.
 
 `node --test tests/04/resource-rules.test.mjs` guards ORTH03/POL-R01: matched resource perturbations, threshold cases, oracle recursion, compact rules and exact replay parity. See [resource and rule audit](../../research/04/current-atlas/resource-rules.md) for the registered runner and findings.
+
+`node --test tests/04/resource-beliefs.test.mjs` guards ORTH03-R02/R03: exhaustive reachable-state coverage, observation-only belief partition, finite-ensemble recursion, resource thresholds and oracle bounds. See [reachable-state and belief audit](../../research/04/current-atlas/resource-beliefs.md) for the registered runner and findings.
