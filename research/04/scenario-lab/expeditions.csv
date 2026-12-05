@@ -1,0 +1,577 @@
+seed,kit,salt,water2,water3,rest,retries,deal,outcome,reason,taghaza_cash,tisarahla_cash,walata_cash,cash_at_close,delivered,salt_sold,advance_due,available,net,attempts,events,days,camel,emergency_water,release_affordable
+cedar,plain,0,10,8,False,0,independent,returned_to_tisarahla,,44,43,,28,0,0,0,28,-70,1,late,56,86,True,False
+cedar,plain,0,10,8,False,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+cedar,plain,0,10,8,False,1,independent,arrived,,44,43,13,13,0,0,0,13,-85,2,late / on-time,63,79,True,False
+cedar,plain,0,10,8,False,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+cedar,plain,0,10,8,True,0,independent,returned_to_tisarahla,,44,43,,26,0,0,0,26,-72,1,late,57,92,True,False
+cedar,plain,0,10,8,True,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+cedar,plain,0,10,8,True,1,independent,arrived,,44,43,9,9,0,0,0,9,-89,2,late / on-time,65,93,True,False
+cedar,plain,0,10,8,True,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+cedar,plain,0,10,10,False,0,independent,arrived,,44,43,26,26,0,0,0,26,-72,1,late,57,85,True,False
+cedar,plain,0,10,10,False,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+cedar,plain,0,10,10,False,1,independent,arrived,,44,43,26,26,0,0,0,26,-72,1,late,57,85,True,False
+cedar,plain,0,10,10,False,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+cedar,plain,0,10,10,True,0,independent,arrived,,44,43,24,24,0,0,0,24,-74,1,late,58,91,True,False
+cedar,plain,0,10,10,True,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+cedar,plain,0,10,10,True,1,independent,arrived,,44,43,24,24,0,0,0,24,-74,1,late,58,91,True,False
+cedar,plain,0,10,10,True,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+cedar,plain,0,12,8,False,0,independent,returned_to_tisarahla,,44,44,,29,0,0,0,29,-69,1,late,56,86,False,False
+cedar,plain,0,12,8,False,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+cedar,plain,0,12,8,False,1,independent,arrived,,44,44,14,14,0,0,0,14,-84,2,late / on-time,63,79,False,False
+cedar,plain,0,12,8,False,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+cedar,plain,0,12,8,True,0,independent,returned_to_tisarahla,,44,44,,27,0,0,0,27,-71,1,late,57,92,False,False
+cedar,plain,0,12,8,True,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+cedar,plain,0,12,8,True,1,independent,arrived,,44,44,10,10,0,0,0,10,-88,2,late / on-time,65,93,False,False
+cedar,plain,0,12,8,True,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+cedar,plain,0,12,10,False,0,independent,arrived,,44,44,27,27,0,0,0,27,-71,1,late,57,85,False,False
+cedar,plain,0,12,10,False,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+cedar,plain,0,12,10,False,1,independent,arrived,,44,44,27,27,0,0,0,27,-71,1,late,57,85,False,False
+cedar,plain,0,12,10,False,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+cedar,plain,0,12,10,True,0,independent,arrived,,44,44,25,25,0,0,0,25,-73,1,late,58,91,False,False
+cedar,plain,0,12,10,True,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+cedar,plain,0,12,10,True,1,independent,arrived,,44,44,25,25,0,0,0,25,-73,1,late,58,91,False,False
+cedar,plain,0,12,10,True,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+cedar,plain,1,10,8,False,0,independent,returned_to_tisarahla,,44,38,,23,0,0,0,23,-75,1,late,56,86,True,False
+cedar,plain,1,10,8,False,0,pledged,returned_to_tisarahla,,58,52,,37,0,0,14,23,-75,1,late,56,86,True,False
+cedar,plain,1,10,8,False,1,independent,arrived,,44,38,8,60,1,1,0,60,-38,2,late / on-time,63,79,True,False
+cedar,plain,1,10,8,False,1,pledged,arrived,,58,52,22,52,1,1,0,52,-46,2,late / on-time,63,79,True,True
+cedar,plain,1,10,8,True,0,independent,returned_to_tisarahla,,44,38,,21,0,0,0,21,-77,1,late,57,92,True,False
+cedar,plain,1,10,8,True,0,pledged,returned_to_tisarahla,,58,52,,35,0,0,14,21,-77,1,late,57,92,True,False
+cedar,plain,1,10,8,True,1,independent,arrived,,44,38,4,56,1,1,0,56,-42,2,late / on-time,65,93,True,False
+cedar,plain,1,10,8,True,1,pledged,arrived,,58,52,18,48,1,1,0,48,-50,2,late / on-time,65,93,True,True
+cedar,plain,1,10,10,False,0,independent,arrived,,44,38,21,73,1,1,0,73,-25,1,late,57,85,True,False
+cedar,plain,1,10,10,False,0,pledged,arrived,,58,52,35,65,1,1,0,65,-33,1,late,57,85,True,True
+cedar,plain,1,10,10,False,1,independent,arrived,,44,38,21,73,1,1,0,73,-25,1,late,57,85,True,False
+cedar,plain,1,10,10,False,1,pledged,arrived,,58,52,35,65,1,1,0,65,-33,1,late,57,85,True,True
+cedar,plain,1,10,10,True,0,independent,arrived,,44,38,19,71,1,1,0,71,-27,1,late,58,91,True,False
+cedar,plain,1,10,10,True,0,pledged,arrived,,58,52,33,63,1,1,0,63,-35,1,late,58,91,True,True
+cedar,plain,1,10,10,True,1,independent,arrived,,44,38,19,71,1,1,0,71,-27,1,late,58,91,True,False
+cedar,plain,1,10,10,True,1,pledged,arrived,,58,52,33,63,1,1,0,63,-35,1,late,58,91,True,True
+cedar,plain,1,12,8,False,0,independent,returned_to_tisarahla,,44,39,,24,0,0,0,24,-74,1,late,56,86,False,False
+cedar,plain,1,12,8,False,0,pledged,returned_to_tisarahla,,58,53,,38,0,0,14,24,-74,1,late,56,86,False,False
+cedar,plain,1,12,8,False,1,independent,arrived,,44,39,9,61,1,1,0,61,-37,2,late / on-time,63,79,False,False
+cedar,plain,1,12,8,False,1,pledged,arrived,,58,53,23,53,1,1,0,53,-45,2,late / on-time,63,79,False,True
+cedar,plain,1,12,8,True,0,independent,returned_to_tisarahla,,44,39,,22,0,0,0,22,-76,1,late,57,92,False,False
+cedar,plain,1,12,8,True,0,pledged,returned_to_tisarahla,,58,53,,36,0,0,14,22,-76,1,late,57,92,False,False
+cedar,plain,1,12,8,True,1,independent,arrived,,44,39,5,57,1,1,0,57,-41,2,late / on-time,65,93,False,False
+cedar,plain,1,12,8,True,1,pledged,arrived,,58,53,19,49,1,1,0,49,-49,2,late / on-time,65,93,False,True
+cedar,plain,1,12,10,False,0,independent,arrived,,44,39,22,74,1,1,0,74,-24,1,late,57,85,False,False
+cedar,plain,1,12,10,False,0,pledged,arrived,,58,53,36,66,1,1,0,66,-32,1,late,57,85,False,True
+cedar,plain,1,12,10,False,1,independent,arrived,,44,39,22,74,1,1,0,74,-24,1,late,57,85,False,False
+cedar,plain,1,12,10,False,1,pledged,arrived,,58,53,36,66,1,1,0,66,-32,1,late,57,85,False,True
+cedar,plain,1,12,10,True,0,independent,arrived,,44,39,20,72,1,1,0,72,-26,1,late,58,91,False,False
+cedar,plain,1,12,10,True,0,pledged,arrived,,58,53,34,64,1,1,0,64,-34,1,late,58,91,False,True
+cedar,plain,1,12,10,True,1,independent,arrived,,44,39,20,72,1,1,0,72,-26,1,late,58,91,False,False
+cedar,plain,1,12,10,True,1,pledged,arrived,,58,53,34,64,1,1,0,64,-34,1,late,58,91,False,True
+cedar,plain,2,10,8,False,0,independent,returned_to_tisarahla,,44,33,,18,0,0,0,18,-80,1,late,56,86,True,False
+cedar,plain,2,10,8,False,0,pledged,returned_to_tisarahla,,58,47,,32,0,0,14,18,-80,1,late,56,86,True,False
+cedar,plain,2,10,8,False,1,independent,arrived,,44,33,3,98,2,2,0,98,0,2,late / on-time,63,79,True,False
+cedar,plain,2,10,8,False,1,pledged,arrived,,58,47,17,99,2,2,0,99,1,2,late / on-time,63,79,True,False
+cedar,plain,2,10,8,True,0,independent,returned_to_tisarahla,,44,33,,16,0,0,0,16,-82,1,late,57,92,True,False
+cedar,plain,2,10,8,True,0,pledged,returned_to_tisarahla,,58,47,,30,0,0,14,16,-82,1,late,57,92,True,False
+cedar,plain,2,10,8,True,1,independent,departure_blocked,You need 1 more coins to fund this departure.,44,33,,16,0,0,0,16,-82,1,late,57,92,True,False
+cedar,plain,2,10,8,True,1,pledged,arrived,,58,47,13,95,2,2,0,95,-3,2,late / on-time,65,93,True,False
+cedar,plain,2,10,10,False,0,independent,arrived,,44,33,16,111,2,2,0,111,13,1,late,57,85,True,False
+cedar,plain,2,10,10,False,0,pledged,arrived,,58,47,30,112,2,2,0,112,14,1,late,57,85,True,True
+cedar,plain,2,10,10,False,1,independent,arrived,,44,33,16,111,2,2,0,111,13,1,late,57,85,True,False
+cedar,plain,2,10,10,False,1,pledged,arrived,,58,47,30,112,2,2,0,112,14,1,late,57,85,True,True
+cedar,plain,2,10,10,True,0,independent,arrived,,44,33,14,109,2,2,0,109,11,1,late,58,91,True,False
+cedar,plain,2,10,10,True,0,pledged,arrived,,58,47,28,110,2,2,0,110,12,1,late,58,91,True,True
+cedar,plain,2,10,10,True,1,independent,arrived,,44,33,14,109,2,2,0,109,11,1,late,58,91,True,False
+cedar,plain,2,10,10,True,1,pledged,arrived,,58,47,28,110,2,2,0,110,12,1,late,58,91,True,True
+cedar,plain,2,12,8,False,0,independent,returned_to_tisarahla,,44,34,,19,0,0,0,19,-79,1,late,56,76,False,False
+cedar,plain,2,12,8,False,0,pledged,returned_to_tisarahla,,58,48,,33,0,0,14,19,-79,1,late,56,76,False,False
+cedar,plain,2,12,8,False,1,independent,arrived,,44,34,4,99,2,2,0,99,1,2,late / on-time,63,69,False,False
+cedar,plain,2,12,8,False,1,pledged,arrived,,58,48,18,100,2,2,0,100,2,2,late / on-time,63,69,False,True
+cedar,plain,2,12,8,True,0,independent,returned_to_tisarahla,,44,34,,17,0,0,0,17,-81,1,late,57,84,False,False
+cedar,plain,2,12,8,True,0,pledged,returned_to_tisarahla,,58,48,,31,0,0,14,17,-81,1,late,57,84,False,False
+cedar,plain,2,12,8,True,1,independent,arrived,,44,34,0,95,2,2,0,95,-3,2,late / on-time,65,85,False,False
+cedar,plain,2,12,8,True,1,pledged,arrived,,58,48,14,96,2,2,0,96,-2,2,late / on-time,65,85,False,False
+cedar,plain,2,12,10,False,0,independent,arrived,,44,34,17,112,2,2,0,112,14,1,late,57,75,False,False
+cedar,plain,2,12,10,False,0,pledged,arrived,,58,48,31,113,2,2,0,113,15,1,late,57,75,False,True
+cedar,plain,2,12,10,False,1,independent,arrived,,44,34,17,112,2,2,0,112,14,1,late,57,75,False,False
+cedar,plain,2,12,10,False,1,pledged,arrived,,58,48,31,113,2,2,0,113,15,1,late,57,75,False,True
+cedar,plain,2,12,10,True,0,independent,arrived,,44,34,15,110,2,2,0,110,12,1,late,58,83,False,False
+cedar,plain,2,12,10,True,0,pledged,arrived,,58,48,29,111,2,2,0,111,13,1,late,58,83,False,True
+cedar,plain,2,12,10,True,1,independent,arrived,,44,34,15,110,2,2,0,110,12,1,late,58,83,False,False
+cedar,plain,2,12,10,True,1,pledged,arrived,,58,48,29,111,2,2,0,111,13,1,late,58,83,False,True
+cedar,trade,0,10,8,False,0,independent,returned_to_tisarahla,,46,45,,30,0,0,0,30,-68,1,late,56,82,True,False
+cedar,trade,0,10,8,False,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,60,,,60,0,0,14,46,,0,,35,93,False,False
+cedar,trade,0,10,8,False,1,independent,arrived,,46,45,15,15,0,0,0,15,-83,2,late / on-time,63,75,True,False
+cedar,trade,0,10,8,False,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,60,,,60,0,0,14,46,,0,,35,93,False,False
+cedar,trade,0,10,8,True,0,independent,returned_to_tisarahla,,46,45,,28,0,0,0,28,-70,1,late,57,90,True,False
+cedar,trade,0,10,8,True,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,60,,,60,0,0,14,46,,0,,35,93,False,False
+cedar,trade,0,10,8,True,1,independent,arrived,,46,45,11,11,0,0,0,11,-87,2,late / on-time,65,91,True,False
+cedar,trade,0,10,8,True,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,60,,,60,0,0,14,46,,0,,35,93,False,False
+cedar,trade,0,10,10,False,0,independent,arrived,,46,45,28,28,0,0,0,28,-70,1,late,57,81,True,False
+cedar,trade,0,10,10,False,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,60,,,60,0,0,14,46,,0,,35,93,False,False
+cedar,trade,0,10,10,False,1,independent,arrived,,46,45,28,28,0,0,0,28,-70,1,late,57,81,True,False
+cedar,trade,0,10,10,False,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,60,,,60,0,0,14,46,,0,,35,93,False,False
+cedar,trade,0,10,10,True,0,independent,arrived,,46,45,26,26,0,0,0,26,-72,1,late,58,89,True,False
+cedar,trade,0,10,10,True,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,60,,,60,0,0,14,46,,0,,35,93,False,False
+cedar,trade,0,10,10,True,1,independent,arrived,,46,45,26,26,0,0,0,26,-72,1,late,58,89,True,False
+cedar,trade,0,10,10,True,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,60,,,60,0,0,14,46,,0,,35,93,False,False
+cedar,trade,0,12,8,False,0,independent,returned_to_tisarahla,,46,46,,31,0,0,0,31,-67,1,late,56,82,False,False
+cedar,trade,0,12,8,False,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,60,,,60,0,0,14,46,,0,,35,93,False,False
+cedar,trade,0,12,8,False,1,independent,arrived,,46,46,16,16,0,0,0,16,-82,2,late / on-time,63,75,False,False
+cedar,trade,0,12,8,False,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,60,,,60,0,0,14,46,,0,,35,93,False,False
+cedar,trade,0,12,8,True,0,independent,returned_to_tisarahla,,46,46,,29,0,0,0,29,-69,1,late,57,90,False,False
+cedar,trade,0,12,8,True,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,60,,,60,0,0,14,46,,0,,35,93,False,False
+cedar,trade,0,12,8,True,1,independent,arrived,,46,46,12,12,0,0,0,12,-86,2,late / on-time,65,91,False,False
+cedar,trade,0,12,8,True,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,60,,,60,0,0,14,46,,0,,35,93,False,False
+cedar,trade,0,12,10,False,0,independent,arrived,,46,46,29,29,0,0,0,29,-69,1,late,57,81,False,False
+cedar,trade,0,12,10,False,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,60,,,60,0,0,14,46,,0,,35,93,False,False
+cedar,trade,0,12,10,False,1,independent,arrived,,46,46,29,29,0,0,0,29,-69,1,late,57,81,False,False
+cedar,trade,0,12,10,False,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,60,,,60,0,0,14,46,,0,,35,93,False,False
+cedar,trade,0,12,10,True,0,independent,arrived,,46,46,27,27,0,0,0,27,-71,1,late,58,89,False,False
+cedar,trade,0,12,10,True,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,60,,,60,0,0,14,46,,0,,35,93,False,False
+cedar,trade,0,12,10,True,1,independent,arrived,,46,46,27,27,0,0,0,27,-71,1,late,58,89,False,False
+cedar,trade,0,12,10,True,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,60,,,60,0,0,14,46,,0,,35,93,False,False
+cedar,trade,1,10,8,False,0,independent,returned_to_tisarahla,,46,40,,25,0,0,0,25,-73,1,late,56,82,True,False
+cedar,trade,1,10,8,False,0,pledged,returned_to_tisarahla,,60,54,,39,0,0,14,25,-73,1,late,56,82,True,False
+cedar,trade,1,10,8,False,1,independent,arrived,,46,40,10,62,1,1,0,62,-36,2,late / on-time,63,75,True,False
+cedar,trade,1,10,8,False,1,pledged,arrived,,60,54,24,54,1,1,0,54,-44,2,late / on-time,63,75,True,True
+cedar,trade,1,10,8,True,0,independent,returned_to_tisarahla,,46,40,,23,0,0,0,23,-75,1,late,57,90,True,False
+cedar,trade,1,10,8,True,0,pledged,returned_to_tisarahla,,60,54,,37,0,0,14,23,-75,1,late,57,90,True,False
+cedar,trade,1,10,8,True,1,independent,arrived,,46,40,6,58,1,1,0,58,-40,2,late / on-time,65,91,True,False
+cedar,trade,1,10,8,True,1,pledged,arrived,,60,54,20,50,1,1,0,50,-48,2,late / on-time,65,91,True,True
+cedar,trade,1,10,10,False,0,independent,arrived,,46,40,23,75,1,1,0,75,-23,1,late,57,81,True,False
+cedar,trade,1,10,10,False,0,pledged,arrived,,60,54,37,67,1,1,0,67,-31,1,late,57,81,True,True
+cedar,trade,1,10,10,False,1,independent,arrived,,46,40,23,75,1,1,0,75,-23,1,late,57,81,True,False
+cedar,trade,1,10,10,False,1,pledged,arrived,,60,54,37,67,1,1,0,67,-31,1,late,57,81,True,True
+cedar,trade,1,10,10,True,0,independent,arrived,,46,40,21,73,1,1,0,73,-25,1,late,58,89,True,False
+cedar,trade,1,10,10,True,0,pledged,arrived,,60,54,35,65,1,1,0,65,-33,1,late,58,89,True,True
+cedar,trade,1,10,10,True,1,independent,arrived,,46,40,21,73,1,1,0,73,-25,1,late,58,89,True,False
+cedar,trade,1,10,10,True,1,pledged,arrived,,60,54,35,65,1,1,0,65,-33,1,late,58,89,True,True
+cedar,trade,1,12,8,False,0,independent,returned_to_tisarahla,,46,41,,26,0,0,0,26,-72,1,late,56,82,False,False
+cedar,trade,1,12,8,False,0,pledged,returned_to_tisarahla,,60,55,,40,0,0,14,26,-72,1,late,56,82,False,False
+cedar,trade,1,12,8,False,1,independent,arrived,,46,41,11,63,1,1,0,63,-35,2,late / on-time,63,75,False,False
+cedar,trade,1,12,8,False,1,pledged,arrived,,60,55,25,55,1,1,0,55,-43,2,late / on-time,63,75,False,True
+cedar,trade,1,12,8,True,0,independent,returned_to_tisarahla,,46,41,,24,0,0,0,24,-74,1,late,57,90,False,False
+cedar,trade,1,12,8,True,0,pledged,returned_to_tisarahla,,60,55,,38,0,0,14,24,-74,1,late,57,90,False,False
+cedar,trade,1,12,8,True,1,independent,arrived,,46,41,7,59,1,1,0,59,-39,2,late / on-time,65,91,False,False
+cedar,trade,1,12,8,True,1,pledged,arrived,,60,55,21,51,1,1,0,51,-47,2,late / on-time,65,91,False,True
+cedar,trade,1,12,10,False,0,independent,arrived,,46,41,24,76,1,1,0,76,-22,1,late,57,81,False,False
+cedar,trade,1,12,10,False,0,pledged,arrived,,60,55,38,68,1,1,0,68,-30,1,late,57,81,False,True
+cedar,trade,1,12,10,False,1,independent,arrived,,46,41,24,76,1,1,0,76,-22,1,late,57,81,False,False
+cedar,trade,1,12,10,False,1,pledged,arrived,,60,55,38,68,1,1,0,68,-30,1,late,57,81,False,True
+cedar,trade,1,12,10,True,0,independent,arrived,,46,41,22,74,1,1,0,74,-24,1,late,58,89,False,False
+cedar,trade,1,12,10,True,0,pledged,arrived,,60,55,36,66,1,1,0,66,-32,1,late,58,89,False,True
+cedar,trade,1,12,10,True,1,independent,arrived,,46,41,22,74,1,1,0,74,-24,1,late,58,89,False,False
+cedar,trade,1,12,10,True,1,pledged,arrived,,60,55,36,66,1,1,0,66,-32,1,late,58,89,False,True
+cedar,trade,2,10,8,False,0,independent,returned_to_tisarahla,,46,35,,20,0,0,0,20,-78,1,late,56,82,True,False
+cedar,trade,2,10,8,False,0,pledged,returned_to_tisarahla,,60,49,,34,0,0,14,20,-78,1,late,56,82,True,False
+cedar,trade,2,10,8,False,1,independent,arrived,,46,35,5,100,2,2,0,100,2,2,late / on-time,63,75,True,False
+cedar,trade,2,10,8,False,1,pledged,arrived,,60,49,19,101,2,2,0,101,3,2,late / on-time,63,75,True,True
+cedar,trade,2,10,8,True,0,independent,returned_to_tisarahla,,46,35,,18,0,0,0,18,-80,1,late,57,90,True,False
+cedar,trade,2,10,8,True,0,pledged,returned_to_tisarahla,,60,49,,32,0,0,14,18,-80,1,late,57,90,True,False
+cedar,trade,2,10,8,True,1,independent,arrived,,46,35,1,96,2,2,0,96,-2,2,late / on-time,65,91,True,False
+cedar,trade,2,10,8,True,1,pledged,arrived,,60,49,15,97,2,2,0,97,-1,2,late / on-time,65,91,True,False
+cedar,trade,2,10,10,False,0,independent,arrived,,46,35,18,113,2,2,0,113,15,1,late,57,81,True,False
+cedar,trade,2,10,10,False,0,pledged,arrived,,60,49,32,114,2,2,0,114,16,1,late,57,81,True,True
+cedar,trade,2,10,10,False,1,independent,arrived,,46,35,18,113,2,2,0,113,15,1,late,57,81,True,False
+cedar,trade,2,10,10,False,1,pledged,arrived,,60,49,32,114,2,2,0,114,16,1,late,57,81,True,True
+cedar,trade,2,10,10,True,0,independent,arrived,,46,35,16,111,2,2,0,111,13,1,late,58,89,True,False
+cedar,trade,2,10,10,True,0,pledged,arrived,,60,49,30,112,2,2,0,112,14,1,late,58,89,True,True
+cedar,trade,2,10,10,True,1,independent,arrived,,46,35,16,111,2,2,0,111,13,1,late,58,89,True,False
+cedar,trade,2,10,10,True,1,pledged,arrived,,60,49,30,112,2,2,0,112,14,1,late,58,89,True,True
+cedar,trade,2,12,8,False,0,independent,returned_to_tisarahla,,46,36,,21,0,0,0,21,-77,1,late,56,72,False,False
+cedar,trade,2,12,8,False,0,pledged,returned_to_tisarahla,,60,50,,35,0,0,14,21,-77,1,late,56,72,False,False
+cedar,trade,2,12,8,False,1,independent,arrived,,46,36,6,101,2,2,0,101,3,2,late / on-time,63,65,False,False
+cedar,trade,2,12,8,False,1,pledged,arrived,,60,50,20,102,2,2,0,102,4,2,late / on-time,63,65,False,True
+cedar,trade,2,12,8,True,0,independent,returned_to_tisarahla,,46,36,,19,0,0,0,19,-79,1,late,57,80,False,False
+cedar,trade,2,12,8,True,0,pledged,returned_to_tisarahla,,60,50,,33,0,0,14,19,-79,1,late,57,80,False,False
+cedar,trade,2,12,8,True,1,independent,arrived,,46,36,2,97,2,2,0,97,-1,2,late / on-time,65,81,False,False
+cedar,trade,2,12,8,True,1,pledged,arrived,,60,50,16,98,2,2,0,98,0,2,late / on-time,65,81,False,False
+cedar,trade,2,12,10,False,0,independent,arrived,,46,36,19,114,2,2,0,114,16,1,late,57,71,False,False
+cedar,trade,2,12,10,False,0,pledged,arrived,,60,50,33,115,2,2,0,115,17,1,late,57,71,False,True
+cedar,trade,2,12,10,False,1,independent,arrived,,46,36,19,114,2,2,0,114,16,1,late,57,71,False,False
+cedar,trade,2,12,10,False,1,pledged,arrived,,60,50,33,115,2,2,0,115,17,1,late,57,71,False,True
+cedar,trade,2,12,10,True,0,independent,arrived,,46,36,17,112,2,2,0,112,14,1,late,58,79,False,False
+cedar,trade,2,12,10,True,0,pledged,arrived,,60,50,31,113,2,2,0,113,15,1,late,58,79,False,True
+cedar,trade,2,12,10,True,1,independent,arrived,,46,36,17,112,2,2,0,112,14,1,late,58,79,False,False
+cedar,trade,2,12,10,True,1,pledged,arrived,,60,50,31,113,2,2,0,113,15,1,late,58,79,False,True
+flint,plain,0,10,8,False,0,independent,arrived,,44,46,31,31,0,0,0,31,-67,1,on-time,55,89,False,False
+flint,plain,0,10,8,False,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+flint,plain,0,10,8,False,1,independent,arrived,,44,46,31,31,0,0,0,31,-67,1,on-time,55,89,False,False
+flint,plain,0,10,8,False,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+flint,plain,0,10,8,True,0,independent,arrived,,44,46,29,29,0,0,0,29,-69,1,on-time,56,93,False,False
+flint,plain,0,10,8,True,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+flint,plain,0,10,8,True,1,independent,arrived,,44,46,29,29,0,0,0,29,-69,1,on-time,56,93,False,False
+flint,plain,0,10,8,True,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+flint,plain,0,10,10,False,0,independent,arrived,,44,46,29,29,0,0,0,29,-69,1,on-time,55,89,False,False
+flint,plain,0,10,10,False,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+flint,plain,0,10,10,False,1,independent,arrived,,44,46,29,29,0,0,0,29,-69,1,on-time,55,89,False,False
+flint,plain,0,10,10,False,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+flint,plain,0,10,10,True,0,independent,arrived,,44,46,27,27,0,0,0,27,-71,1,on-time,56,93,False,False
+flint,plain,0,10,10,True,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+flint,plain,0,10,10,True,1,independent,arrived,,44,46,27,27,0,0,0,27,-71,1,on-time,56,93,False,False
+flint,plain,0,10,10,True,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+flint,plain,0,12,8,False,0,independent,arrived,,44,44,29,29,0,0,0,29,-69,1,on-time,55,89,False,False
+flint,plain,0,12,8,False,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+flint,plain,0,12,8,False,1,independent,arrived,,44,44,29,29,0,0,0,29,-69,1,on-time,55,89,False,False
+flint,plain,0,12,8,False,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+flint,plain,0,12,8,True,0,independent,arrived,,44,44,27,27,0,0,0,27,-71,1,on-time,56,93,False,False
+flint,plain,0,12,8,True,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+flint,plain,0,12,8,True,1,independent,arrived,,44,44,27,27,0,0,0,27,-71,1,on-time,56,93,False,False
+flint,plain,0,12,8,True,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+flint,plain,0,12,10,False,0,independent,arrived,,44,44,27,27,0,0,0,27,-71,1,on-time,55,89,False,False
+flint,plain,0,12,10,False,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+flint,plain,0,12,10,False,1,independent,arrived,,44,44,27,27,0,0,0,27,-71,1,on-time,55,89,False,False
+flint,plain,0,12,10,False,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+flint,plain,0,12,10,True,0,independent,arrived,,44,44,25,25,0,0,0,25,-73,1,on-time,56,93,False,False
+flint,plain,0,12,10,True,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+flint,plain,0,12,10,True,1,independent,arrived,,44,44,25,25,0,0,0,25,-73,1,on-time,56,93,False,False
+flint,plain,0,12,10,True,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+flint,plain,1,10,8,False,0,independent,arrived,,44,41,26,66,1,1,0,66,-32,1,on-time,55,89,False,False
+flint,plain,1,10,8,False,0,pledged,arrived,,58,55,40,70,1,1,0,70,-28,1,on-time,55,89,False,True
+flint,plain,1,10,8,False,1,independent,arrived,,44,41,26,66,1,1,0,66,-32,1,on-time,55,89,False,False
+flint,plain,1,10,8,False,1,pledged,arrived,,58,55,40,70,1,1,0,70,-28,1,on-time,55,89,False,True
+flint,plain,1,10,8,True,0,independent,arrived,,44,41,24,64,1,1,0,64,-34,1,on-time,56,93,False,False
+flint,plain,1,10,8,True,0,pledged,arrived,,58,55,38,68,1,1,0,68,-30,1,on-time,56,93,False,True
+flint,plain,1,10,8,True,1,independent,arrived,,44,41,24,64,1,1,0,64,-34,1,on-time,56,93,False,False
+flint,plain,1,10,8,True,1,pledged,arrived,,58,55,38,68,1,1,0,68,-30,1,on-time,56,93,False,True
+flint,plain,1,10,10,False,0,independent,arrived,,44,41,24,64,1,1,0,64,-34,1,on-time,55,89,False,False
+flint,plain,1,10,10,False,0,pledged,arrived,,58,55,38,68,1,1,0,68,-30,1,on-time,55,89,False,True
+flint,plain,1,10,10,False,1,independent,arrived,,44,41,24,64,1,1,0,64,-34,1,on-time,55,89,False,False
+flint,plain,1,10,10,False,1,pledged,arrived,,58,55,38,68,1,1,0,68,-30,1,on-time,55,89,False,True
+flint,plain,1,10,10,True,0,independent,arrived,,44,41,22,62,1,1,0,62,-36,1,on-time,56,93,False,False
+flint,plain,1,10,10,True,0,pledged,arrived,,58,55,36,66,1,1,0,66,-32,1,on-time,56,93,False,True
+flint,plain,1,10,10,True,1,independent,arrived,,44,41,22,62,1,1,0,62,-36,1,on-time,56,93,False,False
+flint,plain,1,10,10,True,1,pledged,arrived,,58,55,36,66,1,1,0,66,-32,1,on-time,56,93,False,True
+flint,plain,1,12,8,False,0,independent,arrived,,44,39,24,64,1,1,0,64,-34,1,on-time,55,89,False,False
+flint,plain,1,12,8,False,0,pledged,arrived,,58,53,38,68,1,1,0,68,-30,1,on-time,55,89,False,True
+flint,plain,1,12,8,False,1,independent,arrived,,44,39,24,64,1,1,0,64,-34,1,on-time,55,89,False,False
+flint,plain,1,12,8,False,1,pledged,arrived,,58,53,38,68,1,1,0,68,-30,1,on-time,55,89,False,True
+flint,plain,1,12,8,True,0,independent,arrived,,44,39,22,62,1,1,0,62,-36,1,on-time,56,93,False,False
+flint,plain,1,12,8,True,0,pledged,arrived,,58,53,36,66,1,1,0,66,-32,1,on-time,56,93,False,True
+flint,plain,1,12,8,True,1,independent,arrived,,44,39,22,62,1,1,0,62,-36,1,on-time,56,93,False,False
+flint,plain,1,12,8,True,1,pledged,arrived,,58,53,36,66,1,1,0,66,-32,1,on-time,56,93,False,True
+flint,plain,1,12,10,False,0,independent,arrived,,44,39,22,62,1,1,0,62,-36,1,on-time,55,89,False,False
+flint,plain,1,12,10,False,0,pledged,arrived,,58,53,36,66,1,1,0,66,-32,1,on-time,55,89,False,True
+flint,plain,1,12,10,False,1,independent,arrived,,44,39,22,62,1,1,0,62,-36,1,on-time,55,89,False,False
+flint,plain,1,12,10,False,1,pledged,arrived,,58,53,36,66,1,1,0,66,-32,1,on-time,55,89,False,True
+flint,plain,1,12,10,True,0,independent,arrived,,44,39,20,60,1,1,0,60,-38,1,on-time,56,93,False,False
+flint,plain,1,12,10,True,0,pledged,arrived,,58,53,34,64,1,1,0,64,-34,1,on-time,56,93,False,True
+flint,plain,1,12,10,True,1,independent,arrived,,44,39,20,60,1,1,0,60,-38,1,on-time,56,93,False,False
+flint,plain,1,12,10,True,1,pledged,arrived,,58,53,34,64,1,1,0,64,-34,1,on-time,56,93,False,True
+flint,plain,2,10,8,False,0,independent,arrived,,44,36,21,93,2,2,0,93,-5,1,on-time,55,89,False,False
+flint,plain,2,10,8,False,0,pledged,arrived,,58,50,35,105,2,2,0,105,7,1,on-time,55,89,False,True
+flint,plain,2,10,8,False,1,independent,arrived,,44,36,21,93,2,2,0,93,-5,1,on-time,55,89,False,False
+flint,plain,2,10,8,False,1,pledged,arrived,,58,50,35,105,2,2,0,105,7,1,on-time,55,89,False,True
+flint,plain,2,10,8,True,0,independent,arrived,,44,36,19,91,2,2,0,91,-7,1,on-time,56,93,False,False
+flint,plain,2,10,8,True,0,pledged,arrived,,58,50,33,103,2,2,0,103,5,1,on-time,56,93,False,True
+flint,plain,2,10,8,True,1,independent,arrived,,44,36,19,91,2,2,0,91,-7,1,on-time,56,93,False,False
+flint,plain,2,10,8,True,1,pledged,arrived,,58,50,33,103,2,2,0,103,5,1,on-time,56,93,False,True
+flint,plain,2,10,10,False,0,independent,arrived,,44,36,19,91,2,2,0,91,-7,1,on-time,55,89,False,False
+flint,plain,2,10,10,False,0,pledged,arrived,,58,50,33,103,2,2,0,103,5,1,on-time,55,89,False,True
+flint,plain,2,10,10,False,1,independent,arrived,,44,36,19,91,2,2,0,91,-7,1,on-time,55,89,False,False
+flint,plain,2,10,10,False,1,pledged,arrived,,58,50,33,103,2,2,0,103,5,1,on-time,55,89,False,True
+flint,plain,2,10,10,True,0,independent,arrived,,44,36,17,89,2,2,0,89,-9,1,on-time,56,93,False,False
+flint,plain,2,10,10,True,0,pledged,arrived,,58,50,31,101,2,2,0,101,3,1,on-time,56,93,False,True
+flint,plain,2,10,10,True,1,independent,arrived,,44,36,17,89,2,2,0,89,-9,1,on-time,56,93,False,False
+flint,plain,2,10,10,True,1,pledged,arrived,,58,50,31,101,2,2,0,101,3,1,on-time,56,93,False,True
+flint,plain,2,12,8,False,0,independent,arrived,,44,34,19,91,2,2,0,91,-7,1,on-time,55,79,False,False
+flint,plain,2,12,8,False,0,pledged,arrived,,58,48,33,103,2,2,0,103,5,1,on-time,55,79,False,True
+flint,plain,2,12,8,False,1,independent,arrived,,44,34,19,91,2,2,0,91,-7,1,on-time,55,79,False,False
+flint,plain,2,12,8,False,1,pledged,arrived,,58,48,33,103,2,2,0,103,5,1,on-time,55,79,False,True
+flint,plain,2,12,8,True,0,independent,arrived,,44,34,17,89,2,2,0,89,-9,1,on-time,56,87,False,False
+flint,plain,2,12,8,True,0,pledged,arrived,,58,48,31,101,2,2,0,101,3,1,on-time,56,87,False,True
+flint,plain,2,12,8,True,1,independent,arrived,,44,34,17,89,2,2,0,89,-9,1,on-time,56,87,False,False
+flint,plain,2,12,8,True,1,pledged,arrived,,58,48,31,101,2,2,0,101,3,1,on-time,56,87,False,True
+flint,plain,2,12,10,False,0,independent,arrived,,44,34,17,89,2,2,0,89,-9,1,on-time,55,79,False,False
+flint,plain,2,12,10,False,0,pledged,arrived,,58,48,31,101,2,2,0,101,3,1,on-time,55,79,False,True
+flint,plain,2,12,10,False,1,independent,arrived,,44,34,17,89,2,2,0,89,-9,1,on-time,55,79,False,False
+flint,plain,2,12,10,False,1,pledged,arrived,,58,48,31,101,2,2,0,101,3,1,on-time,55,79,False,True
+flint,plain,2,12,10,True,0,independent,arrived,,44,34,15,87,2,2,0,87,-11,1,on-time,56,87,False,False
+flint,plain,2,12,10,True,0,pledged,arrived,,58,48,29,99,2,2,0,99,1,1,on-time,56,87,False,True
+flint,plain,2,12,10,True,1,independent,arrived,,44,34,15,87,2,2,0,87,-11,1,on-time,56,87,False,False
+flint,plain,2,12,10,True,1,pledged,arrived,,58,48,29,99,2,2,0,99,1,1,on-time,56,87,False,True
+flint,trade,0,10,8,False,0,independent,arrived,,41,43,28,28,0,0,0,28,-70,1,on-time,55,85,False,False
+flint,trade,0,10,8,False,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,55,,,55,0,0,14,41,,0,,35,93,False,False
+flint,trade,0,10,8,False,1,independent,arrived,,41,43,28,28,0,0,0,28,-70,1,on-time,55,85,False,False
+flint,trade,0,10,8,False,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,55,,,55,0,0,14,41,,0,,35,93,False,False
+flint,trade,0,10,8,True,0,independent,arrived,,41,43,26,26,0,0,0,26,-72,1,on-time,56,93,False,False
+flint,trade,0,10,8,True,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,55,,,55,0,0,14,41,,0,,35,93,False,False
+flint,trade,0,10,8,True,1,independent,arrived,,41,43,26,26,0,0,0,26,-72,1,on-time,56,93,False,False
+flint,trade,0,10,8,True,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,55,,,55,0,0,14,41,,0,,35,93,False,False
+flint,trade,0,10,10,False,0,independent,arrived,,41,43,26,26,0,0,0,26,-72,1,on-time,55,85,False,False
+flint,trade,0,10,10,False,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,55,,,55,0,0,14,41,,0,,35,93,False,False
+flint,trade,0,10,10,False,1,independent,arrived,,41,43,26,26,0,0,0,26,-72,1,on-time,55,85,False,False
+flint,trade,0,10,10,False,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,55,,,55,0,0,14,41,,0,,35,93,False,False
+flint,trade,0,10,10,True,0,independent,arrived,,41,43,24,24,0,0,0,24,-74,1,on-time,56,93,False,False
+flint,trade,0,10,10,True,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,55,,,55,0,0,14,41,,0,,35,93,False,False
+flint,trade,0,10,10,True,1,independent,arrived,,41,43,24,24,0,0,0,24,-74,1,on-time,56,93,False,False
+flint,trade,0,10,10,True,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,55,,,55,0,0,14,41,,0,,35,93,False,False
+flint,trade,0,12,8,False,0,independent,arrived,,41,41,26,26,0,0,0,26,-72,1,on-time,55,85,False,False
+flint,trade,0,12,8,False,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,55,,,55,0,0,14,41,,0,,35,93,False,False
+flint,trade,0,12,8,False,1,independent,arrived,,41,41,26,26,0,0,0,26,-72,1,on-time,55,85,False,False
+flint,trade,0,12,8,False,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,55,,,55,0,0,14,41,,0,,35,93,False,False
+flint,trade,0,12,8,True,0,independent,arrived,,41,41,24,24,0,0,0,24,-74,1,on-time,56,93,False,False
+flint,trade,0,12,8,True,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,55,,,55,0,0,14,41,,0,,35,93,False,False
+flint,trade,0,12,8,True,1,independent,arrived,,41,41,24,24,0,0,0,24,-74,1,on-time,56,93,False,False
+flint,trade,0,12,8,True,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,55,,,55,0,0,14,41,,0,,35,93,False,False
+flint,trade,0,12,10,False,0,independent,arrived,,41,41,24,24,0,0,0,24,-74,1,on-time,55,85,False,False
+flint,trade,0,12,10,False,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,55,,,55,0,0,14,41,,0,,35,93,False,False
+flint,trade,0,12,10,False,1,independent,arrived,,41,41,24,24,0,0,0,24,-74,1,on-time,55,85,False,False
+flint,trade,0,12,10,False,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,55,,,55,0,0,14,41,,0,,35,93,False,False
+flint,trade,0,12,10,True,0,independent,arrived,,41,41,22,22,0,0,0,22,-76,1,on-time,56,93,False,False
+flint,trade,0,12,10,True,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,55,,,55,0,0,14,41,,0,,35,93,False,False
+flint,trade,0,12,10,True,1,independent,arrived,,41,41,22,22,0,0,0,22,-76,1,on-time,56,93,False,False
+flint,trade,0,12,10,True,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,55,,,55,0,0,14,41,,0,,35,93,False,False
+flint,trade,1,10,8,False,0,independent,arrived,,41,38,23,63,1,1,0,63,-35,1,on-time,55,85,False,False
+flint,trade,1,10,8,False,0,pledged,arrived,,55,52,37,67,1,1,0,67,-31,1,on-time,55,85,False,True
+flint,trade,1,10,8,False,1,independent,arrived,,41,38,23,63,1,1,0,63,-35,1,on-time,55,85,False,False
+flint,trade,1,10,8,False,1,pledged,arrived,,55,52,37,67,1,1,0,67,-31,1,on-time,55,85,False,True
+flint,trade,1,10,8,True,0,independent,arrived,,41,38,21,61,1,1,0,61,-37,1,on-time,56,93,False,False
+flint,trade,1,10,8,True,0,pledged,arrived,,55,52,35,65,1,1,0,65,-33,1,on-time,56,93,False,True
+flint,trade,1,10,8,True,1,independent,arrived,,41,38,21,61,1,1,0,61,-37,1,on-time,56,93,False,False
+flint,trade,1,10,8,True,1,pledged,arrived,,55,52,35,65,1,1,0,65,-33,1,on-time,56,93,False,True
+flint,trade,1,10,10,False,0,independent,arrived,,41,38,21,61,1,1,0,61,-37,1,on-time,55,85,False,False
+flint,trade,1,10,10,False,0,pledged,arrived,,55,52,35,65,1,1,0,65,-33,1,on-time,55,85,False,True
+flint,trade,1,10,10,False,1,independent,arrived,,41,38,21,61,1,1,0,61,-37,1,on-time,55,85,False,False
+flint,trade,1,10,10,False,1,pledged,arrived,,55,52,35,65,1,1,0,65,-33,1,on-time,55,85,False,True
+flint,trade,1,10,10,True,0,independent,arrived,,41,38,19,59,1,1,0,59,-39,1,on-time,56,93,False,False
+flint,trade,1,10,10,True,0,pledged,arrived,,55,52,33,63,1,1,0,63,-35,1,on-time,56,93,False,True
+flint,trade,1,10,10,True,1,independent,arrived,,41,38,19,59,1,1,0,59,-39,1,on-time,56,93,False,False
+flint,trade,1,10,10,True,1,pledged,arrived,,55,52,33,63,1,1,0,63,-35,1,on-time,56,93,False,True
+flint,trade,1,12,8,False,0,independent,arrived,,41,36,21,61,1,1,0,61,-37,1,on-time,55,85,False,False
+flint,trade,1,12,8,False,0,pledged,arrived,,55,50,35,65,1,1,0,65,-33,1,on-time,55,85,False,True
+flint,trade,1,12,8,False,1,independent,arrived,,41,36,21,61,1,1,0,61,-37,1,on-time,55,85,False,False
+flint,trade,1,12,8,False,1,pledged,arrived,,55,50,35,65,1,1,0,65,-33,1,on-time,55,85,False,True
+flint,trade,1,12,8,True,0,independent,arrived,,41,36,19,59,1,1,0,59,-39,1,on-time,56,93,False,False
+flint,trade,1,12,8,True,0,pledged,arrived,,55,50,33,63,1,1,0,63,-35,1,on-time,56,93,False,True
+flint,trade,1,12,8,True,1,independent,arrived,,41,36,19,59,1,1,0,59,-39,1,on-time,56,93,False,False
+flint,trade,1,12,8,True,1,pledged,arrived,,55,50,33,63,1,1,0,63,-35,1,on-time,56,93,False,True
+flint,trade,1,12,10,False,0,independent,arrived,,41,36,19,59,1,1,0,59,-39,1,on-time,55,85,False,False
+flint,trade,1,12,10,False,0,pledged,arrived,,55,50,33,63,1,1,0,63,-35,1,on-time,55,85,False,True
+flint,trade,1,12,10,False,1,independent,arrived,,41,36,19,59,1,1,0,59,-39,1,on-time,55,85,False,False
+flint,trade,1,12,10,False,1,pledged,arrived,,55,50,33,63,1,1,0,63,-35,1,on-time,55,85,False,True
+flint,trade,1,12,10,True,0,independent,arrived,,41,36,17,57,1,1,0,57,-41,1,on-time,56,93,False,False
+flint,trade,1,12,10,True,0,pledged,arrived,,55,50,31,61,1,1,0,61,-37,1,on-time,56,93,False,True
+flint,trade,1,12,10,True,1,independent,arrived,,41,36,17,57,1,1,0,57,-41,1,on-time,56,93,False,False
+flint,trade,1,12,10,True,1,pledged,arrived,,55,50,31,61,1,1,0,61,-37,1,on-time,56,93,False,True
+flint,trade,2,10,8,False,0,independent,arrived,,41,33,18,90,2,2,0,90,-8,1,on-time,55,85,False,False
+flint,trade,2,10,8,False,0,pledged,arrived,,55,47,32,102,2,2,0,102,4,1,on-time,55,85,False,True
+flint,trade,2,10,8,False,1,independent,arrived,,41,33,18,90,2,2,0,90,-8,1,on-time,55,85,False,False
+flint,trade,2,10,8,False,1,pledged,arrived,,55,47,32,102,2,2,0,102,4,1,on-time,55,85,False,True
+flint,trade,2,10,8,True,0,independent,arrived,,41,33,16,88,2,2,0,88,-10,1,on-time,56,93,False,False
+flint,trade,2,10,8,True,0,pledged,arrived,,55,47,30,100,2,2,0,100,2,1,on-time,56,93,False,True
+flint,trade,2,10,8,True,1,independent,arrived,,41,33,16,88,2,2,0,88,-10,1,on-time,56,93,False,False
+flint,trade,2,10,8,True,1,pledged,arrived,,55,47,30,100,2,2,0,100,2,1,on-time,56,93,False,True
+flint,trade,2,10,10,False,0,independent,arrived,,41,33,16,88,2,2,0,88,-10,1,on-time,55,85,False,False
+flint,trade,2,10,10,False,0,pledged,arrived,,55,47,30,100,2,2,0,100,2,1,on-time,55,85,False,True
+flint,trade,2,10,10,False,1,independent,arrived,,41,33,16,88,2,2,0,88,-10,1,on-time,55,85,False,False
+flint,trade,2,10,10,False,1,pledged,arrived,,55,47,30,100,2,2,0,100,2,1,on-time,55,85,False,True
+flint,trade,2,10,10,True,0,independent,arrived,,41,33,14,86,2,2,0,86,-12,1,on-time,56,93,False,False
+flint,trade,2,10,10,True,0,pledged,arrived,,55,47,28,98,2,2,0,98,0,1,on-time,56,93,False,True
+flint,trade,2,10,10,True,1,independent,arrived,,41,33,14,86,2,2,0,86,-12,1,on-time,56,93,False,False
+flint,trade,2,10,10,True,1,pledged,arrived,,55,47,28,98,2,2,0,98,0,1,on-time,56,93,False,True
+flint,trade,2,12,8,False,0,independent,arrived,,41,31,16,88,2,2,0,88,-10,1,on-time,55,75,False,False
+flint,trade,2,12,8,False,0,pledged,arrived,,55,45,30,100,2,2,0,100,2,1,on-time,55,75,False,True
+flint,trade,2,12,8,False,1,independent,arrived,,41,31,16,88,2,2,0,88,-10,1,on-time,55,75,False,False
+flint,trade,2,12,8,False,1,pledged,arrived,,55,45,30,100,2,2,0,100,2,1,on-time,55,75,False,True
+flint,trade,2,12,8,True,0,independent,arrived,,41,31,14,86,2,2,0,86,-12,1,on-time,56,83,False,False
+flint,trade,2,12,8,True,0,pledged,arrived,,55,45,28,98,2,2,0,98,0,1,on-time,56,83,False,True
+flint,trade,2,12,8,True,1,independent,arrived,,41,31,14,86,2,2,0,86,-12,1,on-time,56,83,False,False
+flint,trade,2,12,8,True,1,pledged,arrived,,55,45,28,98,2,2,0,98,0,1,on-time,56,83,False,True
+flint,trade,2,12,10,False,0,independent,arrived,,41,31,14,86,2,2,0,86,-12,1,on-time,55,75,False,False
+flint,trade,2,12,10,False,0,pledged,arrived,,55,45,28,98,2,2,0,98,0,1,on-time,55,75,False,True
+flint,trade,2,12,10,False,1,independent,arrived,,41,31,14,86,2,2,0,86,-12,1,on-time,55,75,False,False
+flint,trade,2,12,10,False,1,pledged,arrived,,55,45,28,98,2,2,0,98,0,1,on-time,55,75,False,True
+flint,trade,2,12,10,True,0,independent,arrived,,41,31,12,84,2,2,0,84,-14,1,on-time,56,83,False,False
+flint,trade,2,12,10,True,0,pledged,arrived,,55,45,26,96,2,2,0,96,-2,1,on-time,56,83,False,True
+flint,trade,2,12,10,True,1,independent,arrived,,41,31,12,84,2,2,0,84,-14,1,on-time,56,83,False,False
+flint,trade,2,12,10,True,1,pledged,arrived,,55,45,26,96,2,2,0,96,-2,1,on-time,56,83,False,True
+copper,plain,0,10,8,False,0,independent,returned_to_tisarahla,,44,43,,28,0,0,0,28,-70,1,missed,56,86,True,False
+copper,plain,0,10,8,False,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+copper,plain,0,10,8,False,1,independent,returned_to_tisarahla,,44,43,,13,0,0,0,13,-85,2,missed / late,64,78,True,False
+copper,plain,0,10,8,False,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+copper,plain,0,10,8,True,0,independent,returned_to_tisarahla,,44,43,,26,0,0,0,26,-72,1,missed,57,92,True,False
+copper,plain,0,10,8,True,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+copper,plain,0,10,8,True,1,independent,returned_to_tisarahla,,44,43,,9,0,0,0,9,-89,2,missed / late,66,92,True,False
+copper,plain,0,10,8,True,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+copper,plain,0,10,10,False,0,independent,returned_to_tisarahla,,44,43,,26,0,0,0,26,-72,1,missed,58,84,True,False
+copper,plain,0,10,10,False,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+copper,plain,0,10,10,False,1,independent,arrived,,44,43,9,9,0,0,0,9,-89,2,missed / late,67,75,True,False
+copper,plain,0,10,10,False,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+copper,plain,0,10,10,True,0,independent,returned_to_tisarahla,,44,43,,24,0,0,0,24,-74,1,missed,59,90,True,False
+copper,plain,0,10,10,True,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+copper,plain,0,10,10,True,1,independent,arrived,,44,43,5,5,0,0,0,5,-93,2,missed / late,69,89,True,False
+copper,plain,0,10,10,True,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+copper,plain,0,12,8,False,0,independent,returned_to_tisarahla,,44,44,,29,0,0,0,29,-69,1,missed,56,86,False,False
+copper,plain,0,12,8,False,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+copper,plain,0,12,8,False,1,independent,returned_to_tisarahla,,44,44,,14,0,0,0,14,-84,2,missed / late,64,78,False,False
+copper,plain,0,12,8,False,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+copper,plain,0,12,8,True,0,independent,returned_to_tisarahla,,44,44,,27,0,0,0,27,-71,1,missed,57,92,False,False
+copper,plain,0,12,8,True,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+copper,plain,0,12,8,True,1,independent,returned_to_tisarahla,,44,44,,10,0,0,0,10,-88,2,missed / late,66,92,False,False
+copper,plain,0,12,8,True,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+copper,plain,0,12,10,False,0,independent,returned_to_tisarahla,,44,44,,27,0,0,0,27,-71,1,missed,58,84,False,False
+copper,plain,0,12,10,False,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+copper,plain,0,12,10,False,1,independent,arrived,,44,44,10,10,0,0,0,10,-88,2,missed / late,67,75,False,False
+copper,plain,0,12,10,False,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+copper,plain,0,12,10,True,0,independent,returned_to_tisarahla,,44,44,,25,0,0,0,25,-73,1,missed,59,90,False,False
+copper,plain,0,12,10,True,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+copper,plain,0,12,10,True,1,independent,arrived,,44,44,6,6,0,0,0,6,-92,2,missed / late,69,89,False,False
+copper,plain,0,12,10,True,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,58,,,58,0,0,14,44,,0,,35,97,False,False
+copper,plain,1,10,8,False,0,independent,returned_to_tisarahla,,44,38,,23,0,0,0,23,-75,1,missed,56,86,True,False
+copper,plain,1,10,8,False,0,pledged,returned_to_tisarahla,,58,52,,37,0,0,14,23,-75,1,missed,56,86,True,False
+copper,plain,1,10,8,False,1,independent,returned_to_tisarahla,,44,38,,8,0,0,0,8,-90,2,missed / late,64,78,True,False
+copper,plain,1,10,8,False,1,pledged,returned_to_tisarahla,,58,52,,22,0,0,14,8,-90,2,missed / late,64,78,True,False
+copper,plain,1,10,8,True,0,independent,returned_to_tisarahla,,44,38,,21,0,0,0,21,-77,1,missed,57,92,True,False
+copper,plain,1,10,8,True,0,pledged,returned_to_tisarahla,,58,52,,35,0,0,14,21,-77,1,missed,57,92,True,False
+copper,plain,1,10,8,True,1,independent,returned_to_tisarahla,,44,38,,4,0,0,0,4,-94,2,missed / late,66,92,True,False
+copper,plain,1,10,8,True,1,pledged,returned_to_tisarahla,,58,52,,18,0,0,14,4,-94,2,missed / late,66,92,True,False
+copper,plain,1,10,10,False,0,independent,returned_to_tisarahla,,44,38,,21,0,0,0,21,-77,1,missed,58,84,True,False
+copper,plain,1,10,10,False,0,pledged,returned_to_tisarahla,,58,52,,35,0,0,14,21,-77,1,missed,58,84,True,False
+copper,plain,1,10,10,False,1,independent,arrived,,44,38,4,68,1,1,0,68,-30,2,missed / late,67,75,True,False
+copper,plain,1,10,10,False,1,pledged,arrived,,58,52,18,48,1,1,0,48,-50,2,missed / late,67,75,True,True
+copper,plain,1,10,10,True,0,independent,returned_to_tisarahla,,44,38,,19,0,0,0,19,-79,1,missed,59,90,True,False
+copper,plain,1,10,10,True,0,pledged,returned_to_tisarahla,,58,52,,33,0,0,14,19,-79,1,missed,59,90,True,False
+copper,plain,1,10,10,True,1,independent,arrived,,44,38,0,64,1,1,0,64,-34,2,missed / late,69,89,True,False
+copper,plain,1,10,10,True,1,pledged,arrived,,58,52,14,44,1,1,0,44,-54,2,missed / late,69,89,True,False
+copper,plain,1,12,8,False,0,independent,returned_to_tisarahla,,44,39,,24,0,0,0,24,-74,1,missed,56,86,False,False
+copper,plain,1,12,8,False,0,pledged,returned_to_tisarahla,,58,53,,38,0,0,14,24,-74,1,missed,56,86,False,False
+copper,plain,1,12,8,False,1,independent,returned_to_tisarahla,,44,39,,9,0,0,0,9,-89,2,missed / late,64,78,False,False
+copper,plain,1,12,8,False,1,pledged,returned_to_tisarahla,,58,53,,23,0,0,14,9,-89,2,missed / late,64,78,False,False
+copper,plain,1,12,8,True,0,independent,returned_to_tisarahla,,44,39,,22,0,0,0,22,-76,1,missed,57,92,False,False
+copper,plain,1,12,8,True,0,pledged,returned_to_tisarahla,,58,53,,36,0,0,14,22,-76,1,missed,57,92,False,False
+copper,plain,1,12,8,True,1,independent,returned_to_tisarahla,,44,39,,5,0,0,0,5,-93,2,missed / late,66,92,False,False
+copper,plain,1,12,8,True,1,pledged,returned_to_tisarahla,,58,53,,19,0,0,14,5,-93,2,missed / late,66,92,False,False
+copper,plain,1,12,10,False,0,independent,returned_to_tisarahla,,44,39,,22,0,0,0,22,-76,1,missed,58,84,False,False
+copper,plain,1,12,10,False,0,pledged,returned_to_tisarahla,,58,53,,36,0,0,14,22,-76,1,missed,58,84,False,False
+copper,plain,1,12,10,False,1,independent,arrived,,44,39,5,69,1,1,0,69,-29,2,missed / late,67,75,False,False
+copper,plain,1,12,10,False,1,pledged,arrived,,58,53,19,49,1,1,0,49,-49,2,missed / late,67,75,False,True
+copper,plain,1,12,10,True,0,independent,returned_to_tisarahla,,44,39,,20,0,0,0,20,-78,1,missed,59,90,False,False
+copper,plain,1,12,10,True,0,pledged,returned_to_tisarahla,,58,53,,34,0,0,14,20,-78,1,missed,59,90,False,False
+copper,plain,1,12,10,True,1,independent,arrived,,44,39,1,65,1,1,0,65,-33,2,missed / late,69,89,False,False
+copper,plain,1,12,10,True,1,pledged,arrived,,58,53,15,45,1,1,0,45,-53,2,missed / late,69,89,False,False
+copper,plain,2,10,8,False,0,independent,returned_to_tisarahla,,44,33,,18,0,0,0,18,-80,1,missed,56,86,True,False
+copper,plain,2,10,8,False,0,pledged,returned_to_tisarahla,,58,47,,32,0,0,14,18,-80,1,missed,56,86,True,False
+copper,plain,2,10,8,False,1,independent,returned_to_tisarahla,,44,33,,3,0,0,0,3,-95,2,missed / late,64,78,True,False
+copper,plain,2,10,8,False,1,pledged,returned_to_tisarahla,,58,47,,17,0,0,14,3,-95,2,missed / late,64,78,True,False
+copper,plain,2,10,8,True,0,independent,returned_to_tisarahla,,44,33,,16,0,0,0,16,-82,1,missed,57,92,True,False
+copper,plain,2,10,8,True,0,pledged,returned_to_tisarahla,,58,47,,30,0,0,14,16,-82,1,missed,57,92,True,False
+copper,plain,2,10,8,True,1,independent,departure_blocked,You need 1 more coins to fund this departure.,44,33,,16,0,0,0,16,-82,1,missed,57,92,True,False
+copper,plain,2,10,8,True,1,pledged,returned_to_tisarahla,,58,47,,13,0,0,14,0,-99,2,missed / late,66,92,True,False
+copper,plain,2,10,10,False,0,independent,returned_to_tisarahla,,44,33,,16,0,0,0,16,-82,1,missed,58,84,True,False
+copper,plain,2,10,10,False,0,pledged,returned_to_tisarahla,,58,47,,30,0,0,14,16,-82,1,missed,58,84,True,False
+copper,plain,2,10,10,False,1,independent,departure_blocked,You need 1 more coins to fund this departure.,44,33,,16,0,0,0,16,-82,1,missed,58,84,True,False
+copper,plain,2,10,10,False,1,pledged,arrived,,58,47,13,107,2,2,0,107,9,2,missed / late,67,75,True,False
+copper,plain,2,10,10,True,0,independent,returned_to_tisarahla,,44,33,,14,0,0,0,14,-84,1,missed,59,90,True,False
+copper,plain,2,10,10,True,0,pledged,returned_to_tisarahla,,58,47,,28,0,0,14,14,-84,1,missed,59,90,True,False
+copper,plain,2,10,10,True,1,independent,departure_blocked,You need 5 more coins to fund this departure.,44,33,,14,0,0,0,14,-84,1,missed,59,90,True,False
+copper,plain,2,10,10,True,1,pledged,arrived,,58,47,9,103,2,2,0,103,5,2,missed / late,69,89,True,False
+copper,plain,2,12,8,False,0,independent,returned_to_tisarahla,,44,34,,19,0,0,0,19,-79,1,missed,56,76,False,False
+copper,plain,2,12,8,False,0,pledged,returned_to_tisarahla,,58,48,,33,0,0,14,19,-79,1,missed,56,76,False,False
+copper,plain,2,12,8,False,1,independent,returned_to_tisarahla,,44,34,,4,0,0,0,4,-94,2,missed / late,64,68,False,False
+copper,plain,2,12,8,False,1,pledged,returned_to_tisarahla,,58,48,,18,0,0,14,4,-94,2,missed / late,64,68,False,False
+copper,plain,2,12,8,True,0,independent,returned_to_tisarahla,,44,34,,17,0,0,0,17,-81,1,missed,57,84,False,False
+copper,plain,2,12,8,True,0,pledged,returned_to_tisarahla,,58,48,,31,0,0,14,17,-81,1,missed,57,84,False,False
+copper,plain,2,12,8,True,1,independent,returned_to_tisarahla,,44,34,,0,0,0,0,0,-98,2,missed / late,66,84,False,False
+copper,plain,2,12,8,True,1,pledged,returned_to_tisarahla,,58,48,,14,0,0,14,0,-98,2,missed / late,66,84,False,False
+copper,plain,2,12,10,False,0,independent,returned_to_tisarahla,,44,34,,17,0,0,0,17,-81,1,missed,58,74,False,False
+copper,plain,2,12,10,False,0,pledged,returned_to_tisarahla,,58,48,,31,0,0,14,17,-81,1,missed,58,74,False,False
+copper,plain,2,12,10,False,1,independent,arrived,,44,34,0,115,2,2,0,115,17,2,missed / late,67,65,False,False
+copper,plain,2,12,10,False,1,pledged,arrived,,58,48,14,108,2,2,0,108,10,2,missed / late,67,65,False,False
+copper,plain,2,12,10,True,0,independent,returned_to_tisarahla,,44,34,,15,0,0,0,15,-83,1,missed,59,82,False,False
+copper,plain,2,12,10,True,0,pledged,returned_to_tisarahla,,58,48,,29,0,0,14,15,-83,1,missed,59,82,False,False
+copper,plain,2,12,10,True,1,independent,departure_blocked,You need 4 more coins to fund this departure.,44,34,,15,0,0,0,15,-83,1,missed,59,82,False,False
+copper,plain,2,12,10,True,1,pledged,arrived,,58,48,10,104,2,2,0,104,6,2,missed / late,69,81,False,False
+copper,trade,0,10,8,False,0,independent,returned_to_tisarahla,,49,48,,33,0,0,0,33,-65,1,missed,56,82,True,False
+copper,trade,0,10,8,False,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,63,,,63,0,0,14,49,,0,,35,93,False,False
+copper,trade,0,10,8,False,1,independent,returned_to_tisarahla,,49,48,,18,0,0,0,18,-80,2,missed / late,64,74,True,False
+copper,trade,0,10,8,False,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,63,,,63,0,0,14,49,,0,,35,93,False,False
+copper,trade,0,10,8,True,0,independent,returned_to_tisarahla,,49,48,,31,0,0,0,31,-67,1,missed,57,90,True,False
+copper,trade,0,10,8,True,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,63,,,63,0,0,14,49,,0,,35,93,False,False
+copper,trade,0,10,8,True,1,independent,returned_to_tisarahla,,49,48,,14,0,0,0,14,-84,2,missed / late,66,90,True,False
+copper,trade,0,10,8,True,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,63,,,63,0,0,14,49,,0,,35,93,False,False
+copper,trade,0,10,10,False,0,independent,returned_to_tisarahla,,49,48,,31,0,0,0,31,-67,1,missed,58,80,True,False
+copper,trade,0,10,10,False,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,63,,,63,0,0,14,49,,0,,35,93,False,False
+copper,trade,0,10,10,False,1,independent,arrived,,49,48,14,14,0,0,0,14,-84,2,missed / late,67,71,True,False
+copper,trade,0,10,10,False,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,63,,,63,0,0,14,49,,0,,35,93,False,False
+copper,trade,0,10,10,True,0,independent,returned_to_tisarahla,,49,48,,29,0,0,0,29,-69,1,missed,59,88,True,False
+copper,trade,0,10,10,True,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,63,,,63,0,0,14,49,,0,,35,93,False,False
+copper,trade,0,10,10,True,1,independent,arrived,,49,48,10,10,0,0,0,10,-88,2,missed / late,69,87,True,False
+copper,trade,0,10,10,True,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,63,,,63,0,0,14,49,,0,,35,93,False,False
+copper,trade,0,12,8,False,0,independent,returned_to_tisarahla,,49,49,,34,0,0,0,34,-64,1,missed,56,82,False,False
+copper,trade,0,12,8,False,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,63,,,63,0,0,14,49,,0,,35,93,False,False
+copper,trade,0,12,8,False,1,independent,returned_to_tisarahla,,49,49,,19,0,0,0,19,-79,2,missed / late,64,74,False,False
+copper,trade,0,12,8,False,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,63,,,63,0,0,14,49,,0,,35,93,False,False
+copper,trade,0,12,8,True,0,independent,returned_to_tisarahla,,49,49,,32,0,0,0,32,-66,1,missed,57,90,False,False
+copper,trade,0,12,8,True,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,63,,,63,0,0,14,49,,0,,35,93,False,False
+copper,trade,0,12,8,True,1,independent,returned_to_tisarahla,,49,49,,15,0,0,0,15,-83,2,missed / late,66,90,False,False
+copper,trade,0,12,8,True,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,63,,,63,0,0,14,49,,0,,35,93,False,False
+copper,trade,0,12,10,False,0,independent,returned_to_tisarahla,,49,49,,32,0,0,0,32,-66,1,missed,58,80,False,False
+copper,trade,0,12,10,False,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,63,,,63,0,0,14,49,,0,,35,93,False,False
+copper,trade,0,12,10,False,1,independent,arrived,,49,49,15,15,0,0,0,15,-83,2,missed / late,67,71,False,False
+copper,trade,0,12,10,False,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,63,,,63,0,0,14,49,,0,,35,93,False,False
+copper,trade,0,12,10,True,0,independent,returned_to_tisarahla,,49,49,,30,0,0,0,30,-68,1,missed,59,88,False,False
+copper,trade,0,12,10,True,0,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,63,,,63,0,0,14,49,,0,,35,93,False,False
+copper,trade,0,12,10,True,1,independent,arrived,,49,49,11,11,0,0,0,11,-87,2,missed / late,69,87,False,False
+copper,trade,0,12,10,True,1,pledged,blocked_load,The Walata advance requires you to carry at least one promised slab.,63,,,63,0,0,14,49,,0,,35,93,False,False
+copper,trade,1,10,8,False,0,independent,returned_to_tisarahla,,49,43,,28,0,0,0,28,-70,1,missed,56,82,True,False
+copper,trade,1,10,8,False,0,pledged,returned_to_tisarahla,,63,57,,42,0,0,14,28,-70,1,missed,56,82,True,False
+copper,trade,1,10,8,False,1,independent,returned_to_tisarahla,,49,43,,13,0,0,0,13,-85,2,missed / late,64,74,True,False
+copper,trade,1,10,8,False,1,pledged,returned_to_tisarahla,,63,57,,27,0,0,14,13,-85,2,missed / late,64,74,True,False
+copper,trade,1,10,8,True,0,independent,returned_to_tisarahla,,49,43,,26,0,0,0,26,-72,1,missed,57,90,True,False
+copper,trade,1,10,8,True,0,pledged,returned_to_tisarahla,,63,57,,40,0,0,14,26,-72,1,missed,57,90,True,False
+copper,trade,1,10,8,True,1,independent,returned_to_tisarahla,,49,43,,9,0,0,0,9,-89,2,missed / late,66,90,True,False
+copper,trade,1,10,8,True,1,pledged,returned_to_tisarahla,,63,57,,23,0,0,14,9,-89,2,missed / late,66,90,True,False
+copper,trade,1,10,10,False,0,independent,returned_to_tisarahla,,49,43,,26,0,0,0,26,-72,1,missed,58,80,True,False
+copper,trade,1,10,10,False,0,pledged,returned_to_tisarahla,,63,57,,40,0,0,14,26,-72,1,missed,58,80,True,False
+copper,trade,1,10,10,False,1,independent,arrived,,49,43,9,73,1,1,0,73,-25,2,missed / late,67,71,True,False
+copper,trade,1,10,10,False,1,pledged,arrived,,63,57,23,53,1,1,0,53,-45,2,missed / late,67,71,True,True
+copper,trade,1,10,10,True,0,independent,returned_to_tisarahla,,49,43,,24,0,0,0,24,-74,1,missed,59,88,True,False
+copper,trade,1,10,10,True,0,pledged,returned_to_tisarahla,,63,57,,38,0,0,14,24,-74,1,missed,59,88,True,False
+copper,trade,1,10,10,True,1,independent,arrived,,49,43,5,69,1,1,0,69,-29,2,missed / late,69,87,True,False
+copper,trade,1,10,10,True,1,pledged,arrived,,63,57,19,49,1,1,0,49,-49,2,missed / late,69,87,True,True
+copper,trade,1,12,8,False,0,independent,returned_to_tisarahla,,49,44,,29,0,0,0,29,-69,1,missed,56,82,False,False
+copper,trade,1,12,8,False,0,pledged,returned_to_tisarahla,,63,58,,43,0,0,14,29,-69,1,missed,56,82,False,False
+copper,trade,1,12,8,False,1,independent,returned_to_tisarahla,,49,44,,14,0,0,0,14,-84,2,missed / late,64,74,False,False
+copper,trade,1,12,8,False,1,pledged,returned_to_tisarahla,,63,58,,28,0,0,14,14,-84,2,missed / late,64,74,False,False
+copper,trade,1,12,8,True,0,independent,returned_to_tisarahla,,49,44,,27,0,0,0,27,-71,1,missed,57,90,False,False
+copper,trade,1,12,8,True,0,pledged,returned_to_tisarahla,,63,58,,41,0,0,14,27,-71,1,missed,57,90,False,False
+copper,trade,1,12,8,True,1,independent,returned_to_tisarahla,,49,44,,10,0,0,0,10,-88,2,missed / late,66,90,False,False
+copper,trade,1,12,8,True,1,pledged,returned_to_tisarahla,,63,58,,24,0,0,14,10,-88,2,missed / late,66,90,False,False
+copper,trade,1,12,10,False,0,independent,returned_to_tisarahla,,49,44,,27,0,0,0,27,-71,1,missed,58,80,False,False
+copper,trade,1,12,10,False,0,pledged,returned_to_tisarahla,,63,58,,41,0,0,14,27,-71,1,missed,58,80,False,False
+copper,trade,1,12,10,False,1,independent,arrived,,49,44,10,74,1,1,0,74,-24,2,missed / late,67,71,False,False
+copper,trade,1,12,10,False,1,pledged,arrived,,63,58,24,54,1,1,0,54,-44,2,missed / late,67,71,False,True
+copper,trade,1,12,10,True,0,independent,returned_to_tisarahla,,49,44,,25,0,0,0,25,-73,1,missed,59,88,False,False
+copper,trade,1,12,10,True,0,pledged,returned_to_tisarahla,,63,58,,39,0,0,14,25,-73,1,missed,59,88,False,False
+copper,trade,1,12,10,True,1,independent,arrived,,49,44,6,70,1,1,0,70,-28,2,missed / late,69,87,False,False
+copper,trade,1,12,10,True,1,pledged,arrived,,63,58,20,50,1,1,0,50,-48,2,missed / late,69,87,False,True
+copper,trade,2,10,8,False,0,independent,returned_to_tisarahla,,49,38,,23,0,0,0,23,-75,1,missed,56,82,True,False
+copper,trade,2,10,8,False,0,pledged,returned_to_tisarahla,,63,52,,37,0,0,14,23,-75,1,missed,56,82,True,False
+copper,trade,2,10,8,False,1,independent,returned_to_tisarahla,,49,38,,8,0,0,0,8,-90,2,missed / late,64,74,True,False
+copper,trade,2,10,8,False,1,pledged,returned_to_tisarahla,,63,52,,22,0,0,14,8,-90,2,missed / late,64,74,True,False
+copper,trade,2,10,8,True,0,independent,returned_to_tisarahla,,49,38,,21,0,0,0,21,-77,1,missed,57,90,True,False
+copper,trade,2,10,8,True,0,pledged,returned_to_tisarahla,,63,52,,35,0,0,14,21,-77,1,missed,57,90,True,False
+copper,trade,2,10,8,True,1,independent,returned_to_tisarahla,,49,38,,4,0,0,0,4,-94,2,missed / late,66,90,True,False
+copper,trade,2,10,8,True,1,pledged,returned_to_tisarahla,,63,52,,18,0,0,14,4,-94,2,missed / late,66,90,True,False
+copper,trade,2,10,10,False,0,independent,returned_to_tisarahla,,49,38,,21,0,0,0,21,-77,1,missed,58,80,True,False
+copper,trade,2,10,10,False,0,pledged,returned_to_tisarahla,,63,52,,35,0,0,14,21,-77,1,missed,58,80,True,False
+copper,trade,2,10,10,False,1,independent,arrived,,49,38,4,119,2,2,0,119,21,2,missed / late,67,71,True,False
+copper,trade,2,10,10,False,1,pledged,arrived,,63,52,18,112,2,2,0,112,14,2,missed / late,67,71,True,True
+copper,trade,2,10,10,True,0,independent,returned_to_tisarahla,,49,38,,19,0,0,0,19,-79,1,missed,59,88,True,False
+copper,trade,2,10,10,True,0,pledged,returned_to_tisarahla,,63,52,,33,0,0,14,19,-79,1,missed,59,88,True,False
+copper,trade,2,10,10,True,1,independent,arrived,,49,38,0,115,2,2,0,115,17,2,missed / late,69,87,True,False
+copper,trade,2,10,10,True,1,pledged,arrived,,63,52,14,108,2,2,0,108,10,2,missed / late,69,87,True,False
+copper,trade,2,12,8,False,0,independent,returned_to_tisarahla,,49,39,,24,0,0,0,24,-74,1,missed,56,72,False,False
+copper,trade,2,12,8,False,0,pledged,returned_to_tisarahla,,63,53,,38,0,0,14,24,-74,1,missed,56,72,False,False
+copper,trade,2,12,8,False,1,independent,returned_to_tisarahla,,49,39,,9,0,0,0,9,-89,2,missed / late,64,64,False,False
+copper,trade,2,12,8,False,1,pledged,returned_to_tisarahla,,63,53,,23,0,0,14,9,-89,2,missed / late,64,64,False,False
+copper,trade,2,12,8,True,0,independent,returned_to_tisarahla,,49,39,,22,0,0,0,22,-76,1,missed,57,80,False,False
+copper,trade,2,12,8,True,0,pledged,returned_to_tisarahla,,63,53,,36,0,0,14,22,-76,1,missed,57,80,False,False
+copper,trade,2,12,8,True,1,independent,returned_to_tisarahla,,49,39,,5,0,0,0,5,-93,2,missed / late,66,80,False,False
+copper,trade,2,12,8,True,1,pledged,returned_to_tisarahla,,63,53,,19,0,0,14,5,-93,2,missed / late,66,80,False,False
+copper,trade,2,12,10,False,0,independent,returned_to_tisarahla,,49,39,,22,0,0,0,22,-76,1,missed,58,70,False,False
+copper,trade,2,12,10,False,0,pledged,returned_to_tisarahla,,63,53,,36,0,0,14,22,-76,1,missed,58,70,False,False
+copper,trade,2,12,10,False,1,independent,arrived,,49,39,5,120,2,2,0,120,22,2,missed / late,67,61,False,False
+copper,trade,2,12,10,False,1,pledged,arrived,,63,53,19,113,2,2,0,113,15,2,missed / late,67,61,False,True
+copper,trade,2,12,10,True,0,independent,returned_to_tisarahla,,49,39,,20,0,0,0,20,-78,1,missed,59,78,False,False
+copper,trade,2,12,10,True,0,pledged,returned_to_tisarahla,,63,53,,34,0,0,14,20,-78,1,missed,59,78,False,False
+copper,trade,2,12,10,True,1,independent,arrived,,49,39,1,116,2,2,0,116,18,2,missed / late,69,77,False,False
+copper,trade,2,12,10,True,1,pledged,arrived,,63,53,15,109,2,2,0,109,11,2,missed / late,69,77,False,False

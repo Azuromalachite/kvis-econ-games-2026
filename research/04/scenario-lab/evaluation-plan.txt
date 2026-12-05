@@ -1,0 +1,7 @@
+Evaluation plan, written before running the lab
+
+Use every combination of the three current game seeds, two cloth choices, three salt targets, 10 or 12 nights of Taghaza water, 8 or 10 nights of rendezvous water, rest or no rest, and zero or one retry. Run each combination with both financing agreements. Keep all choices and the seed fixed within a pair.
+
+Buy emergency water if required. Hire the guide and courier. Wait only when the game permits it, return when necessary, and retry only when the policy and remaining funds permit it. For arrival, sell all available salt at Walata and honor any fixed sale. Track release eligibility as a separate decision at arrival. Use game rules directly.
+
+Report guards, safe ends and arrivals separately. Compare cash net of any outstanding buyer advance. Compare returns among pairs reaching Walata on both sides. This is an exploratory enumeration of the prototype's three seeded scenarios, not an estimate of historical probabilities or a study of student decisions.

@@ -80,6 +80,7 @@ function link(words,url,primary=false){
  const el=document.createElement("a");
  el.className=primary?"button primary":"button";
  el.textContent=words;el.href=url;controls.append(el);
+ return el;
 }
 function line(who,words){
  const el=document.createElement("p"), name=document.createElement("b");
@@ -430,7 +431,7 @@ function finish(result,onward){
  }else{
   line("Idris",result.sold?"The Walata bargain is in the ledger. Write home about the cargo and what the road cost us.":"We crossed with the caravan together. Write home about that, and mark the account as it stands.");
  }
- expeditionCard("Safe arrival at Walata",run.salt,result.sold,result.cash,result.revenue,result.unsold,reserve,onward?result.route.label+" toward Malli":"Settle at Walata",result);
+ const comparison=expeditionCard("Safe arrival at Walata",run.salt,result.sold,result.cash,result.revenue,result.unsold,reserve,onward?result.route.label+" toward Malli":"Settle at Walata",result);
  const familyLine=result.net>0?"There is a little left after what we spent.":result.net<0?"The account is still short of what we put into it.":"We returned exactly what we put into the purse.";
  const remember=[
   "I used to think bringing back our name meant coming back with a bigger purse.",
@@ -444,8 +445,49 @@ function finish(result,onward){
  button("Read the closing passage",epilogue,true);
  button("Print expedition card",()=>window.print());
  button("Compare another Walata decision",market);
- link("Try a different agreement on the same route","act-1.html?seed="+encodeURIComponent(run.seed));
+ replayAgreement(comparison);
  save();
+}
+const comparisonKey="kvis04:agreement-comparison-v2";
+function replayAgreement(snapshot){
+ const canCompare=!run.practice&&snapshot.pricing==="expanded";
+ const replay=link(canCompare?"Try a different agreement on the same route":"Start a new expedition on the same route","act-1.html?seed="+encodeURIComponent(snapshot.seed));
+ if(!canCompare)return;
+ replay.addEventListener("click",()=>{
+  try{sessionStorage.setItem(comparisonKey,JSON.stringify(snapshot));}catch{}
+ });
+}
+function agreementComparison(current){
+ if(run.practice)return null;
+ let previous;
+ try{previous=JSON.parse(sessionStorage.getItem(comparisonKey));}catch{return null;}
+ if(previous?.seed!==current.seed||previous.pricing!==current.pricing||
+    !["independent","pledged"].includes(previous.deal)||previous.deal===current.deal||
+    typeof previous.arrival!=="string"||
+    ![previous.delivered,previous.cash,previous.net].every(Number.isFinite))return null;
+ const section=document.createElement("section");section.className="crossing";
+ const title=document.createElement("h3");title.textContent="Same-seed agreement comparison";
+ const note=document.createElement("p");
+ note.textContent="Both runs started with the same seed. Other choices along the way may have differed.";
+ const table=document.createElement("table");
+ const header=table.createTHead().insertRow();
+ for(const label of ["Outcome","Previous run","This run"]){
+  const th=document.createElement("th");th.scope="col";th.textContent=label;header.append(th);
+ }
+ const body=table.createTBody();
+ for(const [label,format] of [
+  ["Agreement",item=>item.deal==="pledged"?"Buyer’s advance":"Independent"],
+  ["Arrival",item=>item.arrival],
+  ["Cargo delivered",item=>saltLabel(item.delivered)],
+  ["Cash at settlement",item=>item.cash+" trial coins"],
+  ["Net cash return",item=>signed(item.net)+" trial coins"]
+ ]){
+  const row=body.insertRow();
+  const th=document.createElement("th");th.scope="row";th.textContent=label;row.append(th);
+  for(const snapshot of [previous,current])row.insertCell().textContent=format(snapshot);
+ }
+ section.append(title,note,table);
+ return section;
 }
 function expeditionCard(arrival,delivered,sold,cash,revenue,unsold,reserve,decision="End the expedition here",result=null){
  const card=document.createElement("section");card.className="expedition";
@@ -454,6 +496,7 @@ function expeditionCard(arrival,delivered,sold,cash,revenue,unsold,reserve,decis
  const details=document.createElement("dl");
  const pledge=run.deal==="pledged";
  const debt=pledge&&!result?Campaign.contract.advance:0;
+ const snapshot={seed:run.seed,pricing:run.pricing,deal:run.deal,arrival,delivered,cash,net:cash-run.funding-debt};
  const contractRows=pledge?[["Advance already received","14 trial coins"],
   ["Promise",result?(result.promised?"Delivered · 30 coins paid here":"Released · 14 refunded and 4 paid"):"Undelivered · advance remains due"],
   ["Advance still owed",debt+" trial coins"]]:[];
@@ -467,7 +510,7 @@ function expeditionCard(arrival,delivered,sold,cash,revenue,unsold,reserve,decis
   ...contractRows,
   ["Cash at settlement",cash+" trial coins"],
   ["Opening purse plus Idris’s advances",run.funding+" trial coins"],
-  ["Net cash return",signed(cash-run.funding-debt)+" trial coins"],
+  ["Net cash return",signed(snapshot.net)+" trial coins"],
   ["Reserved for onward travel",reserve+" trial coins"],
   ["Cash available after reserve and obligations",Math.max(0,cash-reserve-debt)+" trial coins"],
   ...(debt>cash?[["Unfunded part of obligation",debt-cash+" trial coins"]]:[]),
@@ -478,13 +521,18 @@ function expeditionCard(arrival,delivered,sold,cash,revenue,unsold,reserve,decis
  }
  const note=document.createElement("p");
  note.textContent="Net cash return subtracts the starting purse, Idris’s operating advances and any unpaid contract refund. The buyer’s 14-coin prepayment enters cash once. Unsold salt carries no cash value. An onward reserve remains cash held for a future trip.";
- ledgerBox.append(heading,details,note);card.append(ledgerBox,crossingRecord());
+ ledgerBox.append(heading,details,note);card.append(ledgerBox);
+ const comparison=agreementComparison(snapshot);
+ if(comparison)card.append(comparison);
+ card.append(crossingRecord());
  const notes=document.createElement("div");notes.className="exp-notes";
  const notesTitle=document.createElement("h3");notesTitle.textContent="Milestone reflections";notes.append(notesTitle);
  for(const [k,label] of [["taghaza","Taghaza"],["tisarahla","Tisarahla"],["walata","Walata"]]){
   const p=document.createElement("p");p.textContent=label+" · "+(run.notes[k]||"No reflection entered.");notes.append(p);
  }
  card.append(notes);text.append(card);
+ if(!result)replayAgreement(snapshot);
+ return snapshot;
 }
 function crossingRecord(){
  const box=document.createElement("section");box.className="crossing";

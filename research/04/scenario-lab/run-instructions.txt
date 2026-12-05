@@ -1,0 +1,13 @@
+Week 4 scenario lab
+
+Requires Python 3 and Node.js on PATH. No extra packages.
+Run from any directory:
+  python path/to/scenario_lab.py
+
+The default input is ../act-1/campaign.js, relative to the lab script.
+For another checkout, point to the directory containing campaign.js:
+  python path/to/scenario_lab.py --game path/to/game --out path/to/results
+
+Open report.html in a browser. The two CSV files contain the individual run
+ledgers and matched comparison rows. The evaluation plan describes the
+policy used for all runs.

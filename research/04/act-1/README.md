@@ -17,3 +17,7 @@ The original AI-generated paintings are historical reconstructions. The prologue
 ## Optional expanded edition
 
 This update adds the funding promise, branch-specific paintings, and same-seed replay. Reviewers can merge the simpler four-act build in #70 on its own, or merge #70 and then this follow-up for the more complex edition. The diagrams above describe the base version; the expanded rules are in [Act IV design](act-4-design.md).
+
+## Financing scenario lab
+
+The [scenario lab](../scenario-lab/report.html) compares the two funding agreements across 576 model runs. It records the evaluation plan, the individual ledgers and the matched results. See [run instructions](../scenario-lab/run-instructions.txt) to reproduce the export.
