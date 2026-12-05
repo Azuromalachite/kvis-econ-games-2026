@@ -70,7 +70,9 @@ function cell(c,v,salt){
 const halt=[];for(let s=0;s<3;s++)for(let v=45;v<=95;v+=5)for(let c=0;c<=50;c+=2)halt.push(cell(c,v,s));
 const m=root(50,95,1);if(E.depart(m,{guide:true,letter:true,water:8,rest:false}).issues.length||m.phase!=="meeting"||m.event!=="missed")throw Error("meeting fixture");
 const meeting=[];for(let w=3;w<=7;w++)for(let c=0;c<=24;c+=2){const s=clone(m);s.cash=c;s.water=w;s.load=E.currentLoad(s);const t=gift(s,0,0,2),b=value(s),g=t.load<=E.MAX_LOAD?value(t):null;if(g&&g.arrival<b.arrival)throw Error("water arrival monotonicity");meeting.push({cash:c,water:w,wait:A.legal(s,true).some(a=>a.id==="wait"),giftWait:g?A.legal(t,true).some(a=>a.id==="wait"):null,b,g,delta:g?g.u-b.u:null});}
-const witnesses=[cell(32,95,1),cell(34,95,1),cell(32,50,1),cell(36,55,2)];
+// Early retreat is admitted here; the old 34-coin witness assumed waiting first.
+const witnesses=[cell(30,95,1),cell(32,95,1),cell(34,95,1),cell(32,50,1),cell(36,55,2)];
+const early=root(32,95,1);if(E.depart(early,{guide:true,letter:true,water:8,rest:false}).issues.length||!E.retreat(early)||E.depart(early,{guide:true,letter:true,water:10,rest:false}).issues.length||E.wait(early)||early.phase!=="walata"||early.cash!==0)throw Error("early retreat witness");
 if(policies.length!==256||halt.length!==858||meeting.length!==65||witnesses[0].b.arrival||!witnesses[1].b.arrival)throw Error("counts or cash boundary");
 return {rows,frontier,best,near:{ids:near.map(r=>r.id),distinctSignatures:signatures.size,pairs,distinct,common,disagree},pareto,halt,meeting,witnesses};
 }
