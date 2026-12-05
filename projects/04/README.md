@@ -15,10 +15,11 @@
 
 ## Core mechanical baseline (reconciled for v1)
 
-1. **Keyed seeded draws & same-seed replay:** Named route seeds (`cedar`, `flint`, `copper`, plus `?seed=` replay) drive deterministic keyed event draws so students can compare strategies under identical route conditions without deterministic mod-3 retry exploits or trivial zero-tension seeds.
-2. **1-camel apprenticeship scale & units:**
+1. **Keyed PRNG, named presets & custom-seed replay:** Named classroom presets (`cedar`, `flint`, `copper`) preserve fixed route conditions and first-four rendezvous draws, while attempts `>= 5` and any custom lowercase seed (`1–24` letters, digits, or hyphens, via the Act I custom seed input or `?seed=` replay link) draw deterministically from a pure-ASCII FNV-1a + `mulberry32` keyed stream. Attempt 1 never returns `"on-time"`, eliminating zero-tension runs and mod-3 retry exploits.
+2. **1-camel apprenticeship scale, Act I packing trade-offs & units:**
    - v1 models a single apprentice camel (`160` load units, `0–2` salt slabs) with gameplay accounting in **fictional trial coins**, while every decision card quotes Ibn Battuta's figures in **original gold mithqals** (`100` mithqals *takshif*, `8–10` mithqals/load at Iwalatan, `20–30`/`40` at Malli, `2` slabs = `1` camel-load).
-   - Count containers, water, salt slabs, and forage inside the `160`-unit payload; update carried load dynamically as water is consumed or resupplied.
+   - Act I offers four legally departable cargo bundles (`plain`, `dates`, `trade`, `heavy`) sitting on an ex-ante non-dominated trade-off frontier across unknown Taghaza market demand (`weak` / `steady` / `strong`): heavier bundles trade Leg 1 camel vigor and liquidity for higher resale upside when demand is steady or strong. Optional Sijilmasa **extra camel forage** (`+14` units, `+1` coin) hedges heavy-load camel strain on hot retry runs while exercising the `160`-unit capacity and `6`-coin contingency guards on the heaviest bundle.
+   - Count containers, water, forage, and salt slabs inside the `160`-unit payload; update carried load dynamically as water is consumed or resupplied.
 3. **Human water reserves separate from camel condition (vigor):**
    - Distinguish watering at a well/halt from carrying reserve water.
    - Heavy loads and dry/hot stretches degrade camel condition enough that the Act III **Rest day** is genuinely reachable and mechanically meaningful (never dead code).
@@ -27,7 +28,7 @@
 6. **Load-dependent sale prices & one terminal rule:** Walata offers decline on the second slab (`52` then `43` trial coins). Malli onward comparisons must report break-even consistently with any second-slab discount. State one clear terminal settlement rule (unsold salt carries no cash value in `Net cash return`; onward reserves stay set aside as cash).
 7. **State-driven architecture (`AGENTS.md` Rules 1 & 4):**
    - Plain HTML, CSS, and `<script src defer>` files in `projects/04/` (`index.html`, `act-1..4.html`, `campaign.css`, `campaign.js`, `act-1.js`, `chapter.js`), linking `../../assets/theme.css` first with zero hardcoded colors and exposing at most **`window.KVIS04`**.
-   - Inter-page state uses `sessionStorage` keys prefixed `kvis04:` wrapped in `try/catch`, checking a `version` field + settlement invariants, and **clearing `kvis04:*` keys on restart and completion**. Opening any later page directly in a fresh tab falls back cleanly to a labeled Practice Ledger.
+   - Inter-page state uses `sessionStorage` keys prefixed `kvis04:` (`kvis04:campaign-v3:`, also clearing legacy `v2` keys) wrapped in `try/catch`, checking a `version` field plus phase/funding/attempt/load/settlement invariants, and **clearing `kvis04:*` keys on restart and completion**. Opening any later page directly in a fresh tab falls back cleanly to a labeled Practice Ledger.
 
 ## UX, visual assets, and debrief
 
