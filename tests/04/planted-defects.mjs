@@ -89,6 +89,16 @@ const DEFECTS = [
     file: "act-3.html",
     mutate: s => s.replace('<script src="campaign.js" defer></script>\n<script src="feasibility.js" defer></script>', '<script src="feasibility.js" defer></script>\n<script src="campaign.js" defer></script>'),
   },
+  {
+    name: "geometric motif omitted from Act IV",
+    file: "act-4.html",
+    mutate: s => s.replace('data-sr4-art="4"', 'data-sr4-art="0"'),
+  },
+  {
+    name: "first recorded day omitted from expedition strata",
+    file: "artwork.js",
+    mutate: s => s.replace("days.entries()", "days.slice(1).entries()"),
+  },
 ];
 
 let caught = 0;
