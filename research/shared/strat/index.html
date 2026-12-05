@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STRAT — Economic regime atlas</title>
+<link rel="stylesheet" href="../../../assets/theme.css">
+<style>
+main{max-width:1150px;margin:auto;padding:clamp(16px,4vw,42px)}
+h1{font-size:clamp(2rem,5vw,3.4rem)}
+section{border-top:1px solid var(--line);padding:20px 0;margin:20px 0}
+.wrapmap{overflow:auto;max-width:100%;padding:4px}
+table{border-spacing:3px;font-family:var(--f-mono);font-size:.8rem;white-space:nowrap}
+th{font-weight:500;padding:4px 6px}
+th[scope="row"]{position:sticky;left:0;background:var(--bg);z-index:1}
+td{padding:0}
+button{min-width:var(--kvis-control-min-size);min-height:var(--kvis-control-min-size);border:1px solid color-mix(in srgb,var(--ink) 40%,var(--line));border-radius:3px;color:var(--ink);font:inherit;cursor:pointer}
+button[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:-2px;font-weight:700}
+.r0{background:color-mix(in srgb,var(--bad) 24%,var(--surface))}
+.r1{background:color-mix(in srgb,var(--gold) 32%,var(--surface))}
+.r2{background:color-mix(in srgb,var(--ice) 35%,var(--surface))}
+.r3{background:color-mix(in srgb,var(--good) 32%,var(--surface))}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.legend span{border:1px solid color-mix(in srgb,var(--ink) 40%,var(--line));padding:6px 8px;font-size:.85rem}
+.detail{padding:12px;background:var(--surface);border:1px solid var(--line);min-height:3em}
+.controls{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:8px 0}
+.controls label{display:inline-flex;align-items:center;gap:6px}
+select{font:inherit;color:var(--ink);background:var(--surface);min-height:var(--kvis-control-min-size);padding:8px 10px;border:1px solid color-mix(in srgb,var(--ink) 40%,var(--line));border-radius:3px}
+a{color:var(--ink)}
+small{color:var(--muted);display:block;margin-top:8px}
+@media print{
+  section{break-inside:avoid}
+  h2{break-after:avoid}
+  button{padding:0;min-width:16px;min-height:18px;font-size:8px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .legend span{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  th{padding:2px}
+  th[scope="row"]{position:static}
+  table{font-size:8px;border-spacing:1px}
+  .wrapmap{overflow:visible;padding:0}
+}
+</style>
+<script src="atlas.js" defer></script>
+</head>
+<body>
+<main>
+  <p class="eyebrow">STRAT (Cross-Game Strategic Regime Diagnostics) · R01–R05 · Exploratory Research · 2026-12-06</p>
+  <h1>Economic regime atlas</h1>
+  <p>Three games, three measured slices. Native axes and objectives differ; there is no shared richness score or interpolated boundary. Click or use arrow keys inside a grid (then Enter/Space) for exact numerical evidence. All findings concern game models, not historical populations.</p>
+
+  <section>
+    <p class="eyebrow">02 · Frost &amp; Silver · retained experiment</p>
+    <h2>When does weather information pay?</h2>
+    <p>320 held-out seeds under the pre-registered <code>ADVANCE_PLAN</code>; minimize mean hunger deaths. Horizontal axis: normal-year yield cost of late planting (%). Vertical axis: dry-year loss under late planting (%). Perfect foresight (oracle) is shown in cell details, excluded from ranking. All four <strong>N</strong> (never-late) wins lie outside the original 14-cell analytic band.</p>
+    <div class="legend">
+      <span class="r0">N — never late</span>
+      <span class="r1">A — always late</span>
+      <span class="r2">S — signal (late when hazy)</span>
+      <span>Suffix <code>·2</code> / <code>·3</code> — tested policies within 1 death</span>
+    </div>
+    <div id="w2" class="wrapmap" tabindex="0" role="region" aria-label="Week 2 late-planting regime grid"></div>
+    <p class="detail" id="w2detail" role="status">Select a cell for exact values.</p>
+    <small><a href="../../02/results/2026-11-19-plant-late.md">Source: experiment 3 holdout grid.</a> Late planting subsequently graduated into the game; this map reports the earlier <code>ADVANCE_PLAN</code> experiment.</small>
+  </section>
+
+  <section>
+    <p class="eyebrow">03 · Monsoon Navigator · retained counterfactual</p>
+    <h2>When does market depth reverse ship ranking?</h2>
+    <p>All five ports capped (<strong>S2</strong>), using a <strong>pooled</strong> (shared across goods) <strong>hard cap</strong> (strict tonnage ceiling). Compares best tested planner expected net profit (<strong>scored E-net</strong>, in dinars) under deterministic, hazards-off, perfect-foresight 10-lot-block lower bounds—not proven global optima. Horizontal axis: port market cap (tonnes); vertical axis: monthly recovery fraction. Relative lead is <code>(junk − dhow) / max(|junk|, |dhow|, 1)</code> (<code>+</code> favors junk, <code>−</code> favors dhow).</p>
+    <div class="controls">
+      <label>Difficulty <select id="difficulty"><option>normal</option><option>hard</option></select></label>
+      <label>Allowed wait to sell <select id="wait"><option value="0">0 months</option><option value="2">2 months</option></select></label>
+    </div>
+    <div class="legend">
+      <span class="r0">D — dhow ahead</span>
+      <span class="r1">J — junk ahead</span>
+      <span class="r2">= — exact tie</span>
+      <span>Suffix <code>·</code> (<code>D·</code> / <code>J·</code>) — within 2% relative lead</span>
+    </div>
+    <div id="w3" class="wrapmap" tabindex="0" role="region" aria-label="Week 3 market-depth regime grid"></div>
+    <p class="detail" id="w3detail" role="status">Select a cell for exact values.</p>
+    <small><a href="../../03/results/2026-11-24-depth-liquidity/results.md">Source: depth-liquidity results</a> and <a href="../../03/results/2026-11-24-depth-liquidity/depth.csv">CSV</a>. Upstream source status: exploratory, provenance-incomplete. These market constraints are not live mechanics.</small>
+  </section>
+
+  <section>
+    <p class="eyebrow">04 · Salt-Road Apprentice · new conditional sweep</p>
+    <h2>When is a second chance feasible?</h2>
+    <p>Fixed named campaign seed <code>copper</code> sequence: missed first rendezvous, late second. Hypothetical cash/vigor/slab states at Tisarahla (reachable Attempt-1 Copper states lie within 32–53 coins by slab count and vigor ≥ 74; sampled grid steps of 2 coins / 5 vigor shift odd boundaries slightly). Evaluates the 6 UI options (<code>water</code> 7/8/10 nights × <code>rest</code> yes/no, with guide and <em>takshif</em> messenger hired) under <strong>wait-first Attempt-1 plans only</strong> (no Night-5 preemptive return; in <code>campaign.js</code>, 8-night departure + Night-5 retreat lowers the vigor-95 2-slab retry threshold from 34 to 32 coins). 0-slab and 1-slab grids match because <code>HEAVY_LOAD = 130</code> triggers only at 2 slabs. Horizontal axis: starting cash (trial coins); vertical axis: camel vigor (/100). Near-optimal pairs are within 2 coins of minimum total spend.</p>
+    <div class="controls">
+      <label>Salt slabs <select id="salt"><option>0</option><option selected>1</option><option>2</option></select></label>
+    </div>
+    <div class="legend">
+      <span class="r0">× — no legal departure</span>
+      <span class="r1">D — depart, cannot wait</span>
+      <span class="r2">W — wait &amp; return, no tested successful retry</span>
+      <span class="r3">R — successful retry possible</span>
+    </div>
+    <div id="w4" class="wrapmap" tabindex="0" role="region" aria-label="Week 4 conditional retry regime grid"></div>
+    <p class="detail" id="w4detail" role="status">Select a cell for exact values.</p>
+    <small>Conditional feasibility for wait-first Attempt-1 plans, not arrival probabilities or optimized nonanticipating policy. No third attempt or Night-5 preemptive return. <a href="../../../projects/04/campaign.js">Engine</a> pinned at blob <code>a8f4f9a2</code> (base <code>c006dbb9</code>).</small>
+  </section>
+
+  <section>
+    <h2>Interpretation</h2>
+    <p>Different mechanisms produce different regimes: information-conditioned insurance, capacity and market access, and hard liquidity/resource thresholds. Dominance can be realistic; test historical plausibility separately. <a href="protocol.md">Protocol and diagnostics</a> · <a href="README.md">Results and reproduction</a>.</p>
+  </section>
+</main>
+</body>
+</html>
