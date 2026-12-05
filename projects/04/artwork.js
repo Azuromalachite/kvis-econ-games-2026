@@ -38,18 +38,37 @@ function assembly(displaced=false){
     path(g,"M"+(x-7)+" "+y+" H"+(x+7)+" M"+x+" "+(y-7)+" V"+(y+7),"none",p[1],3);
   return g;
 }
-function geology(){
-  const p=palette(2,5),g=field(320,248,p[0],"Taghaza: mineral beds with localized optical interference");
+function geology(mode="control"){
+  const p=palette(2,5),g=field(320,248,p[0],"Taghaza: "+(mode==="embedded"?"bed-integrated chromatic interference":mode==="beds"?"mineral lamination":"localized optical interference"));
   rect(g,0,0,320,32,p[2]);
   const weights=Array.from({length:28},(_,i)=>.35+2.5*(.5+.5*Math.sin(2.17*i))**2),sum=weights.reduce((a,b)=>a+b,0),cycle=[2,3,1,0,2,4,1,0,3,2,0];
-  let y=32;
+  let y=32;const bands=[];
   weights.forEach((w,i)=>{
     const h=w*105/sum,x=192+12*Math.sin(.45*i);
-    path(g,"M0 "+n(y)+" H"+n(x)+" l14 4 H320 V"+n(y+h+4)+" H"+n(x+14)+" l-14 -4 H0Z",p[cycle[i%cycle.length]]);
+    const d="M0 "+n(y)+" H"+n(x)+" l14 4 H320 V"+n(y+h+4)+" H"+n(x+14)+" l-14 -4 H0Z";
+    bands.push({d,y,h,x});path(g,d,p[cycle[i%cycle.length]]);
     y+=h;
   });
   rect(g,0,137,320,15,p[3]);rect(g,0,152,320,55,p[1]);rect(g,0,207,320,13,p[4]);rect(g,0,220,320,28,p[2]);
   for(let x=25;x<320;x+=25)path(g,"M"+x+" 152 v55","none",p[2]);
+  if(mode==="beds")return g;
+  if(mode==="embedded"){
+    // Selected beds carry optical interactions. Geometry and clip use the
+    // same lamina paths; broad surface, halite and basal beds stay quiet.
+    // Accent pigments borrow the existing blue/rust chapter tokens, not
+    // a historical mineral identification.
+    const blue=palette(3,5)[3],rust=palette(4,2)[0],defs=add(g,"defs",{});
+    for(const [i,from,to,accent] of [[5,48,232,blue],[6,48,232,blue],[7,48,232,blue],[16,138,302,rust],[17,138,302,rust],[18,138,302,rust],[23,22,194,blue],[24,22,194,blue]]){
+      const band=bands[i],id="sr4-bed-"+i,clip=add(defs,"clipPath",{id});
+      path(clip,band.d,"currentColor");
+      const region=add(g,"g",{"clip-path":"url(#"+id+")","data-mineral-bed":i});
+      rect(region,from,band.y,to-from,band.h+4,accent).setAttribute("opacity",".58");
+      const p2=7.5*1.07;
+      for(let x=from;x<to;x+=7.5)path(region,"M"+n(x)+" "+n(band.y)+" v"+n(band.h+4),"none",p[4],1.15,.69);
+      for(let x=from;x<to;x+=p2)path(region,"M"+n(x)+" "+n(band.y)+" l"+n((band.h+4)*Math.tan(19*Math.PI/180))+" "+n(band.h+4),"none",p[0],1.2,.69);
+    }
+    return g;
+  }
   // One Taghaza field per page. Local plane retains the macrostructure.
   const defs=add(g,"defs",{}),clip=add(defs,"clipPath",{id:"sr4-mineral-plane"});
   path(clip,"M92 48L237 48L273 130L117 130Z","currentColor");
@@ -102,11 +121,55 @@ function integration(){
   path(g,"M90 82 L98 90 L90 98 L82 90Z",p[0]);
   return g;
 }
+// Four-edge candidate: same four cardinal vertices, two control points per
+// edge. This is an authored IV-H-oriented interpretation, not the lost preset.
+function curvedEdge(cx,cy,z,bow){
+  let d="M"+point(cx,cy-z);
+  const rotate=(x,y,k)=>{for(let j=0;j<k;j++)[x,y]=[-y,x];return point(cx+x*z,cy+y*z);};
+  for(let k=0;k<4;k++)d+=" C"+rotate(1/3+bow,-2/3-bow,k)+" "+rotate(2/3+bow,-1/3-bow,k)+" "+rotate(1,0,k);
+  return d+"Z";
+}
+function diamond(g,x,y,fill){
+  add(g,"rect",{x:x-4,y:y-4,width:8,height:8,transform:"rotate(45 "+x+" "+y+")",fill,"data-center-diamond":"true"});
+}
+function transformed(inverse=false){
+  const p=palette(4,2),ink=p[inverse?1:0],paper=p[inverse?0:1];
+  const g=field(180,180,paper,"Walata: four-edge transformed enclosure"+(inverse?" · inverse":""));
+  // The inner opening has the same curvature as the boundary, not a center divider.
+  path(g,curvedEdge(90,90,77,.19),ink);
+  path(g,curvedEdge(90,90,66,.19),paper);
+  path(g,curvedEdge(90,90,61,.16),"none",ink,1.25);
+  // A four-module hierarchy, with differentiated fine contours and open center.
+  for(const [x,y] of [[90,51],[129,90],[90,129],[51,90]]){
+    const module=add(g,"g",{"data-walata-module":"true"});
+    path(module,curvedEdge(x,y,21,.15),ink);
+    path(module,curvedEdge(x,y,16,.15),paper);
+    path(module,curvedEdge(x,y,11,.12),"none",ink,1.1);
+    diamond(module,x,y,ink);
+  }
+  diamond(g,90,90,ink);
+  return g;
+}
+function crystalInversion(inverse=false){
+  const p=palette(4,2),ink=p[inverse?1:0],paper=p[inverse?0:1];
+  const g=field(180,180,paper,"Walata: quadratic crystal-to-ornament inversion"+(inverse?" · inverse":""));
+  // Preserve the four quadratic radii from the 60% study; 3x3 placement
+  // follows the Sijilmasa modular grid as a new comparison, not an exact export.
+  for(let r=0;r<3;r++)for(let c=0;c<3;c++){
+    const x=34+56*c,y=34+56*r;
+    for(let j=0;j<4;j++){
+      const z=27-6.6*j,q=.592*z;
+      path(g,"M"+point(x,y-z)+" Q"+point(x+q,y-q)+" "+point(x+z,y)+" Q"+point(x+q,y+q)+" "+point(x,y+z)+" Q"+point(x-q,y+q)+" "+point(x-z,y)+" Q"+point(x-q,y-q)+" "+point(x,y-z)+"Z",j%2?paper:ink);
+    }
+    diamond(g,x,y,ink);
+  }
+  return g;
+}
 const chapterArt = {
   1: [["Assembly · missing center",()=>assembly()],["Assembly · displaced center",()=>assembly(true)]],
-  2: [["Extraction · mineral lamination",geology]],
+  2: [["Extraction · embedded chromatic beds",()=>geology("embedded")],["Extraction · monochrome geology",()=>geology("beds")],["Extraction · optical-plane control",()=>geology()]],
   3: [["Traversal · stratified daylight (T13A)",()=>ridges()],["Traversal · parallel migrations (T12C)",()=>trajectory("T12C")],["Traversal · evolving passage (T12D)",()=>trajectory("T12D")],["Traversal · nocturnal passage (T13B)",()=>ridges(true)]],
-  4: [["Integration · curved hierarchy",integration]]
+  4: [["Integration · transformed enclosure",()=>transformed()],["Integration · inverse enclosure",()=>transformed(true)],["Integration · crystal modules",()=>crystalInversion()],["Integration · inverse crystal modules",()=>crystalInversion(true)],["Integration · curved hierarchy control",integration]]
 };
 function mount(host,act){
   const options=chapterArt[act];
