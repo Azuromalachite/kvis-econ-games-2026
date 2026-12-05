@@ -94,7 +94,7 @@ function ledger(n){
  if(!s)return {cash:null,water:null,vigor:null,salt:null,days:null,attempts:null,obligation:n.deal==="pledged"?"14 sealed until Taghaza":null};
  const debt=s.deal==="pledged"&&!r?G.contract.advance:0;
  const cash=r?r.cash:s.cash;
- return {cash,water:s.phase==="taghaza"||s.phase==="halt"||s.phase==="returned"?null:s.water,vigor:s.vigor,salt:r?r.unsold:s.salt,days:s.days.length,attempts:s.attempts,obligation:debt,net:n.kind==="terminal"?cash-s.funding-debt:null,reserve:r?r.reserve:0,available:cash-debt-(r?r.reserve:0),delivered:s.phase==="walata"?s.salt:0,event:s.event};
+ return {cash,water:s.phase==="taghaza"||s.phase==="halt"||s.phase==="returned"?null:s.water,vigor:s.vigor,salt:r?r.unsold:s.salt,days:s.days.length,attempts:s.attempts,obligation:debt,net:n.kind==="terminal"?cash-s.funding-debt:null,reserve:r?r.reserve:0,available:Math.max(0,cash-debt-(r?r.reserve:0)),unfunded:Math.max(0,debt+(r?r.reserve:0)-cash),delivered:s.phase==="walata"?s.salt:0,event:s.event};
 }
 function follow(path){
  let n=root();
