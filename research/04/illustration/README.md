@@ -7,7 +7,7 @@ Research only; no playable assets replaced, no generated candidates released. Th
 | ILL-R01 | [Provenance](provenance.md) | Four original PNGs located; embedded metadata names ChatGPT / gpt-image. Exact backend, prompts, reference inputs, seed, and reuse permission remain unknown. |
 | ILL-R02 | [Configuration](benchmark-config.json) + [bundle preparation](prepare.py) | 16 panel locations defined; original blob hashes checked at bundle preparation; notebook crops and hashes panels, with four globally withheld comparison panels. |
 | ILL-R03 | [Style specification](style-spec.md) | Visual contract, scene briefs, recurring character descriptions, review criteria. |
-| ILL-R04 | [Colab notebook](benchmark-colab.ipynb) | User-selected Approach B: SDXL + IP-Adapter and InstantStyle versus a text-only control. Implemented, GPU benchmark not yet executed. |
+| ILL-R04 | [Colab notebook](benchmark-colab.ipynb) | User-selected Approach B: SDXL + IP-Adapter and InstantStyle versus a text-only control. Original T4 smoke run completed; revised crisp-v1 rendering diagnostic awaiting execution. |
 
 The original R04 hosted GPT Image benchmark is intentionally replaced by this local-inference comparison on Colab at the owner's request. This is a reproducible *style-transfer experiment*, not reproduction of the original ChatGPT images. ILL-R05/R06 quantitative and broader evaluation remain open.
 
@@ -29,10 +29,10 @@ On Windows PowerShell, replace `/tmp/ill-reference-bundle.zip` with a path outsi
 
 ## 3. Run on Google Colab
 
-1. Download the committed `benchmark-colab.ipynb` from GitHub, then use Colab File → Upload notebook (private repository access may require downloading locally first).
+1. [Open the updated notebook in Colab](https://colab.research.google.com/github/Azuromalachite/kvis-econ-games-2026/blob/research/04-illustration-colab/research/04/illustration/benchmark-colab.ipynb). Alternatively, download the notebook and use Colab File → Upload notebook.
 2. Choose a GPU runtime. A T4 is a reasonable initial candidate; L4/A100 may be preferable if memory is insufficient. Availability, storage, RAM, runtime compatibility and speed are not guaranteed. The notebook uses fp16, CPU model offload and VAE tiling; no LoRA training.
-3. Run the dependency installation cell; restart the runtime if requested. After authorization, explicitly set `AUTHORIZED_CLOUD_RESEARCH = True` in the configuration cell and upload the ZIP. The default `FULL_BENCHMARK = False` produces three smoke-test images for one scene/seed at 768×512, 15 steps.
-4. If the smoke test succeeds, restart from the setup cell with `FULL_BENCHMARK = True` for 24 images (4 scenes × 2 seeds × 3 arms, 1152×768, 30 steps). Keep smoke and full runs separate. Each cell verifies prompt context length rather than silently truncating.
+3. Run the dependency installation cell; restart the runtime if requested. After authorization, check `AUTHORIZED_CLOUD_RESEARCH`. `AUTO_PREPARE_BUNDLE` defaults to true and fetches exact registered original PNGs, validates Git blob hashes and builds the private ZIP in Colab. Alternatively, disable it and upload the prepared ZIP. Default `FULL_BENCHMARK = False` runs six crisp-v1 diagnostic images: old/new prompt × 768×512/15 steps or 1152×768/30 steps at all-layer IP-Adapter scale 0.6, plus text-only and InstantStyle controls at the new high-budget recipe.
+4. If the diagnostic passes visual review, restart from the setup cell with `FULL_BENCHMARK = True` for 24 images (4 scenes × 2 seeds × 3 arms, revised prompt, 1152×768, 30 steps). Keep runs separate. Both tokenizers are checked before generation. The registered source configuration stays unchanged; the exact rendering experiment and prompt variants are recorded separately.
 5. Download the private result archive. It contains manifests, cropped references, candidate PNGs, blind review copies and scoring CSV. The reviewer should receive only authorized blind materials, not the arm key. Keep all archives out of Git.
 
 ### Matched experimental arms
@@ -56,3 +56,7 @@ Each scene uses one reference from another act; none of the four comparison pane
 ## Validation at submission
 
 Original PNGs fetched and inspected in the repository connector, with chunk framing, dimensions, source identifiers and generator-family metadata checked. Playable reference art visually inspected. Notebook JSON structure, registered split and config references checked in the connector; no actual Colab GPU, dependency resolution, model loading, Python execution or browser validation claimed. GPU smoke run and review are outstanding. No gameplay or release changes.
+
+### crisp-v1 rendering follow-up
+
+The supplied initial T4 archive contained three successful 768×512, 15-step generations for Sijilmasa. The candidates showed smoother surfaces, softer backgrounds and weaker departure-scene adherence than the reference panels. The revision tests crisp material detail and background edge clarity, explicit scene conditioning in both text encoders, and suppression of haze/soft focus. It adds background edge, background texture and action-adherence scores and common-scale upper-field crops (not background masks). No artificial sharpening or literal pixel-art filter is applied. The prompt intervention and joint resolution/steps intervention are separately crossed, but resolution and steps are not individually identified. The inspected Sijilmasa holdout is now a diagnostic comparator, not an independent validation set. Revised outputs have not yet been generated or assessed.
