@@ -12,8 +12,9 @@ This file covers the whole repository. The material outside the game folders has
 | `projects/02/` Frost & Silver | CC BY-NC-SA 4.0 with a Commercial Derivative Exception | Permitted only for substantially modified derivatives of Frost & Silver, as its section sets out; its third-party icons are excluded |
 | `projects/03/` Monsoon Navigator | CC BY-NC-SA 4.0 with a Commercial Derivative Exception | Permitted only for substantially modified derivatives of Monsoon Navigator, as its section sets out |
 | `projects/03/index.html`: Atlas presentation material (stylesheet, display script, schematic illustrations); the shared foundations it inlines from `assets/theme.css` are repository material (CC BY-NC-SA 4.0, no exception) | CC BY-NC-SA 4.0 with a Commercial Derivative Exception, granted by its author | Permitted only for substantially modified derivatives, on the same terms as Monsoon Navigator's exception |
+| `projects/04/` The Salt-Road Apprentice | CC BY-NC-SA 4.0 | Not permitted (no commercial exception granted) |
 
-Commercial Derivative Exceptions apply only within Silk Road Expedition Simulator, Frost & Silver and Monsoon Navigator, each to that game alone. They do not extend to the repository material.
+Commercial Derivative Exceptions apply only within Silk Road Expedition Simulator, Frost & Silver and Monsoon Navigator, each to that game alone. They do not extend to the repository material or to `projects/04/`.
 
 ## Repository material: CC BY-NC-SA 4.0
 
@@ -127,6 +128,14 @@ This subsection is not part of the reproduced notice above. Its licence was chos
 The vessel drawings are schematic illustrations. Thanakrit Wongsatit, who drew them, states that they were drawn without tracing the reference photographs. The reference photographs they link to are not included in the page, and keep their own CC BY-SA licences.
 
 The shared foundations inlined from `assets/theme.css` remain repository material under CC BY-NC-SA 4.0. Neither Commercial Derivative Exception extends to that block; its source and licence notice travel inside the generated page.
+
+## The Salt-Road Apprentice (`projects/04/`)
+
+Copyright © 2026 Amnuayvit Thitibordin and KVIS Econ Games collaborators.
+
+*The Salt-Road Apprentice* (Week 4) is licensed under the Creative Commons Attribution–NonCommercial–ShareAlike 4.0 International license ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en)). No Commercial Derivative Exception is asserted for this game.
+
+The painted scene sheets (`sahara-opening.webp`, `act-1-art.webp` through `act-4-art.webp`) are AI-generated fictional reconstructions supplied by Amnuayvit Thitibordin (`@Antooooon125`); generator tool and reuse confirmation are tracked in [`research/04/literature/source-register.md`](research/04/literature/source-register.md). Short Arabic epigraphs are public-domain 14th-century texts paired with fresh English renderings authored for this game.
 
 ## Third-party material
 
