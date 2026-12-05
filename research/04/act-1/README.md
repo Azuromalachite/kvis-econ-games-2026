@@ -5,3 +5,8 @@ Copy this directory locally and remove the final .txt suffix from all five HTML 
 The prototype follows the 1352 route from Sijilmasa through Taghaza and Tisarahla to Walata. It includes the Arabic and English prologue and epigraphs, seeded teaching scenarios, saved crossing costs and reserves, two Malli options, and a printable expedition card. Trial values, characters and dialogue are fictional. Read the [Acts II–III notes](act-2-3-design.md), [Act IV design](act-4-design.md), and [Act IV research](act-4-research.md).
 
 The original AI-generated paintings are historical reconstructions. The prologue credits Ibn Battuta and uses a fresh English rendering from the Arabic. All files here are a review submission.
+
+## Game diagrams
+
+- [Four-act game flow (PNG)](week-4-game-diagram.png) · [HTML](week-4-game-diagram.html)
+- [Game mechanics (PNG)](week-4-game-mechanics.png) · [HTML](week-4-game-mechanics.html)
