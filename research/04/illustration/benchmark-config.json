@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "source_commit": "2a54b786ca1d5145a98a670ae8948b149dde5dc2",
+  "delivery_commit": "9da907aa7649881d6c4ad18aa7b27e679fb750f6",
+  "creator": "Amnuayvit Thitibordin (@Antooooon125), supplied AI-generated fictional reconstructions",
+  "rights": "pending collaborator confirmation; authorized private research only; no release clearance",
+  "sheets": [
+    {
+      "act": 1,
+      "path": "research/04/act-1/act-1-art.png",
+      "blob": "54b2c8c572d42510f661a4228fb47edb68922b89",
+      "width": 1536,
+      "height": 1024,
+      "webp_blob": "a66dbea4b59fd061d36ba96add203d357b235484",
+      "scenes": [
+        "Family courtyard",
+        "Caravan yard",
+        "Weighing table",
+        "South gate"
+      ]
+    },
+    {
+      "act": 2,
+      "path": "research/04/act-1/act-2-art.png",
+      "blob": "7950249d12546243c906c216d160f7ec8e56a42d",
+      "width": 1536,
+      "height": 1024,
+      "webp_blob": "95f90f3ba668b4a7f00291add659d38529a97330",
+      "scenes": [
+        "Salt works arrival",
+        "Worker conversation",
+        "Weighing salt and supplies",
+        "Departure"
+      ]
+    },
+    {
+      "act": 3,
+      "path": "research/04/act-1/act-3-art.png",
+      "blob": "2fc1ce9230b50fe5f05f08216f21e43ea6200768",
+      "width": 1536,
+      "height": 1024,
+      "webp_blob": "7eb170a1b99600980ef80c5aa85efb2c3bafa936",
+      "scenes": [
+        "Water halt",
+        "Guide and letter",
+        "Moonlit waiting",
+        "Water party arrival"
+      ]
+    },
+    {
+      "act": 4,
+      "path": "research/04/act-1/act-4-art.png",
+      "blob": "d1b1abef597c1ef7d140594d66011fbc0860eb31",
+      "width": 1536,
+      "height": 1024,
+      "webp_blob": "0cca4b499c47d1b783128ddc027695b5066f4dc7",
+      "scenes": [
+        "Arrival",
+        "Salt negotiation",
+        "Weighing gold",
+        "Ledger at dusk"
+      ]
+    }
+  ],
+  "opening": {
+    "path": "projects/04/sahara-opening.webp",
+    "blob": "633a971f48dc6807eb8ea5af532aa7326acd657b",
+    "role": "excluded from benchmark; original source PNG and metadata not established"
+  },
+  "model": {
+    "id": "stabilityai/stable-diffusion-xl-base-1.0",
+    "revision": "ccad4bf04d201d554675b2beb211794819f1082f",
+    "variant": "fp16",
+    "license": "CreativeML Open RAIL++-M"
+  },
+  "adapter": {
+    "id": "h94/IP-Adapter",
+    "revision": "d72ade57d443b8632a2f5f7413cb47e3f86ce535",
+    "subfolder": "sdxl_models",
+    "weight": "ip-adapter_sdxl.safetensors",
+    "encoder": "sdxl_models/image_encoder",
+    "license": "Apache-2.0 (model card; separate encoder terms to check)"
+  },
+  "style": "Naturalistic historical narrative painting, fine uneven pigment texture and softly defined edges, accurate human anatomy, weathered woven fabric, leather and stone, restrained earth pigments and dusty indigo, atmospheric depth, cinematic but quiet documentary-like framing, no glossy photographic or fantasy rendering.",
+  "characters": "The recurring fictional young apprentice has short dark curly hair, a rough brown tunic, a dusty slate-blue scarf and a small leather belt pouch. His older companion has a gray beard, cream wrapped turban, cream undergarment and muted rust-red striped outer robe. Preserve their approximate appearances when relevant; no guarantee of facial identity.",
+  "negative": "text, captions, logo, watermark, panel grid, border, collage, contemporary objects, modern architecture, fantasy costume, oversaturated colors, plastic skin, CGI, photographic bokeh, distorted hands, extra fingers, duplicate people",
+  "seeds": [
+    2718,
+    31415
+  ],
+  "settings": {
+    "width": 1152,
+    "height": 768,
+    "steps": 30,
+    "guidance": 5,
+    "smoke_width": 768,
+    "smoke_height": 512,
+    "smoke_steps": 15
+  },
+  "arms": [
+    {
+      "id": "text",
+      "scale": 0
+    },
+    {
+      "id": "ip-all",
+      "scale": 0.6
+    },
+    {
+      "id": "instant-style",
+      "scale": {
+        "up": {
+          "block_0": [
+            0,
+            0.6,
+            0
+          ]
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "sijilmasa-departure",
+      "ref": "a4-q2",
+      "holdout": "a1-q4",
+      "prompt": "Sijilmasa, 1352, an apprentice and older merchant prepare to leave an earthen walled gate with a packed camel, warm daylight, viewed from the shaded gateway looking outward, full figures and open space ahead."
+    },
+    {
+      "id": "taghaza-weighing",
+      "ref": "a1-q2",
+      "holdout": "a2-q3",
+      "prompt": "Taghaza, 1352, close oblique view of a wooden balance with rough white salt slabs and rope-tied supplies, apprentice and mentor inspecting the load, brilliant salt glare and pale blue sky through the shelter."
+    },
+    {
+      "id": "tisarahla-night",
+      "ref": "a4-q4",
+      "holdout": "a3-q3",
+      "prompt": "Tisarahla desert crossing, 1352, the apprentice and older merchant sit beside a dim lantern watching a distant dark rocky horizon, seen from behind at medium-wide distance, deep indigo moonlit sky, restrained warm highlights."
+    },
+    {
+      "id": "walata-settlement",
+      "ref": "a3-q2",
+      "holdout": "a4-q3",
+      "prompt": "Walata, 1352, a merchant and the young apprentice verify a small quantity of gold against a simple balance at an earthen market stall, hands and tools in foreground, warm reflected daylight, three-quarter view."
+    }
+  ]
+}
