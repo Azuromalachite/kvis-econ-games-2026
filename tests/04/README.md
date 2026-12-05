@@ -12,3 +12,13 @@ node tests/04/planted-defects.mjs
 - `page.test.mjs`: guards LF-only endings, `../../assets/theme.css` linked first on every page, zero remote scripts, zero hard-coded colours in `campaign.css` or JS files, `<script src defer>` with zero inline `<script>` blocks, single `window.KVIS04` global, local WebP asset existence and `<= 1,750,000`-byte budget ratchet, inline `.sr4-source-note` discipline on Acts I–IV decision cards, and `projects/04/README.md` links into `research/04/`.
 - `engine.test.mjs`: guards keyed-PRNG & preset determinism (0% Attempt-1 `"on-time"`, prototype-key safety), Act I four-kit trade-off frontier & `extraForage` guards, container-inclusive load capacity, reachable Act III camel condition & Rest-day utility, dynamic `buyEmergencyWater()` load calculation, phase guards on `depart()`/`wait()`/`retreat()`/`arrive()`, load-dependent Walata pricing, exact 2-slab Malli break-even consistency, hardened `v3` `sessionStorage` invariants, and legacy `v2` key cleanup.
 - `planted-defects.mjs`: copies `projects/04` to a temp directory, injects 14 deliberate defects (colour leak, CDN script, broken `breakEven`, dead vigor threshold, unlinked theme, broken `sessionStorage` clear, WebP budget overflow, missing source note, broken `research/04/` link, reintroduced Act I decoy, removed `Object.hasOwn` prototype guard, removed `arrive()` phase guard), and verifies that the suite catches every one.
+
+## Research-only atlas checks
+
+`node --test tests/04/current-atlas.test.mjs` checks the v3 decision adapter, named-seed structural counts, observation boundary, parent immutability and policy invariants. See [current atlas](../../research/04/current-atlas/README.md) for the registered sweep and reproduction command. This does not replace the game release checks above.
+
+`node --test tests/04/resource-rules.test.mjs` guards ORTH03/POL-R01: matched resource perturbations, threshold cases, oracle recursion, compact rules and exact replay parity. See [resource and rule audit](../../research/04/current-atlas/resource-rules.md) for the registered runner and findings.
+
+`node --test tests/04/resource-beliefs.test.mjs` guards ORTH03-R02/R03: exhaustive reachable-state coverage, observation-only belief partition, finite-ensemble recursion, resource thresholds and oracle bounds. See [reachable-state and belief audit](../../research/04/current-atlas/resource-beliefs.md) for the registered runner and findings.
+
+`node --test tests/04/insurance-information.test.mjs` checks R05/R01 matched information decomposition, deterministic belief sampling, actual provision prices and forced-action replay. See [insurance and information audit](../../research/04/current-atlas/insurance-information.md).
