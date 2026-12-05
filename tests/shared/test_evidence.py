@@ -1,0 +1,128 @@
+"""Shared v1 contracts: synthetic fixtures only, no historical status upgrades."""
+import copy
+import importlib.util
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+import yaml
+
+ROOT = Path(__file__).resolve().parents[2]
+SHARED = ROOT / "research/shared/evidence"
+sys.path.insert(0, str(SHARED))
+import v1
+
+WEEK = "04"
+S = "w04.source.test.book"
+R = "w04.reading.test.passage"
+C = "w04.claim.test.observation"
+
+def fixture():
+    return {
+        "schema_version": "1.0", "week": WEEK,
+        "sources": [{"id": S, "title": "Synthetic source", "author": "Test",
+                     "edition": "Test edition", "identifier": "test:book"}],
+        "readings": [{"id": R, "source": S, "locator": "p. 4",
+                      "reader": "Test reader", "read_on": "2026-12-06", "access": "figures_checked"}],
+        "claims": [{"id": C, "statement": "Synthetic observation", "scope": "Test period/place",
+                    "limits": "Not historical evidence", "layer": "documented", "status": "supported",
+                    "evidence": [{"reading": R, "relation": "supports", "proposition": "Synthetic proposition"}],
+                    "bindings": [{"kind": "page", "path": "projects/04/act-3.html", "anchor": "Synthetic label"}]}],
+    }
+
+class EvidenceContracts(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        game = self.root / "projects/04"
+        game.mkdir(parents=True)
+        (game / "act-3.html").write_text("<p>Synthetic label</p><!-- Hidden label --><script>const PRICE=2; // hidden code\n</script>", encoding="utf-8")
+        (game / "campaign.js").write_text("const LIMIT=65; // hidden constant\n", encoding="utf-8")
+        self.registry = self.root / "research/04/evidence"
+        self.registry.mkdir(parents=True)
+
+    def check(self, data):
+        return v1.validate(self.root, WEEK, data)
+
+    def test_healthy_and_missing_coverage(self):
+        errors, counts = self.check(fixture())
+        self.assertEqual(errors, [])
+        self.assertEqual(counts["claims"], 1)
+        self.assertEqual(counts["unread_history"], 0)
+        d = fixture()
+        d["readings"][0]["access"] = "not_read"
+        d["claims"][0]["status"] = "unverified"
+        errors, counts = self.check(d)
+        self.assertEqual(errors, [])
+        self.assertEqual(counts["unread_history"], 1)
+
+    def test_defects_fail_for_their_reason_and_restoration_passes(self):
+        def field(collection, name, value):
+            return lambda d: d[collection][0].update({name: value})
+        cases = [
+            ("duplicate id", lambda d: d["claims"].append(copy.deepcopy(d["claims"][0]))),
+            ("cross-week identifier", field("claims", "id", "w03.claim.test.observation")),
+            ("unknown source", field("readings", "source", "w04.source.test.missing")),
+            ("missing locator", field("readings", "locator", "")),
+            ("invalid access", field("readings", "access", "skimmed")),
+            ("read_on must be quoted", field("readings", "read_on", "2026-02-30")),
+            ("invalid layer/status", field("claims", "status", "labelled")),
+            ("supported requires", field("readings", "access", "not_read")),
+            ("supported requires", field("readings", "access", "sections_read")),
+            ("supported requires", lambda d: d["claims"][0]["evidence"][0].update(relation="challenges")),
+            ("unknown reading", lambda d: d["claims"][0]["evidence"][0].update(reading="w04.reading.test.missing")),
+            ("missing proposition", lambda d: d["claims"][0]["evidence"][0].update(proposition="")),
+            ("anchor not found", lambda d: d["claims"][0]["bindings"][0].update(anchor="Hidden label")),
+            ("binding outside week scope", lambda d: d["claims"][0]["bindings"][0].update(path="projects/03/index.html")),
+            ("invalid repository-relative path", lambda d: d["claims"][0]["bindings"][0].update(path="projects/04/../03/index.html")),
+            ("binding file missing", lambda d: d["claims"][0]["bindings"][0].update(path="projects/04/missing.html")),
+        ]
+        for message, mutate in cases:
+            with self.subTest(message=message):
+                d = fixture()
+                mutate(d)
+                errors, _ = self.check(d)
+                self.assertTrue(any(message in e for e in errors), errors)
+                self.assertEqual(self.check(fixture())[0], [])
+
+    def test_model_binding_detects_constant_drift_and_comments(self):
+        d = fixture()
+        c = d["claims"][0]
+        c.update(layer="game_assumption", status="labelled")
+        c["bindings"].append({"kind": "code", "path": "projects/04/campaign.js", "anchor": "LIMIT=65"})
+        self.assertEqual(self.check(d)[0], [])
+        c["bindings"][1]["anchor"] = "hidden constant"
+        self.assertTrue(any("anchor not found" in x for x in self.check(d)[0]))
+        c["bindings"][1]["anchor"] = "LIMIT=65"
+        (self.root / "projects/04/campaign.js").write_text("const LIMIT=64;", encoding="utf-8")
+        self.assertTrue(any("anchor not found" in x for x in self.check(d)[0]))
+        c["bindings"].pop()
+        self.assertTrue(any("requires a code binding" in x for x in self.check(d)[0]))
+
+    def test_duplicate_yaml_keys_rejected(self):
+        with self.assertRaisesRegex(ValueError, "duplicate mapping key"):
+            yaml.load("week: '04'\nweek: '03'\n", Loader=v1.StrictLoader)
+
+    def cli(self, *args):
+        p = subprocess.run([sys.executable, str(SHARED / "check_evidence.py"), "--root", str(self.root), *args],
+                           text=True, encoding="utf-8", capture_output=True)
+        return p.returncode, p.stdout + p.stderr
+
+    def test_cli_explicit_unregistered_and_competing_registries(self):
+        code, out = self.cli("--week", "03")
+        self.assertEqual(code, 1, out)
+        self.assertIn("UNREGISTERED week 03", out)
+        (self.registry / "registry.yml").write_text(yaml.safe_dump(fixture()), encoding="utf-8")
+        code, out = self.cli("--all")
+        self.assertEqual(code, 0, out)
+        self.assertIn("UNREGISTERED week 02", out)
+        self.assertIn("week 04 v1.0", out)
+        (self.registry / "claims.yml").write_text("claims: []", encoding="utf-8")
+        code, out = self.cli("--week", "04")
+        self.assertEqual(code, 1, out)
+        self.assertIn("competing", out)
+
+if __name__ == "__main__":
+    unittest.main()
