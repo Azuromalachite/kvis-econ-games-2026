@@ -28,7 +28,7 @@ function checkAtlas(window,act1){
  check(f.stage==="walata","late arrival");
  const limited=A.compare(get([...f.path,"mode:open","sale:1","local"]));
  check(limited.limited&&limited.actual.node.stage==="walata","comparison stops at contract decision");
- const stats={nodes:0,blocked:0,terminal:0,internal:0,maxDepth:0,deadEnds:0,byOutcome:{},byAgreement:{},honor:0,release:0,eligibleCounterfactuals:0};
+ const stats={nodes:0,blocked:0,terminal:0,internal:0,maxDepth:0,deadEnds:0,byOutcome:{},byAgreement:{},honor:0,release:0};
  const stack=[A.root()];
  while(stack.length){
   const n=stack.pop();stats.nodes++;stats.maxDepth=Math.max(stats.maxDepth,n.path.length);
