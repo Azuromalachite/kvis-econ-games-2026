@@ -263,11 +263,11 @@ test("expedition strata conserve ordered ledger days including retries, unknown 
   const C=win.KVIS04,A=C.artwork,all=e=>[e,...e.children.flatMap(all)];
   const copper=C.create("copper","plain",true,false);
   assert.equal(C.startTaghaza(copper,12,2),true);
-  assert.equal(C.depart(copper,{guide:true,letter:true,water:10,rest:false}),null);
+  assert.equal(C.depart(copper,{guide:true,letter:true,water:10,rest:false}).issues.length,0);
   assert.equal(C.wait(copper),null);assert.equal(copper.phase,"missed");
   assert.equal(C.retreat(copper),true);
   const early=JSON.parse(JSON.stringify(copper.days));
-  assert.equal(C.depart(copper,{guide:true,letter:true,water:10,rest:false}),null);
+  assert.equal(C.depart(copper,{guide:true,letter:true,water:10,rest:false}).issues.length,0);
   assert.equal(C.wait(copper),null);assert.equal(copper.phase,"walata");
   for(const days of [[],early,copper.days,[{stage:"Unknown stage",water:null,vigor:80}]]){
     const before=JSON.stringify(days),fig=A.strata(days);
