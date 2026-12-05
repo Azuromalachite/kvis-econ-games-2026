@@ -17,7 +17,7 @@ module.exports=function(A,E,R,B){
    for(let i=0;i<ls[0].length;i++)for(const g of B.successors(ls,i))visit(g,[...path,ls[0][i].id]);
   }
   visit(list.map(A.root),[]);
-  return {total,counts,beliefs:[...bins.values()].flat()};
+  return {total,counts,beliefs:[...bins.keys()].sort().flatMap(k=>bins.get(k))};
  }
  function replay(worlds,solve){
   if(worlds[0].phase==="terminal")return worlds.map(s=>({seed:s.seed,...s.outcome}));
@@ -55,7 +55,7 @@ module.exports=function(A,E,R,B){
    const i=sign(r.gapReduction);z.gapReduced+=+(i>0);z.gapIncreased+=+(i<0);z.gapUnchanged+=+(i===0);
    z.netPositive+=+(r.deltaNet!==null&&sign(r.deltaNet)>0);z.netNegative+=+(r.deltaNet!==null&&sign(r.deltaNet)<0);z.arrivalPositive+=+(sign(r.deltaArrival)>0);z.arrivalNegative+=+(sign(r.deltaArrival)<0);z.bothNetArrivalPositive+=+(r.deltaNet!==null&&sign(r.deltaNet)>0&&sign(r.deltaArrival)>0);
    z.maxResidual=Math.max(z.maxResidual,Math.abs(r.residual));
-   for(const f of fields)if(r[f]!==null&&r[f]!==undefined){z.sums[f]+=r[f];z.counts[f]++;}
+   for(const f of fields)if(r[f]!==null&&r[f]!==undefined&&(f!=="deltaNet"||r.pairedNet!==false)){z.sums[f]+=r[f];z.counts[f]++;}
   }
   return [...g.values()].map(z=>({...z,means:Object.fromEntries(fields.map(f=>[f,z.counts[f]?z.sums[f]/z.counts[f]:null]))}));
  }
@@ -68,16 +68,15 @@ module.exports=function(A,E,R,B){
   const out=[];
   for(const g of records)for(const x of g.interventions){if(!x.result)continue;const d=deltas(g.base,x.result),row={phase:g.observation.phase,bin:g.bin,path:g.path,n:g.seeds.length,resource:x.resource,increment:x.increment,...d,baseGap:g.base.gap,afterGap:x.result.gap};
    if(x.resource==="joint"){
-    const c=g.interventions.find(z=>z.resource==="cash"&&z.increment===5).result,v=g.interventions.find(z=>z.resource==="vigor"&&z.increment===12).result;
-    row.interactionNA=x.result.value+g.base.value-c.value-v.value;
-    row.interactionOracle=x.result.oracle+g.base.oracle-c.oracle-v.oracle;
+    const c=g.interventions.find(z=>z.resource==="cash"&&z.increment===5)?.result,v=g.interventions.find(z=>z.resource==="vigor"&&z.increment===12)?.result;
+    if(c&&v){row.interactionNA=x.result.value+g.base.value-c.value-v.value;row.interactionOracle=x.result.oracle+g.base.oracle-c.oracle-v.oracle;}
    }out.push(row);
   }
   return out;
  }
- function purchases(beliefs,best){
+ function purchases(beliefs,best,rootSeeds=seeds){
   const solve=B.beliefSolver(),rows=[],coverage={};
-  for(const g of [{worlds:seeds.map(A.root),path:[],bin:"setup"},...beliefs]){
+  for(const g of [{worlds:rootSeeds.map(A.root),path:[],bin:"setup"},...beliefs]){
    const s=g.worlds[0],ids=new Set(B.menu(g.worlds)[0].map(x=>x.id)),before=JSON.stringify(g.worlds);
    for(const p of pairs(s)){
     const k=s.phase+"|"+p.type,c=coverage[k]||(coverage[k]={candidate:0,both:0,loOnly:0,hiOnly:0,neither:0});c.candidate++;

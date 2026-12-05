@@ -57,3 +57,13 @@ test("replay cannot separate absent late and missed by hidden event",()=>{
  assert.equal(q.rows.length,2);assert.ok(q.oracle>=q.value);
  assert.equal(q.rows.reduce((n,x)=>n+A.utility(x),0)/2,q.value);
 });
+test("purchases() respects explicit rootSeeds without leaking insure-000..031 and gifts() handles joint interactions",()=>{
+ const custom=["cedar","copper"],s=I.sample(custom,2),best=R.solver();
+ const p=I.purchases(s.beliefs,best,custom);
+ const setupRows=p.rows.filter(r=>r.phase==="setup");
+ assert.equal(setupRows.length,3);
+ assert.ok(setupRows.every(r=>r.n===2&&r.base.rows.every(x=>custom.includes(x.seed))));
+ const audit=B.beliefAudit(s.beliefs.slice(0,4),best),g=I.gifts(audit.records);
+ assert.ok(g.length>0);
+ assert.ok(g.every(r=>Math.abs(r.residual)<=1e-8));
+});
