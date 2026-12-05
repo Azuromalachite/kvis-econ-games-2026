@@ -105,6 +105,31 @@ class Contracts(unittest.TestCase):
         out = self.root.parent/'out'; out.mkdir(); (out/'existing').write_text('x')
         with self.assertRaisesRegex(ValueError, 'empty'): rep.reproduce(self.root, self.m, out)
 
+    def test_successful_and_failed_native_receipts(self):
+        folder = self.root / rep.WAGE
+        folder.mkdir(parents=True)
+        runner = folder / 'run.py'
+        retained = folder / 'summary.json'
+        retained.write_bytes(b'expected\n')
+        m = copy.deepcopy(self.m)
+        m['study_id'] = 'w02-wage-food'
+        m['harness'] = runner.relative_to(self.root).as_posix()
+        m['comparison'] = {'mode': 'native-byte', 'outputs': [retained.relative_to(self.root).as_posix()]}
+        for good in (True, False):
+            payload = b'expected\n' if good else b'wrong\n'
+            runner.write_text('from pathlib import Path\nimport sys\nout=Path(sys.argv[-1])\nout.mkdir()\n(out / "summary.json").write_bytes(' + repr(payload) + ')\n', encoding='utf-8')
+            m['files'] = [dict(path=p.relative_to(self.root).as_posix(), sha256=rep.digest(p.read_bytes())) for p in (self.root/'model.py', runner, retained)]
+            out = self.root.parent / ('good' if good else 'bad')
+            q = rep.reproduce(self.root, m, out)
+            self.assertEqual(q['matched'], good)
+            self.assertEqual(rep.load(out/'receipt.json'), q)
+            self.assertEqual(q['status'], 'exploratory')
+            self.assertEqual(q['contract_sha256'], rep.digest(rep.dump(m).encode('utf-8')))
+            self.assertEqual(q['verifier_sha256'], rep.digest(Path(rep.__file__).read_bytes()))
+            self.assertTrue(q['post_inputs']['complete'])
+            if not good:
+                self.assertIn('reproduced output mismatch', q['errors'][0])
+
     def test_runtime(self):
         self.assertTrue(rep.runtime()['python'])
         self.assertEqual(len(rep.runtime()['stdlib_source_sha256']['random.py']), 64)
