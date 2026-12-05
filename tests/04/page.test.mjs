@@ -12,7 +12,7 @@ const repoRoot = process.env.WEEK4_REPO_ROOT || DEFAULT_REPO_ROOT;
 const MAX_WEBP_BYTES = 1_750_000;
 
 const HTML_FILES = ["index.html", "act-1.html", "act-2.html", "act-3.html", "act-4.html"];
-const JS_FILES = ["campaign.js", "act-1.js", "chapter.js", "feasibility.js"];
+const JS_FILES = ["campaign.js", "act-1.js", "chapter.js", "feasibility.js", "artwork.js"];
 const ASSETS = ["sahara-opening.webp", "act-1-art.webp", "act-2-art.webp", "act-3-art.webp", "act-4-art.webp"];
 const TEXT_FILES = [...HTML_FILES, "campaign.css", ...JS_FILES];
 
@@ -202,4 +202,91 @@ test("feasibility aid opens lazily and resets hypothetical resources without cha
   all(detail2).find(e=>e.name==="button").events.click();
   assert.equal(cash2.value,"45");assert.equal(vigor2.value,"30");
   assert.equal(status2.textContent,"0 of 4 plans allowed at 45 coins and 30/100 camel condition.");
+});
+
+test("chapter motifs render independently of gameplay, using theme palette tokens", () => {
+  const make=name=>({
+    name,children:[],attrs:{},events:{},textContent:"",value:"",dataset:{},
+    append(...nodes){this.children.push(...nodes);},
+    replaceChildren(...nodes){this.children=nodes;},
+    setAttribute(k,v){this.attrs[k]=String(v);},
+    addEventListener(k,fn){this.events[k]=fn;}
+  });
+  const hosts=[1,1,2,3,4].map(act=>Object.assign(make("figure"),{dataset:{sr4Art:String(act)}}));
+  const win={},doc={createElement:make,createElementNS:(_ns,name)=>make(name),querySelectorAll:()=>hosts};
+  const ctx=vm.createContext({window:win,document:doc});
+  for(const file of ["campaign.js","artwork.js"])vm.runInContext(readFileSync(path.join(dir,file),"utf8"),ctx);
+  assert.deepEqual(Object.keys(win),["KVIS04"]);
+  const all=e=>[e,...e.children.flatMap(all)];
+  const theme=readFileSync(path.join(repoRoot,"assets/theme.css"),"utf8");
+  const colors=["EEE4CF","315A53","F5F2E8","DED6C5","CBBBA1","998773","665347","D5AD79","B18C9C","827DA8","50687C","273A4E","994B32","EFE2C7"];
+  const tokens=[...theme.matchAll(/--sr4-art-\d-\d:\s*#([0-9a-f]{6})\b/gi)].map(m=>m[1].toUpperCase());
+  assert.deepEqual(tokens,colors);
+  for(const host of hosts){
+    assert.equal(all(host).filter(n=>n.name==="svg").length,1);
+    const select=all(host).find(n=>n.name==="select"),initial=JSON.stringify(host.children[0]);
+    if(select){
+      for(const [i] of select.children.entries()){
+        select.value=String(i);select.events.change();
+        assert.equal(all(host).filter(n=>n.name==="svg").length,1);
+        assert.ok(all(host).some(n=>n.name==="path"));
+        for(const node of all(host))for(const attr of Object.values(node.attrs)){
+          assert.ok(!/NaN|Infinity|undefined/.test(attr));
+          for(const [,token] of attr.matchAll(/var\((--sr4-art-\d-\d)\)/g))assert.ok(theme.includes(token+":"));
+        }
+      }
+      select.value="0";select.events.change();
+      assert.equal(JSON.stringify(host.children[0]),initial);
+    }
+  }
+  for(let act=1;act<=4;act++){
+    const html=readFileSync(path.join(dir,"act-"+act+".html"),"utf8");
+    assert.equal((html.match(new RegExp('data-sr4-art="'+act+'"',"g"))||[]).length,act===1?2:1);
+    assert.ok(html.indexOf('src="campaign.js"')<html.indexOf('src="artwork.js"'));
+    assert.ok(html.indexOf('src="artwork.js"')<html.indexOf(act===1?'src="act-1.js"':'src="chapter.js"'));
+    assert.equal((html.match(/class="art"><img/g)||[]).length,act===1?2:1);
+  }
+  const js=readFileSync(path.join(dir,"artwork.js"),"utf8");
+  assert.ok(!/\b(?:sessionStorage|localStorage|fetch|drawRendezvous|profile|save|clear|depart|wait|retreat|arrive)\s*\(/.test(js));
+  assert.ok(!/\b(?:rgb|rgba|hsl|hsla)\s*\(/i.test(js));
+});
+
+test("expedition strata conserve ordered ledger days including retries, unknown water and early closure", () => {
+  const make=name=>({
+    name,children:[],attrs:{},textContent:"",
+    append(...nodes){this.children.push(...nodes);},
+    setAttribute(k,v){this.attrs[k]=String(v);}
+  });
+  const doc={createElement:make,createElementNS:(_ns,name)=>make(name),querySelectorAll:()=>[]},win={};
+  const ctx=vm.createContext({window:win,document:doc});
+  for(const file of ["campaign.js","artwork.js"])vm.runInContext(readFileSync(path.join(dir,file),"utf8"),ctx);
+  const C=win.KVIS04,A=C.artwork,all=e=>[e,...e.children.flatMap(all)];
+  const copper=C.create("copper","plain",true,false);
+  assert.equal(C.startTaghaza(copper,12,2),null);
+  assert.equal(C.depart(copper,{guide:true,letter:true,water:10,rest:false}),null);
+  assert.equal(C.wait(copper),null);assert.equal(copper.phase,"missed");
+  assert.equal(C.retreat(copper),true);
+  const early=JSON.parse(JSON.stringify(copper.days));
+  assert.equal(C.depart(copper,{guide:true,letter:true,water:10,rest:false}),null);
+  assert.equal(C.wait(copper),null);assert.equal(copper.phase,"walata");
+  for(const days of [[],early,copper.days,[{stage:"Unknown stage",water:null,vigor:80}]]){
+    const before=JSON.stringify(days),fig=A.strata(days);
+    const marks=all(fig).filter(n=>"data-ledger-day" in n.attrs);
+    assert.equal(marks.length,days.length);
+    for(const [i,d] of days.entries()){
+      const m=marks[i];assert.equal(m.attrs["data-ledger-day"],String(i+1));
+      assert.equal(m.attrs["data-phase"],String(A.phase(d.stage)));
+      assert.equal(m.attrs["data-return"],d.stage.startsWith("Return to ")?"yes":"no");
+      assert.ok(m.children.find(n=>n.name==="title").textContent.includes("water "+(d.water===null?"untracked":d.water)));
+      assert.equal(m.children.filter(n=>n.name==="path").length,1);
+    }
+    assert.equal(JSON.stringify(days),before);
+    assert.ok(fig.children[0].textContent.includes(days.length+" recorded days"));
+  }
+  assert.ok(!all(A.strata(early)).some(n=>n.attrs["data-phase"]==="4"));
+  assert.equal(all(A.strata(copper.days)).filter(n=>n.attrs["data-phase"]==="4").length,2);
+  assert.equal(all(A.strata(copper.days)).filter(n=>n.attrs["data-return"]==="yes").length,3);
+  const code=readFileSync(path.join(dir,"chapter.js"),"utf8");
+  assert.ok(code.includes("card.append(ledgerBox, Campaign.artwork.strata(run.days), crossingRecord());"));
+  assert.ok(code.includes('\"beforeprint\"'));
 });
