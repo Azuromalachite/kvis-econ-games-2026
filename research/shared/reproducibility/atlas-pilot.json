@@ -1,0 +1,469 @@
+{
+  "schema_version": "1.0",
+  "study_id": "w04-current-atlas",
+  "snapshot": "9da907aa7649881d6c4ad18aa7b27e679fb750f6",
+  "status": "exploratory",
+  "analysis_type": "Retrospective regression pilot against reviewed ORTH01/ORTH02 results; no new confirmatory experiment.",
+  "prior_results_known": true,
+  "runtime_reference": {
+    "node": "v24.22.2 (reviewed README)",
+    "dependencies": "Node standard library; wrapper uses Python standard library",
+    "original_run": "Standalone V8; exact original version not recorded."
+  },
+  "randomness": {
+    "algorithm": "FNV-1a + mulberry32 keyed draws",
+    "pairing": "Match market, heat and rendezvous by attempt index across policies; not calendar day. Named presets structural only.",
+    "seed_groups": {
+      "named": [
+        "cedar",
+        "flint",
+        "copper"
+      ],
+      "train": [
+        "train-000",
+        "train-001",
+        "train-002",
+        "train-003",
+        "train-004",
+        "train-005",
+        "train-006",
+        "train-007",
+        "train-008",
+        "train-009",
+        "train-010",
+        "train-011",
+        "train-012",
+        "train-013",
+        "train-014",
+        "train-015",
+        "train-016",
+        "train-017",
+        "train-018",
+        "train-019",
+        "train-020",
+        "train-021",
+        "train-022",
+        "train-023",
+        "train-024",
+        "train-025",
+        "train-026",
+        "train-027",
+        "train-028",
+        "train-029",
+        "train-030",
+        "train-031"
+      ],
+      "test": [
+        "test-000",
+        "test-001",
+        "test-002",
+        "test-003",
+        "test-004",
+        "test-005",
+        "test-006",
+        "test-007",
+        "test-008",
+        "test-009",
+        "test-010",
+        "test-011",
+        "test-012",
+        "test-013",
+        "test-014",
+        "test-015",
+        "test-016",
+        "test-017",
+        "test-018",
+        "test-019",
+        "test-020",
+        "test-021",
+        "test-022",
+        "test-023",
+        "test-024",
+        "test-025",
+        "test-026",
+        "test-027",
+        "test-028",
+        "test-029",
+        "test-030",
+        "test-031",
+        "test-032",
+        "test-033",
+        "test-034",
+        "test-035",
+        "test-036",
+        "test-037",
+        "test-038",
+        "test-039",
+        "test-040",
+        "test-041",
+        "test-042",
+        "test-043",
+        "test-044",
+        "test-045",
+        "test-046",
+        "test-047",
+        "test-048",
+        "test-049",
+        "test-050",
+        "test-051",
+        "test-052",
+        "test-053",
+        "test-054",
+        "test-055",
+        "test-056",
+        "test-057",
+        "test-058",
+        "test-059",
+        "test-060",
+        "test-061",
+        "test-062",
+        "test-063"
+      ]
+    }
+  },
+  "counts": {
+    "safety": {
+      "attempted": 64,
+      "completed": 64,
+      "failed": 0,
+      "excluded": 0,
+      "denominator": 64
+    },
+    "liquidity": {
+      "attempted": 64,
+      "completed": 64,
+      "failed": 0,
+      "excluded": 0,
+      "denominator": 64
+    },
+    "cargo": {
+      "attempted": 64,
+      "completed": 64,
+      "failed": 0,
+      "excluded": 0,
+      "denominator": 64
+    },
+    "trained": {
+      "attempted": 64,
+      "completed": 64,
+      "failed": 0,
+      "excluded": 0,
+      "denominator": 64
+    },
+    "oracle": {
+      "attempted": 64,
+      "completed": 64,
+      "failed": 0,
+      "excluded": 0,
+      "denominator": 64
+    }
+  },
+  "model": "projects/04/campaign.js",
+  "harness": "research/04/current-atlas/run.cjs",
+  "accounting": "All five policy evaluations use the same 64 held-out seeds. Local settlement, including safe early closure; net = ending cash - funding. No onward Malli proceeds. U = net + 100*arrival; dead end -200 utility, not cash. Structural history counts not independent runs. Training uses separate 32 seeds.",
+  "metrics": {
+    "nodes": {
+      "unit": "accepted decision histories",
+      "meaning": "includes root and terminal"
+    },
+    "blocked": {
+      "unit": "proposals",
+      "meaning": "engine-rejected actions"
+    },
+    "settled": {
+      "unit": "terminal paths (atlas) or settled runs (policy)",
+      "meaning": "includes cache/halt closure and Walata"
+    },
+    "deadEnds": {
+      "unit": "count",
+      "meaning": "no legal continuation"
+    },
+    "arrivals": {
+      "unit": "runs",
+      "meaning": "Walata arrival out of 64"
+    },
+    "delivered": {
+      "unit": "slabs/run",
+      "meaning": "delivered at Walata"
+    },
+    "netSettled": {
+      "unit": "trial coins/settled run",
+      "meaning": "terminal net cash conditional on settlement"
+    },
+    "utility": {
+      "unit": "model utility/run",
+      "meaning": "net plus arrival bonus"
+    },
+    "days": {
+      "unit": "days/run",
+      "meaning": "elapsed expedition"
+    },
+    "attempts": {
+      "unit": "attempts/run",
+      "meaning": "crossings initiated"
+    },
+    "fallbacks": {
+      "unit": "decisions",
+      "meaning": "unseen history fallback count"
+    },
+    "oracleGap": {
+      "unit": "utility/run",
+      "meaning": "paired finite sample oracle minus policy"
+    },
+    "trainingUtility": {
+      "unit": "utility/training seed",
+      "meaning": "empirical fitted value"
+    },
+    "policyEntries": {
+      "unit": "history-action entries",
+      "meaning": "selected fitted mapping"
+    }
+  },
+  "files": [
+    {
+      "path": "projects/04/campaign.js",
+      "git_blob": "a8f4f9a2f25789e59791d9628744274103e3dbae"
+    },
+    {
+      "path": "projects/04/act-1.js",
+      "git_blob": "ee614db1efa7539f1bdf375154e401568a038cc7"
+    },
+    {
+      "path": "projects/04/chapter.js",
+      "git_blob": "692a90fa3eec3054d5c62c2a88352578cbb5ed40"
+    },
+    {
+      "path": "projects/04/index.html",
+      "git_blob": "1fc003ba154e9f49040ea0b71133bdeec19f233e"
+    },
+    {
+      "path": "projects/04/act-1.html",
+      "git_blob": "ba4480fdf99c0c88331a4537859ecc043bf654e5"
+    },
+    {
+      "path": "projects/04/act-2.html",
+      "git_blob": "9bfcfe67f99b5ec89711fc49b971d33237d87fdb"
+    },
+    {
+      "path": "projects/04/act-3.html",
+      "git_blob": "49d716459d39a906f08f61f46507f5188a8ea83f"
+    },
+    {
+      "path": "projects/04/act-4.html",
+      "git_blob": "59ffd912cac6d4f1af75562ea4697c2a3349a70d"
+    },
+    {
+      "path": "projects/04/campaign.css",
+      "git_blob": "d126c3902ffd083fbf22934d0f860019c89ed5aa"
+    },
+    {
+      "path": "assets/theme.css",
+      "git_blob": "34611deb32331aa444170ef9e1df32959050ec54"
+    },
+    {
+      "path": "projects/04/sahara-opening.webp",
+      "git_blob": "633a971f48dc6807eb8ea5af532aa7326acd657b"
+    },
+    {
+      "path": "projects/04/act-1-art.webp",
+      "git_blob": "a66dbea4b59fd061d36ba96add203d357b235484"
+    },
+    {
+      "path": "projects/04/act-2-art.webp",
+      "git_blob": "95f90f3ba668b4a7f00291add659d38529a97330"
+    },
+    {
+      "path": "projects/04/act-3-art.webp",
+      "git_blob": "7eb170a1b99600980ef80c5aa85efb2c3bafa936"
+    },
+    {
+      "path": "projects/04/act-4-art.webp",
+      "git_blob": "0cca4b499c47d1b783128ddc027695b5066f4dc7"
+    },
+    {
+      "path": "research/04/current-atlas/model.js",
+      "git_blob": "091457ea95c0688b8a9353c6f438f5f2c759519c"
+    },
+    {
+      "path": "research/04/current-atlas/policies.js",
+      "git_blob": "5e9ad7370be2edff5bbc9b987443dffec78efc52"
+    },
+    {
+      "path": "research/04/current-atlas/index.html",
+      "git_blob": "e48cb1a2cf5362353dfba372c4d0db113863b368"
+    },
+    {
+      "path": "research/04/current-atlas/explorer.js",
+      "git_blob": "23b72288b5fecb864b7d97d6a7ee30cd15d995cb"
+    },
+    {
+      "path": "research/04/current-atlas/run.cjs",
+      "git_blob": "43b45885b57e2223aaf8b711e5b2c9462e754bf5"
+    }
+  ],
+  "context": [
+    {
+      "role": "pre-registration",
+      "path": "research/04/pre-registrations/2026-12-06-current-policy-atlas.md",
+      "commit": "ee001725b31898bb1d870a107ceb9c96e15eb74d",
+      "git_blob": "ecaf6da9109c06027b9a5b97947ca930d857031e"
+    },
+    {
+      "role": "reviewed result",
+      "path": "research/04/current-atlas/README.md",
+      "commit": "9da907aa7649881d6c4ad18aa7b27e679fb750f6",
+      "git_blob": "25df8d10f5076b125c2c171bdbbe5d7bc9efe179"
+    }
+  ],
+  "gaps": [
+    "Original standalone V8 run lacks exact runtime and full retained SHA-256 inventory; this pilot pins reviewed source Git blobs and captures actual SHA-256 on execution.",
+    "No retained complete per-seed trace, no independent reproduction receipt from this foundation yet. Status remains exploratory."
+  ],
+  "comparison": {
+    "mode": "json-fields",
+    "expected": {
+      "engineBlob": "a8f4f9a2f25789e59791d9628744274103e3dbae",
+      "atlas": [
+        {
+          "seed": "cedar",
+          "nodes": 3531,
+          "blocked": 19866,
+          "settled": 1583,
+          "deadEnds": 0
+        },
+        {
+          "seed": "flint",
+          "nodes": 3024,
+          "blocked": 6496,
+          "settled": 1482,
+          "deadEnds": 0
+        },
+        {
+          "seed": "copper",
+          "nodes": 5562,
+          "blocked": 30149,
+          "settled": 2351,
+          "deadEnds": 0
+        }
+      ],
+      "namedOracles": [
+        {
+          "seed": "cedar",
+          "net": 18,
+          "delivered": 2,
+          "utility": 118,
+          "path": [
+            "kit:heavy:1:0",
+            "salt:12:2",
+            "depart:1:1:10:0",
+            "wait",
+            "local:2"
+          ]
+        },
+        {
+          "seed": "flint",
+          "net": 16,
+          "delivered": 2,
+          "utility": 116,
+          "path": [
+            "kit:plain:1:0",
+            "salt:10:2",
+            "depart:1:1:10:0",
+            "wait",
+            "local:2"
+          ]
+        },
+        {
+          "seed": "copper",
+          "net": 6,
+          "delivered": 2,
+          "utility": 106,
+          "path": [
+            "kit:heavy:1:0",
+            "salt:12:2",
+            "depart:1:1:8:0",
+            "retreat",
+            "depart:1:1:10:1",
+            "wait",
+            "local:2"
+          ]
+        }
+      ],
+      "trainingUtility": 103.65625,
+      "policyEntries": 17,
+      "results": [
+        {
+          "policy": "safety",
+          "attempted": 64,
+          "settled": 64,
+          "deadEnds": 0,
+          "arrivals": 37,
+          "delivered": 1.15625,
+          "netSettled": -29.078125,
+          "utility": 28.734375,
+          "days": 58.421875,
+          "attempts": 1,
+          "fallbacks": 0,
+          "oracleGap": 68.25
+        },
+        {
+          "policy": "liquidity",
+          "attempted": 64,
+          "settled": 64,
+          "deadEnds": 0,
+          "arrivals": 47,
+          "delivered": 1.46875,
+          "netSettled": -17.875,
+          "utility": 55.5625,
+          "days": 61.046875,
+          "attempts": 1.421875,
+          "fallbacks": 0,
+          "oracleGap": 41.421875
+        },
+        {
+          "policy": "cargo",
+          "attempted": 64,
+          "settled": 64,
+          "deadEnds": 0,
+          "arrivals": 49,
+          "delivered": 1.53125,
+          "netSettled": -12.375,
+          "utility": 64.1875,
+          "days": 61.4375,
+          "attempts": 1.296875,
+          "fallbacks": 0,
+          "oracleGap": 32.796875
+        },
+        {
+          "policy": "trained",
+          "attempted": 64,
+          "settled": 64,
+          "deadEnds": 0,
+          "arrivals": 55,
+          "delivered": 1.71875,
+          "netSettled": -6.53125,
+          "utility": 79.40625,
+          "days": 61.265625,
+          "attempts": 1.421875,
+          "fallbacks": 6,
+          "oracleGap": 17.578125
+        },
+        {
+          "policy": "oracle",
+          "attempted": 64,
+          "settled": 64,
+          "deadEnds": 0,
+          "arrivals": 60,
+          "delivered": 1.75,
+          "netSettled": 3.234375,
+          "utility": 96.984375,
+          "days": 59.8125,
+          "attempts": 1.390625,
+          "fallbacks": 0,
+          "oracleGap": 0
+        }
+      ]
+    },
+    "absolute_tolerances": {}
+  }
+}
