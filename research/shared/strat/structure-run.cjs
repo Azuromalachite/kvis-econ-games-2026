@@ -1,0 +1,10 @@
+"use strict";
+const fs=require("node:fs"),vm=require("node:vm"),crypto=require("node:crypto"),assert=require("node:assert/strict");
+const p="research/shared/strat/",data=JSON.parse(fs.readFileSync(p+"structure-results.json","utf8"));
+const paths=["projects/04/campaign.js","research/04/current-atlas/model.js",p+"structure.cjs"],src=paths.map(x=>fs.readFileSync(x,"utf8"));
+const blob=s=>{const b=Buffer.from(s);return crypto.createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");};
+assert.deepEqual(src.map(blob),data.blobs);
+const ctx={window:{}};vm.runInNewContext(src[0],ctx);vm.runInNewContext(src[1],ctx);
+const study=require("./structure.cjs"),r=study(ctx.window.KVIS04,ctx.window.SaltAtlas);
+const {base,blobs,summary,...saved}=data;assert.deepEqual(JSON.parse(JSON.stringify(r)),saved);
+console.log(JSON.stringify({status:"reproduced on this machine",node:process.version,sha256:paths.map((p,i)=>[p,crypto.createHash("sha256").update(src[i]).digest("hex")]),templates:r.rows.length,halt:r.halt.length,meeting:r.meeting.length}));
