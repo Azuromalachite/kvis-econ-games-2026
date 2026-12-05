@@ -99,6 +99,16 @@ const DEFECTS = [
     file: "artwork.js",
     mutate: s => s.replace("days.entries()", "days.slice(1).entries()"),
   },
+  {
+    name: "chromatic interference clip detached from its mineral bed",
+    file: "artwork.js",
+    mutate: s => s.replace('path(clip,band.d,"currentColor");', 'path(clip,bands[0].d,"currentColor");'),
+  },
+  {
+    name: "Walata central diamonds shrunk below original module size",
+    file: "artwork.js",
+    mutate: s => s.replace('width:8,height:8,transform:"rotate(45 "+x+" "+y+")",fill,"data-center-diamond"', 'width:4,height:4,transform:"rotate(45 "+x+" "+y+")",fill,"data-center-diamond"'),
+  },
 ];
 
 let caught = 0;
