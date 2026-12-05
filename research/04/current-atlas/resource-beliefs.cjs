@@ -48,7 +48,7 @@ module.exports=function(A,E,R){
    if(!worlds.length)throw Error("Empty belief");
    const s=worlds[0],lists=menu(worlds);
    if(s.phase==="terminal")return {sum:worlds.reduce((v,w)=>v+A.utility(w.outcome),0),arrivals:worlds.reduce((v,w)=>v+w.outcome.arrival,0),maxArrivals:worlds.reduce((v,w)=>v+w.outcome.arrival,0),settled:worlds.length,netSum:worlds.reduce((v,w)=>v+w.outcome.net,0),action:null};
-   if(!lists[0].length)return {sum:-200*worlds.length,arrivals:0,maxArrivals:0,settled:0,netSum:0,action:null};
+   if(!lists[0].length)return {sum:A.utility({kind:"dead-end"})*worlds.length,arrivals:0,maxArrivals:0,settled:0,netSum:0,action:null};
    const k=JSON.stringify(worlds.map(key));if(memo.has(k))return memo.get(k);
    let best=null,maxArrivals=0;
    for(let i=0;i<lists[0].length;i++){
@@ -74,7 +74,26 @@ module.exports=function(A,E,R){
   if(g.max===null||delta>g.max){g.max=delta;g.witness=witness();}
   g.min=g.min===null?delta:Math.min(g.min,delta);
  }
- function finish(groups){return [...groups.values()].map(g=>({...g,mean:g.eligible?g.sum/g.eligible:null,meanNet:g.netPairs?g.netSum/g.netPairs:null,meanPremium:g.eligible?g.premiumSum/g.eligible:null,meanInteraction:g.eligible?g.jointSum/g.eligible:null,meanMaxArrivalDelta:g.eligible?g.maxArrivalDelta/g.eligible:null,meanOracleDelta:g.eligible?g.oracleDeltaSum/g.eligible:null,meanBaseGap:g.eligible?g.baseGapSum/g.eligible:null,meanPerturbedGap:g.eligible?g.perturbedGapSum/g.eligible:null}));}
+ function finish(groups,mode="oracle"){
+  return [...groups.values()].map(g=>{
+   const parts=g.key.split("|"),res=parts[parts.length-2];
+   const isBelief=mode==="belief";
+   return {
+    ...g,
+    reachGain:isBelief?null:g.reachGain,
+    reachLoss:isBelief?null:g.reachLoss,
+    mean:g.eligible?g.sum/g.eligible:null,
+    meanNet:g.netPairs?g.netSum/g.netPairs:null,
+    meanPremium:res==="cash"&&g.eligible?g.premiumSum/g.eligible:null,
+    meanInteraction:res==="joint"&&g.eligible?g.jointSum/g.eligible:null,
+    meanOptimalArrivalDelta:g.eligible?g.optimalArrivalDelta/g.eligible:null,
+    meanMaxArrivalDelta:g.eligible?g.maxArrivalDelta/g.eligible:null,
+    meanOracleDelta:isBelief&&g.eligible?g.oracleDeltaSum/g.eligible:null,
+    meanBaseGap:isBelief&&g.eligible?g.baseGapSum/g.eligible:null,
+    meanPerturbedGap:isBelief&&g.eligible?g.perturbedGapSum/g.eligible:null
+   };
+  });
+ }
  function oracleAudit(states,best){
   const groups=new Map();
   const val=s=>{const q=best(s);return {value:q.value,arrival:q.outcome.arrival,maxArrival:+q.arrivalReachable,net:q.outcome.net,path:q.path,outcome:q.outcome};};
@@ -89,7 +108,7 @@ module.exports=function(A,E,R){
    }
    if(before!==JSON.stringify(s))throw Error("Oracle intervention mutated source");
   }
-  return finish(groups);
+  return finish(groups,"oracle");
  }
  function beliefAudit(beliefs,best){
   const groups=new Map(),solve=beliefSolver(),records=[];
@@ -112,7 +131,7 @@ module.exports=function(A,E,R){
    }
    records.push(row);if(before!==JSON.stringify(worlds))throw Error("Belief intervention mutated source");
   }
-  return {summary:finish(groups),records};
+  return {summary:finish(groups,"belief"),records};
  }
  function evaluate(){const e=enumerate(),best=R.solver();return {seeds,rawVisits:e.rawVisits,rawGroups:e.rawGroups,uniqueStates:e.states.length,sampledBeliefs:e.beliefs.length,coverage:e.coverage,oracle:oracleAudit(e.states,best),belief:beliefAudit(e.beliefs,best)};}
  return {seeds,key,stratum,menu,successors,enumerate,beliefSolver,oracleAudit,beliefAudit,evaluate};

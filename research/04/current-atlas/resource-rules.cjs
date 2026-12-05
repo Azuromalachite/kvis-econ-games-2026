@@ -8,7 +8,7 @@ module.exports=function(A,E,P){
     let s=A.root(seed),h=JSON.stringify(A.observation(s)),path=[],visits=[],fallbacks=0;
     while(s.phase!=="terminal"){
       const a=A.legal(s,true);
-      if(!a.length)return {outcome:{kind:"dead-end",arrival:0,delivered:0,net:null,days:s.days?.length??0,attempts:s.attempts??0},path,visits,fallbacks};
+      if(!a.length)return {outcome:A.dead(s),path,visits,fallbacks};
       const o=A.observation(s),choices=A.choices(s,true);
       let id=a[0].forced?a[0].id:policy(o,choices,h);
       const fallback=id==null||!choices.some(x=>x.id===id);
@@ -41,7 +41,7 @@ module.exports=function(A,E,P){
     const trees={};for(const phase of [...new Set(rows.map(r=>r.o.phase))])trees[phase]=tree(rows.filter(r=>r.o.phase===phase));
     return {trees,policy:(o,a)=>{const id=predict(trees[o.phase],o);return a.some(x=>x.id===id)?id:null;}};
   }
-  function fidelity(rows,policy){let agree=0,fallback=0;for(const r of rows){let id=policy(r.o,r.choices);if(id==null){fallback++;id=A.heuristic("safety",r.o,r.choices);}if(id===r.id)agree++;}return {decisions:rows.length,agree,fallback};}
+  function fidelity(rows,policy){let agree=0,inSupportDecisions=0,inSupportAgree=0,fallbackSubstituted=0,fallback=0;for(const r of rows){let id=policy(r.o,r.choices);if(id==null){fallback++;id=A.heuristic("safety",r.o,r.choices);}if(id===r.id)agree++;if(r.fallback)fallbackSubstituted++;else{inSupportDecisions++;if(id===r.id)inSupportAgree++;}}return {decisions:rows.length,agree,inSupportDecisions,inSupportAgree,fallbackSubstituted,fallback};}
   function actionSummary(rows){
     const groups=new Map();
     for(const r of rows){const k=r.o.phase+"|"+r.id;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r);}
@@ -56,7 +56,7 @@ module.exports=function(A,E,P){
       const k=JSON.stringify([s.seed,s.phase,s.cash,s.funding,s.salt,s.water,s.vigor,s.attempts,s.event,s.days?.length,s.load]);
       if(memo.has(k))return memo.get(k);
       const a=A.legal(s,true);
-      if(!a.length)return {value:-200,arrivalReachable:false,outcome:{kind:"dead-end",arrival:0,net:null},path:[]};
+      if(!a.length)return {value:-200,arrivalReachable:false,outcome:A.dead(s),path:[]};
       let top=null,reachable=false;
       for(const x of a){const q=best(x.apply());reachable||=q.arrivalReachable;if(!top||q.value>top.value)top={...q,path:[x.id,...q.path]};}
       top.arrivalReachable=reachable;memo.set(k,top);return top;
