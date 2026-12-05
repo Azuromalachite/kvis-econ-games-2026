@@ -12,7 +12,7 @@ const repoRoot = process.env.WEEK4_REPO_ROOT || DEFAULT_REPO_ROOT;
 const MAX_WEBP_BYTES = 1_750_000;
 
 const HTML_FILES = ["index.html", "act-1.html", "act-2.html", "act-3.html", "act-4.html"];
-const JS_FILES = ["campaign.js", "act-1.js", "chapter.js"];
+const JS_FILES = ["campaign.js", "act-1.js", "chapter.js", "feasibility.js"];
 const ASSETS = ["sahara-opening.webp", "act-1-art.webp", "act-2-art.webp", "act-3-art.webp", "act-4-art.webp"];
 const TEXT_FILES = [...HTML_FILES, "campaign.css", ...JS_FILES];
 
@@ -109,4 +109,43 @@ test("every Act I-IV decision card carries an inline source-vs-model note and RE
     const target = path.resolve(repoRoot, rel.replace(/^\.\.\/\.\.\//, ""));
     assert.equal(existsSync(target), true, `broken research/04 link in projects/04/README.md: ${rel}`);
   }
+});
+
+test("Act III feasibility map exactly covers engine agreement guards and does not mutate state", () => {
+  const win = {};
+  const ctx = vm.createContext({ window: win });
+  for (const file of ["campaign.js", "feasibility.js"]) vm.runInContext(readFileSync(path.join(dir, file), "utf8"), ctx);
+  assert.deepEqual(Object.keys(win), ["KVIS04"]);
+  const C=win.KVIS04, F=C.feasibility;
+  for (const salt of [0,1,2]) {
+    const regions=F.regions(salt,50);
+    for(let vigor=0;vigor<=100;vigor++) for(let cash=0;cash<=50;cash++){
+      const s={cash,vigor,salt},before=JSON.stringify(s),p=F.evaluate(s);
+      assert.equal(p.length,4);
+      for(const q of p){
+        const e=C.agreement(s,{water:q.water,rest:q.rest,guide:true,letter:true});
+        assert.equal(q.legal,e.issues.length===0);
+        assert.equal(q.cost,cash-e.cash);
+        assert.equal(q.mass,e.mass);
+        assert.equal(JSON.stringify(q.issues),JSON.stringify(e.issues));
+      }
+      const cells=regions.filter(r=>cash>=r.start&&cash<=r.end&&vigor>=r.low&&vigor<=r.high);
+      assert.equal(cells.length,1);
+      assert.equal(cells[0].count,p.filter(q=>q.legal).length);
+      assert.equal(JSON.stringify(s),before);
+    }
+  }
+  const p=F.evaluate({cash:20,vigor:60,salt:2});
+  assert.equal(p.filter(q=>q.legal).length,2);
+  assert.equal(p.find(q=>q.water===10&&q.rest).cost,19);
+  assert.equal(F.evaluate({cash:16,vigor:64,salt:2}).filter(q=>q.legal).length,0);
+  assert.equal(F.evaluate({cash:15,vigor:65,salt:2}).filter(q=>q.legal).length,1);
+  const html=readFileSync(path.join(dir,"act-3.html"),"utf8");
+  assert.ok(html.indexOf('src="campaign.js"')<html.indexOf('src="feasibility.js"'));
+  assert.ok(html.indexOf('src="feasibility.js"')<html.indexOf('src="chapter.js"'));
+  for(const file of HTML_FILES.filter(x=>x!=="act-3.html"))assert.ok(!readFileSync(path.join(dir,file),"utf8").includes('src="feasibility.js"'));
+  const js=readFileSync(path.join(dir,"feasibility.js"),"utf8");
+  assert.ok(!/\b(?:sessionStorage|localStorage|drawRendezvous|profile|depart|save)\s*\(/.test(js));
+  const chapter=readFileSync(path.join(dir,"chapter.js"),"utf8");
+  assert.ok(chapter.includes("Campaign.feasibility.mount(controls, { cash: run.cash, vigor: run.vigor, salt: run.salt });"));
 });
