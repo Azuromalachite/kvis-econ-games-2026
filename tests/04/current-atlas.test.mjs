@@ -64,3 +64,28 @@ test("training history policy is deterministic and has no seed at setup",()=>{
   assert.equal(JSON.stringify(first),'{"phase":"setup"}');
   assert.equal(a.policy(first,[],JSON.stringify(first)),b.policy(first,[],JSON.stringify(first)));
 });
+test("emergency apply() and terminal end() clone state freshly on every invocation",()=>{
+  const s=E.create("cedar","trade");assert.ok(E.startTaghaza(s,10,2));assert.equal(s.phase,"taghaza-short");
+  const em=A.proposals(s).find(x=>x.id==="emergency");
+  const a1=em.apply(),a2=em.apply();
+  assert.notEqual(a1,a2);a1.cash=999;assert.notEqual(a2.cash,999);
+  const w=E.practice(4);const loc=A.proposals(w).find(x=>x.id==="local:2");
+  const t1=loc.apply();t1.days.push({stage:"mutated",water:0,vigor:0});
+  assert.notEqual(t1.days.length,w.days.length);
+});
+test("named-seed oracles match README 18/16/6 local net cash and P.evaluate()/summarize() satisfy bounds",()=>{
+  const expectedNet={cedar:18,flint:16,copper:6};
+  for(const seed of E.seeds){
+    const o=A.oracle(seed);
+    assert.equal(o.outcome.net,expectedNet[seed]);
+    assert.equal(o.outcome.delivered,2);
+  }
+  const ev=P.evaluate();
+  assert.equal(ev.results.length,5);
+  assert.equal(ev.policyEntries,17);
+  const byPolicy=Object.fromEntries(ev.results.map(r=>[r.policy,r]));
+  assert.equal(byPolicy.safety.arrivals,37);
+  assert.equal(byPolicy.trained.arrivals,55);
+  assert.equal(byPolicy.oracle.arrivals,60);
+  assert.equal(byPolicy.oracle.oracleGap,0);
+});

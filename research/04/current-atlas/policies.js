@@ -3,6 +3,7 @@
   if(typeof module==="object"&&module.exports)module.exports=factory;
   else root.SaltPolicy=factory(root.SaltAtlas);
 })(typeof window==="undefined"?globalThis:window,function(A){
+  "use strict";
   const seeds=(prefix,n)=>Array.from({length:n},(_,i)=>prefix+"-"+String(i).padStart(3,"0"));
   const trainSeeds=seeds("train",32),testSeeds=seeds("test",64);
   function summarize(name,runs){
