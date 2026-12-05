@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="explorer.css">
 <script src="../act-1/campaign.js" defer></script>
 <script src="model.js" defer></script>
+<script src="analysis.js" defer></script>
 <script src="explorer.js" defer></script>
 </head>
 <body>
@@ -19,6 +20,7 @@
 <noscript><p>JavaScript is required to explore the campaign transitions.</p></noscript>
 <div class="panel" id="toolbar">
 <label><input type="checkbox" id="show-blocked" checked> Show blocked choices</label>
+<label>Analytical view <select id="analysis-view"><option value="kind">Decision type</option><option value="reach">Arrival reachability</option><option value="return">Best local cash return</option><option value="pareto">Pareto dominance</option><option value="critical">Arrival-critical choice</option></select></label>
 <button class="btn ghost" id="reset" type="button">Reset tree</button>
 <p class="sub">Scenario → agreement → apprenticeship → loadout → rendezvous → settlement. Select a node to inspect it; use its separate expand button to reveal continuations.</p>
 </div>
@@ -26,16 +28,20 @@
 <section class="panel tree-panel" aria-labelledby="tree-title">
 <h2 id="tree-title">Decision paths</h2>
 <p class="legend">○ Setting · ↳ Choice · ! Mandatory / automatic · × Blocked · ◆ Terminal</p>
+<p id="analysis-legend" class="legend" aria-live="polite"></p>
 <div class="tree-scroll"><ul id="tree" class="decision-tree"></ul></div>
 </section>
 <section class="panel inspector" aria-labelledby="inspector-title">
 <h2 id="inspector-title">Selected node</h2>
 <div id="detail" aria-live="polite"></div>
+<h3>Downstream analysis</h3>
+<div id="node-analysis" aria-live="polite"></div>
 <h3>Matched financing comparison</h3>
 <p class="sub">Same scenario and action sequence, only the funding agreement changes. Stops at the first blocked or unavailable action; after contract-specific market choices, compare the arrival ledger instead.</p>
 <div id="comparison" aria-live="polite"></div>
 </section>
 </div>
+<section class="panel" aria-labelledby="summary-title"><h2 id="summary-title">Decision quality summary</h2><p class="sub">Perfect foresight only. Counts are paths, not probabilities; Pareto comparisons hold the scenario and terminal goal fixed. No Malli profit is realized.</p><div id="analysis-summary"></div></section>
 <footer class="sub">Economic paths only. Dialogue, reflections, rejected-plan revisions, reloads and fresh replays are not counted as separate expedition paths. Malli is a prospective commitment, not a completed voyage.</footer>
 </main>
 </body>
