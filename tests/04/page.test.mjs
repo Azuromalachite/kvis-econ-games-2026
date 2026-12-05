@@ -229,7 +229,10 @@ test("chapter motifs render independently of gameplay, using theme palette token
       for(const [i] of select.children.entries()){
         select.value=String(i);select.events.change();
         assert.equal(all(host).filter(n=>n.name==="svg").length,1);
-        assert.ok(all(host).filter(n=>n.name==="path"||n.name==="rect").length>8);
+        const shapes=all(host).filter(n=>n.name==="path"||n.name==="rect").length;
+        // The retained Act IV control is intentionally sparse (background + five paths).
+        if(host.dataset.sr4Art==="4"&&i===4)assert.equal(shapes,6);
+        else assert.ok(shapes>8);
         for(const node of all(host))for(const attr of Object.values(node.attrs)){
           assert.ok(!/NaN|Infinity|undefined/.test(attr));
           for(const [,token] of attr.matchAll(/var\((--sr4-art-\d-\d)\)/g))assert.ok(theme.includes(token+":"));
