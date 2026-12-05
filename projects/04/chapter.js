@@ -291,12 +291,15 @@ function yard() {
 function loadout() {
   showScene(2);
   line("Salt worker", reply);
-  const cloth = run.kit === "trade"
-    ? " The bundle bought for 12 coins sold here for " + Campaign.profile(run).cloth + "."
+  const kit = Campaign.kitById(run.kit);
+  const sale = Campaign.profile(run).prices[run.kit] ?? 0;
+  const cargoNote = kit && kit.id !== "plain"
+    ? " " + kit.label + " bought for " + kit.cost + " coins sold here for " + sale + "."
     : " No trial merchandise was brought for sale.";
-  line("Departure purse", run.cash + " trial coins, including 24 advanced by Idris." + cloth);
+  const forageNote = run.extraForage ? " Extra Sijilmasa forage buffered Leg 1 camel strain." : "";
+  line("Departure purse", run.cash + " trial coins, including 24 advanced by Idris." + cargoNote + forageNote);
   line("Camel condition", run.vigor + " / 100 (tracked separately from crew water; loads above " + Campaign.HEAVY_LOAD + " units add extra strain).");
-  sourceNote("Source and model: Ibn Battuta describes 10 days at Taghaza, enslaved Massufa salt workers, and a 10-night waterless stretch onward where rainwater is rare. Payload units, camel condition, and coin costs are model assumptions.");
+  sourceNote("Source and model: Ibn Battuta describes 10 days at Taghaza, enslaved Massufa salt workers, and a 10-night waterless stretch onward where rainwater is rare. Payload units, camel condition, Taghaza resale prices, and coin costs are model assumptions.");
   reflection("taghaza", "Who worked to get the salt to the weighing table? What will you protect when you load it?");
 
   const form = ledger(
@@ -375,7 +378,7 @@ function closeBeforeTisarahla() {
   expeditionCard("Safe at the caravan cache · Walata not reached", 0, 0, run.cash, 0, run.salt, 0);
   Campaign.clear();
   button("Print expedition card", () => window.print(), true);
-  link("Replay same seed (" + run.seed + ")", "act-1.html?seed=" + run.seed);
+  link("Replay same seed (" + run.seed + ")", "act-1.html?seed=" + encodeURIComponent(run.seed));
   link("Return to the prologue", "index.html");
 }
 
@@ -518,7 +521,7 @@ function closeAtHalt() {
   expeditionCard("Safe at Tisarahla · Walata not reached", 0, 0, run.cash, 0, run.salt, 0);
   Campaign.clear();
   button("Print expedition card", () => window.print(), true);
-  link("Replay same seed (" + run.seed + ")", "act-1.html?seed=" + run.seed);
+  link("Replay same seed (" + run.seed + ")", "act-1.html?seed=" + encodeURIComponent(run.seed));
   link("Return to the prologue", "index.html");
 }
 
@@ -656,7 +659,7 @@ function finish(result, onward) {
     save();
     market();
   });
-  link("Replay same seed (" + run.seed + ")", "act-1.html?seed=" + run.seed);
+  link("Replay same seed (" + run.seed + ")", "act-1.html?seed=" + encodeURIComponent(run.seed));
 }
 
 function expeditionCard(arrivalText, delivered, sold, cash, revenue, unsold, reserve, decision = "End the expedition here") {

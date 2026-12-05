@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { cpSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
+import { cpSync, mkdtempSync, readFileSync, writeFileSync, rmSync, appendFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import os from "node:os";
 import path from "node:path";
@@ -49,6 +49,36 @@ const DEFECTS = [
     file: "campaign.js",
     mutate: s => s.replace(/sessionStorage\.removeItem\(.*?\);/g, ""),
   },
+  {
+    name: "WebP asset budget exceeded (> 1,750,000 bytes)",
+    file: "sahara-opening.webp",
+    binaryMutate: target => appendFileSync(target, Buffer.alloc(20_000, 0)),
+  },
+  {
+    name: "Act I inline source note removed from act-1.js",
+    file: "act-1.js",
+    mutate: s => s.replace('sourceNote.className = "sr4-source-note";', 'sourceNote.className = "note";'),
+  },
+  {
+    name: "broken research/04 link in projects/04/README.md",
+    file: "README.md",
+    mutate: s => s.replaceAll("source-register.md", "missing-source-register.md"),
+  },
+  {
+    name: "Act I impossible decoy reintroduced (heavy mass 58 > 160)",
+    file: "campaign.js",
+    mutate: s => s.replace("mass: 50,", "mass: 58,"),
+  },
+  {
+    name: "prototype-key Object.hasOwn removed from PRESETS lookup",
+    file: "campaign.js",
+    mutate: s => s.replace("if (Object.hasOwn(PRESETS, s)) {", "if (PRESETS[s]) {").replace("if (Object.hasOwn(PRESETS, s) && n <= PRESETS[s].draws.length)", "if (PRESETS[s] && n <= PRESETS[s].draws.length)"),
+  },
+  {
+    name: "out-of-phase guard removed from arrive()",
+    file: "campaign.js",
+    mutate: s => s.replace('if (s.phase !== "meeting" || (s.event !== "on-time" && s.event !== "late")) return false;', ""),
+  },
 ];
 
 let caught = 0;
@@ -57,10 +87,14 @@ for (const d of DEFECTS) {
   try {
     cpSync(srcDir, tmp, { recursive: true });
     const target = path.join(tmp, d.file);
-    const orig = readFileSync(target, "utf8");
-    const mutated = d.mutate(orig);
-    assert.notEqual(mutated, orig, `Mutation had no effect for: ${d.name}`);
-    writeFileSync(target, mutated, "utf8");
+    if (d.binaryMutate) {
+      d.binaryMutate(target);
+    } else {
+      const orig = readFileSync(target, "utf8");
+      const mutated = d.mutate(orig);
+      assert.notEqual(mutated, orig, `Mutation had no effect for: ${d.name}`);
+      writeFileSync(target, mutated, "utf8");
+    }
     let failed = false;
     try {
       execFileSync(process.execPath, ["--test", path.join(testsDir, "page.test.mjs"), path.join(testsDir, "engine.test.mjs")], {

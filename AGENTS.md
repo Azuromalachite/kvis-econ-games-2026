@@ -120,6 +120,8 @@ them by hand (rule 5). The only workflows are PR linters (title, size warning) i
 
 ## Agent guidance
 
+Quality bars and diff-level floor enforcement live in [CONSTRAINTS.md](CONSTRAINTS.md); run `node tests/floor-guard.mjs --base origin/main` alongside the game checks.
+
 [game-change-review](.claude/skills/game-change-review/SKILL.md) is the single workflow
 guide for agents: changes, review, checks that can fail, lean commits (rule 8), and
 research retention. Use the game code for current behaviour and linked evidence records

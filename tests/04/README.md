@@ -3,10 +3,12 @@
 Plain Node checks (no npm packages). Run from the repository root:
 
 ```bash
+node tests/floor-guard.mjs --base origin/main
 node --test tests/04/page.test.mjs tests/04/engine.test.mjs
 node tests/04/planted-defects.mjs
 ```
 
-- `page.test.mjs`: guards LF-only endings, `../../assets/theme.css` linked first on every page, zero remote scripts, zero hard-coded colours in `campaign.css` or `chapter.js`, `<script src defer>` with zero inline `<script>` blocks, single `window.KVIS04` global, and local WebP asset existence.
-- `engine.test.mjs`: guards keyed-draw determinism, container-inclusive load capacity, reachable Act III camel condition & Rest-day utility, dynamic `buyEmergencyWater()` load calculation, successful & missed rendezvous, turnback, funded-departure guard, load-dependent Walata pricing, exact 2-slab Malli break-even consistency, settlement invariants, and `kvis04:` `sessionStorage` validation & clearing.
-- `planted-defects.mjs`: copies `projects/04` to a temp directory, injects deliberate defects (colour leak, CDN script, broken `breakEven`, dead vigor threshold, unlinked theme, broken `sessionStorage` clear), and verifies that the suite catches every one.
+- `../floor-guard.mjs`: diff-scoped guard for `CONSTRAINTS.md` (catches weakened thresholds, deleted/skipped tests, removed assertions, silenced checkers, unfinished stubs, and untracked exceptions).
+- `page.test.mjs`: guards LF-only endings, `../../assets/theme.css` linked first on every page, zero remote scripts, zero hard-coded colours in `campaign.css` or JS files, `<script src defer>` with zero inline `<script>` blocks, single `window.KVIS04` global, local WebP asset existence and `<= 1,750,000`-byte budget ratchet, inline `.sr4-source-note` discipline on Acts I–IV decision cards, and `projects/04/README.md` links into `research/04/`.
+- `engine.test.mjs`: guards keyed-PRNG & preset determinism (0% Attempt-1 `"on-time"`, prototype-key safety), Act I four-kit trade-off frontier & `extraForage` guards, container-inclusive load capacity, reachable Act III camel condition & Rest-day utility, dynamic `buyEmergencyWater()` load calculation, phase guards on `depart()`/`wait()`/`retreat()`/`arrive()`, load-dependent Walata pricing, exact 2-slab Malli break-even consistency, hardened `v3` `sessionStorage` invariants, and legacy `v2` key cleanup.
+- `planted-defects.mjs`: copies `projects/04` to a temp directory, injects 14 deliberate defects (colour leak, CDN script, broken `breakEven`, dead vigor threshold, unlinked theme, broken `sessionStorage` clear, WebP budget overflow, missing source note, broken `research/04/` link, reintroduced Act I decoy, removed `Object.hasOwn` prototype guard, removed `arrive()` phase guard), and verifies that the suite catches every one.

@@ -1,12 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, statSync } from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
 const DEFAULT_DIR = fileURLToPath(new URL("../../projects/04", import.meta.url));
+const DEFAULT_REPO_ROOT = fileURLToPath(new URL("../..", import.meta.url));
 const dir = process.env.WEEK4_DIR || DEFAULT_DIR;
+const repoRoot = process.env.WEEK4_REPO_ROOT || DEFAULT_REPO_ROOT;
+const MAX_WEBP_BYTES = 1_750_000;
 
 const HTML_FILES = ["index.html", "act-1.html", "act-2.html", "act-3.html", "act-4.html"];
 const JS_FILES = ["campaign.js", "act-1.js", "chapter.js"];
@@ -66,4 +69,44 @@ test("all JS files parse cleanly and campaign.js exposes only window.KVIS04", ()
   const ctx = vm.createContext({ window: win, sessionStorage: { getItem: () => null, setItem() {}, removeItem() {} } });
   vm.runInContext(readFileSync(path.join(dir, "campaign.js"), "utf8"), ctx);
   assert.deepEqual(Object.keys(win), ["KVIS04"]);
+});
+
+test("local WebP art assets stay within the 1,750,000-byte budget ratchet", () => {
+  let totalBytes = 0;
+  for (const a of ASSETS) {
+    totalBytes += statSync(path.join(dir, a)).size;
+  }
+  assert.ok(
+    totalBytes <= MAX_WEBP_BYTES,
+    `Total WebP size ${totalBytes} bytes exceeds ${MAX_WEBP_BYTES}-byte budget`
+  );
+});
+
+test("every Act I-IV decision card carries an inline source-vs-model note and README research links resolve", () => {
+  const act1 = readFileSync(path.join(dir, "act-1.js"), "utf8");
+  const chapter = readFileSync(path.join(dir, "chapter.js"), "utf8");
+  assert.ok(
+    act1.includes('className = "sr4-source-note"'),
+    "act-1.js must render an inline .sr4-source-note on the Act I weighing table"
+  );
+  const chapterSourceNotes = chapter.match(/\bsourceNote\s*\(/g) || [];
+  assert.ok(
+    chapterSourceNotes.length >= 4,
+    `Expected at least 4 inline sourceNote() calls in chapter.js, found ${chapterSourceNotes.length}`
+  );
+  for (const fnName of ["loadout", "waterShortage", "agreements", "market"]) {
+    const start = chapter.indexOf(`function ${fnName}(`);
+    assert.ok(start > -1, `chapter.js missing function ${fnName}()`);
+    const nextFn = chapter.indexOf("\nfunction ", start + 1);
+    const body = nextFn > -1 ? chapter.slice(start, nextFn) : chapter.slice(start);
+    assert.ok(body.includes("sourceNote("), `chapter.js ${fnName}() must emit an inline sourceNote()`);
+  }
+
+  const readme = readFileSync(path.join(dir, "README.md"), "utf8");
+  const researchLinks = [...readme.matchAll(/\]\((\.\.\/\.\.\/research\/04\/[^)]+)\)/g)];
+  assert.ok(researchLinks.length >= 1, "projects/04/README.md must link to research/04/");
+  for (const [, rel] of researchLinks) {
+    const target = path.resolve(repoRoot, rel.replace(/^\.\.\/\.\.\//, ""));
+    assert.equal(existsSync(target), true, `broken research/04 link in projects/04/README.md: ${rel}`);
+  }
 });

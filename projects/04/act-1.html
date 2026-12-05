@@ -36,7 +36,13 @@
           <option value="cedar">Cedar · hot crossing, delayed rendezvous</option>
           <option value="flint">Flint · cooler crossing, delayed first rendezvous</option>
           <option value="copper">Copper · hot crossing, missed first rendezvous</option>
+          <option value="__custom__">Custom seed…</option>
         </select>
+        <div id="custom-seed-wrap" hidden>
+          <label for="custom-seed">Custom seed (1–24 lowercase letters, digits, or hyphens)</label>
+          <input id="custom-seed" type="text" maxlength="24" autocomplete="off" placeholder="e.g. team-7">
+        </div>
+        <p id="seed-feedback" class="note" role="status"></p>
         <p>Reuse the same seed across runs to compare provisioning strategies under identical desert conditions.</p>
       </div>
       <div class="choices">

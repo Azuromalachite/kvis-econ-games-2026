@@ -2,6 +2,7 @@
 "use strict";
 const Campaign = window.KVIS04;
 const byId = id => document.getElementById(id);
+const CUSTOM_SENTINEL = "__custom__";
 
 const story = [
   {
@@ -53,26 +54,11 @@ const approaches = [
   ["“Tell me what you still remember about my father.”", "He used to weigh the water skins before the goods. Take the scale and show me you know why."]
 ];
 
-const cargo = [
-  { label: "No trade cargo", mass: 0, cost: 0 },
-  { label: "Modest cloth bundle", mass: 42, cost: 12 },
-  { label: "Large trade bundle", mass: 58, cost: 14 },
-  { label: "Fine cloth bundle", mass: 34, cost: 17 }
-];
-
 let answer = "";
 let reserve = false;
-let goods = 0;
-
-function evaluate(res, gIdx) {
-  const mass = 84 + (res ? 24 : 0) + cargo[gIdx].mass;
-  const funds = 60 - 32 - (res ? 8 : 0) - cargo[gIdx].cost;
-  const issues = [];
-  if (!res) issues.push("Your reserve water is missing. The load must include it and its skins.");
-  if (mass > Campaign.MAX_LOAD) issues.push("The load is " + (mass - Campaign.MAX_LOAD) + " units over capacity. Change your cargo.");
-  if (funds < 6) issues.push("You have " + funds + " coins left. Keep at least 6 for trouble.");
-  return { mass, funds, issues };
-}
+let kitId = "plain";
+let extraForage = false;
+let activeSeed = "cedar";
 
 function btn(words, fn, primary = false) {
   const b = document.createElement("button");
@@ -90,6 +76,13 @@ function line(who, words) {
   b.textContent = who + " ";
   p.append(b, words);
   return p;
+}
+
+function kitSummary(kit) {
+  if (kit.id === "plain") {
+    return "Zero trade exposure at Taghaza; keeps the highest camel condition and opening liquidity.";
+  }
+  return "Taghaza resale range: " + kit.sales.weak + "–" + kit.sales.strong + " coins (against " + kit.cost + " paid here) depending on Taghaza demand; heavier loads increase Leg 1 camel wear.";
 }
 
 function show(n, focus = true) {
@@ -120,38 +113,49 @@ function show(n, focus = true) {
     text.prepend(line("Idris", answer));
     const sourceNote = document.createElement("p");
     sourceNote.className = "sr4-source-note";
-    sourceNote.textContent = "Source and model: Ibn Battuta records buying camels and four months’ forage at Sijilmasa before a 25-day march to Taghaza. The 160-unit single-camel limit, 60 trial coins, and cloth prices are model assumptions.";
+    sourceNote.textContent = "Source and model: Ibn Battuta records Sijilmasa’s abundant dates, buying camels and four months’ forage, Taghaza’s imported dates and millet, and a 25-day march. Cloth bundles, the 160-unit single-camel limit, 60 trial coins, date/forage weights, daily forage vigor recovery, and Taghaza resale ranges are model assumptions.";
     text.append(sourceNote);
 
     const ledger = document.createElement("div");
     ledger.className = "ledger";
     ledger.innerHTML =
-      "<p><b>Required kit</b> · 84 load units and 32 coins (fees, forage, basic water, and skins). The modest cloth bundle can be sold at Taghaza for a route-dependent price, which may sit above or below its 12-coin cost.</p>" +
+      "<p><b>Required kit</b> · 84 load units and 32 coins (fees, base forage, basic water, and skins). Every cargo option fits with reserve water; extra forage hedges heavy-load camel strain but may exceed capacity or purse limits on the heaviest bundle.</p>" +
       "<label class=\"check\"><input id=\"res\" type=\"checkbox\"> Pack reserve water and skins · +24 units, +8 coins</label>" +
       "<label for=\"goods\">Trade cargo</label><select id=\"goods\"></select>" +
-      "<dl><dt>Loaded</dt><dd id=\"mass\"></dd><dt>Coins remaining</dt><dd id=\"funds\"></dd></dl>";
+      "<p id=\"kit-summary\" class=\"sr4-kit-summary\"></p>" +
+      "<label class=\"check\"><input id=\"forage\" type=\"checkbox\"> " + Campaign.EXTRA_FORAGE.label + " · +" + Campaign.EXTRA_FORAGE.mass + " units, +" + Campaign.EXTRA_FORAGE.cost + " coin</label>" +
+      "<dl><dt>Loaded</dt><dd id=\"mass\"></dd><dt>Coins remaining</dt><dd id=\"funds\"></dd><dt>Projected camel condition at Taghaza</dt><dd id=\"vigor\"></dd></dl>";
     controls.prepend(ledger);
 
     const r = byId("res");
     const g = byId("goods");
-    cargo.forEach((c, i) => g.add(new Option(c.label + " · " + c.mass + " units, " + c.cost + " coins", i)));
+    const f = byId("forage");
+    Campaign.kits.forEach(k => {
+      g.add(new Option(k.label + " · " + k.mass + "u, " + k.cost + "c", k.id));
+    });
     r.checked = reserve;
-    g.value = goods;
+    g.value = kitId;
+    f.checked = extraForage;
     const feedback = document.createElement("p");
     feedback.className = "note";
     feedback.setAttribute("role", "status");
 
     function update() {
       reserve = r.checked;
-      goods = Number(g.value);
-      const plan = evaluate(reserve, goods);
+      kitId = g.value;
+      extraForage = f.checked;
+      const plan = Campaign.act1Plan(reserve, kitId, extraForage);
+      const kit = Campaign.kitById(kitId);
       byId("mass").textContent = plan.mass + " / " + Campaign.MAX_LOAD + " units";
       byId("funds").textContent = plan.funds + " / 60 coins";
+      byId("vigor").textContent = plan.projectedVigor + " / 100";
+      byId("kit-summary").textContent = kit ? kitSummary(kit) : "";
       feedback.textContent = "";
       return plan;
     }
     r.onchange = update;
     g.onchange = update;
+    f.onchange = update;
     update();
 
     choices.append(
@@ -164,13 +168,12 @@ function show(n, focus = true) {
     );
   }
   if (n === 3) {
-    const plan = evaluate(reserve, goods);
-    const seed = byId("route-seed").value;
-    const run = Campaign.create(seed, goods === 0 ? "plain" : "trade", false);
+    const plan = Campaign.act1Plan(reserve, kitId, extraForage);
+    const run = Campaign.create(activeSeed, kitId, false, extraForage);
     // Clear any prior run before saving the new expedition (AGENTS.md Rule 1).
     Campaign.clear();
     const saved = Campaign.save(run);
-    text.append(line("Departure ledger", plan.mass + " of " + Campaign.MAX_LOAD + " load units · " + plan.funds + " coins held in reserve · seed " + seed + "."));
+    text.append(line("Departure ledger", plan.mass + " of " + Campaign.MAX_LOAD + " load units · " + plan.funds + " coins held in reserve · projected camel condition " + plan.projectedVigor + "/100 · seed " + run.seed + "."));
     if (!saved) {
       text.append(line("Browser storage", "The ledger could not be saved. Open the game in a tab that allows session storage."));
     } else {
@@ -183,7 +186,8 @@ function show(n, focus = true) {
     choices.append(btn("Replay Act I", () => {
       Campaign.clear();
       reserve = false;
-      goods = 0;
+      kitId = "plain";
+      extraForage = false;
       answer = "";
       show(0);
     }));
@@ -191,13 +195,50 @@ function show(n, focus = true) {
   if (focus) byId("title").focus();
 }
 
-// Pre-select seed if launched via ?seed=... same-seed replay link.
-const querySeed = new URLSearchParams(location.search).get("seed");
-if (querySeed && Campaign.seeds.includes(querySeed)) {
-  byId("route-seed").value = querySeed;
+const seedSelect = byId("route-seed");
+const customWrap = byId("custom-seed-wrap");
+const customInput = byId("custom-seed");
+const seedFeedback = byId("seed-feedback");
+
+function syncSeedUI() {
+  const isCustom = seedSelect.value === CUSTOM_SENTINEL;
+  customWrap.hidden = !isCustom;
+  if (!isCustom) {
+    customInput.value = "";
+  }
+  seedFeedback.textContent = "";
 }
 
+seedSelect.addEventListener("change", syncSeedUI);
+customInput.addEventListener("input", () => {
+  seedFeedback.textContent = "";
+});
+
+// Pre-select preset or custom seed if launched via ?seed=... replay link.
+const querySeed = Campaign.normalizeSeed(new URLSearchParams(location.search).get("seed"));
+if (querySeed) {
+  if (Campaign.seeds.includes(querySeed)) {
+    seedSelect.value = querySeed;
+  } else {
+    seedSelect.value = CUSTOM_SENTINEL;
+    customInput.value = querySeed;
+  }
+}
+syncSeedUI();
+
 byId("begin").addEventListener("click", () => {
+  let chosen;
+  if (seedSelect.value === CUSTOM_SENTINEL) {
+    chosen = Campaign.normalizeSeed(customInput.value);
+    if (!chosen) {
+      seedFeedback.textContent = "Enter 1–24 lowercase letters, digits, or hyphens (starting with a letter or digit), e.g. team-7.";
+      customInput.focus();
+      return;
+    }
+  } else {
+    chosen = Campaign.normalizeSeed(seedSelect.value) || "cedar";
+  }
+  activeSeed = chosen;
   Campaign.clear();
   byId("act-opening").hidden = true;
   byId("act-story").hidden = false;

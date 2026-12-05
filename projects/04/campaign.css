@@ -69,7 +69,8 @@ cite{display:block;margin:8px 0 10px;color:var(--muted);font-size:.92rem;font-st
 .ledger p{margin:0 0 8px}
 .ledger label{display:block;margin-top:8px;font-weight:600}
 .ledger label.check{display:flex;align-items:center;gap:8px;min-height:var(--kvis-control-min-size);font-weight:500;cursor:pointer}
-.ledger select{width:100%;min-height:var(--kvis-control-min-size);font:inherit;margin:5px 0 9px;padding:6px 8px;background:var(--surface);color:var(--ink);border:1px solid var(--sr4-border);border-radius:4px}
+.ledger select,.ledger input[type="text"]{width:100%;min-height:var(--kvis-control-min-size);font:inherit;margin:5px 0 9px;padding:6px 8px;background:var(--surface);color:var(--ink);border:1px solid var(--sr4-border);border-radius:4px}
+.ledger .sr4-kit-summary{font-size:.86rem;color:var(--muted);margin:-2px 0 8px}
 .ledger dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:0}
 .ledger dt{color:var(--muted)}
 .ledger dd{font-family:var(--f-mono);font-weight:600;margin:0;text-align:right}
