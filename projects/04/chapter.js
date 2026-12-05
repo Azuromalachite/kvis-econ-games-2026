@@ -694,7 +694,7 @@ function expeditionCard(arrivalText, delivered, sold, cash, revenue, unsold, res
   const note = document.createElement("p");
   note.textContent = "Safe arrival, delivered cargo, and net cash return are reported separately. Net cash return subtracts opening funds and Idris’s advances (" + run.funding + " coins) from cash at settlement; unsold salt carries no cash value here.";
   ledgerBox.append(heading, details, note);
-  card.append(ledgerBox, crossingRecord());
+  card.append(ledgerBox, Campaign.artwork.strata(run.days), crossingRecord());
 
   const notes = document.createElement("div");
   notes.className = "exp-notes";
