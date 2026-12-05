@@ -1,0 +1,132 @@
+/* Week 4: The Salt-Road Apprentice (projects/04)
+   Links ../../assets/theme.css first; zero hard-coded colours (all via theme tokens + color-mix). */
+:root{
+  --sr4-parchment:color-mix(in srgb,var(--surface) 88%,var(--gold));
+  --sr4-sand:color-mix(in srgb,var(--bg) 82%,var(--gold));
+  --sr4-border:color-mix(in srgb,var(--line) 72%,var(--gold));
+  --sr4-rust:color-mix(in srgb,var(--accent) 72%,var(--gold));
+  --sr4-forest:color-mix(in srgb,var(--good) 76%,var(--ink));
+  --sr4-f-serif:"Newsreader",Georgia,serif;
+}
+*{box-sizing:border-box}
+body{background:var(--sr4-sand);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;margin:0}
+.sr4-skip{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.sr4-skip:focus{position:static;width:auto;height:auto;margin:10px 16px;padding:8px 12px;display:inline-block;clip:auto;overflow:visible;background:var(--sr4-parchment);border:1px solid var(--sr4-border);border-radius:4px}
+
+/* Prologue layout */
+body.sr4-prologue{background:var(--bg)}
+.sr4-hero{
+  min-height:100svh;display:grid;place-items:center;padding:clamp(18px,5vw,64px);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 44%,transparent),color-mix(in srgb,var(--ink) 78%,transparent)),url('sahara-opening.webp') center/cover no-repeat;
+}
+.sr4-hero-card{
+  width:min(100%,780px);padding:clamp(20px,4vw,44px);
+  background:color-mix(in srgb,var(--surface) 94%,var(--gold));color:var(--ink);
+  border:1px solid var(--sr4-border);border-top:3px solid var(--sr4-rust);border-radius:6px;
+  box-shadow:0 14px 40px color-mix(in srgb,var(--ink) 28%,transparent);
+}
+.sr4-hero-card h1{font-family:var(--sr4-f-serif);font-size:clamp(1.9rem,4.5vw,3rem);font-weight:700;line-height:1.08;margin:6px 0 18px}
+.sr4-hero-card .sr4-bridge{font-size:.96rem;color:var(--muted);margin:14px 0 0}
+.sr4-hero-card .sr4-licence{font-size:.82rem;color:var(--muted);margin:16px 0 0;padding-top:12px;border-top:1px solid var(--sr4-border)}
+
+/* Main four-act layout */
+.sr4-main{max-width:1120px;margin:0 auto;padding:clamp(16px,4vw,40px)}
+.sr4-header{border-bottom:1px solid var(--sr4-border);margin-bottom:20px;padding-bottom:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 20px}
+.sr4-header h1{font-family:var(--sr4-f-serif);font-size:clamp(2rem,5vw,3.4rem);font-weight:700;line-height:1.04;margin:4px 0}
+.sr4-header p{margin:0;color:var(--muted);font-size:.95rem}
+.sr4-stamp,#place{font-family:var(--f-mono);font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--sr4-rust)}
+
+.novel{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--sr4-parchment);border:1px solid var(--sr4-border);border-radius:6px;overflow:hidden}
+.art{min-width:0;position:relative;background:var(--line);align-self:start;aspect-ratio:3/2;overflow:hidden}
+.art img{position:absolute;width:200%;height:200%;max-width:none;object-fit:fill}
+.art p{position:absolute;bottom:0;left:0;right:0;margin:0;background:color-mix(in srgb,var(--ink) 84%,transparent);color:var(--surface);padding:7px 14px;font-size:.85rem}
+.scene{padding:clamp(16px,3vw,32px);min-width:0}
+.scene h2{font-family:var(--sr4-f-serif);margin:6px 0 14px;font-size:1.65rem;line-height:1.15}
+.line{margin:0 0 12px}
+.line b{color:var(--sr4-rust)}
+
+blockquote{border-left:2px solid var(--sr4-border);padding-left:13px;margin:12px 0;font-family:var(--sr4-f-serif);font-size:1.15rem;line-height:1.48}
+blockquote[lang=ar]{border-left:0;border-right:2px solid var(--sr4-border);padding:0 13px 0 0;font:1.3rem/1.8 "Traditional Arabic","Segoe UI",Tahoma,serif;text-align:start}
+cite{display:block;margin:8px 0 10px;color:var(--muted);font-size:.92rem;font-style:normal}
+
+.choices{display:grid;gap:9px;margin-top:15px}
+.sr4-btn,button.sr4-action,a.sr4-action{
+  font:600 .95rem/1.35 var(--f-body);text-align:left;min-height:var(--kvis-control-min-size);
+  background:var(--sr4-sand);border:1px solid var(--sr4-border);color:var(--ink);
+  padding:10px 14px;border-radius:4px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;
+}
+.sr4-btn:hover,.sr4-btn:focus-visible,button.sr4-action:hover,button.sr4-action:focus-visible,a.sr4-action:hover,a.sr4-action:focus-visible{
+  background:color-mix(in srgb,var(--sr4-sand) 75%,var(--gold));
+}
+.sr4-btn.primary,button.sr4-action.primary,a.sr4-action.primary{
+  background:var(--sr4-forest);border-color:var(--sr4-forest);color:var(--on-accent);
+}
+.sr4-btn.primary:hover,.sr4-btn.primary:focus-visible,button.sr4-action.primary:hover,a.sr4-action.primary:hover{
+  background:color-mix(in srgb,var(--sr4-forest) 86%,var(--ink));
+}
+
+.ledger{font-size:.92rem;line-height:1.45;background:var(--sr4-sand);border:1px solid var(--sr4-border);border-radius:4px;padding:12px;margin:12px 0}
+.ledger p{margin:0 0 8px}
+.ledger label{display:block;margin-top:8px;font-weight:600}
+.ledger label.check{display:flex;align-items:center;gap:8px;min-height:var(--kvis-control-min-size);font-weight:500;cursor:pointer}
+.ledger select{width:100%;min-height:var(--kvis-control-min-size);font:inherit;margin:5px 0 9px;padding:6px 8px;background:var(--surface);color:var(--ink);border:1px solid var(--sr4-border);border-radius:4px}
+.ledger dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:0}
+.ledger dt{color:var(--muted)}
+.ledger dd{font-family:var(--f-mono);font-weight:600;margin:0;text-align:right}
+.ledger [data-total]{font-family:var(--f-mono);font-weight:600;margin-top:8px}
+.sr4-source-note{font-size:.86rem;color:var(--muted);border-left:3px solid var(--ice);padding:6px 10px;background:color-mix(in srgb,var(--ice) 8%,var(--surface));margin:10px 0;border-radius:0 4px 4px 0}
+.note{margin:12px 0 0;color:var(--bad);font-weight:600}
+.note:empty{display:none}
+
+/* Reflection & Glossary */
+.reflection{margin:12px 0;font-size:.92rem}
+.reflection label{display:block;font-weight:600;margin-bottom:4px}
+.reflection textarea{display:block;width:100%;min-height:76px;padding:8px;background:var(--surface);color:var(--ink);font:inherit;border:1px solid var(--sr4-border);border-radius:4px}
+.sr4-glossary{margin-top:16px;background:var(--sr4-parchment);border:1px solid var(--sr4-border);border-radius:4px;padding:10px 14px;font-size:.9rem}
+.sr4-glossary summary{cursor:pointer;font-weight:700;min-height:var(--kvis-control-min-size);display:flex;align-items:center}
+.sr4-glossary dl{display:grid;gap:6px;margin:10px 0 2px}
+.sr4-glossary dt{font-weight:700;color:var(--sr4-rust)}
+.sr4-glossary dd{margin:0 0 6px;color:var(--muted)}
+
+/* Crossing Mosaic & Expedition Card */
+.crossing{margin-top:16px;background:var(--sr4-sand);border:1px solid var(--sr4-border);border-radius:4px;padding:12px}
+.crossing h3,.expedition h3{font-family:var(--sr4-f-serif);margin:0 0 6px;font-size:1.1rem}
+.crossing p,.expedition p{margin:.42em 0;font-size:.9rem}
+.day-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(27px,1fr));gap:3px;list-style:none;padding:0;margin:10px 0;font-family:var(--f-mono);font-size:.72rem}
+.day-strip li{min-width:0;padding:4px 1px;text-align:center;color:var(--ink);border-radius:2px;border-bottom:5px solid var(--line);background:var(--line)}
+.day-strip li[data-water="untracked"]{background:color-mix(in srgb,var(--line) 60%,var(--surface))}
+.day-strip li[data-water="ok"]{background:color-mix(in srgb,var(--ice) 28%,var(--surface))}
+.day-strip li[data-water="low"]{background:color-mix(in srgb,var(--gold) 26%,var(--surface))}
+.day-strip li[data-water="none"]{background:color-mix(in srgb,var(--bad) 28%,var(--surface))}
+.day-strip li[data-vigor="high"]{border-bottom-color:var(--good)}
+.day-strip li[data-vigor="mid"]{border-bottom-color:var(--gold)}
+.day-strip li[data-vigor="low"]{border-bottom-color:var(--bad)}
+.crossing details summary{cursor:pointer;font-weight:600;min-height:var(--kvis-control-min-size);display:flex;align-items:center}
+.crossing table{border-collapse:collapse;width:100%;font-size:.82rem;margin-top:6px}
+.crossing th,.crossing td{text-align:left;border-bottom:1px solid var(--sr4-border);padding:4px 6px}
+.exp-notes{margin-top:12px;overflow-wrap:anywhere}
+
+/* Footer & navigation */
+.sr4-footer{margin-top:18px;padding-top:12px;border-top:1px solid var(--sr4-border);font-size:.88rem;color:var(--muted);display:grid;gap:8px}
+.sr4-footer p{margin:0}
+.sr4-footer a{color:var(--ink);text-underline-offset:2px}
+.campaign-nav{display:flex;gap:14px;flex-wrap:wrap}
+
+@media(max-width:780px){
+  .novel{grid-template-columns:1fr}
+  .art{min-height:0;aspect-ratio:3/2}
+}
+
+@media print{
+  @page{margin:12mm}
+  body{background:var(--surface);color:var(--ink);font-size:10.5pt}
+  .sr4-main{max-width:none;padding:0}
+  .sr4-header,.sr4-footer,.sr4-glossary,.art,#place,#title,#controls,.line:not(.closing-letter){display:none!important}
+  .novel{display:block;border:0;background:var(--surface)}
+  .scene{padding:0}
+  .expedition,.closing-letter{display:block!important}
+  .crossing{padding:8px;border:1px solid var(--ink);print-color-adjust:exact}
+  .day-strip{grid-template-columns:repeat(20,1fr);print-color-adjust:exact}
+  .crossing details::details-content{display:block!important;content-visibility:visible!important}
+  .crossing details > table{display:table!important}
+}
