@@ -6,7 +6,7 @@ import yaml
 
 ACCESS = {"not_read", "from_notes", "abstract_read", "reference_work",
           "sections_read", "full_text_read", "figures_checked", "original_verified"}
-DIRECT = {"sections_read", "full_text_read", "figures_checked", "original_verified"}
+DIRECT = {"full_text_read", "figures_checked", "original_verified"}
 HISTORY = {"documented", "estimate", "interpretation"}
 MODEL = {"game_assumption", "game_result"}
 STATUSES = {"supported", "partly_supported", "unverified", "unsupported", "open"}
@@ -49,7 +49,7 @@ def scoped_file(root, week, path, allowed):
 
 def validate(root, week, data):
     """Return errors and coverage counts. A malformed record fails closed."""
-    from legacy import norm, strip_js_comments, BLOCK_COMMENT_RE, LINE_COMMENT_RE
+    from legacy import norm, strip_js_comments, SCRIPT_RE, BLOCK_COMMENT_RE, LINE_COMMENT_RE
     errors = []
     counts = {"sources": 0, "readings": 0, "claims": 0, "unread_history": 0}
     def fail(where, message):
@@ -130,7 +130,7 @@ def validate(root, week, data):
             required(link, ("proposition",), ident)
             access = readings[rid].get("access")
             if rel == "supports" and nonempty(link.get("proposition")) and isinstance(access, str):
-                supporting |= access in DIRECT | {"abstract_read", "reference_work"}
+                supporting |= access in DIRECT | {"sections_read", "abstract_read", "reference_work"}
                 direct |= access in DIRECT
         if layer in HISTORY and not supporting:
             counts["unread_history"] += 1
@@ -157,6 +157,8 @@ def validate(root, week, data):
                 if target.suffix == ".html":
                     raw = strip_js_comments(raw)
                     raw = re.sub(r"<!--.*?-->", "", raw, flags=re.S)
+                    if kind == "code":
+                        raw = "\n".join(m.group(2) for m in SCRIPT_RE.finditer(raw))
                 elif target.suffix == ".js":
                     raw = LINE_COMMENT_RE.sub(lambda m: m.group(1), BLOCK_COMMENT_RE.sub("", raw))
                 if kind == "code" and target.suffix not in {".js", ".html"}:
