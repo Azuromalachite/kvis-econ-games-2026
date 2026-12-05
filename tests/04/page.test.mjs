@@ -12,7 +12,7 @@ const repoRoot = process.env.WEEK4_REPO_ROOT || DEFAULT_REPO_ROOT;
 const MAX_WEBP_BYTES = 1_750_000;
 
 const HTML_FILES = ["index.html", "act-1.html", "act-2.html", "act-3.html", "act-4.html"];
-const JS_FILES = ["campaign.js", "act-1.js", "chapter.js"];
+const JS_FILES = ["campaign.js", "act-1.js", "chapter.js", "feasibility.js"];
 const ASSETS = ["sahara-opening.webp", "act-1-art.webp", "act-2-art.webp", "act-3-art.webp", "act-4-art.webp"];
 const TEXT_FILES = [...HTML_FILES, "campaign.css", ...JS_FILES];
 
@@ -109,4 +109,97 @@ test("every Act I-IV decision card carries an inline source-vs-model note and RE
     const target = path.resolve(repoRoot, rel.replace(/^\.\.\/\.\.\//, ""));
     assert.equal(existsSync(target), true, `broken research/04 link in projects/04/README.md: ${rel}`);
   }
+});
+
+test("Act III feasibility map exactly covers engine agreement guards and does not mutate state", () => {
+  const win = {};
+  const ctx = vm.createContext({ window: win });
+  for (const file of ["campaign.js", "feasibility.js"]) vm.runInContext(readFileSync(path.join(dir, file), "utf8"), ctx);
+  assert.deepEqual(Object.keys(win), ["KVIS04"]);
+  const C=win.KVIS04, F=C.feasibility;
+  for (const salt of [0,1,2]) {
+    const regions=F.regions(salt,50);
+    for(let vigor=0;vigor<=100;vigor++) for(let cash=0;cash<=50;cash++){
+      const s={cash,vigor,salt},before=JSON.stringify(s),p=F.evaluate(s);
+      assert.equal(p.length,4);
+      for(const q of p){
+        const e=C.agreement(s,{water:q.water,rest:q.rest,guide:true,letter:true});
+        assert.equal(q.legal,e.issues.length===0);
+        assert.equal(q.cost,cash-e.cash);
+        assert.equal(q.mass,e.mass);
+        assert.equal(JSON.stringify(q.issues),JSON.stringify(e.issues));
+      }
+      const cells=regions.filter(r=>cash>=r.start&&cash<=r.end&&vigor>=r.low&&vigor<=r.high);
+      assert.equal(cells.length,1);
+      assert.equal(cells[0].count,p.filter(q=>q.legal).length);
+      assert.equal(JSON.stringify(s),before);
+    }
+  }
+  const p=F.evaluate({cash:20,vigor:60,salt:2});
+  assert.equal(p.filter(q=>q.legal).length,2);
+  assert.equal(p.find(q=>q.water===10&&q.rest).cost,19);
+  assert.equal(F.evaluate({cash:16,vigor:64,salt:2}).filter(q=>q.legal).length,0);
+  assert.equal(F.evaluate({cash:15,vigor:65,salt:2}).filter(q=>q.legal).length,1);
+  const html=readFileSync(path.join(dir,"act-3.html"),"utf8");
+  assert.ok(html.indexOf('src="campaign.js"')<html.indexOf('src="feasibility.js"'));
+  assert.ok(html.indexOf('src="feasibility.js"')<html.indexOf('src="chapter.js"'));
+  for(const file of HTML_FILES.filter(x=>x!=="act-3.html"))assert.ok(!readFileSync(path.join(dir,file),"utf8").includes('src="feasibility.js"'));
+  const js=readFileSync(path.join(dir,"feasibility.js"),"utf8");
+  assert.ok(!/\b(?:sessionStorage|localStorage)\b/.test(js));
+  assert.ok(!/\b(?:drawRendezvous|profile|depart|save|clear|wait|retreat|arrive)\s*\(/.test(js));
+  const chapter=readFileSync(path.join(dir,"chapter.js"),"utf8");
+  assert.ok(chapter.includes("Campaign.feasibility.mount(controls, { cash: run.cash, vigor: run.vigor, salt: run.salt });"));
+  assert.ok(chapter.indexOf("Confirm the agreement and depart") < chapter.indexOf("Campaign.feasibility.mount("));
+});
+
+test("feasibility aid opens lazily and resets hypothetical resources without changing the ledger", () => {
+  // Minimal DOM contract test, not a browser rendering test.
+  const make=name=>({
+    name,children:[],attrs:{},events:{},textContent:"",value:"",open:false,
+    append(...nodes){this.children.push(...nodes);},
+    replaceChildren(...nodes){this.children=nodes;},
+    setAttribute(k,v){this.attrs[k]=v;},
+    addEventListener(k,fn){this.events[k]=fn;}
+  });
+  const doc={createElement:make,createElementNS:(_ns,name)=>make(name)},win={};
+  const ctx=vm.createContext({window:win,document:doc});
+  for(const file of ["campaign.js","feasibility.js"])vm.runInContext(readFileSync(path.join(dir,file),"utf8"),ctx);
+  const C=win.KVIS04,host=make("div"),actual=Object.freeze({cash:20,vigor:60,salt:2});
+  const before=JSON.stringify(actual),detail=C.feasibility.mount(host,actual);
+  const all=e=>[e,...e.children.flatMap(all)],find=(name)=>all(detail).filter(e=>e.name===name);
+  assert.equal(host.children.length,1);
+  assert.equal(detail.open,false);assert.equal(find("svg").length,0);
+  detail.open=true;detail.events.toggle();assert.equal(find("svg").length,1);
+  detail.events.toggle();assert.equal(find("svg").length,1);
+  const [cash,vigor]=find("input"),status=all(detail).find(e=>e.attrs.role==="status");
+  assert.equal(status.textContent,"2 of 4 plans allowed at 20 coins and 60/100 camel condition.");
+  cash.value="15";vigor.value="65";cash.events.input();
+  assert.equal(status.textContent,"1 of 4 plans allowed at 15 coins and 65/100 camel condition.");
+  find("button")[0].events.click();
+  assert.equal(cash.value,"20");assert.equal(vigor.value,"60");
+  assert.equal(status.textContent,"2 of 4 plans allowed at 20 coins and 60/100 camel condition.");
+  assert.equal(JSON.stringify(actual),before);
+  assert.equal(find("circle").length,1);
+  assert.equal(find("pattern").length,1);
+  const paths=find("path");
+  assert.equal(paths.length,2);
+  assert.equal(paths[0].attrs.d,paths[1].attrs.d);
+  assert.ok(all(detail).some(e=>e.className==="sr4-feas-key"&&e.attrs["aria-hidden"]==="true"));
+
+  // High-cash and low-vigor edge case (dynamic maxCash > 25, vigor < 53 rest-day copy, vigor slider input)
+  const host2=make("div"),edge=Object.freeze({cash:45,vigor:30,salt:2});
+  const detail2=C.feasibility.mount(host2,edge);
+  detail2.open=true;detail2.events.toggle();
+  const [cash2,vigor2]=all(detail2).filter(e=>e.name==="input");
+  const status2=all(detail2).find(e=>e.attrs.role==="status");
+  assert.equal(cash2.max,"45");
+  assert.equal(status2.textContent,"0 of 4 plans allowed at 45 coins and 30/100 camel condition.");
+  const items2=all(detail2).filter(e=>e.name==="li").map(e=>e.textContent);
+  assert.ok(items2.some(t=>t.includes("1-day rest")&&t.includes("Even with a rest day (+12), camel condition (42/100) stays below 65.")));
+  assert.ok(!items2.some(t=>t.includes("1-day rest")&&t.includes("Rest the camels for a day before departing.")));
+  vigor2.value="70";vigor2.events.input();
+  assert.equal(status2.textContent,"4 of 4 plans allowed at 45 coins and 70/100 camel condition.");
+  all(detail2).find(e=>e.name==="button").events.click();
+  assert.equal(cash2.value,"45");assert.equal(vigor2.value,"30");
+  assert.equal(status2.textContent,"0 of 4 plans allowed at 45 coins and 30/100 camel condition.");
 });

@@ -131,3 +131,32 @@ cite{display:block;margin:8px 0 10px;color:var(--muted);font-size:.92rem;font-st
   .crossing details::details-content{display:block!important;content-visibility:visible!important}
   .crossing details > table{display:table!important}
 }
+
+/* Optional Act III constraint map; monotonic theme-derived tones + hatched zero region. */
+.sr4-feas{min-width:0;border:1px solid var(--sr4-border);padding:10px 12px;border-radius:4px;font-size:.9rem;background:var(--sr4-parchment)}
+.sr4-feas summary{cursor:pointer;font-weight:700;min-height:var(--kvis-control-min-size);align-content:center}
+.sr4-feas p{margin:8px 0}
+.sr4-feas ul{margin:8px 0;padding-left:1.3em;overflow-wrap:anywhere}
+.sr4-feas li{margin:4px 0}
+.sr4-feas-chart{display:block;width:100%;height:auto;max-width:460px;margin:8px auto;overflow:visible}
+.sr4-feas-chart text{font:11.5px var(--f-body);fill:var(--ink)}
+.sr4-feas-count-0{--feas-color:color-mix(in srgb,var(--gold) 10%,var(--surface))}
+.sr4-feas-count-1{--feas-color:color-mix(in srgb,var(--ice) 24%,var(--surface))}
+.sr4-feas-count-2{--feas-color:color-mix(in srgb,var(--ice) 44%,var(--surface))}
+.sr4-feas-count-3{--feas-color:color-mix(in srgb,var(--ice) 72%,var(--ink))}
+.sr4-feas-count-4{--feas-color:var(--ink)}
+.sr4-feas-chart rect:not(.sr4-feas-hatch){fill:var(--feas-color);stroke:var(--sr4-border);stroke-width:.6}
+.sr4-feas-chart rect.sr4-feas-hatch{stroke:none;pointer-events:none}
+.sr4-feas-hatch-line{stroke:color-mix(in srgb,var(--ink) 18%,transparent);stroke-width:1.4}
+.sr4-feas-actual-marker{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+.sr4-feas-cursor-halo{stroke:var(--surface);stroke-width:5;fill:none;stroke-linecap:round}
+.sr4-feas-cursor{stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round}
+.sr4-feas-legend{display:flex;gap:4px;flex-wrap:wrap}
+.sr4-feas-legend span{display:inline-grid;place-items:center;background-color:var(--feas-color);min-width:32px;padding:3px;border:1px solid var(--sr4-border);color:var(--ink);font-weight:700}
+.sr4-feas-legend .sr4-feas-count-0{background-image:repeating-linear-gradient(45deg,transparent 0 4px,color-mix(in srgb,var(--ink) 16%,transparent) 4px 5.5px)}
+.sr4-feas-legend span:nth-child(n+4){color:var(--surface)}
+.sr4-feas-controls{display:grid;gap:8px}
+.sr4-feas-field{display:grid;gap:2px}
+.sr4-feas-field-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sr4-feas-val{font-size:.86rem;color:var(--muted)}
+.sr4-feas-controls input{width:100%;min-height:var(--kvis-control-min-size);accent-color:var(--ice)}

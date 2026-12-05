@@ -27,13 +27,14 @@
 5. **Negotiated access & advance rendezvous:** On the Tisarahla–Walata leg, players contract separately with a guide (route & fallback) and a *takshif* advance messenger (carrying a letter to Walata contacts), and manage water reserves at a night-five checkpoint if the water party is late or misses rendezvous.
 6. **Load-dependent sale prices & one terminal rule:** Walata offers decline on the second slab (`52` then `43` trial coins). Malli onward comparisons must report break-even consistently with any second-slab discount. State one clear terminal settlement rule (unsold salt carries no cash value in `Net cash return`; onward reserves stay set aside as cash).
 7. **State-driven architecture (`AGENTS.md` Rules 1 & 4):**
-   - Plain HTML, CSS, and `<script src defer>` files in `projects/04/` (`index.html`, `act-1..4.html`, `campaign.css`, `campaign.js`, `act-1.js`, `chapter.js`), linking `../../assets/theme.css` first with zero hardcoded colors and exposing at most **`window.KVIS04`**.
+   - Plain HTML, CSS, and `<script src defer>` files in `projects/04/` (`index.html`, `act-1..4.html`, `campaign.css`, `campaign.js`, `act-1.js`, `feasibility.js`, `chapter.js`), linking `../../assets/theme.css` first with zero hardcoded colors and exposing at most **`window.KVIS04`**.
    - Inter-page state uses `sessionStorage` keys prefixed `kvis04:` (`kvis04:campaign-v3:`, also clearing legacy `v2` keys) wrapped in `try/catch`, checking a `version` field plus phase/funding/attempt/load/settlement invariants, and **clearing `kvis04:*` keys on restart and completion**. Opening any later page directly in a fresh tab falls back cleanly to a labeled Practice Ledger.
 
 ## UX, visual assets, and debrief
 
 - **Editorial visual-novel UI (`assets/theme.css`):** Calm parchment/ink folio layout in light and dark modes, with an in-game collapsible glossary (`mithqal`, `takshif`, `Tisarahla`/`Tasarahla`, `Walata`/`Iwalatan`, `Massufa`, `Malli`, `qintar`, `Riḥla`, `2 slabs = 1 camel-load`).
 - **Visual assets:** `sahara-opening.webp` and `act-1..4-art.webp` (compressed from contributor PNG sheets) are AI-generated **fictional reconstructions** supplied by Amnuayvit Thitibordin (`@Antooooon125`); provenance and reuse confirmation are tracked in `source-register.md` §2.
+- **Optional Act III departure feasibility aid:** Illustrates joint cash/condition constraints for the four guide-and-takshif departure plans. Current cargo is held fixed; hypothetical sliders never change the ledger or reveal future events. The map illustrates eligibility, not a recommended strategy or arrival forecast.
 - **Day-by-day Crossing Mosaic:** Daily strip shaded via theme tokens by crew water and camel condition, with a print-expanded daily table and visible closing letter.
 - **Inline 1-line source-vs-assumption notes:** Inside **every** decision card (Acts I–IV), separate Ibn Battuta's documented figures from simulation parameters.
 - **Three quiet milestone pauses:** Reflection prompts at **Taghaza** (including enslaved Massufa salt-mining labor, treated matter-of-factly), **Tisarahla**, and **Walata**, persisted on input and printed on the Expedition Card.
