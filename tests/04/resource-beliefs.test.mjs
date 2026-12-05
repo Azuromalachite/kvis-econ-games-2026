@@ -62,3 +62,16 @@ test("hidden-menu mismatch rejected rather than granting clairvoyance",()=>{
  try{B.menu(bad);}catch{rejected=true;}
  assert.ok(rejected);
 });
+test("oracleAudit and beliefAudit gate inapplicable metrics to null and compute meanOptimalArrivalDelta",()=>{
+ const e=B.enumerate(["cedar","copper"]),best=R.solver();
+ const oa=B.oracleAudit(e.states,best),ba=B.beliefAudit(e.beliefs,best);
+ assert.ok(oa.length>0&&ba.summary.length>0);
+ const oWater=oa.find(g=>g.key.endsWith("|water|2")&&g.eligible>0);
+ assert.equal(oWater.meanPremium,null);assert.equal(oWater.meanInteraction,null);
+ assert.equal(oWater.meanOracleDelta,null);assert.equal(oWater.meanBaseGap,null);
+ assert.equal(typeof oWater.meanOptimalArrivalDelta,"number");
+ const bCash=ba.summary.find(g=>g.key.endsWith("|cash|5")&&g.eligible>0);
+ assert.equal(bCash.reachGain,null);assert.equal(bCash.meanInteraction,null);
+ assert.equal(typeof bCash.meanPremium,"number");assert.equal(typeof bCash.meanBaseGap,"number");
+ assert.equal(typeof bCash.meanOptimalArrivalDelta,"number");
+});
