@@ -239,6 +239,43 @@ test("chapter motifs render independently of gameplay, using theme palette token
       assert.equal(JSON.stringify(host.children[0]),initial);
     }
   }
+  // New studies must retain the original controls and carry the same
+  // geometric source through the chromatic and positive/negative variations.
+  const variant=(host,i)=>{
+    const select=all(host).find(n=>n.name==="select");
+    select.value=String(i);select.events.change();
+    return all(host).find(n=>n.name==="svg");
+  };
+  const mineral=hosts[2],walata=hosts[4];
+  assert.equal(all(mineral).find(n=>n.name==="select").children.length,3);
+  assert.equal(all(walata).find(n=>n.name==="select").children.length,5);
+  const beds=variant(mineral,1),reference=variant(mineral,2),embedded=variant(mineral,0);
+  const laminae=all(beds).filter(n=>n.name==="path"&&n.attrs.fill!=="none").map(n=>n.attrs.d);
+  assert.equal(laminae.length,28);
+  const clips=all(embedded).filter(n=>n.name==="clipPath");
+  const regions=all(embedded).filter(n=>"data-mineral-bed" in n.attrs);
+  assert.equal(regions.length,8);assert.equal(clips.length,8);
+  assert.equal(all(reference).filter(n=>n.name==="clipPath").length,1);
+  for(const region of regions){
+    const i=Number(region.attrs["data-mineral-bed"]);
+    const clip=clips.find(c=>region.attrs["clip-path"]==="url(#"+c.attrs.id+")");
+    assert.ok(clip);assert.equal(clip.children[0].attrs.d,laminae[i]);
+  }
+  const normal=variant(walata,0),inverse=variant(walata,1);
+  const geometry=g=>all(g).filter(n=>n.name==="path"||n.name==="rect").map(n=>[n.name,n.attrs.d,n.attrs.x,n.attrs.y,n.attrs.width,n.attrs.height,n.attrs.transform,n.attrs["stroke-width"]]);
+  assert.equal(JSON.stringify(geometry(normal)),JSON.stringify(geometry(inverse)));
+  const enclosure=normal.children[1];
+  assert.equal((enclosure.attrs.d.match(/C/g)||[]).length,4);
+  assert.equal(all(normal).filter(n=>n.attrs["data-walata-module"]==="true").length,4);
+  const diamonds=all(normal).filter(n=>n.attrs["data-center-diamond"]==="true");
+  assert.equal(diamonds.length,5);
+  for(const d of diamonds){assert.equal(d.attrs.width,"8");assert.equal(d.attrs.height,"8");}
+  const pos=variant(walata,2),neg=variant(walata,3);
+  assert.equal(JSON.stringify(geometry(pos)),JSON.stringify(geometry(neg)));
+  assert.equal(all(pos).filter(n=>n.attrs["data-center-diamond"]==="true").length,9);
+  assert.equal(all(pos).filter(n=>n.name==="path").length,36);
+  assert.equal(all(variant(walata,4)).filter(n=>n.name==="path").length,5);
+  variant(mineral,0);variant(walata,0);
   for(let act=1;act<=4;act++){
     const html=readFileSync(path.join(dir,"act-"+act+".html"),"utf8");
     assert.equal((html.match(new RegExp('data-sr4-art="'+act+'"',"g"))||[]).length,act===1?2:1);
