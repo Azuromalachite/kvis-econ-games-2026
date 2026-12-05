@@ -1,0 +1,66 @@
+import {readFileSync} from "node:fs";
+import {createRequire} from "node:module";
+import {runInNewContext} from "node:vm";
+import assert from "node:assert/strict";
+import test from "node:test";
+const require=createRequire(import.meta.url);
+const w={};
+runInNewContext(readFileSync(new URL("../../projects/04/campaign.js",import.meta.url),"utf8"),{window:w});
+const E=w.KVIS04;
+const A=require("../../research/04/current-atlas/model.js")(E);
+const P=require("../../research/04/current-atlas/policies.js")(A);
+test("all 16 packing proposals use current engine and preserve parent",()=>{
+  const root=A.root("cedar"),before=JSON.stringify(root),a=A.proposals(root);
+  assert.equal(a.length,16);assert.equal(a.filter(x=>!x.issues.length).length,7);
+  for(const x of a){const p=x.params;assert.equal(x.issues.join(),E.act1Plan(p.reserve,p.kit,p.forage).issues.join());
+    if(x.apply)assert.equal(x.apply().phase,"taghaza");}
+  assert.equal(JSON.stringify(root),before);
+});
+test("late and missed are indistinguishable at night five; automatic on-time is distinct",()=>{
+  const s=E.create("cedar","plain",false,false);
+  assert.ok(E.startTaghaza(s,12,2));
+  assert.equal(E.depart(s,{guide:true,letter:true,water:10,rest:false}).issues.length,0);
+  const t=JSON.parse(JSON.stringify(s));t.event="missed";
+  assert.equal(JSON.stringify(A.observation(s)),JSON.stringify(A.observation(t)));
+  assert.equal(JSON.stringify(A.choices(s)),JSON.stringify(A.choices(t)));
+  assert.ok(!JSON.stringify(A.observation(s)).includes("cedar"));
+  const u=JSON.parse(JSON.stringify(s));u.event="on-time";
+  assert.equal(A.choices(u)[0].id,"arrive");assert.equal(A.choices(u)[0].forced,true);
+});
+test("current fixed-seed trees retain all terminal accounting and immutable parents",()=>{
+  const expected={cedar:[3531,19866,1583],flint:[3024,6496,1482],copper:[5562,30149,2351]};
+  for(const seed of E.seeds){let n=0,b=0,t=0;
+    A.walk(seed,(s,path,actions,o)=>{
+      n++;b+=actions.filter(a=>a.issues.length).length;
+      const snapshot=JSON.stringify(s);
+      for(const a of actions)if(a.apply){a.apply();assert.equal(JSON.stringify(s),snapshot);}
+      if(o){assert.notEqual(o.kind,"dead-end");t++;
+        assert.equal(o.net,o.cash-s.funding);assert.equal(o.available,o.cash-o.reserve);
+        assert.equal(o.delivered,o.arrival?s.salt:0);}
+    });
+    assert.deepEqual([n,b,t],expected[seed]);
+  }
+});
+test("no fictional halt closure; dead end and blocked proposals remain explicit",()=>{
+  const s=E.create("cedar","plain");E.startTaghaza(s,12,2);s.cash=0;
+  assert.equal(A.legal(s).length,0);assert.ok(!A.proposals(s).some(a=>a.id==="close"));
+  assert.equal(A.utility({kind:"dead-end"}),-200);
+});
+test("disjoint lists and policy bounds on named structural checks",()=>{
+  assert.equal(P.trainSeeds.length,32);assert.equal(P.testSeeds.length,64);
+  assert.equal(new Set([...P.trainSeeds,...P.testSeeds]).size,96);
+  for(const seed of E.seeds){
+    const o=A.oracle(seed);
+    for(const kind of ["safety","liquidity","cargo"]){
+      const p=A.play(seed,(obs,actions)=>A.heuristic(kind,obs,actions));
+      assert.ok(A.utility(p.outcome)<=A.utility(o.outcome));
+    }
+  }
+});
+test("training history policy is deterministic and has no seed at setup",()=>{
+  const seeds=["cedar","flint","copper"],a=A.train(seeds),b=A.train(seeds);
+  assert.equal(JSON.stringify([...a.map]),JSON.stringify([...b.map]));
+  const first=A.observation(A.root("cedar"));
+  assert.equal(JSON.stringify(first),'{"phase":"setup"}');
+  assert.equal(a.policy(first,[],JSON.stringify(first)),b.policy(first,[],JSON.stringify(first)));
+});
