@@ -1,0 +1,19 @@
+# Salt Road — Decision Atlas
+
+**Status:** Research-only interactive prototype, awaiting independent review. Open [index.html](index.html) from a checkout (or a static HTTP server). No dependencies, network requests or student records; the explorer does not use session storage or change the game. It depends on the expanded four-act campaign in PR #71, initially inspected at `b573f2d2a947b947eed0322930d546724f63d420`.
+
+## Scope and controls
+
+Expand a node to reveal its children; select its label to inspect its path and ledger. Toggle blocked proposals, reset the tree, or jump to the matched financing node. Nodes distinguish settings, choices, mandatory/automatic transitions, blocked proposals and terminal outcomes. The selected path is marked as well as the selected node. Blocked proposals show the guard and the unchanged parent ledger; choose a sibling to revise. Apprenticeship candidates also show planned payload and purse. Early water is untracked, not zero. The inspector intentionally reveals the scenario event and is not intended as a student-facing hint system.
+
+The model enumerates successful Act I loadouts and rejected alternatives; Act II water/salt proposals, emergency purchase and safe cache return; Act III guide, messenger, water and rest choices, waiting, retreat, repeated paid attempts and safe closure; and Act IV open sales, contract honor/release, local closure and onward funding. The Malli branch is a prospective investment decision, not realized proceeds. Same-seed comparison changes only the agreement, replays the selected action prefix, and stops at the first blocked or unavailable action. Contract-specific sale decisions are not identical actions, so the comparison stops at Walata arrival rather than inventing a substitute policy.
+
+Dialogue alternatives are grouped because they do not change the economic transition; free-text reflections, rejected-proposal revision loops, practice/direct entry, browser reload and new campaigns are excluded. The explorer unfolds repeated paid attempts rather than imposing an arbitrary retry limit; positive costs bound the number of valid attempts in this model. Automatic arrivals are represented as explicit nodes for inspection. The tree retains distinct histories rather than merging economically equivalent states. Its paths are not probabilities, unique economic states or independent observations.
+
+## Source of truth and drift control
+
+`model.js` invokes the checked-out [campaign engine](../act-1/campaign.js) directly, cloning each parent state before mutation. It never saves campaign data. Act I's loadout guard is currently inline in [act-1.html.txt](../act-1/act-1.html.txt); the small adapter mirrors it. UI-level menus and guards (including allowable proposal values and the timing of terminal settlement) are represented in the explorer. Recheck them against [chapter.js](../act-1/chapter.js) whenever the campaign changes. The regression check compares every Act I proposal with the actual inline evaluator and checks branch and settlement invariants. See [tests/04](../../../tests/04/README.md).
+
+The node counts on the pinned expanded campaign are 30,625 total, 20,317 rejected proposals, 6,925 internal nodes and 3,383 accepted terminal paths. No explored nonterminal node lacks a feasible continuation. Of the terminal paths, 2,130 settle at Walata, 580 reserve onward funds, 653 close at Tisarahla, and 20 return to the cache. Counts include distinct sequences and settlement variants; do not compare raw terminal counts by agreement as arrival rates.
+
+These are deterministic structural checks, not a strategy sweep or a historical inference. Full enumeration is used to test the lazy explorer; state merging, dominance analysis, outcome coloring by return, and interactive aggregate statistics remain future work. Browser rendering and keyboard/mobile checks still require a live browser pass before approval.
