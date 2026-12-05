@@ -55,7 +55,7 @@ Example `audit-044`: safety has cash `14`, vigor `84`, two slabs after return (i
 
 **Oracle-valuation caveats (important when interpreting the Cash table):**
 - **Masked `33 → 34` cliff at `Initial halt`:** `Safety` arrives at `Initial halt` with `33` coins, yet shows zero oracle liquidity premium (`+1 mean delta U = 1`). Under perfect foresight, the oracle sees a missed Attempt 1 in advance, packs a throwaway `8`-water Attempt 1 (`15` coins), retreats, and funds a `10`-water Attempt 2 (`17` coins; `15 + 17 = 32 <= 33`). Under nonanticipating play (where Attempt 1 is never `on-time`), `33 → 34` is a sharp 1-coin retry cliff (`17 + 17 = 34` coins for two 10-water attempts).
-- **Synthetic `0`-salt arrival-bonus artifact at `Taghaza`:** `History` at `Taghaza` (`cash = 44 → 45`) gains `2` arrivals (`+1 mean delta U = 2.890625`) because the omniscient solver dumps salt to `0` slabs on seeds where Attempts 1–2 miss and Attempt 3 is `on-time`, funding `3 × 15 = 45` coins of retries purely for the synthetic `+100` arrival bonus (zero/negative monetary value).
+- **Synthetic `0`-salt arrival-bonus artifact at `Taghaza`:** `History` at `Taghaza` (`cash = 44 → 45`) gains `2` arrivals (`+1 mean delta U = 2.890625`) because the omniscient solver dumps salt to `0` slabs purely for the synthetic `+100` arrival bonus (`0` revenue, negative monetary `delta net`): on `audit-040` (`heat: true`, Attempt 3 `on-time`), `salt:12:0` leaves `45` coins to fund `15 + 15 + 15 = 45` (`net -52 → -98`, `delta net = -46`, `delta U = +54`); on `audit-028` (`heat: false`, Attempt 3 `late`), `salt:10:0` leaves `47` coins to fund `15 + 15 + 17 = 47` (`net -67 → -98`, `delta net = -31`, `delta U = +69`).
 
 ### Water, vigor and joint intervention
 
