@@ -449,6 +449,7 @@ function agreements() {
     return plan;
   }
   refresh();
+  Campaign.feasibility.mount(controls, { cash: run.cash, vigor: run.vigor, salt: run.salt });
 
   button("Confirm the agreement and depart", () => {
     const plan = refresh();
