@@ -9,7 +9,7 @@
   const end=(s,kind,sold=0,route="shared")=>{
     const m=kind==="walata"||kind==="onward"?E.market(s,sold,route):null;
     const cash=m?m.cash:s.cash;
-    return {...s,phase:"terminal",outcome:{kind,arrival:m?1:0,delivered:m?s.salt:0,sold,unsold:s.salt-sold,cash,net:cash-s.funding,reserve:kind==="onward"?m.route.cost:0,available:cash-(kind==="onward"?m.route.cost:0),days:s.days.length,attempts:s.attempts}};
+    return {...clone(s),phase:"terminal",outcome:{kind,arrival:m?1:0,delivered:m?s.salt:0,sold,unsold:s.salt-sold,cash,net:cash-s.funding,reserve:kind==="onward"?m.route.cost:0,available:cash-(kind==="onward"?m.route.cost:0),days:s.days.length,attempts:s.attempts}};
   };
   function proposals(s){
     const a=[];
@@ -28,13 +28,14 @@
         } break;
       case "taghaza-short":{
         const t=clone(s),p=E.buyEmergencyWater(t);
-        add("emergency","Buy emergency water",{},p.ok?[]:[p.reason],()=>t);
+        add("emergency","Buy emergency water",{},p.ok?[]:[p.reason],()=>clone(t));
         add("cache","Return to cache",{},s.water>=3?[]:["Insufficient return water"],()=>{const t=clone(s);if(!E.quitTaghaza(t))throw Error("cache transition");return end(t,"cache");});break;
       }
       case "halt":case "returned":
         for(const guide of [true,false]) for(const letter of [true,false]) for(const water of [7,8,10]) for(const rest of [false,true]){
           const p={guide,letter,water,rest},v=E.agreement(s,p);
-          add(`depart:${+guide}:${+letter}:${water}:${+rest}`,JSON.stringify(p),p,v.issues,change(t=>{if(E.depart(t,p).issues.length)throw Error("departure transition");}));
+          const lbl=(guide?"Guide":"No guide")+" / "+(letter?"takshif":"no takshif")+" / "+water+" water / "+(rest?"rest":"no rest");
+          add(`depart:${+guide}:${+letter}:${water}:${+rest}`,lbl,p,v.issues,change(t=>{if(E.depart(t,p).issues.length)throw Error("departure transition");}));
         }
         if(s.phase==="returned")add("close","Close at Tisarahla",{},[],()=>end(s,"halt"));
         break;
@@ -151,5 +152,5 @@
     for(const [k,v] of q.map)map.set(k,v);
     return {map,trainingUtility:q.score/seeds.length,policy:(_o,_a,h)=>map.get(h)};
   }
-  return {root,proposals,observation,legal,choices,walk,oracle,play,train,heuristic,utility};
+  return {root,proposals,observation,legal,choices,walk,oracle,play,train,heuristic,utility,dead};
 });

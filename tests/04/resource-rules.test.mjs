@@ -69,3 +69,37 @@ test("audit rule replay preserves known #78 outcomes and exact action paths on b
     assert.equal(arrivals,expected);
   }
 });
+test("perturb() enforces water capacity/phase/on-time guards and joint phase/vigor guards",()=>{
+  const s=E.create("cedar","plain");
+  assert.equal(R.perturb(s,"water",1),null);
+  assert.equal(R.perturb(s,"joint",1),null);
+  E.startTaghaza(s,12,2);
+  assert.equal(R.perturb(s,"water",1),null);
+  const j=R.perturb(s,"joint",1);
+  assert.equal(j.cash,s.cash+5);assert.equal(j.vigor,s.vigor+12);
+  assert.equal(R.perturb({...s,vigor:95},"joint",1),null);
+  E.depart(s,{guide:true,letter:true,water:8,rest:false});
+  assert.equal(R.perturb({...s,event:"on-time"},"water",1),null);
+  assert.equal(R.perturb({...s,salt:2,water:13},"water",1),null);
+});
+test("R.evaluate() and auditResources() reproduce fidelity breakdown and audit-044 witness",()=>{
+  const out=R.evaluate();
+  assert.equal(out.trainingFidelity.decisions,173);
+  assert.equal(out.trainingFidelity.inSupportAgree,173);
+  const orig=out.sets.find(x=>x.name==="original-test");
+  const audit=out.sets.find(x=>x.name==="fresh-audit");
+  assert.equal(orig.fidelity.inSupportDecisions,365);
+  assert.equal(orig.fidelity.inSupportAgree,365);
+  assert.equal(orig.fidelity.fallbackSubstituted,6);
+  assert.equal(audit.fidelity.inSupportDecisions,350);
+  assert.equal(audit.fidelity.inSupportAgree,350);
+  assert.equal(audit.fidelity.fallbackSubstituted,2);
+  const sr5=audit.resources.find(g=>g.policy==="safety"&&g.phase==="returned"&&g.resource==="cash"&&g.increment===5);
+  assert.equal(sr5.eligible,17);
+  assert.equal(sr5.reachGain,12);
+  assert.equal(sr5.witness.seed,"audit-044");
+  assert.equal(sr5.witness.perturbed.value-sr5.witness.baseline.value,185);
+  const hj=audit.resources.find(g=>g.policy==="history"&&g.phase==="halt"&&g.resource==="joint");
+  assert.equal(hj.eligible,64);
+  assert.equal(hj.meanInteraction,0);
+});
