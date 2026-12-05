@@ -10,3 +10,6 @@ The original AI-generated paintings are historical reconstructions. The prologue
 
 - [Four-act game flow (PNG)](week-4-game-diagram.png) · [HTML](week-4-game-diagram.html)
 - [Game mechanics (PNG)](week-4-game-mechanics.png) · [HTML](week-4-game-mechanics.html)
+- [Game workflow (PNG)](week-4-workflow.png) · [HTML](week-4-workflow.html)
+- [Dialogue tree (PNG)](week-4-dialogue-tree.png) · [HTML](week-4-dialogue-tree.html)
+- [Bilingual quotation map (PNG)](week-4-quotations.png) · [HTML](week-4-quotations.html)
