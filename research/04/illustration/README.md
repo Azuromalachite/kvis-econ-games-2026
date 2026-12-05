@@ -64,3 +64,7 @@ The supplied initial T4 archive contained three successful 768×512, 15-step gen
 ## Follow-up: crisp-v2 (ILL-R07, R08, R14, R15)
 
 [Open crisp-v2 in Colab](https://colab.research.google.com/github/Azuromalachite/kvis-econ-games-2026/blob/research/04-illustration-colab/research/04/illustration/crisp-v2-colab.ipynb) · [Experimental design, crop register, metrics and limitations](crisp-v2.md). The original notebook remains the crisp-v1 baseline. Default six-arm matched experiment and optional VAE diagnostic; full mode 48 images. New GPU results and independent review pending; CSD not implemented.
+
+## Follow-up: crisp-v3 (ILL-R09A, R09B, R10, R17)
+
+[Open crisp-v3 in Colab](https://colab.research.google.com/github/Azuromalachite/kvis-econ-games-2026/blob/research/04-illustration-colab/research/04/illustration/crisp-v3-colab.ipynb) · [Literature, matched controls, evidence and limitations](crisp-v3.md). Default ten matched candidates, full 80; one Plus model load, auto-prepared registered reference ZIP, per-image scales and target masks, early/late scheduling and paired evaluation. Earlier v2 run completed; new masked GPU execution and blind review pending. Preserve crisp-v1/v2.
