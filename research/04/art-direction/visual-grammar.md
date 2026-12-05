@@ -4,7 +4,7 @@
 
 ## 1. Design intention
 
-Salt is the principal commodity and visual identity; caravan logistics is the mechanical identity; commercial viability under uncertainty is the intellectual identity. Cedar, Flint and Copper in the expanded prototype are scenario identifiers, not the visual identity or a historical classification of salt.
+Salt is the principal commodity and visual identity; caravan logistics is the mechanical identity; commercial viability under uncertainty is the intellectual identity. Cedar, Flint and Copper in the playable campaign are named scenario presets (alongside custom seeds), not the visual identity or a historical classification of salt.
 
 **Stratigraphic Chromatics:** crystallographic modularity × sophisticated stratification × optical superposition. The graphic language arises from a sequence of material and human transformations: crystal → stratum → slab → cargo → value. The expedition itself leaves a stratified record.
 
