@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STRAT-B — Strategy and constraint geometry</title>
+<link rel="stylesheet" href="../../../assets/theme.css">
+<style>
+main{max-width:1120px;margin:auto;padding:clamp(16px,4vw,40px)}
+h1{font-size:clamp(1.8rem,4vw,3rem)}
+section{border-top:1px solid var(--line);padding:24px 0}
+.muted{color:var(--muted)}
+.wrapmap{overflow:auto;max-width:100%;padding:4px}
+table{border-collapse:separate;border-spacing:3px;font-family:var(--f-mono);font-size:.82rem;white-space:nowrap}
+td,th{padding:4px 6px;text-align:left}
+th{font-weight:600}
+th[scope="row"]{position:sticky;left:0;background:var(--bg);z-index:1}
+td.cell{padding:0}
+button{min-height:var(--kvis-control-min-size);min-width:var(--kvis-control-min-size);padding:0 6px;border:1px solid color-mix(in srgb,var(--ink) 40%,var(--line));border-radius:3px;font:inherit;color:var(--ink);background:var(--surface);cursor:pointer}
+button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--ink);font-weight:700}
+.c-reachable{background:color-mix(in srgb,var(--good) 28%,var(--surface))}
+.c-cash{background:color-mix(in srgb,var(--gold) 30%,var(--surface))}
+.c-vigor{background:color-mix(in srgb,var(--ice) 28%,var(--surface))}
+.c-either{background:color-mix(in srgb,var(--accent) 22%,var(--surface))}
+.c-joint{background:color-mix(in srgb,var(--bad) 26%,var(--surface))}
+.c-neither{background:var(--surface)}
+.m-neg-hi{background:color-mix(in srgb,var(--bad) 36%,var(--surface))}
+.m-neg-lo{background:color-mix(in srgb,var(--bad) 16%,var(--surface))}
+.m-zero{background:var(--surface)}
+.m-pos-lo{background:color-mix(in srgb,var(--good) 16%,var(--surface))}
+.m-pos-hi{background:color-mix(in srgb,var(--good) 36%,var(--surface))}
+.controls{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:10px 0}
+.controls label{display:inline-flex;align-items:center;gap:6px}
+select{font:inherit;min-height:var(--kvis-control-min-size);padding:8px 10px;background:var(--surface);color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 40%,var(--line));border-radius:3px}
+a{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.legend span{padding:5px 8px;border:1px solid color-mix(in srgb,var(--ink) 40%,var(--line));color:var(--ink);font-size:.84rem}
+.detail{border:1px solid var(--line);background:var(--surface);padding:12px;min-height:3em;margin:10px 0}
+.stat{font-size:1.45rem;font-weight:700;font-family:var(--f-mono)}
+.row{display:flex;gap:16px 24px;flex-wrap:wrap;margin:12px 0}
+.row>div{min-width:155px}
+.note{font-size:.9rem;color:var(--muted)}
+@media print{
+  section{break-inside:avoid}
+  h2{break-after:avoid}
+  button{padding:0;min-width:16px;min-height:18px;font-size:8px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .legend span{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  th{padding:2px}
+  th[scope="row"]{position:static}
+  table{font-size:8px;border-spacing:1px}
+  .wrapmap{overflow:visible;padding:0}
+}
+</style>
+<script src="structure-data.js" defer></script>
+<script src="structure-view.js" defer></script>
+</head>
+<body>
+<main>
+  <p class="eyebrow">STRAT-B · Week 4 (The Salt-Road Apprentice) · Exploratory Research</p>
+  <h1>Strategic structure &amp; constraint geometry</h1>
+  <p>Finite observable policy families (<strong>R03A/B</strong>), conditional resource valuation, and joint feasibility topology (<strong>R04A/B</strong>). Companion to the <a href="index.html">Economic Regime Atlas v0</a> (<a href="README.md">STRAT overview</a>). All numbers are simulated from <a href="../../../projects/04/README.md">Game 04</a>, not historical or classroom observations. Works directly from a checkout or local static server.</p>
+  <p class="note"><strong>Utility accounting (#78):</strong> <code>net + 100</code> on arrival at Walata, <code>net</code> on non-arrival settlement (closing at halt), and <code>−200</code> on dead end. <strong>Template ID format:</strong> <code>kit:forage:taghazaWater:baseRest:clauseMask</code> where <code>kit</code> ∈ {<code>plain</code>, <code>dates</code>, <code>trade</code>, <code>heavy</code>}, <code>forage</code> ∈ {<code>0</code>, <code>1</code>}, <code>taghazaWater</code> ∈ {<code>10</code>, <code>12</code>}, <code>baseRest</code> ∈ {<code>0</code>, <code>1</code>}, and <code>clauseMask</code> is a 3-bit flag (<code>+1</code> Taghaza <code>cash&lt;40</code> caps salt at ≤1; <code>+2</code> halt/returned <code>vigor&lt;75</code> forces rest; <code>+4</code> halt/returned <code>cash&lt;34</code> switches water to 8).</p>
+  <p id="status" class="note" role="status">Loading retained study results…</p>
+
+  <section>
+    <h2>R03A · Complexity–performance frontier</h2>
+    <p>Training-selected candidates (32 seeds) within each optional-clause budget (0–3), evaluated on 64 fresh holdout seeds; held-out regret is descriptive relative to the best tested family member (not an oracle). Shared phase dispatch and legal fallback are not counted as optional clauses. Requesting <code>heavy</code> + extra forage (<code>heavy:1:*</code>) exceeds the 160-unit load cap and falls back to <code>plain</code> without forage; it wins the lexicographic tie-break only because <code>"heavy:..."</code> sorts before <code>"plain:..."</code>.</p>
+    <div id="frontier" class="wrapmap" tabindex="0" role="region" aria-label="R03A complexity-performance frontier table"></div>
+  </section>
+
+  <section>
+    <h2>R03B · Near-optimal behavioral diversity</h2>
+    <p>Within 5 utility units of the best observed held-out mean, report both raw template IDs (including illegal <code>heavy:1:*</code> fallback aliases) and legal-setup-deduplicated templates, alongside distinct paired action-path signatures. Disagreement is computed strictly on shared <strong>nonforced</strong> decision histories (<code>&gt;1</code> legal action) for the same seed. The holdout near-set and Pareto set (minimizing dead ends, maximizing arrivals and settled net cash) are descriptive, not used for training.</p>
+    <div class="row" id="near"></div>
+    <div class="wrapmap" id="nearTable" tabindex="0" role="region" aria-label="R03B near-optimal template table"></div>
+  </section>
+
+  <section>
+    <h2>R04A/B · Resource value &amp; constraint topology</h2>
+    <p>Named seed <code>copper</code> miss/late sequence across 858 synthetic halt states (26 cash × 11 vigor × 3 salt slabs); at most two departures, with early Night-5 retreat permitted. The restricted perfect-foresight solver optimizes terminal utility <code>V</code> and arrival separately. Gifts (<code>+2 cash</code>, <code>+12 vigor</code> capped at 100) are free counterfactual endowments, not purchases. <strong>Face-adjusted cash Δ</strong> = <code>V(c) − V(0) − 2</code> (subtracts the 2-coin gift). <strong>Joint interaction</strong> = <code>V(cv) − V(c) − V(v) + V(0)</code> (<code>+</code> complementary / superadditive, <code>−</code> substitutable / subadditive).</p>
+    <div class="controls">
+      <label>Salt slabs <select id="salt"><option>0</option><option selected>1</option><option>2</option></select></label>
+      <label>Layer <select id="layer"><option value="k">Arrival unlock</option><option value="dc">+2 cash: Δutility</option><option value="dcNet">+2 cash: face-adjusted Δ</option><option value="dv">+12 vigor: Δutility</option><option value="interaction">Joint interaction</option></select></label>
+    </div>
+    <div id="legend" class="legend"></div>
+    <p class="note">Horizontal: cash (trial coins). Vertical: camel vigor (/100). Discrete tested cells, not interpolated contours. Use arrow keys inside a grid, then Enter/Space, or click any cell.</p>
+    <p id="haltDetail" class="detail" role="status">Select a cell for exact values.</p>
+    <div id="halt" class="wrapmap" tabindex="0" role="region" aria-label="R04A/B halt constraint topology grid"></div>
+  </section>
+
+  <section>
+    <h2>Meeting-point water extension</h2>
+    <p>65 synthetic states (13 remaining-cash levels × 5 water nights) derived from a valid 8-night Copper first departure (fixed <strong>vigor 95</strong>, <strong>1 salt slab</strong>, known missed Night-5 rendezvous). Gift <code>+2</code> water nights when load stays ≤ 160 units (always satisfied here). Unlocking waiting need not improve optimal arrival or utility when early retreat is available under known-missed perfect foresight.</p>
+    <div class="legend">
+      <span class="c-reachable">W — wait already legal</span>
+      <span class="c-cash">+ — +2 water unlocks wait</span>
+      <span class="c-neither">— — wait still illegal (or load-ineligible)</span>
+    </div>
+    <p id="meetingDetail" class="detail" role="status">Select a cell for exact values.</p>
+    <div class="wrapmap" id="meeting" tabindex="0" role="region" aria-label="Meeting-point water extension grid"></div>
+  </section>
+
+  <section>
+    <h2>Audit &amp; provenance</h2>
+    <p><a href="structure-protocol.md">Pre-registered protocol (<code>3ed3c9b</code>)</a> · <a href="structure-report.md">Report &amp; reproduction</a> · <a href="structure-data.js">Retained data</a> · <a href="index.html">Economic Regime Atlas v0</a>. Conditional perfect foresight is not a deployable player policy. No universal economic regime axes or claims of historical optimality.</p>
+  </section>
+</main>
+</body>
+</html>
