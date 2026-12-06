@@ -98,8 +98,10 @@ function show(n, focus = true) {
 
   const text = byId("text");
   const controls = byId("controls");
-  text.replaceChildren(...scene.lines.map(([who, words]) => line(who, words)));
+  text.replaceChildren();
   controls.replaceChildren();
+  const lines = n === 2 ? [["Idris", answer], ...scene.lines] : scene.lines;
+  Campaign.dialogue.mount(text, controls, lines);
   const choices = document.createElement("div");
   choices.className = "choices";
   controls.append(choices);
@@ -111,7 +113,6 @@ function show(n, focus = true) {
     approaches.forEach(([words, reply]) => choices.append(btn(words, () => { answer = reply; show(2); })));
   }
   if (n === 2) {
-    text.prepend(line("Idris", answer));
     const sourceNote = document.createElement("p");
     sourceNote.className = "sr4-source-note";
     sourceNote.textContent = "Source and model: Ibn Battuta records Sijilmasa’s abundant dates, buying camels and four months’ forage, Taghaza’s imported dates and millet, and a 25-day march. Cloth bundles, the 160-unit single-camel limit, 60 trial coins, date/forage weights, daily forage vigor recovery, and Taghaza resale ranges are model assumptions.";
@@ -197,6 +198,7 @@ function show(n, focus = true) {
         byId("prediction-arrival").value = "";
         byId("prediction-target").value = "";
         byId("prediction-reason").value = "";
+        byId("prediction-feedback").textContent = "";
         byId("act-story").hidden = true;
         byId("act-opening").hidden = false;
         byId("classroom-mode").focus();
@@ -264,6 +266,7 @@ byId("begin").addEventListener("click", () => {
     else reason.focus();
     return;
   }
+  byId("prediction-feedback").textContent = "";
   let chosen;
   if (seedSelect.value === CUSTOM_SENTINEL) {
     chosen = Campaign.normalizeSeed(customInput.value);
