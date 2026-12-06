@@ -4,7 +4,7 @@
 
 > **Follow-up, 23 November 2026.** The migration note above describes the five files as moved on 22 November. Dated follow-ups added on 23 November extend that checkpoint: the P01 review, the P02/P03 addendum and the request queue now carry dated additions and correction notes, with each 22 November sentence kept as written.
 
-Initial research checkpoint: **22 November 2026**; latest follow-up: **24 November 2026**. Exploratory first-pass evidence review, not a completed systematic review or a preregistered validation.
+Initial research checkpoint: **22 November 2026**; latest follow-up: **6 December 2026**. Exploratory first-pass evidence review, not a completed systematic review or a preregistered validation.
 
 ## Read the findings
 
@@ -13,9 +13,10 @@ Initial research checkpoint: **22 November 2026**; latest follow-up: **24 Novemb
 | P01 — Navigation and regional sailing windows | Offshore passage and coastal arrival may impose different seasonal constraints. No completed, dated Aden–Calicut voyage was established in this first pass. | [Sailing-window review](p01-sailing-windows-initial-review.md) |
 | P02 — Merchant networks and institutions | Representation, competence, connections, accounting, and legal procedures deserve separate treatment. The literature disputes the scope and role of reputation mechanisms. | [Networks and economics review](p02-p03-networks-and-economics-initial-review.md) |
 | P03 — Transport economics | Some local charges and account relationships can be extracted; comparable cross-port prices, vessel costs, waiting costs, and financing rates remain unresolved. | [Networks and economics review](p02-p03-networks-and-economics-initial-review.md) |
-| P03 — Transport economics (PGP 9063) | An Aden account (c. 1134) itemises storage and care costs (warehouse rent, airing textiles), transaction costs and goods remaining. It gives no rates, capacities or delays, and two numerals in its English translation disagree with the transcription and the Hebrew. | [PGP 9063 reading note](2026-11-23-pgp9063-reading-note.md) |
+| P03 — Transport economics (PGP 9063) | An Aden account (c. 1134) itemises storage and care costs (warehouse rent, airing textiles), transaction costs and goods remaining. Recto lines 5–7 and 9 also record three pepper valuations (`36–37` dinars/bahār, with a `307`/`370` English slip on line 7 confirmed by the `828`-dinar catalogue sum) and `31 fūṭas`; lines 15–35 still give no per-month or per-tonne rate, capacity or delay, and lines 17/33 also have English transcription slips. | [PGP 9063 reading note](2026-11-23-pgp9063-reading-note.md) |
 | P02/P03 — Markets and capital (Chaudhuri ch. 9–10, DR02/DR01) | Competing arrivals could spoil a market; coffee and spices sold spot, textiles and indigo by advance contract; long gaps separated outlay from return; partnerships, bonds on ships or cargo and bills of exchange supplied credit. Chapter bodies read 2026-11-24; endnotes and primary sources unverified; no numerical calibration. | [Chaudhuri reading note](2026-11-24-chaudhuri-ch9-ch10-reading-note.md) |
 | P03 — Price-series method (Pamuk 2004, not requested) | How an Istanbul price index was built from over 6,000 account books: standard goods, imputation, an outlier rule, silver equivalents; reliable for medium- and long-run levels, not annual swings. Methodological evidence, not an Indian Ocean price table; its numbers are not to be transplanted into game prices. | [Pamuk reading note](2026-11-24-pamuk-2004-reading-note.md) |
+| P03 — Comparative later price note (Barbosa, Stanley 1866, pp. 370–371) | Early-sixteenth-century Calicut pepper quotation (`200–230 fanoes` per bahal, export duty listed separately). Later comparative limit outside Week 3's c. 1000–1450 setting; supplies no conversion to game `D`. | [PGP 9063 follow-up](2026-11-23-pgp9063-reading-note.md#follow-up-6-december-2026--aden-price-examples-lines-59) |
 
 **Current reading priority: P02/P03.** P01's access gaps remain recorded for later work. The proposed next case examines what agents did, whose goods and money they handled, and when proceeds became available.
 
