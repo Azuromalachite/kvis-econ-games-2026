@@ -82,7 +82,9 @@ def validate(m):
     require(m['status'] in ('exploratory', 'provenance-incomplete', 'reproduced'), 'invalid status')
     # A receipt is never an independent-review assertion. Existing status is carried through.
     if m['status'] == 'reproduced':
-        require(bool(m.get('independent_receipt')), 'reproduced status needs an independent receipt reference')
+        receipt = m.get('independent_receipt')
+        require(isinstance(receipt, str) and bool(receipt.strip()),
+                'reproduced status needs an independent receipt reference')
     require(type(m['prior_results_known']) is bool and bool(m['analysis_type']), 'missing chronology disclosure')
     require(bool(m['runtime_reference']) and bool(m['accounting']) and bool(m['metrics']), 'missing run definitions')
     require(bool(m['randomness']['algorithm']) and bool(m['randomness']['pairing']), 'missing randomness semantics')
@@ -181,12 +183,17 @@ def check_integrity(root, m):
         try:
             p = subprocess.run(['git', 'show', c['commit'] + ':' + c['path']], cwd=root, capture_output=True)
             if p.returncode:
-                # Missing object and missing path have different meanings; detect the former.
+                # Missing commit / missing blob → unavailable (exit 2). Path never in tree → error (exit 1).
                 obj = subprocess.run(['git', 'cat-file', '-e', c['commit'] + '^{commit}'], cwd=root, capture_output=True)
-                if obj.returncode == 0:
-                    errors.append('pinned context path absent: ' + c['path'])
-                else:
+                if obj.returncode != 0:
                     unavailable.append('pinned context unavailable: ' + c['path'])
+                else:
+                    listed = subprocess.run(['git', 'ls-tree', '-r', c['commit'], '--', c['path']],
+                                            cwd=root, capture_output=True)
+                    if listed.returncode == 0 and listed.stdout.strip():
+                        unavailable.append('pinned context unavailable: ' + c['path'])
+                    else:
+                        errors.append('pinned context path absent: ' + c['path'])
                 continue
             require(blob(p.stdout) == c['git_blob'], 'context blob mismatch: ' + c['path'])
             context.append(dict(path=c['path'], commit=c['commit'], sha256=digest(p.stdout)))
@@ -289,7 +296,13 @@ def main():
     p.add_argument('study', choices=['w02-wage-food', 'w04-current-atlas'])
     p.add_argument('--root', type=Path, default=ROOT)
     p.add_argument('--output', type=Path)
-    a = p.parse_args()
+    try:
+        a = p.parse_args()
+    except SystemExit as exc:
+        # argparse uses exit 2 for usage errors; reserve 2 for unavailable git context.
+        if exc.code in (0, None):
+            raise
+        return 1
     try:
         m = manifest(a.root.resolve(), a.study)
         if a.mode == 'verify':

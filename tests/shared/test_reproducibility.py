@@ -54,6 +54,16 @@ class Contracts(unittest.TestCase):
         self.assertTrue(q['errors']); self.assertFalse(q['unavailable'])
         m['context'][0]['path'] = 'missing.md'
         self.assertIn('path absent', rep.check_integrity(self.root, m)['errors'][0])
+        # Blob object deleted under a live commit is unavailable context (exit 2), not path-absent.
+        m = copy.deepcopy(self.m)
+        blob_id = m['context'][0]['git_blob']
+        obj = self.root / '.git' / 'objects' / blob_id[:2] / blob_id[2:]
+        self.assertTrue(obj.is_file())
+        obj.unlink()
+        q = rep.check_integrity(self.root, m)
+        self.assertFalse(q['complete'])
+        self.assertFalse(q['errors'])
+        self.assertTrue(any('unavailable' in u for u in q['unavailable']))
 
     def test_metadata_defects(self):
         cases = [
@@ -68,6 +78,8 @@ class Contracts(unittest.TestCase):
             ('model/harness absent', lambda m: m.update(harness='other.py')),
             ('protocol missing', lambda m: m['context'][0].update(role='other')),
             ('independent receipt', lambda m: m.update(status='reproduced')),
+            ('independent receipt', lambda m: m.update(status='reproduced', independent_receipt=True)),
+            ('independent receipt', lambda m: m.update(status='reproduced', independent_receipt='')),
             ('unused tolerance', lambda m: m['comparison']['absolute_tolerances'].update({'/typo': .1})),
         ]
         for reason, mutate in cases:
