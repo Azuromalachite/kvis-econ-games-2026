@@ -9,7 +9,7 @@
 //   node tests/check-conflict-markers.mjs --self-test
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, copyFileSync, rmSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { join, dirname, extname } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 
@@ -20,25 +20,55 @@ const BINARY_SUFFIXES = new Set([
   ".png", ".jpg", ".jpeg", ".gif", ".webp", ".pdf", ".gz", ".zip",
   ".woff", ".woff2", ".ttf", ".otf", ".ico", ".mp4", ".webm",
 ]);
+const TEXT_SUFFIXES = new Set([
+  ".md", ".mjs", ".js", ".cjs", ".css", ".html", ".htm", ".json",
+  ".yml", ".yaml", ".txt", ".svg", ".csv", ".tsv", ".xml", ".toml",
+  ".py", ".sh", ".bash", ".zsh", ".gitignore", ".gitattributes",
+  ".editorconfig", ".nojekyll",
+]);
 
-const git = (args, cwd = REPO) => {
+const gitBytes = (args, cwd = REPO) => {
   try {
-    return execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+    return execFileSync("git", args, { cwd, stdio: ["ignore", "pipe", "pipe"] });
   } catch {
     return null;
   }
 };
 
-const isDeclaredBinary = (rel, raw) => {
-  const lower = rel.toLowerCase();
-  const dot = lower.lastIndexOf(".");
-  if (dot !== -1 && BINARY_SUFFIXES.has(lower.slice(dot))) return true;
-  return raw.includes(0);
+const git = (args, cwd = REPO) => {
+  const out = gitBytes(args, cwd);
+  return out === null ? null : out.toString("utf8");
 };
+
+/** Split `git ls-files -z` output on NUL so quoted/Unicode/tab paths stay intact. */
+const trackedPaths = (root) => {
+  const buf = gitBytes(["ls-files", "-z"], root);
+  if (buf === null) return null;
+  const paths = [];
+  let start = 0;
+  for (let i = 0; i < buf.length; i++) {
+    if (buf[i] === 0) {
+      if (i > start) paths.push(buf.subarray(start, i).toString("utf8"));
+      start = i + 1;
+    }
+  }
+  return paths;
+};
+
+const suffixOf = (rel) => {
+  const base = rel.includes("/") ? rel.slice(rel.lastIndexOf("/") + 1) : rel;
+  if (base.startsWith(".") && !base.slice(1).includes(".")) {
+    return base.toLowerCase(); // e.g. .gitignore, .nojekyll
+  }
+  return extname(base).toLowerCase();
+};
+
+const isDeclaredBinary = (rel) => BINARY_SUFFIXES.has(suffixOf(rel));
+const isRecognizedText = (rel) => TEXT_SUFFIXES.has(suffixOf(rel));
 
 /** @returns {{ problems: string[], stats: { files: number, markers: number, not_git: number } }} */
 export function check(root, { minScanned = MIN_SCANNED } = {}) {
-  const listing = git(["ls-files"], root);
+  const listing = trackedPaths(root);
   if (listing === null) {
     return {
       problems: ["not a git work tree; refusing to report clean on unknown scope"],
@@ -50,7 +80,7 @@ export function check(root, { minScanned = MIN_SCANNED } = {}) {
   let markers = 0;
   let scannedText = 0;
 
-  for (const rel of listing.split(/\r?\n/).filter(Boolean)) {
+  for (const rel of listing) {
     const path = join(root, rel);
     let raw;
     try {
@@ -59,13 +89,24 @@ export function check(root, { minScanned = MIN_SCANNED } = {}) {
       problems.push(`${rel}: unreadable tracked file: ${err.message}`);
       continue;
     }
-    if (isDeclaredBinary(rel, raw)) continue;
+
+    if (isDeclaredBinary(rel)) continue;
+
+    const hasNul = raw.includes(0);
+    if (hasNul) {
+      // Declared binaries already skipped; NUL in a known text suffix is damage, not "binary".
+      if (isRecognizedText(rel)) {
+        problems.push(`${rel}: recognized text file contains a NUL byte (damaged or misclassified)`);
+        continue;
+      }
+      // Unknown suffix with NUL: treat as binary, skip.
+      continue;
+    }
 
     let text;
     try {
       text = raw.toString("utf8");
-      // Node's toString replaces invalid sequences with U+FFFD; detect that
-      // by comparing round-trip only when the buffer had high bytes.
+      // Node replaces invalid sequences with U+FFFD; round-trip detects corruption.
       if (Buffer.from(text, "utf8").compare(raw) !== 0) {
         problems.push(`${rel}: tracked text file is not valid UTF-8`);
         continue;
@@ -96,12 +137,12 @@ function selfTest() {
   const failures = [];
   const copyRoot = mkdtempSync(join(tmpdir(), "kvis-conflict-"));
   try {
-    const listing = git(["ls-files"]);
-    if (!listing || !listing.trim()) {
+    const listing = trackedPaths(REPO);
+    if (!listing || !listing.length) {
       console.error("SELF-TEST FAILED: host repository returned no tracked files");
       return 1;
     }
-    const tracked = listing.split(/\r?\n/).filter((rel) => {
+    const tracked = listing.filter((rel) => {
       try {
         readFileSync(join(REPO, rel));
         return true;
@@ -121,10 +162,22 @@ function selfTest() {
       copyFileSync(join(REPO, rel), dst);
     }
 
-    execFileSync("git", ["init", "--quiet"], { cwd: copyRoot, stdio: "ignore" });
-    execFileSync("git", ["add", "--", ...sample], { cwd: copyRoot, stdio: "ignore" });
+    // Non-ASCII path must be listed via -z and scanned.
+    const unicodeRel = "docs/café-probe.md";
+    mkdirSync(join(copyRoot, "docs"), { recursive: true });
+    writeFileSync(join(copyRoot, unicodeRel), "# café probe\n", "utf8");
+    sample.add(unicodeRel);
 
-    const clean = check(copyRoot, { minScanned: Math.min(MIN_SCANNED, sample.size) });
+    execFileSync("git", ["init", "--quiet"], { cwd: copyRoot, stdio: "ignore" });
+    execFileSync("git", ["add", "-A", "--"], { cwd: copyRoot, stdio: "ignore" });
+
+    const listed = trackedPaths(copyRoot) || [];
+    if (!listed.includes(unicodeRel)) {
+      failures.push("NUL ls-files missed non-ASCII tracked path");
+    }
+
+    const minScan = Math.min(MIN_SCANNED, sample.size);
+    const clean = check(copyRoot, { minScanned: minScan });
     if (clean.problems.length) {
       failures.push(`clean copy failed: ${clean.problems.slice(0, 2).join("; ")}`);
     }
@@ -134,7 +187,7 @@ function selfTest() {
 
     const plant = (label, mutated, shouldFail) => {
       writeFileSync(readme, mutated, "utf8");
-      const fired = check(copyRoot, { minScanned: Math.min(MIN_SCANNED, sample.size) }).problems.length > 0;
+      const fired = check(copyRoot, { minScanned: minScan }).problems.length > 0;
       if (fired !== shouldFail) {
         failures.push(`${shouldFail ? "missed" : "false positive on"} ${label}`);
       }
@@ -150,11 +203,29 @@ function selfTest() {
 
     // Non-UTF-8 tracked text must fail rather than be silently skipped.
     writeFileSync(readme, Buffer.from([0x23, 0x20, 0xc0, 0x01, 0x0a, 0x3c, 0x3c, 0x3c, 0x3c, 0x3c, 0x3c, 0x3c, 0x20, 0x48, 0x0a]));
-    const utfProblems = check(copyRoot, { minScanned: Math.min(MIN_SCANNED, sample.size) }).problems;
+    const utfProblems = check(copyRoot, { minScanned: minScan }).problems;
     if (!utfProblems.some((p) => p.includes("not valid UTF-8"))) {
       failures.push("missed non-UTF-8 tracked text file");
     }
     writeFileSync(readme, original, "utf8");
+
+    // NUL inside a recognized text suffix must fail (not silent binary skip).
+    writeFileSync(readme, Buffer.from("ok\0<<<<<<< HEAD\n", "utf8"));
+    const nulProblems = check(copyRoot, { minScanned: minScan }).problems;
+    if (!nulProblems.some((p) => p.includes("NUL byte"))) {
+      failures.push("missed NUL-damaged recognized text file");
+    }
+    writeFileSync(readme, original, "utf8");
+
+    // Declared binary with NUL still skipped (no false positive).
+    const pngRel = "assets/probe.png";
+    mkdirSync(join(copyRoot, "assets"), { recursive: true });
+    writeFileSync(join(copyRoot, pngRel), Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x00, 0x3c, 0x3c, 0x3c, 0x3c, 0x3c, 0x3c, 0x3c]));
+    execFileSync("git", ["add", "--", pngRel], { cwd: copyRoot, stdio: "ignore" });
+    const binProblems = check(copyRoot, { minScanned: minScan }).problems;
+    if (binProblems.some((p) => p.startsWith(pngRel))) {
+      failures.push("false positive on declared-binary PNG with NUL");
+    }
 
     if (!check(copyRoot, { minScanned: 10_000 }).problems.length) {
       failures.push("min_scanned floor failed to reject small tree");
@@ -175,7 +246,7 @@ function selfTest() {
     return 1;
   }
   console.log(
-    "self-test passed: clean tree passes, empty tree refuses, non-UTF-8 caught, 4 markers caught, 2 look-alikes allowed",
+    "self-test passed: clean tree passes, empty tree refuses, non-UTF-8 caught, NUL text caught, non-ASCII path listed, 4 markers caught, 2 look-alikes allowed",
   );
   return 0;
 }
