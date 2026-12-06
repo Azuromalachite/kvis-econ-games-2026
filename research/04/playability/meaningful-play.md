@@ -57,7 +57,7 @@ Cedar 1948 histories / 2532 pairs; flint 1542 / 2360; copper 3211 / 3968. 3198 s
 | Continuation | Core difference | Full difference | Arrival difference | Mean absolute net gap (trial coins) | Largest absolute net gap |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Safety | 8507 | 8826 | 3627 | 30.734 | 110 |
-| Liquidity | 8533 | 8839 | 3620 | 30.699 | 110 |
+| Liquidity | 8533 | 8839 | 3620 | 30.698 | 110 |
 | Cargo | 8507 | 8826 | 3627 | 30.734 | 110 |
 
 Safety and cargo have the same aggregate contrasts here; they share later-stage decision rules after the matched initial action. They are not independent replications or evidence of player preferences. 8544/8860 (96.43%) core-different under at least one tested continuation; 316 pairs converge on the core under all three. At the absent-party decision, 882/965 (91.40%) core-different under ≥1 continuation, and 708/965 change arrival under each tested rule. The local Walata result measures current settlement cash, not future profitability or a trade-off between two equally desirable outcomes. Comparing pairs involving onward commitments separately: 1626 distinct current commitment/route contrasts; no onward travel/sale generated.
