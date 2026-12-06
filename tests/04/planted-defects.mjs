@@ -164,6 +164,21 @@ const DEFECTS = [
     file: "playability.js",
     mutate: s => s.replace("host.hidden=true;", "host.hidden=false;"),
   },
+  {
+    name: "journey retreat drawn outward instead of reverse",
+    file: "journey.js",
+    mutate: s => s.replace('take(["Return to Tisarahla"],3,2,1,0', 'take(["Return to Tisarahla"],3,2,0,1'),
+  },
+  {
+    name: "journey ignores pointer cancellation",
+    file: "journey.js",
+    mutate: s => s.replace('"pointerup","pointercancel","lostpointercapture"', '"pointerup","lostpointercapture"'),
+  },
+  {
+    name: "packing composition accepts a mismatch with engine",
+    file: "journey.js",
+    mutate: s => s.replace('if(parts.reduce((n,p)=>n+p.units,0)!==plan.mass)', 'if(false)'),
+  },
 ];
 
 let caught = 0;
