@@ -76,3 +76,7 @@ The supplied initial T4 archive contained three successful 768×512, 15-step gen
 ## Follow-up: crisp-v5 (ILL-R13C, R13D, R13E)
 
 [Open crisp-v5 in Colab](https://colab.research.google.com/github/Azuromalachite/kvis-econ-games-2026/blob/research/04-illustration-colab/research/04/illustration/crisp-v5-colab.ipynb) · [Design, literature and validation receipts](crisp-v5.md). v4 T4 archive verified (six completed arms); new 2×2 StyleID mechanism ablation, higher-res chunked attention, pre/post Lab chroma matching, legacy memory/export control. Default nine outputs plus content; optional exact v4 content replay and cross-chapter check. CPU diagnostic tests passed; new GPU run unverified.
+
+## CPU-independent follow-up to crisp-v6
+
+[CPU study and character continuity handoff](cpu-face-study.md) · [Standalone runner](face_sensitivity.py). R23C-04/R23E-02: 49 locally executed conditions, fixed regional metrics, 28-pair blind reviewer package; R23E-03 human ratings pending; R22A proposed character/content contract grounded in the merged register and current playable dialogue. No Colab changes, images, or new game assets.
