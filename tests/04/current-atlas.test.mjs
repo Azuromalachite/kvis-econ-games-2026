@@ -262,3 +262,41 @@ test("XFER aligned replay identifies actual retreat/retry and closure, rejects t
   const row=X.run(A,E,"cedar",ps[0]);
   assert.throws(()=>S.replay(A,T,{...row,outcome:{...row.outcome,net:row.outcome.net+1}}));
 });
+
+test("VIAB expense ledger reconciles realized revenue without counting advances as income",()=>{
+  const V=require("../../research/04/viability/audit.cjs");
+  const path=["kit:plain:1:0","salt:12:2","depart:1:1:10:0","wait","local:2"];
+  const o={arrival:1,sold:2,attempts:1,net:14};
+  const q=V.ledger(E,"cedar",path,o);
+  assert.equal(q.expense,81);assert.equal(q.resale,0);assert.equal(q.sale,95);
+  assert.equal(q.breakEvenRevenue,81);
+  assert.throws(()=>V.ledger(E,"cedar",path,{...o,net:15}));
+  assert.equal(V.valuation({net:-40,unsold:2},5,10),-20);
+});
+test("VIAB offline sharing and timing arms preserve named and later draws",()=>{
+  const V=require("../../research/04/viability/audit.cjs");
+  const source=readFileSync(new URL("../../projects/04/campaign.js",import.meta.url),"utf8");
+  assert.equal(V.variant(source,1,0),source);
+  const w={};runInNewContext(V.variant(source,2,.5),{window:w});const v=w.KVIS04;
+  const s=E.create("cedar","plain");assert.equal(E.startTaghaza(s,12,2),true);
+  const plan={guide:true,letter:true,water:10,rest:false};
+  assert.equal(v.agreement(s,plan).cash-E.agreement(s,plan).cash,5);
+  for(const seed of E.seeds)for(let i=1;i<=5;i++)assert.equal(v.drawRendezvous(seed,i),E.drawRendezvous(seed,i));
+  let on=0;for(let i=0;i<48;i++){
+    const seed="xfer-world-"+String(i).padStart(3,"0");
+    if(v.drawRendezvous(seed,1)==="on-time")on++;
+    assert.equal(v.drawRendezvous(seed,2),E.drawRendezvous(seed,2));
+  }
+  assert.equal(on,24);
+  assert.throws(()=>V.variant(source.replace("(guide ? 4 : 0)","(guide ? 9 : 0)"),2,0));
+});
+test("VIAB onward quote deducts commitment once and separates absolute and incremental break-even",()=>{
+  const V=require("../../research/04/viability/audit.cjs");
+  const s=E.create("cedar","plain");assert.equal(E.startTaghaza(s,12,2),true);
+  assert.equal(E.depart(s,{guide:true,letter:true,water:10,rest:false}).issues.length,0);
+  assert.equal(E.wait(s),null);assert.equal(s.phase,"walata");
+  const m=E.market(s,1,"shared"),o={kind:"onward",sold:1,unsold:1,reserve:18,net:m.net};
+  const q=V.onward(E,s,o,108);
+  assert.equal(q.net,49);assert.equal(q.delta,35);assert.equal(q.failed,-47);
+  assert.equal(q.absoluteBreakEven,59);assert.equal(q.incrementalBreakEven,73);
+});
