@@ -41,9 +41,10 @@ def main():
     args = ap.parse_args()
     if not args.authorized:
         ap.error("Contributor permission must be confirmed first.")
-    cfg_bytes = (HERE / "benchmark-config.json").read_bytes()
+    cfg_bytes = (HERE / "benchmark-config.json").read_bytes().replace(b"\r\n", b"\n")
     cfg = json.loads(cfg_bytes)
-    root = pathlib.Path(subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip()).resolve()
+    print("Config LF Git blob:", git_blob(cfg_bytes))
+    root = pathlib.Path(subprocess.check_output(["git", "rev-parse", "--show-toplevel"], cwd=HERE, text=True, encoding="utf-8").strip()).resolve()
     out = args.output.expanduser().resolve()
     if out.is_relative_to(root):
         ap.error("Keep source bundle outside the repository.")

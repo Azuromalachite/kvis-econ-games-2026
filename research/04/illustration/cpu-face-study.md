@@ -1,6 +1,6 @@
 # CPU-independent follow-up to crisp-v6 (R23C-02–04, R23E-02/03, R22A)
 
-Research only. The running crisp-v6 notebook is untouched. Source images remain private; no game art, dialogue, canon, or mechanics changed. The existing v5 Sijilmasa/2718 development pair is fixed, not an independent evaluation set. The content already has an incorrectly adult-looking apprentice.
+Research only. Source images remain private; no game art, dialogue, canon, or mechanics changed. The existing v5 Sijilmasa/2718 development pair is fixed, not an independent evaluation set. The content already has an incorrectly adult-looking apprentice. Superseded exploratory Colab notebooks (`crisp-v2`..`crisp-v6`) were pruned from the working tree per `AGENTS.md` Rule 8 and remain recoverable in Git history (`f6c0ef4`).
 
 ## R23C — sensitivity and classical restoration
 
@@ -52,4 +52,4 @@ Reject content before style transfer if core roles/age distinction or required a
 
 ## Validation and status
 
-Locally executed on the real v5 private pair, Python 3.13.5, NumPy 2.3.5, OpenCV 4.13.0, SciPy 1.17.0. Identity, source constant-offset invariance, target boundary and per-condition outside-mask equality passed. All 49 conditions and 28 blind pairs emitted. SciPy warned about implicit float casting in the diagonal constructor; run succeeded; pin versions for replication. Script SHA-256 a3b9d29e48c63509f603b94c89e618c67dc3f2dbf2eedfe1221d951a8282cdcc, Git blob 167fb25926eeddf9d96ee37a11bf8fcd361546e4 verified against local. No independent run, completed human review, full cross-chapter evidence, or new diffusion experiment. R23C-04 and R23E-02 exploratory executed; R23E-03 reviewer package prepared, ratings pending; R22A proposed specification documented, owner review pending. Existing crisp-v6 remains intact.
+Locally executed on the real v5 private pair, Python 3.13.5, NumPy 2.3.5, OpenCV 4.13.0, SciPy 1.17.0. Identity, source constant-offset invariance, target boundary and per-condition outside-mask equality passed. All 49 conditions and 28 blind pairs emitted. SciPy warned about implicit float casting in the diagonal constructor; run succeeded; pin versions for replication. Original executed script SHA-256 `a3b9d29e48c63509f603b94c89e618c67dc3f2dbf2eedfe1221d951a8282cdcc` (Git blob `167fb25926eeddf9d96ee37a11bf8fcd361546e4`); post-sweep, `face_sensitivity.py` was hardened to draw its blind shuffle seed from `secrets.randbits(64)` (logged only in private `blind-key.json`) rather than a hardcoded date constant. No independent run, completed human review, full cross-chapter evidence, or new diffusion experiment. R23C-04 and R23E-02 exploratory executed; R23E-03 reviewer package prepared, ratings pending; R22A proposed specification documented, owner review pending.

@@ -13,9 +13,13 @@ Fetched all four original PNGs in full, parsed PNG chunk framing and checked ter
 | III | 3,553,147 | 2fc1ce9230b50fe5f05f08216f21e43ea6200768 |
 | IV | 3,520,932 | d1b1abef597c1ef7d140594d66011fbc0860eb31 |
 
-## Ask the contributor (not sent)
+## Contributor confirmation status (pending written sign-off)
+
+Contributor: **Amnuayvit Thitibordin (`@Antooooon125`)** (original PNG deliveries recorded in PR #70 and `benchmark-config.json`).
+
+Written contributor confirmation for cloud processing, derivative evaluation, and redistribution remains **pending**; the questions below are not yet answered on record:
 - Can you share the original generation conversations or exact prompts, any uploaded references, and the model/product label used? Did the sheets use edits or successive reference images?
 - Can you confirm permission to use the originals for local/Colab reference-conditioned experiments, whether uploads to a cloud runtime are acceptable, and how new generated images may be credited and distributed under the game's licence?
 - Can you identify the original opening panorama and any additional uncompressed scenes?
 
-The contributor's delivery is documented; reuse/derivative rights and the generation service terms are not resolved. No production release, publication, training or redistribution of reference images authorized by this PR. C2PA metadata is not a licence. The notebook requires explicit user confirmation of authorized cloud processing and model terms before GPU inference.
+**Governance record:** Private exploratory Colab test runs (`crisp-v1`..`v5`) were executed during branch development prior to logging written contributor confirmation; zero generated or reference binaries were committed to Git. Further cloud uploads, production asset replacement, training, or derivative publication are **paused** until Amnuayvit Thitibordin's written confirmation and applicable generation-service terms are recorded here. C2PA metadata is not a licence. The notebook retains an explicit `AUTHORIZED_CLOUD_RESEARCH = False` gate before any cloud processing.

@@ -1,6 +1,6 @@
 # ILL-R03 — Painted narrative style contract
 
-Based on visual inspection of all five playable assets, not a recovered original prompt. Keep separate from the geometric artwork system (see ../art-direction/visual-grammar.md). The reference set depicts fictional reconstructions of medieval trans-Saharan trade; material and costume choices are visual continuity references, not authenticated 1352 evidence.
+Based on visual inspection of all five playable assets, not a recovered original prompt. Keep separate from the geometric artwork system (see [visual grammar](../art-direction/visual-grammar.md)), and cross-check recurring roles and props against the [character register](../art-direction/character-register.md) and [artifact register](../art-direction/artifact-register.md). The reference set depicts fictional reconstructions of medieval trans-Saharan trade; material and costume choices are visual continuity references, not authenticated 1352 evidence.
 
 | Dimension | Observed treatment | Preserve / avoid |
 |---|---|---|
@@ -9,11 +9,11 @@ Based on visual inspection of all five playable assets, not a recovered original
 | Composition | Alternating medium conversations, hand/object closeups, wide arrivals/departures | New single 3:2 landscape frame, foreground figures with readable objects, no collage or copied arrangement |
 | I · Sijilmasa | Warm ochre adobe, palms, textured textiles, dappled daylight | Warm domestic intimacy and trade preparation |
 | II · Taghaza | Bright white salt, pale blue sky, warm tan leather, rust/blue garments | Material contrast and harsh light; avoid generic sandy dune imagery |
-| III · Tisarahla | Rocky arid landscape, dusty lavender sky, deep blue night and a small warm lantern | Atmospheric depth, restrained nocturnal contrast |
+| III · Tisarahla | Rocky arid landscape, dusty lavender sky, deep blue night and a small warm camp fire | Atmospheric depth, restrained nocturnal contrast (match Ibn Battuta S01 fires; avoid anachronistic modern lanterns) |
 | IV · Walata | Terracotta earthen architecture, rust and beige garments, small gold highlights | Warm market intimacy, dusk transition |
-| Historical control | Existing character and artifact registers | Check claims independently; no modern props, fantasy embellishment or invented documentary certainty |
+| Historical control | [Character register](../art-direction/character-register.md) and [artifact register](../art-direction/artifact-register.md) | Check claims independently; no modern props, fantasy embellishment or invented documentary certainty |
 
-Fixed prompt components and four scene briefs are in benchmark-config.json. The brief is deliberately content-specific and the same across matched generation arms. The held-out panel is a style/context comparator, not a ground-truth target whose exact pixels should be copied. The 16 panels are correlated within and across sheets; no claim of statistical independence.
+Fixed prompt components and four scene briefs are in [benchmark-config.json](benchmark-config.json). The brief is deliberately content-specific and the same across matched generation arms. The held-out panel is a style/context comparator, not a ground-truth target whose exact pixels should be copied. The 16 panels are correlated within and across sheets; no claim of statistical independence.
 
 ## Human review rubric (0–3 per criterion, before viewing arm labels)
 

@@ -1,5 +1,5 @@
 """CPU-only registered face blending sensitivity; no model or network required."""
-import argparse, csv, hashlib, io, itertools, json, random, sys, zipfile
+import argparse, csv, hashlib, io, itertools, json, random, secrets, sys, zipfile
 from pathlib import Path
 import cv2
 import numpy as np
@@ -97,7 +97,7 @@ def run(path,out):
     # Predetermined balanced comparison subset, not post-hoc metric winners.
     subset=['base','copy','M-h10-s4-m0','M-h10-s4-m0.5','M-h10-s4-m1','Q-h10-l0','Q-h10-l0.04','Q-h10-l0.16']
     # Float formatting in plan: zero is int, as registered above.
-    blind=out/'blind';blind.mkdir();rng=random.Random(20261206);order=subset.copy();rng.shuffle(order)
+    blind=out/'blind';blind.mkdir();blind_seed=secrets.randbits(64);rng=random.Random(blind_seed);order=subset.copy();rng.shuffle(order)
     mapping={f'candidate-{i:02d}':k for i,k in enumerate(order,1)}
     for ident,k in mapping.items():
         im=Image.fromarray(results[k]);im.save(blind/(ident+'.png'))
@@ -112,7 +112,7 @@ def run(path,out):
     with (blind/'pairs.csv').open('w',newline='') as f:
         w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(pairrows)
     (blind/'rubric.txt').write_text('Review both characters at native and enlarged sizes. 0=unacceptable, 1=weak, 2=adequate, 3=strong; eye integrity is the worst of the two faces for each candidate. Preferences: left/right/tie/uncertain. Reject obvious pupil, lid, gaze or anatomy defects regardless of texture. Judge seams and painterly integration separately. Use content only for geometry, not age or historical correctness. Do not inspect key before ratings are locked. No scores inferred.\n')
-    (out/'blind-key.json').write_text(json.dumps(mapping,indent=2))
+    (out/'blind-key.json').write_text(json.dumps({'blind_seed':blind_seed,'mapping':mapping},indent=2))
     # Save nonblind inspection sheet; do not distribute with evaluator package.
     sheet=Image.new('RGB',(1110,282*4),'white');draw=ImageDraw.Draw(sheet)
     for i,k in enumerate(subset):
