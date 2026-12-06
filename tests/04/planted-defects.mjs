@@ -114,6 +114,16 @@ const DEFECTS = [
     file: "artwork.js",
     mutate: s => s.replace('"use strict";', '"use strict"; const leak = typeof sessionStorage !== "undefined" && sessionStorage.getItem("kvis04:main");'),
   },
+  {
+    name: "dialogue skip fails to reveal choices",
+    file: "dialogue.js",
+    mutate: s => s.replace('const skip = button("Skip to choices", () => complete(true));', 'const skip = button("Skip to choices", () => render());'),
+  },
+  {
+    name: "dialogue replay relocks economic choices",
+    file: "dialogue.js",
+    mutate: s => s.replace("if (finished) { index = 0; finished = false; render(); }", "if (finished) { index = 0; finished = false; controls.hidden = true; render(); }"),
+  },
 ];
 
 let caught = 0;

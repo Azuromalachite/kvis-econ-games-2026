@@ -173,7 +173,7 @@ function frame(i) {
   art.alt = act.alt[i];
 }
 
-function showScene(i) {
+function showScene(i, paged = false, extraLines = []) {
   frame(i);
   if (chapter === 3 && Campaign.artwork && Campaign.artwork.setAtmosphere) {
     Campaign.artwork.setAtmosphere(3, i === 2 ? "night" : "day");
@@ -184,7 +184,9 @@ function showScene(i) {
   view("caption").textContent = caption;
   text.replaceChildren();
   controls.replaceChildren();
-  for (const [who, words] of lines) line(who, words);
+  controls.hidden = false;
+  if (paged && Campaign.dialogue) Campaign.dialogue.mount(text, controls, [...lines, ...extraLines]);
+  else for (const [who, words] of lines) line(who, words);
   chapterTitle.focus();
 }
 
@@ -265,6 +267,7 @@ function opening() {
   view("caption").textContent = act.place + " · fictional reconstruction";
   text.replaceChildren();
   controls.replaceChildren();
+  controls.hidden = false;
   quotePair(act.en, act.ar);
   line("Ibn Battuta", "Riḥla · English rendering from the Arabic");
   if (run.practice) {
@@ -403,7 +406,7 @@ function resumeCrossing() {
 }
 
 function halt() {
-  showScene(0);
+  showScene(0, true);
   button("“Who will read our letter in Walata?”", () => {
     reply = "Write to a merchant there. I can ask them to arrange a water party and be clear about where we will meet.";
     agreements();
@@ -415,8 +418,8 @@ function halt() {
 }
 
 function agreements() {
-  showScene(1);
-  if (reply) line("Takshif", reply);
+  showScene(1, true, reply ? [["Takshif", reply]] : []);
+  reply = "";
   line("Crossing purse", run.cash + " trial coins · " + saltLabel(run.salt) + " · camel condition " + run.vigor + " / 100 (minimum " + Campaign.MIN_VIGOR + " to depart).");
   if (run.attempts) line("Ledger", "Previous fees and provisions have already been spent. There is no second advance from Idris.");
   sourceNote("Source and model: Ibn Battuta reports paying a Massufa takshif 100 gold mithqals at Tasarahla and seeing the water party’s fires on night seven. Trial coin fees, camel condition threshold (" + Campaign.MIN_VIGOR + "), and the night-five checkpoint are model assumptions.");
@@ -474,7 +477,7 @@ function rendezvous() {
     meetingSuccess(true);
     return;
   }
-  showScene(2);
+  showScene(2, true);
   line("Crew water", run.water + " nights left. Waiting two nights uses two; returning to Tisarahla needs three.");
   const feedback = statusBox();
   button("“Wait at the agreed point until night seven.”", () => {
@@ -495,8 +498,10 @@ function missed() {
   view("place").textContent = "Agreed meeting point · night seven";
   chapterTitle.textContent = "A missed rendezvous";
   text.replaceChildren();
-  line("Guide", "Still no fire. We have " + run.water + " nights of crew water left and need three to return.");
-  line("Idris", "We honored our agreement. Now let’s get everyone back to water.");
+  Campaign.dialogue.mount(text, controls, [
+    ["Guide", "Still no fire. We have " + run.water + " nights of crew water left and need three to return."],
+    ["Idris", "We honored our agreement. Now let’s get everyone back to water."]
+  ]);
   button("Return to Tisarahla", turnBack, true);
 }
 
@@ -511,7 +516,7 @@ function backAtTisarahla() {
   chapterTitle.textContent = "A safe return";
   view("place").textContent = "Tisarahla · return";
   text.replaceChildren();
-  line("Narrator", "After three nights on the return leg, the crew refills at the water stop.");
+  Campaign.dialogue.mount(text, controls, [["Narrator", "After three nights on the return leg, the crew refills at the water stop."]]);
   line("Expedition ledger", run.days.length + " days elapsed · " + run.cash + " coins left · camel condition " + run.vigor + " / 100. Fees and provisions from the attempt remain spent.");
   button("Plan another attempt", agreements, true);
   button("Close the expedition here", closeAtHalt);
@@ -530,12 +535,14 @@ function closeAtHalt() {
 }
 
 function meetingSuccess(early = run.event === "on-time") {
-  showScene(3);
+  showScene(3, !early);
   if (early) {
     view("place").textContent = "Rendezvous · night five";
     text.replaceChildren();
-    line("Narrator", "Fires are already burning at the agreed point. The water party has arrived on time.");
-    line("Tariq", "The letter reached the right hands. Now we can refill and go on.");
+    Campaign.dialogue.mount(text, controls, [
+      ["Narrator", "Fires are already burning at the agreed point. The water party has arrived on time."],
+      ["Tariq", "The letter reached the right hands. Now we can refill and go on."]
+    ]);
   }
   line("Tariq’s ledger", saltLabel(run.salt) + " and " + run.cash + " trial coins remain on arrival. We have crossed " + run.days.length + " recorded days.");
   continueGame("Continue to Act IV · Walata", 4);
@@ -708,7 +715,7 @@ function expeditionCard(arrivalText, delivered, sold, cash, revenue, unsold, res
   notes.append(notesTitle);
   for (const [k, label] of [["taghaza", "Taghaza"], ["tisarahla", "Tisarahla"], ["walata", "Walata"]]) {
     const p = document.createElement("p");
-    p.textContent = label + " · " + (run.notes[k] || "No reflection entered.");
+    p.textContent = label + " · " + ((run.notes[k] && run.notes[k].trim()) || "No reflection entered.");
     notes.append(p);
   }
   card.append(notes);
