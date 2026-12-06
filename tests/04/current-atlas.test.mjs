@@ -185,3 +185,52 @@ test("XFER trajectory actual engine replay preserves outcomes and rejects tamper
     assert.throws(()=>T.replay(A,{...r,outcome:{...r.outcome,net:r.outcome.net+1}}));
   }
 });
+
+test("XFER aligned support keeps absent values distinct from measured zero",()=>{
+  const S=require("../../research/04/strategy-phenotypes/aligned.cjs");
+  const a=S.aggregate([[[0,null]],[[1,.5]]]);
+  assert.deepEqual(a,[[{coverage:1,value:.5},{coverage:.5,value:.5}]]);
+  assert.equal(S.channelDistance({coverage:0,value:null},{coverage:1,value:0}),1);
+  assert.equal(S.channelDistance({coverage:0,value:null},{coverage:0,value:null}),0);
+  assert.equal(S.channelDistance({coverage:.5,value:0},{coverage:1,value:1}),1);
+  const stages=S.stageVector([]);
+  assert.deepEqual(stages[0],[0,0,0,...Array(10).fill(null)]);
+  const events=[{v:[1,0,0,0,1,1,.125,.02,0,null,null]},{v:[0,0,.2,.2,.8,.7,.125,.02,1,.45,.4]}];
+  const rv=S.recoveryVector(events);
+  assert.equal(rv[0][2],1);assert.equal(rv[1][2],0);
+  assert.equal(rv[0][11],null);assert.equal(rv[1][11],.45);
+  assert.deepEqual(rv[2],[0,0,...Array(11).fill(null)]);
+  assert.equal(S.stageSlot("depart:1:1:10:0","returned"),"retry");
+  assert.equal(S.stageSlot("depart:1:1:10:0","halt"),"first-depart");
+});
+test("XFER adjusted Rand correspondence uses paired labels not group counts",()=>{
+  const S=require("../../research/04/strategy-phenotypes/aligned.cjs");
+  const a=S.compare([0,0,1,1],[5,5,8,8]);
+  assert.equal(a.ari,1);assert.equal(a.both,2);
+  const b=S.compare([0,0,1,1],[0,1,0,1]);
+  assert.ok(Math.abs(b.ari+.5)<1e-12);assert.equal(b.both,0);
+  const c=S.compare([0,1,2,3],[0,0,0,0]);
+  assert.equal(c.ari,0);assert.equal(c.bGivenA,null);assert.equal(c.aGivenB,0);
+  assert.throws(()=>S.compare([0,1],[0]));
+});
+test("XFER aligned replay identifies actual retreat/retry and closure, rejects tampering",()=>{
+  const S=require("../../research/04/strategy-phenotypes/aligned.cjs");
+  const X=require("../../research/04/strategy-phenotypes/audit.cjs");
+  const T=require("../../research/04/strategy-phenotypes/trajectory.cjs");
+  const ps=X.policies(A,E);
+  let forced=0,chosen=0,retry=0,closed=0;
+  for(const seed of E.seeds)for(const p of ps.slice(0,64)){
+    const row=X.run(A,E,seed,p),q=S.replay(A,T,row);
+    assert.equal(q.episodes.reduce((n,x)=>n+x.days,0),row.outcome.days);
+    assert.equal(q.events.length,row.path.filter(x=>x==="retreat").length);
+    assert.equal(q.events.filter(e=>e.retry).length,Math.max(0,row.outcome.attempts-1));
+    for(const e of q.events){
+      forced+=+e.forced;chosen+=+!e.forced;retry+=+e.retry;closed+=+!e.retry;
+      if(e.retry){assert.ok(e.retryCash<0);assert.ok(e.retryDays===5||e.retryDays===6);}
+      else {assert.equal(e.retryCash,null);assert.equal(e.retryVigor,null);assert.equal(e.v[9],null);}
+    }
+  }
+  assert.ok(forced&&chosen&&retry&&closed);
+  const row=X.run(A,E,"cedar",ps[0]);
+  assert.throws(()=>S.replay(A,T,{...row,outcome:{...row.outcome,net:row.outcome.net+1}}));
+});
