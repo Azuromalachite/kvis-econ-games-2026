@@ -336,6 +336,7 @@ function loadout() {
       return;
     }
     if (!Campaign.startTaghaza(run, act2.water, act2.salt)) return;
+    Campaign.trace.append(run, "load", { water: act2.water, salt: act2.salt });
     save();
     if (run.phase === "taghaza-short") waterShortage();
     else goToTisarahla(false);
@@ -365,10 +366,12 @@ function waterShortage() {
       feedback.textContent = "Idris: " + res.reason;
       return;
     }
+    Campaign.trace.append(run, "buy-water");
     goToTisarahla(true);
   }, true);
   button("Return to the caravan cache", () => {
     if (!Campaign.quitTaghaza(run)) return;
+    Campaign.trace.append(run, "return-cache");
     save();
     closeBeforeTisarahla();
   });
@@ -462,7 +465,9 @@ function agreements() {
       feedback.textContent = "Idris: " + plan.issues.join(" ");
       return;
     }
-    Campaign.depart(run, act3);
+    const accepted = Campaign.depart(run, act3);
+    if (accepted.issues.length) return;
+    Campaign.trace.append(run, "depart", { ...act3 });
     save();
     rendezvous();
   }, true);
@@ -472,7 +477,8 @@ function agreements() {
 
 function rendezvous() {
   if (run.event === "on-time") {
-    Campaign.arrive(run);
+    if (!Campaign.arrive(run)) return;
+    Campaign.trace.append(run, "auto-arrive");
     save();
     meetingSuccess(true);
     return;
@@ -486,6 +492,7 @@ function rendezvous() {
       feedback.textContent = "Guide: " + issue + " Turn back while we can.";
       return;
     }
+    Campaign.trace.append(run, "wait");
     save();
     if (run.phase === "missed") missed();
     else meetingSuccess(false);
@@ -507,6 +514,7 @@ function missed() {
 
 function turnBack() {
   if (!Campaign.retreat(run)) return;
+  Campaign.trace.append(run, "retreat");
   save();
   backAtTisarahla();
 }
@@ -719,6 +727,10 @@ function expeditionCard(arrivalText, delivered, sold, cash, revenue, unsold, res
     notes.append(p);
   }
   card.append(notes);
+  Campaign.trace.mount(card, Campaign.trace.complete(run, {
+    reached: run.phase === "walata", delivered, sold, held: unsold, revenue, cash,
+    funding: run.funding, net: cash - run.funding, reserve, days: run.days.length
+  }));
   // Student mode is presentation only; practice and legacy runs remain Play Only.
   if (Campaign.classroom) Campaign.classroom.mount(card, run, { reached: run.phase === "walata", net: cash - run.funding });
   text.append(card);

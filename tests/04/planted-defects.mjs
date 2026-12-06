@@ -139,6 +139,21 @@ const DEFECTS = [
     file: "act-1.html",
     mutate: s => s.replace('<script src="classroom.js" defer></script>\n<script src="act-1.js" defer></script>', '<script src="act-1.js" defer></script>\n<script src="classroom.js" defer></script>'),
   },
+  {
+    name: "EDU trace drops accepted wait decision",
+    file: "chapter.js",
+    mutate: s => s.replace('Campaign.trace.append(run, "wait");', ''),
+  },
+  {
+    name: "EDU trace accepts mismatched scenario seeds",
+    file: "trace.js",
+    mutate: s => s.replace('a.trace.model!==b.trace.model||a.trace.seed!==b.trace.seed', 'a.trace.model!==b.trace.model'),
+  },
+  {
+    name: "EDU trace accepts arbitrary extra top-level data",
+    file: "trace.js",
+    mutate: s => s.replace('Object.keys(v).length===keys.length&&', ''),
+  },
 ];
 
 let caught = 0;

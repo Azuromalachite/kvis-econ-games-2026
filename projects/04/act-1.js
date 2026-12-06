@@ -173,6 +173,7 @@ function show(n, focus = true) {
     const plan = Campaign.act1Plan(reserve, kitId, extraForage);
     const run = Campaign.create(activeSeed, kitId, false, extraForage);
     if (classroomPrediction) run.classroom = { ...classroomPrediction };
+    Campaign.trace.begin(run);
     // Clear any prior run before saving the new expedition (AGENTS.md Rule 1).
     Campaign.clear();
     const saved = Campaign.save(run);
@@ -239,6 +240,9 @@ if (querySeed) {
 syncSeedUI();
 
 const mode = byId("classroom-mode");
+// Teacher links are suggestions, not assignment authorization or locked settings.
+const suggestedMode = new URLSearchParams(location.search).get("mode");
+if (["play", "student"].includes(suggestedMode)) mode.value = suggestedMode;
 function syncMode() {
   byId("classroom-prediction").hidden = mode.value !== "student";
   byId("prediction-feedback").textContent = "";

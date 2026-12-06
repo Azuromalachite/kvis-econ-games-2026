@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync, existsSync, statSync } from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const DEFAULT_DIR = fileURLToPath(new URL("../../projects/04", import.meta.url));
@@ -12,7 +13,7 @@ const repoRoot = process.env.WEEK4_REPO_ROOT || DEFAULT_REPO_ROOT;
 const MAX_WEBP_BYTES = 1_750_000;
 
 const HTML_FILES = ["index.html", "act-1.html", "act-2.html", "act-3.html", "act-4.html"];
-const JS_FILES = ["campaign.js", "act-1.js", "chapter.js", "feasibility.js", "artwork.js", "dialogue.js", "classroom.js"];
+const JS_FILES = ["campaign.js", "act-1.js", "chapter.js", "feasibility.js", "artwork.js", "dialogue.js", "classroom.js", "trace.js"];
 const ASSETS = ["sahara-opening.webp", "act-1-art.webp", "act-2-art.webp", "act-3-art.webp", "act-4-art.webp"];
 const TEXT_FILES = [...HTML_FILES, "campaign.css", "dialogue.css", ...JS_FILES];
 
@@ -293,6 +294,91 @@ test("student prediction survives actual campaign save/load without altering eng
   assert.equal(C.clear(),true);
   assert.equal(C.load("main"),null);
   assert.equal(data.size,0);
+});
+
+test("EDU trace replays actual accepted actions across all endings without changing the expedition", () => {
+  const win={},data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)};
+  const ctx=vm.createContext({window:win,sessionStorage:storage});
+  for(const f of ["campaign.js","trace.js"])vm.runInContext(readFileSync(path.join(dir,f),"utf8"),ctx);
+  const C=win.KVIS04,T=C.trace;
+  function start(seed,water,salt=1){
+    const s=C.create(seed,"plain",false,false);T.begin(s);
+    assert.equal(C.startTaghaza(s,water,salt),true);T.append(s,"load",{water,salt});
+    return s;
+  }
+  function depart(s,water=10){
+    const p={guide:true,letter:true,water,rest:false};
+    assert.equal(C.depart(s,p).issues.length,0);T.append(s,"depart",p);
+  }
+  function wait(s){assert.equal(C.wait(s),null);T.append(s,"wait");}
+  function retreat(s){assert.equal(C.retreat(s),true);T.append(s,"retreat");}
+  function snapshot(s,settlement=null){
+    if(settlement)s.settlement={...settlement};
+    const m=settlement?C.market(s,settlement.sold,settlement.route):null;
+    const actual={reached:s.phase==="walata",delivered:m?s.salt:0,sold:m?m.sold:0,held:m?m.unsold:s.salt,revenue:m?m.revenue:0,cash:m?m.cash:s.cash,funding:s.funding,net:(m?m.cash:s.cash)-s.funding,reserve:m&&settlement.onward?m.route.cost:0,days:s.days.length};
+    const before=JSON.stringify(s),v=T.complete(s,actual);
+    assert.ok(v);assert.equal(JSON.stringify(s),before);
+    assert.equal(JSON.stringify(T.parse(JSON.stringify(v.trace)).outcome),JSON.stringify(v.outcome));
+    assert.equal(JSON.stringify(v.state.days),JSON.stringify(s.days));
+    assert.equal(v.outcome.net,actual.net);
+    assert.equal(T.complete(s,{...actual,net:actual.net+1}),null);
+    return v;
+  }
+  const cache=start("cedar",10);
+  assert.equal(cache.phase,"taghaza-short");
+  assert.equal(C.quitTaghaza(cache),true);T.append(cache,"return-cache");
+  const early=snapshot(cache);assert.equal(early.outcome.ending,"close-cache");
+  const emergency=start("cedar",10);
+  assert.equal(C.buyEmergencyWater(emergency).ok,true);T.append(emergency,"buy-water");
+  depart(emergency);wait(emergency);assert.equal(emergency.phase,"walata");
+  const local=snapshot(emergency,{sold:1,route:"shared",onward:false});
+  assert.equal(local.outcome.ending,"walata-settlement");
+  const onward=snapshot(emergency,{sold:0,route:"shared",onward:true});
+  assert.equal(onward.outcome.ending,"onward-commitment");
+  assert.equal(onward.outcome.reserve,18);
+  assert.equal(T.compare(onward,local).netDifference,52);
+  assert.equal(JSON.stringify(onward.trace.actions.slice(0,-1)),JSON.stringify(local.trace.actions.slice(0,-1)));
+  assert.equal(emergency.trace.actions.at(-1).type,"wait");
+  const copper=start("copper",12);depart(copper);wait(copper);
+  assert.equal(copper.phase,"missed");retreat(copper);
+  const closed=snapshot(copper);assert.equal(closed.outcome.ending,"close-halt");
+  assert.equal(C.save(copper),true);
+  const restored=C.load("main");assert.ok(restored);
+  depart(restored);wait(restored);
+  const retry=snapshot(restored,{sold:1,route:"shared",onward:false});
+  assert.equal(retry.state.attempts,2);
+  const flint=start("flint",12);depart(flint);retreat(flint);depart(flint);
+  assert.equal(flint.event,"on-time");assert.equal(C.arrive(flint),true);T.append(flint,"auto-arrive");
+  const automatic=snapshot(flint,{sold:1,route:"shared",onward:false});
+  assert.ok(automatic.trace.actions.some(a=>a.type==="auto-arrive"));
+  assert.throws(()=>T.compare(automatic,local));
+  const raw=JSON.parse(JSON.stringify(local.trace));
+  assert.throws(()=>T.replay({...raw,notes:"not allowed"}));
+  assert.throws(()=>T.replay({...raw,model:"other"}));
+  assert.throws(()=>T.replay({...raw,actions:raw.actions.slice(0,-1)}));
+  assert.throws(()=>T.replay({...raw,actions:[...raw.actions,raw.actions.at(-1)]}));
+  assert.throws(()=>T.replay({...raw,actions:raw.actions.map((a,i)=>i===1?{type:a.type,args:{...a.args,water:8}}:a)}));
+  assert.throws(()=>T.parse(" ".repeat(T.MAX_BYTES+1)));
+  const practice=C.practice(4);T.begin(practice);assert.equal(practice.trace,undefined);
+  assert.equal(T.complete(practice,{}),null);
+  assert.equal(T.complete(C.create("cedar","plain",false,false),{}),null);
+  assert.equal(C.clear(),true);assert.equal(data.size,0);
+  assert.deepEqual(Object.keys(win),["KVIS04"]);
+});
+test("EDU trace is locally wired to accepted actions, with model pin and privacy boundary", () => {
+  const read=f=>readFileSync(path.join(dir,f),"utf8");
+  const trace=read("trace.js"),engine=read("campaign.js");
+  const blob=createHash("sha1").update("blob "+Buffer.byteLength(engine)+"\0").update(engine).digest("hex");
+  assert.ok(trace.includes('const MODEL="campaign-v3-'+blob+'"'));
+  for(const file of HTML_FILES.filter(f=>f!=="index.html")){
+    const s=read(file),c=s.indexOf('src="campaign.js"'),t=s.indexOf('src="trace.js"'),cl=s.indexOf('src="classroom.js"');
+    assert.ok(c>=0&&c<t&&t<cl);
+  }
+  const a=read("act-1.js"),ch=read("chapter.js");
+  assert.ok(a.indexOf("Campaign.trace.begin(run)")<a.indexOf("const saved = Campaign.save(run)"));
+  for(const event of ["load","buy-water","return-cache","depart","auto-arrive","wait","retreat"])assert.ok(ch.includes('Campaign.trace.append(run, "'+event+'"'));
+  assert.ok(ch.includes("Campaign.trace.complete(run, {"));
+  assert.ok(!/\b(?:fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|innerHTML)\b/.test(trace));
 });
 
 test("dialogue pager advances, skips, replays and preserves choice state", () => {
