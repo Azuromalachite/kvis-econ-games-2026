@@ -259,7 +259,8 @@ def reproduce(root, m, output):
         (out / 'stdout').write_bytes(p.stdout)
         (out / 'stderr').write_bytes(p.stderr)
         require(p.returncode == 0, 'native command failed; see stdout/stderr')
-        if study == 'w02-wage-food':
+        # Comparison follows comparison.mode (validate already selected), not study_id alone.
+        if m['comparison']['mode'] == 'native-byte':
             for f in m['files']:
                 if f['path'] in m['comparison']['outputs']:
                     data = (out / 'native' / Path(f['path']).name).read_bytes()

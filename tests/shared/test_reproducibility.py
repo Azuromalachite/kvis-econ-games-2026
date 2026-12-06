@@ -148,6 +148,46 @@ class Contracts(unittest.TestCase):
         self.assertTrue(foreign.is_file())
         self.assertNotEqual(foreign.resolve(), rep.catalog_path(self.root))
 
+    def test_reproduce_honours_native_byte_mode(self):
+        """json-fields study_id must not certify native-byte without regenerating outputs."""
+        atlas = self.root / rep.ATLAS
+        atlas.mkdir(parents=True)
+        retained = self.root / 'retained.txt'
+        retained.write_bytes(b'pinned\n')
+        runner = atlas / 'run.cjs'
+        runner.write_text("console.log(JSON.stringify({ok:true,node:process.version,hashes:{}}));\n", encoding='utf-8')
+        m = copy.deepcopy(self.m)
+        m['study_id'] = 'w04-current-atlas'
+        m['harness'] = runner.relative_to(self.root).as_posix()
+        m['comparison'] = {'mode': 'native-byte', 'outputs': [retained.relative_to(self.root).as_posix()],
+                           'expected': {'ok': True}}
+        m['files'] = [dict(path=p.relative_to(self.root).as_posix(), sha256=rep.digest(p.read_bytes()))
+                      for p in (self.root / 'model.py', runner, retained)]
+        out = self.root.parent / 'mode-cross'
+        q = rep.reproduce(self.root, m, out)
+        self.assertFalse(q['matched'])
+        self.assertTrue(any('reproduced output' in e or 'No such file' in e for e in q['errors']))
+
+    def test_reproduce_honours_native_byte_mode(self):
+        """json-fields study_id must not certify native-byte without regenerating outputs."""
+        atlas = self.root / rep.ATLAS
+        atlas.mkdir(parents=True)
+        retained = self.root / 'retained.txt'
+        retained.write_bytes(b'pinned\n')
+        runner = atlas / 'run.cjs'
+        runner.write_text("console.log(JSON.stringify({ok:true,node:process.version,hashes:{}}));\n", encoding='utf-8')
+        m = copy.deepcopy(self.m)
+        m['study_id'] = 'w04-current-atlas'
+        m['harness'] = runner.relative_to(self.root).as_posix()
+        m['comparison'] = {'mode': 'native-byte', 'outputs': [retained.relative_to(self.root).as_posix()],
+                           'expected': {'ok': True}}
+        m['files'] = [dict(path=p.relative_to(self.root).as_posix(), sha256=rep.digest(p.read_bytes()))
+                      for p in (self.root / 'model.py', runner, retained)]
+        out = self.root.parent / 'mode-cross'
+        q = rep.reproduce(self.root, m, out)
+        self.assertFalse(q['matched'])
+        self.assertTrue(any('reproduced output' in e or 'No such file' in e for e in q['errors']))
+
 
 if __name__ == '__main__':
     unittest.main()
