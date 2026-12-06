@@ -90,6 +90,43 @@ test("named-seed oracles match README 18/16/6 local net cash and P.evaluate()/su
   assert.equal(byPolicy.oracle.oracleGap,0);
 });
 
+test("PLAY-R12B distinguishes terminal outcome sets, conditional arrival and delayed branching",()=>{
+  const R=require("../../research/04/playability/opportunity-audit.cjs");
+  const close=R.terminal({kind:"halt",arrival:0,delivered:0,sold:0,unsold:1,net:-80,reserve:0,days:60,attempts:1});
+  const arrive=R.terminal({kind:"walata",arrival:1,delivered:1,sold:1,unsold:0,net:-5,reserve:0,days:65,attempts:2});
+  const other=R.terminal({kind:"walata",arrival:1,delivered:1,sold:1,unsold:0,net:3,reserve:0,days:70,attempts:2});
+  const branch=R.combine({phase:"returned"},[{id:"close",p:close},{id:"depart:1:1:10:0",p:arrive}]);
+  const delayed=R.combine({phase:"meeting"},[{id:"retreat",p:branch}]);
+  assert.equal(delayed.next,2);assert.equal(delayed.steps,1);assert.equal(delayed.retry,true);
+  assert.equal(delayed.arrivalNet,-5);assert.equal(delayed.arrivalDays,65);
+  assert.equal(close.arrivalNet,null);assert.equal(close.next,0);assert.equal(close.steps,null);
+  assert.equal(R.relation(close,branch),"B-strict-superset");
+  assert.equal(R.relation(branch,close),"A-strict-superset");
+  assert.equal(R.relation(branch,delayed),"equal");
+  assert.equal(R.relation(close,arrive),"disjoint");
+  const union=R.combine({phase:"meeting"},[{id:"a",p:arrive},{id:"b",p:other},{id:"duplicate",p:arrive}]);
+  assert.equal(union.ends.size,2);assert.equal(union.next,3);
+  assert.equal(union.arrivalNet,3);assert.equal(union.arrivalDays,65);
+  assert.equal(R.relation(union,branch),"overlap");
+  assert.equal(branch.ends.size,2);assert.equal(arrive.ends.size,1);
+  assert.throws(()=>R.combine({phase:"halt"},[]));
+});
+test("PLAY-R12B named opportunities match retained tree and paired denominator results",()=>{
+  const R=require("../../research/04/playability/opportunity-audit.cjs");
+  const receipt=JSON.parse(readFileSync(new URL("../../research/04/playability/opportunity-results.json",import.meta.url),"utf8"));
+  const result=R.audit(A,E.seeds);
+  assert.deepEqual(result,receipt.named);
+  assert.equal(result.rows.reduce((n,r)=>n+r.nodes,0),12117);
+  assert.equal(result.contrasts["halt:water-8-to-10"].pairs,252);
+  assert.deepEqual(result.contrasts["halt:water-8-to-10"].arrival,{gain:8,tie:239,loss:5,na:0});
+  assert.equal(result.contrasts["returned:water-8-to-10"].arrival.gain,640);
+  assert.equal(result.contrasts["returned:add-rest"].arrival.gain,0);
+  for(const row of Object.values(result.contrasts)){
+    assert.ok(row.pathPairs>=row.pairs);
+    assert.equal(Object.values(row.arrivalNet).reduce((a,b)=>a+b,0),row.pairs);
+  }
+});
+
 test("XFER independent synthetic controls distinguish economic, path and duration effects",()=>{
   const X=require("../../research/04/strategy-phenotypes/audit.cjs");
   const row=(seed,net,arrival=1,days=60,path=["a"],extra={})=>({seed,path,outcome:{arrival,net,delivered:arrival,sold:arrival,unsold:0,reserve:0,days,...extra}});

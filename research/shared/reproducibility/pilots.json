@@ -6,5 +6,8 @@
   },
   "w04-current-atlas": {
     "manifest": "research/shared/reproducibility/atlas-pilot.json"
+  },
+  "w04-decision-audit": {
+    "manifest": "research/shared/reproducibility/decision-audit-pilot.json"
   }
 }
