@@ -1,0 +1,14 @@
+/* Neutral dialogue pilot: chapter-specific ornaments deliberately deferred. */
+#controls[hidden]{display:none!important}
+.sr4-dialogue{margin:0 0 14px;padding:clamp(14px,2.5vw,22px);background:var(--surface);color:var(--ink);border:1px solid var(--sr4-border);border-left:3px solid var(--sr4-forest);border-radius:4px;min-width:0}
+.sr4-dialogue p{overflow-wrap:anywhere}
+.sr4-dialogue-speaker{margin:0 0 8px;font-family:var(--f-mono);font-size:.8rem;font-weight:600;color:var(--ink);letter-spacing:.04em}
+.sr4-dialogue-words{margin:0 0 10px;font-family:var(--sr4-f-serif);font-size:clamp(1.1rem,2vw,1.3rem);line-height:1.5}
+.sr4-dialogue-progress{margin:0 0 10px;color:var(--muted);font:500 .78rem/1.4 var(--f-mono)}
+.sr4-dialogue-nav{display:flex;flex-wrap:wrap;gap:8px}
+.sr4-dialogue-nav button{justify-content:center;text-align:center;flex:1 1 auto}
+.sr4-dialogue-nav button:disabled{opacity:.55;cursor:default}
+.sr4-dialogue-transcript{margin-top:12px;border-top:1px solid var(--sr4-border);font-size:.92rem}
+.sr4-dialogue-transcript summary{cursor:pointer;min-height:var(--kvis-control-min-size);align-content:center;font-weight:600}
+.sr4-dialogue :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media print{.sr4-dialogue{display:none!important}}
