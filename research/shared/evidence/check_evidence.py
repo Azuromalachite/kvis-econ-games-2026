@@ -2,8 +2,32 @@
 """Offline entry point. Unregistered weeks are reported, never silently passed."""
 import argparse
 from pathlib import Path
+import yaml
 import legacy
 import v1
+
+
+def empty_legacy_pair(folder):
+    """True when both legacy files exist but both claim and source lists are empty.
+
+    File presence alone must not pretend an unregistered week has been validated.
+    Malformed YAML is left for legacy.check to report.
+    """
+    try:
+        claims = yaml.safe_load((folder / "claims.yml").read_text(encoding="utf-8")) or {}
+        sources = yaml.safe_load((folder / "sources.yml").read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        return False
+    if not isinstance(claims, dict) or not isinstance(sources, dict):
+        return False
+    claim_rows, source_rows = claims.get("claims"), sources.get("sources")
+    return (
+        isinstance(claim_rows, list)
+        and isinstance(source_rows, list)
+        and not claim_rows
+        and not source_rows
+    )
+
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
@@ -25,6 +49,9 @@ def main():
         elif any(legacy_files):
             if not all(legacy_files):
                 print(f"ERROR week {week}: incomplete legacy registry")
+                status = 1
+            elif empty_legacy_pair(folder):
+                print(f"ERROR week {week}: empty legacy registry")
                 status = 1
             else:
                 status |= legacy.check(args.root, week)

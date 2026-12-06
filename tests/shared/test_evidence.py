@@ -124,5 +124,17 @@ class EvidenceContracts(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertIn("competing", out)
 
+    def test_cli_rejects_empty_legacy_pair(self):
+        week03 = self.root / "research/03/evidence"
+        week03.mkdir(parents=True)
+        (week03 / "claims.yml").write_text("claims: []\n", encoding="utf-8")
+        (week03 / "sources.yml").write_text("sources: []\n", encoding="utf-8")
+        (self.root / "projects/03").mkdir(parents=True)
+        (self.root / "projects/03/index.html").write_text("<html/>", encoding="utf-8")
+        code, out = self.cli("--week", "03")
+        self.assertEqual(code, 1, out)
+        self.assertIn("empty legacy registry", out)
+        self.assertNotIn("all checked", out)
+
 if __name__ == "__main__":
     unittest.main()
