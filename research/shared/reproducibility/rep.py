@@ -262,6 +262,11 @@ def comparison_key(m, integrity):
     return digest(dump(context).encode('utf-8'))
 
 
+def require_same_measurement(left, right):
+    require(pin_ok(left, HEX64) and pin_ok(right, HEX64), 'invalid measurement key')
+    require(left == right, 'measurement context mismatch')
+
+
 def render_key(measurement_key, spec):
     require(pin_ok(measurement_key, HEX64), 'invalid measurement key')
     require(isinstance(spec, dict) and set(spec) == {'metric', 'unit', 'denominator', 'axis', 'scale', 'missing'},
