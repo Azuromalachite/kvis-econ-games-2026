@@ -12,7 +12,7 @@ const repoRoot = process.env.WEEK4_REPO_ROOT || DEFAULT_REPO_ROOT;
 const MAX_WEBP_BYTES = 1_750_000;
 
 const HTML_FILES = ["index.html", "act-1.html", "act-2.html", "act-3.html", "act-4.html"];
-const JS_FILES = ["campaign.js", "act-1.js", "chapter.js", "feasibility.js", "artwork.js"];
+const JS_FILES = ["campaign.js", "act-1.js", "chapter.js", "feasibility.js", "artwork.js", "playability.js"];
 const ASSETS = ["sahara-opening.webp", "act-1-art.webp", "act-2-art.webp", "act-3-art.webp", "act-4-art.webp"];
 const TEXT_FILES = [...HTML_FILES, "campaign.css", ...JS_FILES];
 
@@ -363,4 +363,51 @@ test("expedition strata conserve ordered ledger days including retries, unknown 
   const code=readFileSync(path.join(dir,"chapter.js"),"utf8");
   assert.ok(code.includes("if (Campaign.artwork) card.append(Campaign.artwork.strata(run.days));"));
   assert.ok(code.includes('\"beforeprint\"'));
+});
+
+test("playability ledger uses committed resources only and hides stale terminal data", () => {
+  const make=tag=>({tag,children:[],textContent:"",hidden:false,append(...n){this.children.push(...n)},replaceChildren(...n){this.children=n}});
+  const win={},ctx=vm.createContext({window:win,document:{createElement:make}});
+  for(const f of ["campaign.js","playability.js"])vm.runInContext(readFileSync(path.join(dir,f),"utf8"),ctx);
+  const C=win.KVIS04,P=C.playability;
+  const run=C.create("cedar","plain",false,false),host=make("aside");
+  const before=JSON.stringify(run),s=P.snapshot(run);
+  assert.equal(s.water,null);assert.equal(s.days,35);assert.equal(s.cash,run.cash);
+  assert.ok(!Object.hasOwn(s,"event"));assert.ok(!Object.hasOwn(s,"seed"));
+  P.render(host,run);assert.equal(host.hidden,false);
+  assert.ok(host.children[1].children.some(n=>n.textContent==="Not tracked at this stop"));
+  assert.equal(JSON.stringify(run),before);
+  assert.equal(C.startTaghaza(run,12,1),true);
+  assert.equal(P.snapshot(run).water,null);
+  assert.equal(C.depart(run,{guide:true,letter:true,water:8,rest:false}).issues.length,0);
+  assert.equal(P.snapshot(run).water,3);
+  assert.ok(P.waitingMessage(3).includes("Turn back"));
+  assert.ok(P.waitingMessage(5).includes("leaving 3"));
+  assert.equal(C.retreat(run),true);
+  assert.equal(P.snapshot(run).waterLabel,"Last travel water (before refill)");
+  P.render(host,run);
+  P.hide(host);assert.equal(host.hidden,true);assert.equal(host.children.length,0);
+  assert.ok(P.snapshot(C.practice(4)).practice);
+  assert.ok(P.planMessage(C.act1Plan(false,"plain")).startsWith("Cannot commit yet"));
+  assert.ok(P.planMessage(C.act1Plan(true,"plain")).startsWith("Eligible"));
+  assert.equal(P.onwardIssues({unsold:0,cash:5,route:{cost:18}}).length,2);
+  assert.equal(P.onwardIssues({unsold:1,cash:18,route:{cost:18}}).length,0);
+  assert.deepEqual(Object.keys(win),["KVIS04"]);
+});
+test("playability assistance stays read-only and is wired to live decisions", () => {
+  const read=f=>readFileSync(path.join(dir,f),"utf8");
+  const js=read("playability.js"),ch=read("chapter.js"),a=read("act-1.js");
+  assert.ok(!/\b(?:sessionStorage|localStorage|fetch|XMLHttpRequest|drawRendezvous|profile|innerHTML)\b/.test(js));
+  assert.ok(!/\bC\.(?:create|depart|save|clear|wait|retreat|arrive)\s*\(/.test(js));
+  for(const file of HTML_FILES.filter(x=>x!=="index.html")){
+    const h=read(file);assert.ok(h.indexOf('src="campaign.js"')<h.indexOf('src="playability.js"'));
+    assert.ok(h.indexOf('src="playability.js"')<h.indexOf(file==="act-1.html"?'src="act-1.js"':'src="chapter.js"'));
+    if(file!=="act-1.html")assert.ok(h.includes('id="expedition-status"'));
+  }
+  assert.ok(a.includes("Campaign.playability.planMessage(plan)"));
+  assert.ok(ch.includes("Campaign.playability.planMessage(result)"));
+  assert.ok(ch.includes("Campaign.playability.planMessage(plan)"));
+  assert.ok(ch.includes("Campaign.playability.waitingMessage(run.water)"));
+  assert.ok(ch.includes("Campaign.playability.hide(view(\"expedition-status\"))"));
+  assert.ok(ch.includes("below fallback minimum"));
 });
