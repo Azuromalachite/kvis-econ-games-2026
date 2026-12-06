@@ -89,6 +89,21 @@ const DEFECTS = [
     file: "act-3.html",
     mutate: s => s.replace('<script src="campaign.js" defer></script>\n<script src="feasibility.js" defer></script>', '<script src="feasibility.js" defer></script>\n<script src="campaign.js" defer></script>'),
   },
+  {
+    name: "student audit incorrectly allowed for practice",
+    file: "classroom.js",
+    mutate: s => s.replace("!run || run.practice || !run.classroom", "!run || !run.classroom"),
+  },
+  {
+    name: "student audit retains stale identified report after edits",
+    file: "classroom.js",
+    mutate: s => s.replace('input.addEventListener("input", invalidate)', 'input.addEventListener("input", () => { status.textContent = ""; })'),
+  },
+  {
+    name: "classroom module loaded after Act I",
+    file: "act-1.html",
+    mutate: s => s.replace('<script src="classroom.js" defer></script>\n<script src="act-1.js" defer></script>', '<script src="act-1.js" defer></script>\n<script src="classroom.js" defer></script>'),
+  },
 ];
 
 let caught = 0;
