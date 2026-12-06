@@ -185,6 +185,7 @@ function showScene(i) {
   text.replaceChildren();
   controls.replaceChildren();
   for (const [who, words] of lines) line(who, words);
+  Campaign.playability.render(view("expedition-status"), run);
   chapterTitle.focus();
 }
 
@@ -265,6 +266,7 @@ function opening() {
   view("caption").textContent = act.place + " · fictional reconstruction";
   text.replaceChildren();
   controls.replaceChildren();
+  Campaign.playability.render(view("expedition-status"), run);
   quotePair(act.en, act.ar);
   line("Ibn Battuta", "Riḥla · English rendering from the Arabic");
   if (run.practice) {
@@ -307,8 +309,8 @@ function loadout() {
 
   const form = ledger(
     "<p>Equipment and provisions: 56 load units and 7 coins. Crew water includes container weight (5 units/night). Each salt slab adds 19 load units and costs 5 coins (two slabs equal one camel-load in Ibn Battuta’s account).</p>" +
-    "<label>Water provision<select name=\"water\"><option value=\"8\">8 nights · 3 coins</option><option value=\"10\">10 nights · 5 coins</option><option value=\"12\">12 nights · 7 coins</option></select></label>" +
-    "<label>Salt cargo<select name=\"salt\"><option value=\"0\">No salt</option><option value=\"1\">One salt slab</option><option value=\"2\">Two salt slabs</option><option value=\"3\">Three salt slabs</option></select></label>" +
+    "<label>Water provision<select name=\"water\"><option value=\"8\">8 nights · 3 coins (below minimum)</option><option value=\"10\">10 nights · 5 coins</option><option value=\"12\">12 nights · 7 coins</option></select></label>" +
+    "<label>Salt cargo<select name=\"salt\"><option value=\"0\">No salt</option><option value=\"1\">One salt slab</option><option value=\"2\">Two salt slabs</option><option value=\"3\">Three salt slabs (over capacity with required water)</option></select></label>" +
     "<p data-total aria-live=\"polite\"></p>",
     refresh
   );
@@ -321,7 +323,8 @@ function loadout() {
     const result = Campaign.saltPlan(run, act2.water, act2.salt);
     form.querySelector("[data-total]").textContent =
       result.mass + " / " + Campaign.MAX_LOAD + " load units · " + result.cash + " coins left before any emergency purchase.";
-    feedback.textContent = "";
+    feedback.textContent = Campaign.playability.planMessage(result);
+    feedback.classList.toggle("sr4-plan-ok", !result.issues.length);
     return result;
   }
   refresh();
@@ -424,10 +427,10 @@ function agreements() {
 
   const form = ledger(
     "<p>Road provisions cost 3 coins. Load includes equipment, salt, and water containers (loads above " + Campaign.HEAVY_LOAD + " units add camel strain).</p>" +
-    "<label class=\"check\"><input type=\"checkbox\" name=\"guide\"> Hire the guide · 4 coins</label>" +
-    "<label class=\"check\"><input type=\"checkbox\" name=\"letter\"> Hire the takshif and send the letter · 6 coins</label>" +
+    "<label class=\"check\"><input type=\"checkbox\" name=\"guide\"> Required: hire the guide · 4 coins</label>" +
+    "<label class=\"check\"><input type=\"checkbox\" name=\"letter\"> Required: hire the takshif and send the letter · 6 coins</label>" +
     "<label class=\"check\"><input type=\"checkbox\" name=\"rest\"> Rest the camels for a day · 2 coins (+12 condition)</label>" +
-    "<label>Crew water<select name=\"water\"><option value=\"7\">7 nights · 1 coin</option><option value=\"8\">8 nights · 2 coins</option><option value=\"10\">10 nights · 4 coins</option></select></label>" +
+    "<label>Crew water<select name=\"water\"><option value=\"7\">7 nights · 1 coin (below fallback minimum)</option><option value=\"8\">8 nights · 2 coins</option><option value=\"10\">10 nights · 4 coins</option></select></label>" +
     "<p data-total aria-live=\"polite\"></p>",
     refresh
   );
@@ -448,7 +451,8 @@ function agreements() {
     const projectedVigor = Math.min(100, run.vigor + (act3.rest ? 12 : 0));
     form.querySelector("[data-total]").textContent =
       plan.mass + " / " + Campaign.MAX_LOAD + " load units · " + plan.cash + " coins left · camel condition " + projectedVigor + " / 100.";
-    feedback.textContent = "";
+    feedback.textContent = Campaign.playability.planMessage(plan);
+    feedback.classList.toggle("sr4-plan-ok", !plan.issues.length);
     return plan;
   }
   refresh();
@@ -476,6 +480,7 @@ function rendezvous() {
   }
   showScene(2);
   line("Crew water", run.water + " nights left. Waiting two nights uses two; returning to Tisarahla needs three.");
+  line("Decision preview", Campaign.playability.waitingMessage(run.water));
   const feedback = statusBox();
   button("“Wait at the agreed point until night seven.”", () => {
     const issue = Campaign.wait(run);
@@ -580,7 +585,7 @@ function market() {
     "<option value=\"shared\">Shared caravan · 18 coins now, 12 per slab from a future sale</option>" +
     "<option value=\"guided\">Hire a guide · 55 coins now, no sales commission</option>" +
     "</select></label>" +
-    "<p data-total aria-live=\"polite\"></p><p data-comparison></p>",
+    "<p data-total aria-live=\"polite\"></p><p data-comparison></p><p data-onward role=\"status\"></p>",
     refresh
   );
   const f = form.elements;
@@ -604,6 +609,8 @@ function market() {
         Campaign.quotes[0] + "–" + Campaign.quotes[Campaign.quotes.length - 1] + ", going on changes proceeds by " +
         signed(r.low) + " to " + signed(r.high) + " coins versus selling here."
       : "There is no salt held for the onward trade.";
+    const issues = Campaign.playability.onwardIssues(r);
+    form.querySelector("[data-onward]").textContent = "Settle here: available. Onward commitment: " + (issues.length ? issues.join(" ") : "eligible; reserve " + r.route.cost + " coins, leaving " + (r.cash - r.route.cost) + " available. No future sale has occurred.");
     feedback.textContent = "";
     return r;
   }
@@ -612,9 +619,7 @@ function market() {
   button("Settle the account at Walata", () => finish(refresh(), false), true);
   button("Set aside funds and commit to Malli", () => {
     const r = refresh();
-    const issues = [];
-    if (r.unsold < 1) issues.push("Keep at least one slab for the onward trade.");
-    if (r.cash < r.route.cost) issues.push("You need " + (r.route.cost - r.cash) + " more coins to fund this route.");
+    const issues = Campaign.playability.onwardIssues(r);
     if (issues.length) {
       feedback.textContent = "Idris: " + issues.join(" ");
       return;
@@ -667,6 +672,7 @@ function finish(result, onward) {
 }
 
 function expeditionCard(arrivalText, delivered, sold, cash, revenue, unsold, reserve, decision = "End the expedition here") {
+  Campaign.playability.hide(view("expedition-status"));
   const card = document.createElement("section");
   card.className = "expedition";
   const ledgerBox = document.createElement("div");
@@ -756,6 +762,7 @@ function crossingRecord() {
 
 function epilogue() {
   showScene(3);
+  Campaign.playability.hide(view("expedition-status"));
   view("place").textContent = "From Kitāb al-ʿIbar · 1324 historical comparison";
   chapterTitle.textContent = "Mansa Musa’s pilgrimage, 1324";
   view("caption").textContent = "Dated comparison beside Tariq’s fictional 1352 Walata ledger";
