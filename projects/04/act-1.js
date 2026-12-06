@@ -239,7 +239,8 @@ syncSeedUI();
 
 const mode = byId("classroom-mode");
 // Teacher links are suggestions, not assignment authorization or locked settings.
-if (new URLSearchParams(location.search).get("mode") === "student") mode.value = "student";
+const suggestedMode = new URLSearchParams(location.search).get("mode");
+if (["play", "student"].includes(suggestedMode)) mode.value = suggestedMode;
 function syncMode() {
   byId("classroom-prediction").hidden = mode.value !== "student";
   byId("prediction-feedback").textContent = "";
