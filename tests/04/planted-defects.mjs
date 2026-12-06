@@ -90,6 +90,31 @@ const DEFECTS = [
     mutate: s => s.replace('<script src="campaign.js" defer></script>\n<script src="feasibility.js" defer></script>', '<script src="feasibility.js" defer></script>\n<script src="campaign.js" defer></script>'),
   },
   {
+    name: "geometric threshold omitted from Act IV",
+    file: "act-4.html",
+    mutate: s => s.replace('data-sr4-art="4"', 'data-sr4-art="0"'),
+  },
+  {
+    name: "first recorded day omitted from expedition strata",
+    file: "artwork.js",
+    mutate: s => s.replace("days.entries()", "days.slice(1).entries()"),
+  },
+  {
+    name: "chromatic interference clip detached from its mineral bed",
+    file: "artwork.js",
+    mutate: s => s.replace('path(clip, band.d, "currentColor");', 'path(clip, bands[0].d, "currentColor");'),
+  },
+  {
+    name: "Walata central diamonds shrunk below original module size",
+    file: "artwork.js",
+    mutate: s => s.replace('width: 8, height: 8, transform: "rotate(45 " + x + " " + y + ")", fill, "data-center-diamond"', 'width: 4, height: 4, transform: "rotate(45 " + x + " " + y + ")", fill, "data-center-diamond"'),
+  },
+  {
+    name: "sessionStorage read leaked into artwork.js",
+    file: "artwork.js",
+    mutate: s => s.replace('"use strict";', '"use strict"; const leak = typeof sessionStorage !== "undefined" && sessionStorage.getItem("kvis04:main");'),
+  },
+  {
     name: "dialogue skip fails to reveal choices",
     file: "dialogue.js",
     mutate: s => s.replace('const skip = button("Skip to choices", () => complete(true));', 'const skip = button("Skip to choices", () => render());'),
