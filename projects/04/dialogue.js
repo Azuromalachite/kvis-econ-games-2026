@@ -2,7 +2,7 @@
 "use strict";
 // Scene-local presentation only: no engine calls, persistence or timers.
 function mount(host, controls, lines) {
-  if (!lines.length) { controls.hidden = false; return null; }
+  if (!Array.isArray(lines) || !lines.length) { controls.hidden = false; return null; }
   const create = (tag, className, words) => {
     const el = document.createElement(tag);
     if (className) el.className = className;
@@ -16,6 +16,7 @@ function mount(host, controls, lines) {
   const progress = create("p", "sr4-dialogue-progress");
   panel.append(speaker, words, progress);
   const transcript = create("details", "sr4-dialogue-transcript");
+  transcript.setAttribute("aria-live", "off");
   transcript.append(create("summary", "", "Read full dialogue"));
   for (const [who, line] of lines) {
     const row = create("p", "line");
@@ -25,6 +26,7 @@ function mount(host, controls, lines) {
   let index = 0, finished = false, unlocked = lines.length <= 1;
   controls.hidden = !unlocked;
   const nav = create("div", "sr4-dialogue-nav");
+  nav.setAttribute("aria-live", "off");
   const button = (label, action) => {
     const b = create("button", "sr4-action", label);
     b.type = "button";
@@ -32,28 +34,30 @@ function mount(host, controls, lines) {
     nav.append(b);
     return b;
   };
-  const prev = button("Back", () => { if (index > 0) { index--; finished = false; render(); } });
+  const prev = button("Back", () => { if (index > 0) { index--; finished = false; render(); if (index === 0) next.focus(); } });
   const next = button("Next line", () => {
     if (finished) { index = 0; finished = false; render(); }
     else if (index < lines.length - 1) { index++; render(); }
     else complete(false);
   });
   const skip = button("Skip to choices", () => complete(true));
-  next.className += " primary";
   function render() {
     const pair = lines[index] || ["Narrator", ""];
     speaker.textContent = pair[0]; words.textContent = pair[1];
     progress.textContent = (index + 1) + " / " + lines.length;
     prev.disabled = index === 0;
+    next.className = finished ? "sr4-action" : "sr4-action primary";
     next.textContent = finished ? "Replay dialogue" : index === lines.length - 1 ? (unlocked ? "Finish dialogue" : "Continue to choices") : "Next line";
     skip.textContent = unlocked ? "Go to choices" : "Skip to choices";
   }
   function complete(readAll) {
+    const wasUnlocked = unlocked;
     unlocked = true; controls.hidden = false;
-    if (readAll) transcript.open = true;
+    if (readAll && !wasUnlocked) transcript.open = true;
     index = lines.length - 1; finished = true; render();
-    // Move focus to the newly available interaction, not to a game action callback.
-    const target = controls.querySelector('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled])');
+    // Move focus to the first non-textarea control when available so mobile keyboards do not pop up over decisions.
+    const target = controls.querySelector('input:not([disabled]), select:not([disabled]), button:not([disabled]), a[href]')
+      || controls.querySelector('textarea:not([disabled])');
     if (target) target.focus();
   }
   if (lines.length > 1) panel.append(nav, transcript);

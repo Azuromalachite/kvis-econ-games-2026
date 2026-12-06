@@ -185,7 +185,7 @@ function showScene(i, paged = false, extraLines = []) {
   text.replaceChildren();
   controls.replaceChildren();
   controls.hidden = false;
-  if (paged) Campaign.dialogue.mount(text, controls, [...lines, ...extraLines]);
+  if (paged && Campaign.dialogue) Campaign.dialogue.mount(text, controls, [...lines, ...extraLines]);
   else for (const [who, words] of lines) line(who, words);
   chapterTitle.focus();
 }
@@ -419,6 +419,7 @@ function halt() {
 
 function agreements() {
   showScene(1, true, reply ? [["Takshif", reply]] : []);
+  reply = "";
   line("Crossing purse", run.cash + " trial coins · " + saltLabel(run.salt) + " · camel condition " + run.vigor + " / 100 (minimum " + Campaign.MIN_VIGOR + " to depart).");
   if (run.attempts) line("Ledger", "Previous fees and provisions have already been spent. There is no second advance from Idris.");
   sourceNote("Source and model: Ibn Battuta reports paying a Massufa takshif 100 gold mithqals at Tasarahla and seeing the water party’s fires on night seven. Trial coin fees, camel condition threshold (" + Campaign.MIN_VIGOR + "), and the night-five checkpoint are model assumptions.");
@@ -714,7 +715,7 @@ function expeditionCard(arrivalText, delivered, sold, cash, revenue, unsold, res
   notes.append(notesTitle);
   for (const [k, label] of [["taghaza", "Taghaza"], ["tisarahla", "Tisarahla"], ["walata", "Walata"]]) {
     const p = document.createElement("p");
-    p.textContent = label + " · " + (run.notes[k] || "No reflection entered.");
+    p.textContent = label + " · " + ((run.notes[k] && run.notes[k].trim()) || "No reflection entered.");
     notes.append(p);
   }
   card.append(notes);
