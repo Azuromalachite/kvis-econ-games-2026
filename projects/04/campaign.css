@@ -29,15 +29,15 @@ body.sr4-prologue{background:var(--bg)}
 .sr4-hero-card .sr4-bridge{font-size:.96rem;color:var(--muted);margin:14px 0 0}
 .sr4-hero-card .sr4-licence{font-size:.82rem;color:var(--muted);margin:16px 0 0;padding-top:12px;border-top:1px solid var(--sr4-border)}
 
-/* Main four-act layout */
-.sr4-main{max-width:1120px;margin:0 auto;padding:clamp(16px,4vw,40px)}
+/* Main four-act layout (B1 — Geometric Threshold: upright painting -> geometric threshold -> dialogue register) */
+.sr4-main{max-width:900px;margin:0 auto;padding:clamp(16px,4vw,40px)}
 .sr4-header{border-bottom:1px solid var(--sr4-border);margin-bottom:20px;padding-bottom:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 20px}
 .sr4-header h1{font-family:var(--sr4-f-serif);font-size:clamp(2rem,5vw,3.4rem);font-weight:700;line-height:1.04;margin:4px 0}
 .sr4-header p{margin:0;color:var(--muted);font-size:.95rem}
 .sr4-stamp,#place{font-family:var(--f-mono);font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--sr4-rust)}
 
-.novel{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--sr4-parchment);border:1px solid var(--sr4-border);border-radius:6px;overflow:hidden}
-.art{min-width:0;position:relative;background:var(--line);align-self:start;aspect-ratio:3/2;overflow:hidden}
+.novel{display:grid;grid-template-columns:minmax(0,1fr);background:var(--sr4-parchment);border:1px solid var(--sr4-border);border-radius:6px;overflow:hidden}
+.art{min-width:0;position:relative;background:var(--line);aspect-ratio:3/2;overflow:hidden}
 .art img{position:absolute;width:200%;height:200%;max-width:none;object-fit:fill}
 .art p{position:absolute;bottom:0;left:0;right:0;margin:0;background:color-mix(in srgb,var(--ink) 84%,transparent);color:var(--surface);padding:7px 14px;font-size:.85rem}
 .scene{padding:clamp(16px,3vw,32px);min-width:0}
@@ -114,7 +114,7 @@ cite{display:block;margin:8px 0 10px;color:var(--muted);font-size:.92rem;font-st
 .campaign-nav{display:flex;gap:14px;flex-wrap:wrap}
 
 @media(max-width:780px){
-  .novel{grid-template-columns:1fr}
+  .novel{grid-template-columns:minmax(0,1fr)}
   .art{min-height:0;aspect-ratio:3/2}
 }
 
@@ -160,3 +160,24 @@ cite{display:block;margin:8px 0 10px;color:var(--muted);font-size:.92rem;font-st
 .sr4-feas-field-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .sr4-feas-val{font-size:.86rem;color:var(--muted)}
 .sr4-feas-controls input{width:100%;min-height:var(--kvis-control-min-size);accent-color:var(--ice)}
+
+/* B1 Geometric Threshold & Expedition Strata — full-bleed threshold strip, never overlapping controls. */
+.sr4-threshold{margin:0;padding:0;min-width:0;line-height:0;overflow:hidden}
+.sr4-threshold > svg{display:block;width:100%;height:auto;aspect-ratio:1000/70;overflow:hidden}
+.sr4-strata{margin:16px 0 0;min-width:0;color:var(--ink);background:var(--surface);padding:12px;border:1px solid var(--sr4-border);border-radius:4px;break-inside:avoid}
+.sr4-strata figcaption{font-family:var(--sr4-f-serif);font-size:1.1rem;font-weight:600}
+.sr4-strata svg{display:block;width:100%;max-width:510px;height:auto;margin:8px auto;overflow:hidden}
+.sr4-strata .sr4-strata-legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-family:var(--f-mono);font-size:.75rem;overflow-wrap:anywhere}
+.sr4-strata-chip{display:inline-flex;align-items:center;gap:6px}
+.sr4-strata-swatch{width:12px;height:12px;border-radius:2px;border:1px solid color-mix(in srgb,var(--ink) 40%,var(--line));flex:none}
+.sr4-strata-swatch[data-phase-swatch="0"]{background:var(--sr4-art-2-4)}
+.sr4-strata-swatch[data-phase-swatch="1"]{background:var(--sr4-art-1-1)}
+.sr4-strata-swatch[data-phase-swatch="2"]{background:var(--sr4-art-2-3)}
+.sr4-strata-swatch[data-phase-swatch="3"]{background:var(--sr4-art-3-3)}
+.sr4-strata-swatch[data-phase-swatch="4"]{background:var(--sr4-art-4-0)}
+@media print{
+  .sr4-threshold{display:none!important}
+  .sr4-strata{border:1px solid var(--ink);print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .sr4-strata-swatch{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .sr4-strata svg{max-width:330px}
+}

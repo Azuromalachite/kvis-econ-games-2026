@@ -12,7 +12,7 @@ const repoRoot = process.env.WEEK4_REPO_ROOT || DEFAULT_REPO_ROOT;
 const MAX_WEBP_BYTES = 1_750_000;
 
 const HTML_FILES = ["index.html", "act-1.html", "act-2.html", "act-3.html", "act-4.html"];
-const JS_FILES = ["campaign.js", "act-1.js", "chapter.js", "feasibility.js"];
+const JS_FILES = ["campaign.js", "act-1.js", "chapter.js", "feasibility.js", "artwork.js"];
 const ASSETS = ["sahara-opening.webp", "act-1-art.webp", "act-2-art.webp", "act-3-art.webp", "act-4-art.webp"];
 const TEXT_FILES = [...HTML_FILES, "campaign.css", ...JS_FILES];
 
@@ -202,4 +202,165 @@ test("feasibility aid opens lazily and resets hypothetical resources without cha
   all(detail2).find(e=>e.name==="button").events.click();
   assert.equal(cash2.value,"45");assert.equal(vigor2.value,"30");
   assert.equal(status2.textContent,"0 of 4 plans allowed at 45 coins and 30/100 camel condition.");
+});
+
+test("B1 geometric thresholds render per-act production recipes without experimental dropdowns", () => {
+  const make=name=>({
+    name,children:[],attrs:{},events:{},textContent:"",value:"",dataset:{},
+    append(...nodes){this.children.push(...nodes);},
+    replaceChildren(...nodes){this.children=nodes;},
+    setAttribute(k,v){this.attrs[k]=String(v);},
+    addEventListener(k,fn){this.events[k]=fn;}
+  });
+  const hosts=[1,1,2,3,4].map(act=>Object.assign(make("figure"),{dataset:{sr4Art:String(act),sr4Atmosphere:"day"}}));
+  const win={},doc={createElement:make,createElementNS:(_ns,name)=>make(name),querySelectorAll:()=>hosts};
+  const ctx=vm.createContext({window:win,document:doc});
+  for(const file of ["campaign.js","artwork.js"])vm.runInContext(readFileSync(path.join(dir,file),"utf8"),ctx);
+  assert.deepEqual(Object.keys(win),["KVIS04"]);
+  const all=e=>[e,...e.children.flatMap(all)];
+  const theme=readFileSync(path.join(repoRoot,"assets/theme.css"),"utf8");
+  const colors=["EEE4CF","315A53","F5F2E8","DED6C5","CBBBA1","998773","665347","D5AD79","B18C9C","827DA8","50687C","273A4E","994B32","EFE2C7"];
+  const tokens=[...theme.matchAll(/--sr4-art-\d-\d:\s*#([0-9a-f]{6})\b/gi)].map(m=>m[1].toUpperCase());
+  assert.deepEqual(tokens,colors);
+
+  // Every threshold host mounts a 1000x70 SVG with zero experimental dropdown selects and valid theme tokens.
+  for(const host of hosts){
+    assert.equal(all(host).filter(n=>n.name==="select").length,0);
+    const rootSvg=host.children[0];
+    assert.equal(rootSvg.name,"svg");
+    assert.equal(rootSvg.attrs.viewBox,"0 0 1000 70");
+    assert.ok(all(host).filter(n=>n.name==="path"||n.name==="rect").length>10);
+    for(const node of all(host))for(const attr of Object.values(node.attrs)){
+      assert.ok(!/NaN|Infinity|undefined/.test(attr));
+      for(const [,token] of attr.matchAll(/var\((--sr4-art-\d-\d)\)/g))assert.ok(theme.includes(token+":"));
+    }
+  }
+
+  // Act I: modular assembly with periodic absence (i % 5 === 2 omitted).
+  const act1Mods=all(hosts[0]).filter(n=>"data-sijilmasa-module" in n.attrs).map(n=>Number(n.attrs["data-sijilmasa-module"]));
+  assert.ok(act1Mods.length>=10);
+  assert.ok(act1Mods.every(i=>i%5!==2));
+
+  // Act II: 90 deg CCW rotated full-bleed specimen, quiet #CBBBA1 leading field, nested detail viewBox 32 0 216 320, 8 bed-clipped regions.
+  const act2=hosts[2];
+  const act2Svg=act2.children[0];
+  assert.equal(act2Svg.children[0].attrs.fill,"var(--sr4-art-2-2)");
+  const detailSvg=all(act2).find(n=>n.attrs["data-act2-detail"]==="true");
+  assert.ok(detailSvg);
+  assert.equal(detailSvg.attrs.viewBox,"32 0 216 320");
+  assert.equal(detailSvg.attrs.preserveAspectRatio,"none");
+  const rotatedG=all(act2).find(n=>n.attrs["data-act2-rotated"]==="true");
+  assert.equal(rotatedG.attrs.transform,"translate(0 320) rotate(-90)");
+  const laminae=all(rotatedG).filter(n=>n.name==="path"&&n.attrs.fill!=="none"&&n.attrs.fill!=="currentColor").map(n=>n.attrs.d);
+  assert.equal(laminae.length,28);
+  const clips=all(act2).filter(n=>n.name==="clipPath");
+  const regions=all(act2).filter(n=>"data-mineral-bed" in n.attrs);
+  assert.equal(regions.length,8);assert.equal(clips.length,8);
+  for(const region of regions){
+    const i=Number(region.attrs["data-mineral-bed"]);
+    const clip=clips.find(c=>region.attrs["clip-path"]==="url(#"+c.attrs.id+")");
+    assert.ok(clip);assert.equal(clip.children[0].attrs.d,laminae[i]);
+  }
+  // Unique clipPath IDs across repeated Act II mounts
+  const secondTaghaza=Object.assign(make("figure"),{dataset:{sr4Art:"2"}});
+  win.KVIS04.artwork.mount(secondTaghaza,2);
+  const clipIds1=clips.map(n=>n.attrs.id);
+  const clipIds2=all(secondTaghaza).filter(n=>n.name==="clipPath").map(n=>n.attrs.id);
+  assert.equal(clipIds2.length,8);
+  assert.ok(clipIds1.every(id=>!clipIds2.includes(id)));
+
+  // Act III: 40 curvilinear ridges + chevrons, switching daylight <-> nocturnal cleanly via setAtmosphere.
+  const act3=hosts[3];
+  assert.equal(act3.children[0].attrs["data-atmosphere"],"day");
+  assert.equal(all(act3).filter(n=>n.name==="path"&&n.attrs.fill==="none").length,40);
+  assert.ok(all(act3).filter(n=>"data-chevron" in n.attrs).length>=30);
+  win.KVIS04.artwork.setAtmosphere(3,"night");
+  assert.equal(act3.children[0].attrs["data-atmosphere"],"night");
+  assert.equal(act3.children[0].children[0].attrs.fill,"var(--sr4-art-3-4)");
+  win.KVIS04.artwork.setAtmosphere(3,"day");
+  assert.equal(act3.children[0].attrs["data-atmosphere"],"day");
+  assert.equal(act3.children[0].children[0].attrs.fill,"var(--sr4-art-3-0)");
+
+  // Act IV: repeated four-edge transformed enclosures preserving cubic edges, 4 modules, and 8x8 diamonds in source units.
+  const act4=hosts[4];
+  const enclosures=all(act4).filter(n=>"data-walata-enclosure" in n.attrs);
+  assert.ok(enclosures.length>=14);
+  const firstEnc=enclosures[0];
+  assert.equal((firstEnc.children[0].attrs.d.match(/C/g)||[]).length,4);
+  assert.equal(all(firstEnc).filter(n=>n.attrs["data-walata-module"]==="true").length,4);
+  const diamonds=all(firstEnc).filter(n=>n.attrs["data-center-diamond"]==="true");
+  assert.equal(diamonds.length,5);
+  for(const d of diamonds){assert.equal(d.attrs.width,"8");assert.equal(d.attrs.height,"8");}
+
+  // HTML structure: B1 order (.art -> .sr4-threshold -> .scene), script ordering, and original WebP paintings intact.
+  for(let act=1;act<=4;act++){
+    const html=readFileSync(path.join(dir,"act-"+act+".html"),"utf8");
+    assert.equal((html.match(new RegExp('data-sr4-art="'+act+'"',"g"))||[]).length,act===1?2:1);
+    assert.ok(html.indexOf('class="art"')<html.indexOf('class="sr4-threshold"'));
+    assert.ok(html.indexOf('class="sr4-threshold"')<html.indexOf('class="scene"'));
+    assert.ok(html.indexOf('src="campaign.js"')<html.indexOf('src="artwork.js"'));
+    assert.ok(html.indexOf('src="artwork.js"')<html.indexOf(act===1?'src="act-1.js"':'src="chapter.js"'));
+    assert.equal((html.match(/class="art"><img/g)||[]).length,act===1?2:1);
+  }
+  const js=readFileSync(path.join(dir,"artwork.js"),"utf8");
+  assert.ok(!/\b(?:sessionStorage|localStorage)\b/.test(js));
+  assert.ok(!/\b(?:fetch|drawRendezvous|profile|load|save|clear|depart|wait|retreat|arrive)\s*\(/.test(js));
+  assert.ok(!/\b(?:rgb|rgba|hsl|hsla)\s*\(/i.test(js));
+
+  // Preserved research archive parses cleanly and retains alternative specimens + PR #80 INT-04 attempt projection.
+  const researchPath=path.join(repoRoot,"research/04/art-direction/preserved-specimens.js");
+  const rMod={exports:{}};
+  vm.runInNewContext(readFileSync(researchPath,"utf8"),{module:rMod,exports:rMod.exports});
+  assert.equal(typeof rMod.exports.act1SquareAssembly,"function");
+  assert.equal(typeof rMod.exports.act2Control,"function");
+  assert.equal(typeof rMod.exports.act3Trajectory,"function");
+  assert.equal(typeof rMod.exports.act4CrystalModules,"function");
+  assert.equal(typeof rMod.exports.projectAct3Attempts,"function");
+  assert.equal(typeof rMod.exports.renderAct3AttemptArc,"function");
+});
+
+test("expedition strata conserve ordered ledger days including retries, unknown water and early closure", () => {
+  const make=name=>({
+    name,children:[],attrs:{},textContent:"",
+    append(...nodes){this.children.push(...nodes);},
+    setAttribute(k,v){this.attrs[k]=String(v);}
+  });
+  const doc={createElement:make,createElementNS:(_ns,name)=>make(name),querySelectorAll:()=>[]},win={};
+  const ctx=vm.createContext({window:win,document:doc});
+  for(const file of ["campaign.js","artwork.js"])vm.runInContext(readFileSync(path.join(dir,file),"utf8"),ctx);
+  const C=win.KVIS04,A=C.artwork,all=e=>[e,...e.children.flatMap(all)];
+  const copper=C.create("copper","plain",true,false);
+  assert.equal(C.startTaghaza(copper,12,2),true);
+  assert.equal(C.depart(copper,{guide:true,letter:true,water:10,rest:false}).issues.length,0);
+  assert.equal(C.wait(copper),null);assert.equal(copper.phase,"missed");
+  assert.equal(C.retreat(copper),true);
+  const early=JSON.parse(JSON.stringify(copper.days));
+  assert.equal(C.depart(copper,{guide:true,letter:true,water:10,rest:false}).issues.length,0);
+  assert.equal(C.wait(copper),null);assert.equal(copper.phase,"walata");
+  for(const days of [[],early,copper.days,[{stage:"Unknown stage",water:null,vigor:80}],[{stage:null,water:null,vigor:70}]]){
+    const before=JSON.stringify(days),fig=A.strata(days);
+    const marks=all(fig).filter(n=>"data-ledger-day" in n.attrs);
+    assert.equal(marks.length,days.length);
+    for(const [i,d] of days.entries()){
+      const m=marks[i];assert.equal(m.attrs["data-ledger-day"],String(i+1));
+      const stage=typeof d.stage==="string"?d.stage:"";
+      assert.equal(m.attrs["data-phase"],String(A.phase(stage)));
+      assert.equal(m.attrs["data-return"],stage.startsWith("Return to ")?"yes":"no");
+      assert.ok(m.children.find(n=>n.name==="title").textContent.includes("water "+(d.water===null?"untracked":d.water+" nights")));
+      const paths=m.children.filter(n=>n.name==="path");
+      assert.equal(paths.length,1);
+      const sw=Number(paths[0].attrs["stroke-width"]);
+      assert.ok(Number.isFinite(sw)&&sw>0&&sw<=12);
+      if(stage.startsWith("Return to "))assert.equal(paths[0].attrs["stroke-dasharray"],"4 3");
+    }
+    assert.equal(JSON.stringify(days),before);
+    assert.ok(fig.children[0].textContent.includes(days.length+" recorded days"));
+    if(days.length)assert.ok(all(fig).some(n=>"data-phase-swatch" in n.attrs));
+  }
+  assert.ok(!all(A.strata(early)).some(n=>n.attrs["data-phase"]==="4"));
+  assert.equal(all(A.strata(copper.days)).filter(n=>n.attrs["data-phase"]==="4").length,2);
+  assert.equal(all(A.strata(copper.days)).filter(n=>n.attrs["data-return"]==="yes").length,3);
+  const code=readFileSync(path.join(dir,"chapter.js"),"utf8");
+  assert.ok(code.includes("if (Campaign.artwork) card.append(Campaign.artwork.strata(run.days));"));
+  assert.ok(code.includes('\"beforeprint\"'));
 });

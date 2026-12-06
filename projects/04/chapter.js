@@ -175,6 +175,9 @@ function frame(i) {
 
 function showScene(i) {
   frame(i);
+  if (chapter === 3 && Campaign.artwork && Campaign.artwork.setAtmosphere) {
+    Campaign.artwork.setAtmosphere(3, i === 2 ? "night" : "day");
+  }
   const [place, title, caption, lines] = act.chapters[i];
   view("place").textContent = place;
   chapterTitle.textContent = title;
@@ -694,7 +697,9 @@ function expeditionCard(arrivalText, delivered, sold, cash, revenue, unsold, res
   const note = document.createElement("p");
   note.textContent = "Safe arrival, delivered cargo, and net cash return are reported separately. Net cash return subtracts opening funds and Idris’s advances (" + run.funding + " coins) from cash at settlement; unsold salt carries no cash value here.";
   ledgerBox.append(heading, details, note);
-  card.append(ledgerBox, crossingRecord());
+  card.append(ledgerBox);
+  if (Campaign.artwork) card.append(Campaign.artwork.strata(run.days));
+  card.append(crossingRecord());
 
   const notes = document.createElement("div");
   notes.className = "exp-notes";
