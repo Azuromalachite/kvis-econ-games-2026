@@ -49,6 +49,10 @@ test("weighted Bellman value, replay, oracle and resource threshold",()=>{
  assert.equal(base.ideal.arrival,.9125);assert.equal(base.ideal.fallbacks,0);
  assert.ok(q.oracleValue>=base.ideal.utility);
  assert.ok(q.rows.every(r=>r.regret>=-1e-9&&r.ideal.dead===0));
+ for(const id of ["empirical-32","empirical-64a","empirical-64b"]){
+  const r=q.rows.find(x=>x.id===id);
+  assert.ok(r,id);assert.ok(Math.abs(r.regret)<1e-9,id+" ideal regret");
+ }
  assert.equal(q.conditional.filter(x=>x.id==="meeting-short-water").length,2);
  for(const x of q.conditional.filter(x=>x.id==="meeting-short-water"))assert.ok(Math.abs(x.delta-42.7375)<1e-9);
 });
