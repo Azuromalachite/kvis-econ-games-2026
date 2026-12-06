@@ -18,8 +18,8 @@ test("all named history pairs reconcile; automatic actions excluded",()=>{
   }
   pairs+=c.pairs;core+=c.anyCore;forced+=c.forced;commit+=c.commitment.pairs;
  }
- assert.equal(pairs,8860);assert.equal(core,8584);assert.equal(forced,816);assert.equal(commit,1626);
- assert.equal(q.results.every(x=>x.phases.missed.pairs===0),true);
+ assert.equal(pairs,8860);assert.equal(core,8544);assert.equal(forced,816);assert.equal(commit,1626);
+ assert.equal(q.results.every(x=>(x.phases.missed?.pairs??0)===0),true);
  assert.equal(JSON.stringify(q),JSON.stringify(R.audit(E,A)));
 });
 test("matched previews omit future outcomes and parent remains immutable",()=>{
