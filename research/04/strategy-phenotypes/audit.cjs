@@ -119,7 +119,7 @@ function audit(A,E,seeds){
   }
   return {worlds,counts:{policies:ps.length,developmentWorlds:dev.length,evaluationWorlds:evals.length,policyRuns:ps.length*(dev.length+evals.length),uniqueDevelopmentPaths:seen.size,uniqueEvaluationPaths:new Set(runs.map(r=>signature(r.ev))).size,leaders:leaders.length},held,clusters,graph};
 }
-module.exports={audit,partition,contrasts,distance,neighbor};
+module.exports={audit,partition,contrasts,distance,neighbor,policies,run};
 
 if(require.main===module){
  const fs=require("node:fs"),path=require("node:path"),vm=require("node:vm"),crypto=require("node:crypto"),root=path.resolve(__dirname,"../../..");
