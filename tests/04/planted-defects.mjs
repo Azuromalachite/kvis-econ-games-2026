@@ -79,6 +79,91 @@ const DEFECTS = [
     file: "campaign.js",
     mutate: s => s.replace('if (s.phase !== "meeting" || (s.event !== "on-time" && s.event !== "late")) return false;', ""),
   },
+  {
+    name: "sessionStorage read leaked into feasibility.js",
+    file: "feasibility.js",
+    mutate: s => s.replace('"use strict";', '"use strict"; const leak = typeof sessionStorage !== "undefined" && sessionStorage.getItem("kvis04:main");'),
+  },
+  {
+    name: "feasibility.js loaded before campaign.js in act-3.html",
+    file: "act-3.html",
+    mutate: s => s.replace('<script src="campaign.js" defer></script>\n<script src="feasibility.js" defer></script>', '<script src="feasibility.js" defer></script>\n<script src="campaign.js" defer></script>'),
+  },
+  {
+    name: "geometric threshold omitted from Act IV",
+    file: "act-4.html",
+    mutate: s => s.replace('data-sr4-art="4"', 'data-sr4-art="0"'),
+  },
+  {
+    name: "first recorded day omitted from expedition strata",
+    file: "artwork.js",
+    mutate: s => s.replace("days.entries()", "days.slice(1).entries()"),
+  },
+  {
+    name: "chromatic interference clip detached from its mineral bed",
+    file: "artwork.js",
+    mutate: s => s.replace('path(clip, band.d, "currentColor");', 'path(clip, bands[0].d, "currentColor");'),
+  },
+  {
+    name: "Walata central diamonds shrunk below original module size",
+    file: "artwork.js",
+    mutate: s => s.replace('width: 8, height: 8, transform: "rotate(45 " + x + " " + y + ")", fill, "data-center-diamond"', 'width: 4, height: 4, transform: "rotate(45 " + x + " " + y + ")", fill, "data-center-diamond"'),
+  },
+  {
+    name: "sessionStorage read leaked into artwork.js",
+    file: "artwork.js",
+    mutate: s => s.replace('"use strict";', '"use strict"; const leak = typeof sessionStorage !== "undefined" && sessionStorage.getItem("kvis04:main");'),
+  },
+  {
+    name: "dialogue skip fails to reveal choices",
+    file: "dialogue.js",
+    mutate: s => s.replace('const skip = button("Skip to choices", () => complete(true));', 'const skip = button("Skip to choices", () => render());'),
+  },
+  {
+    name: "dialogue replay relocks economic choices",
+    file: "dialogue.js",
+    mutate: s => s.replace("if (finished) { index = 0; finished = false; render(); }", "if (finished) { index = 0; finished = false; controls.hidden = true; render(); }"),
+  },
+  {
+    name: "student audit incorrectly allowed for practice",
+    file: "classroom.js",
+    mutate: s => s.replace("!run || run.practice || !run.classroom", "!run || !run.classroom"),
+  },
+  {
+    name: "student audit retains stale identified report after edits",
+    file: "classroom.js",
+    mutate: s => s.replace('input.addEventListener("input", invalidate)', 'input.addEventListener("input", () => { status.textContent = ""; })'),
+  },
+  {
+    name: "classroom module loaded after Act I",
+    file: "act-1.html",
+    mutate: s => s.replace('<script src="classroom.js" defer></script>\n<script src="act-1.js" defer></script>', '<script src="act-1.js" defer></script>\n<script src="classroom.js" defer></script>'),
+  },
+  {
+    name: "EDU trace drops accepted wait decision",
+    file: "chapter.js",
+    mutate: s => s.replace('Campaign.trace.append(run, "wait");', ''),
+  },
+  {
+    name: "EDU trace accepts mismatched scenario seeds",
+    file: "trace.js",
+    mutate: s => s.replace('a.trace.model!==b.trace.model||a.trace.seed!==b.trace.seed', 'a.trace.model!==b.trace.model'),
+  },
+  {
+    name: "EDU trace accepts arbitrary extra top-level data",
+    file: "trace.js",
+    mutate: s => s.replace('Object.keys(v).length===keys.length&&', ''),
+  },
+  {
+    name: "unknown crew water incorrectly shown as zero",
+    file: "playability.js",
+    mutate: s => s.replace("water:last?.water??null", "water:last?.water??0"),
+  },
+  {
+    name: "terminal ledger retains pre-sale resources",
+    file: "playability.js",
+    mutate: s => s.replace("host.hidden=true;", "host.hidden=false;"),
+  },
 ];
 
 let caught = 0;
