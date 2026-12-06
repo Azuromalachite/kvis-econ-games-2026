@@ -157,6 +157,13 @@ class EvidenceContracts(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertIn("empty legacy registry", out)
         self.assertNotIn("all checked", out)
+        for claims_raw, sources_raw in (("", ""), ("# comment\n", "{}\n"), ("claims:\n", "sources:\n")):
+            (week03 / "claims.yml").write_text(claims_raw, encoding="utf-8")
+            (week03 / "sources.yml").write_text(sources_raw, encoding="utf-8")
+            code, out = self.cli("--week", "03")
+            self.assertEqual(code, 1, out)
+            self.assertIn("empty legacy registry", out)
+            self.assertNotIn("all checked", out)
 
     def test_registry_self_bind_rejects_symlink_and_hardlink_aliases(self):
         lit = self.root / "research/04/literature"
@@ -164,20 +171,30 @@ class EvidenceContracts(unittest.TestCase):
         registry = self.registry / "registry.yml"
         d = fixture()
         d["claims"][0]["bindings"] = [
-            {"kind": "page", "path": "research/04/literature/alias.yml", "anchor": "Synthetic observation"}
+            {"kind": "page", "path": "research/04/evidence/registry.yml", "anchor": "Synthetic observation"}
         ]
         registry.write_text(yaml.safe_dump(d), encoding="utf-8")
-        (lit / "alias.yml").symlink_to("../evidence/registry.yml")
         code, out = self.cli("--week", "04")
         self.assertEqual(code, 1, out)
         self.assertIn("registry cannot bind to itself", out)
-        (lit / "alias.yml").unlink()
         d["claims"][0]["bindings"][0]["path"] = "research/04/literature/hard.yml"
         registry.write_text(yaml.safe_dump(d), encoding="utf-8")
         os.link(registry, lit / "hard.yml")
         code, out = self.cli("--week", "04")
         self.assertEqual(code, 1, out)
         self.assertIn("registry cannot bind to itself", out)
+        d["claims"][0]["bindings"][0]["path"] = "research/04/literature/alias.yml"
+        registry.write_text(yaml.safe_dump(d), encoding="utf-8")
+        try:
+            (lit / "alias.yml").symlink_to("../evidence/registry.yml")
+        except OSError as exc:
+            if getattr(exc, "winerror", None) != 1314:
+                raise
+        else:
+            code, out = self.cli("--week", "04")
+            self.assertEqual(code, 1, out)
+            self.assertIn("registry cannot bind to itself", out)
+            (lit / "alias.yml").unlink()
 
     def test_non_registry_evidence_note_may_bind(self):
         (self.registry / "audit.md").write_text(

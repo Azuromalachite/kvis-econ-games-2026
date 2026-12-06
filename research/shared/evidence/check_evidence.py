@@ -22,11 +22,8 @@ def empty_legacy_pair(folder):
     if not isinstance(claims, dict) or not isinstance(sources, dict):
         return False
     claim_rows, source_rows = claims.get("claims"), sources.get("sources")
-    return (
-        isinstance(claim_rows, list)
-        and isinstance(source_rows, list)
-        and not claim_rows
-        and not source_rows
+    return (claim_rows is None or claim_rows == []) and (
+        source_rows is None or source_rows == []
     )
 
 
