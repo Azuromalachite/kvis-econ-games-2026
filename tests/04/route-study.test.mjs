@@ -17,7 +17,7 @@ function go(K,run,action,expected){
  for(const s of segs.filter(s=>s.path))for(const pace of [.4,.6,.8]){
   const m=K.overworld.motion(s,pace);assert.equal(m.snapshot().position,s.from);
   const quarter=m.advance(s.days*pace/4);assert.ok(Math.abs(quarter.p-.25)<1e-8);assert.equal(m.snapshot().p,quarter.p);
-  assert.equal(m.skip().position,s.to);assert.equal(m.advance(100).day,s.days);
+  assert.equal(m.finishTraversal().position,s.to);assert.equal(m.advance(100).day,s.days);
   const auto=K.overworld.motion(s,pace);assert.equal(auto.advance(s.days*pace).position,s.to);
  }
  assert.equal(JSON.stringify(run),committed);

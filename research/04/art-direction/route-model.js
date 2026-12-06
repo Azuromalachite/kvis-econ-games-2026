@@ -55,7 +55,7 @@ function motion(s,pace=.4){
  locate(s.from,s.path);locate(s.to,s.path);
  const duration=s.days*pace;let elapsed=0;
  function snapshot(){const p=Math.min(1,elapsed/duration),position=s.from+(s.to-s.from)*p;return Object.freeze({p,position,day:p===1?s.days:Math.floor(p*s.days+1e-9),done:p===1,...locate(position,s.path)});}
- return Object.freeze({snapshot,advance(seconds){if(!Number.isFinite(seconds)||seconds<0)throw new RangeError("Invalid time");elapsed=Math.min(duration,elapsed+seconds);if(duration-elapsed<1e-8)elapsed=duration;return snapshot();},skip(){elapsed=duration;return snapshot();}});
+ return Object.freeze({snapshot,advance(seconds){if(!Number.isFinite(seconds)||seconds<0)throw new RangeError("Invalid time");elapsed=Math.min(duration,elapsed+seconds);if(duration-elapsed<1e-8)elapsed=duration;return snapshot();},finishTraversal(){elapsed=duration;return snapshot();}});
 }
 window.KVIS04.overworld=Object.freeze({paths,locate,label,project,segments,appended,motion});
 })();

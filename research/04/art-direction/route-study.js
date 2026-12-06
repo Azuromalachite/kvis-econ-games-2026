@@ -47,7 +47,7 @@ for(const type of ["pointerup","pointercancel","lostpointercapture","blur"])$("h
 $("hold").addEventListener("keydown",e=>{if(![" ","ArrowRight"].includes(e.key)||$("hold").disabled)return;e.preventDefault();if(e.repeat)return;stop();manual=true;$("hold").dataset.moving="true";startMotion();});
 $("hold").addEventListener("keyup",e=>{if([" ","ArrowRight"].includes(e.key)){e.preventDefault();if(manual)stop();}});
 $("auto").onclick=()=>{if(automatic){stop();return;}stop();automatic=true;$("auto").textContent="Pause auto";startMotion();};
-$("skip").onclick=()=>{if(mover){stop();mover.skip();draw();$("continue").focus();}};
+$("skip").onclick=()=>{if(mover){stop();mover.finishTraversal();draw();$("continue").focus();}};
 $("continue").onclick=()=>{if(!active||(mover&&!mover.snapshot().done))return;nextSegment();};
 window.addEventListener("blur",stop);document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});reduced.addEventListener("change",()=>{stop();controls();});
 $("reset").onclick=()=>{stop();run=null;queue=[];active=null;mover=null;trace.removeAttribute("d");$("meter").value=0;$("ledger").textContent="No completed segments.";$("feedback").textContent="";$("stage").textContent="Ready";$("destination").textContent="Prepare at Sijilmasa";$("progress").textContent="Choose a departure action below.";marker(0);controls();renderChoices();};
