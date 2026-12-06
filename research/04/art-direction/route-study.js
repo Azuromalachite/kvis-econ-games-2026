@@ -18,7 +18,7 @@ function controls(){const moving=!!mover&&!mover.snapshot().done;$("hold").disab
 function draw(){const s=mover.snapshot();marker(s.position,s.path);$("meter").value=s.p;$("progress").textContent=s.day+" / "+active.days+" modeled travel units"+(s.done?" · reached "+O.label(active.to):"");
  const start=O.locate(active.from,active.path).fraction,lo=Math.min(start,s.fraction),hi=Math.max(start,s.fraction),length=road[s.path].getTotalLength();
  trace.setAttribute("d",O.paths[s.path]);trace.setAttribute("stroke",palette[s.path]);trace.setAttribute("stroke-dasharray","0 "+(lo*length)+" "+((hi-lo)*length)+" "+(length+1));
- if(s.done){stop();controls();}}
+ if(s.done){const focused=document.activeElement;stop();controls();if(focused===$("hold")||focused===$("auto")||focused===$("skip")||focused===document.body)$("continue").focus();}}
 function tick(now){frame=null;if(!mover||(!manual&&!automatic))return;if(last!==null)mover.advance(Math.min(.08,Math.max(0,(now-last)/1000)));last=now;draw();if(manual||automatic)frame=requestAnimationFrame(tick);}
 function startMotion(){if(frame===null){last=null;frame=requestAnimationFrame(tick);}}
 function nextSegment(){stop();active=queue.shift()||null;mover=null;trace.removeAttribute("d");$("meter").value=0;if(!active){reveal();return;}
@@ -29,7 +29,7 @@ function nextSegment(){stop();active=queue.shift()||null;mover=null;trace.remove
 }
 function reveal(){active=null;mover=null;$("meter").value=1;$("stage").textContent="Decision";$("destination").textContent=O.label(O.project(run.days).at(-1).to);$("progress").textContent="Traversal finished. No additional economic action was taken.";$("ledger").textContent=run.days.map((r,i)=>(i+1)+". "+r.stage).join("\n");controls();renderChoices();$("choices").querySelector("button")?.focus();}
 function button(label,action){const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=action;$("choices").append(b);}
-function commit(action){if(active||queue.length)return;const before=run?run.days.slice():[];$("feedback").textContent="";const result=action();if(result===false||typeof result==="string"||result?.ok===false||result?.issues?.length){$("feedback").textContent=typeof result==="string"?result:result?.reason||result?.issues?.join(" ")||"Action blocked by the existing engine.";return;}
+function commit(action){if(active||queue.length)return;const before=run?run.days.map(r=>({...r})):[];$("feedback").textContent="";const result=action();if(result===false||typeof result==="string"||result?.ok===false||result?.issues?.length){$("feedback").textContent=typeof result==="string"?result:result?.reason||result?.issues?.join(" ")||"Action blocked by the existing engine.";return;}
  queue=[...O.appended(before,run.days)];$("choices").replaceChildren();$("phase").textContent="Action committed. Complete presentation before the next decision.";nextSegment();}
 function renderChoices(){$("choices").replaceChildren();if(!run){$("phase").textContent="Prepare at Sijilmasa";button("Depart with trade kit",()=>commit(()=>{run=K.create($("seed").value,"trade");return true;}));return;}
  $("phase").textContent="Committed phase: "+run.phase+" · cash "+run.cash+" · water "+run.water+" · camel "+run.vigor;
@@ -49,7 +49,7 @@ $("hold").addEventListener("keyup",e=>{if([" ","ArrowRight"].includes(e.key)){e.
 $("auto").onclick=()=>{if(automatic){stop();return;}stop();automatic=true;$("auto").textContent="Pause auto";startMotion();};
 $("skip").onclick=()=>{if(mover){stop();mover.finishTraversal();draw();$("continue").focus();}};
 $("continue").onclick=()=>{if(!active||(mover&&!mover.snapshot().done))return;nextSegment();};
-window.addEventListener("blur",stop);document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});reduced.addEventListener("change",()=>{stop();controls();});
+window.addEventListener("blur",stop);document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});reduced.addEventListener("change",()=>{const focused=document.activeElement;stop();controls();if(reduced.matches&&mover&&!mover.snapshot().done&&(focused===$("hold")||focused===$("auto")))$("skip").focus();});
 $("reset").onclick=()=>{stop();run=null;queue=[];active=null;mover=null;trace.removeAttribute("d");$("meter").value=0;$("ledger").textContent="No completed segments.";$("feedback").textContent="";$("stage").textContent="Ready";$("destination").textContent="Prepare at Sijilmasa";$("progress").textContent="Choose a departure action below.";marker(0);controls();renderChoices();};
 $("reset").click();
 })();
