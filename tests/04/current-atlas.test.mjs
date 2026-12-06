@@ -262,3 +262,59 @@ test("XFER aligned replay identifies actual retreat/retry and closure, rejects t
   const row=X.run(A,E,"cedar",ps[0]);
   assert.throws(()=>S.replay(A,T,{...row,outcome:{...row.outcome,net:row.outcome.net+1}}));
 });
+
+test("XFER fresh-panel tree interning distinguishes ordered observations and rejects dead ends",()=>{
+  const M=require("../../research/04/strategy-phenotypes/matched-events.cjs");
+  const mock={root:seed=>({seed,phase:"setup"}),observation:s=>({phase:s.phase,value:s.value??null}),legal:s=>{
+    if(s.phase==="terminal"||s.seed==="dead")return [];
+    const actions=["a","b"].map((id,i)=>({id,apply:()=>({phase:"terminal",value:i+(s.seed==="changed"?1:0)})}));
+    return s.seed==="reverse"?actions.reverse():actions;
+  }};
+  const map=new Map(),a=M.internTree(mock,"first",map),b=M.internTree(mock,"duplicate",map),c=M.internTree(mock,"changed",map),d=M.internTree(mock,"reverse",map);
+  assert.equal(a.nodes,3);assert.equal(a.id,b.id);
+  assert.notEqual(a.id,c.id);assert.notEqual(a.id,d.id);
+  assert.equal(c.nodes,a.nodes);assert.throws(()=>M.internTree(mock,"dead",map));
+});
+test("XFER exact realized events retain rest, meeting and phase, but not resource parameters",()=>{
+  const M=require("../../research/04/strategy-phenotypes/matched-events.cjs");
+  const d=(stage,water,vigor)=>({stage,water,vigor});
+  const e={kind:"depart",from:"halt",to:"meeting",meeting:"absent",forced:null,cash:30,salt:1,days:[d("crossing",4,90),d("crossing",3,89)]};
+  const f={...e,cash:25,salt:2,days:[d("crossing",6,87),d("crossing",5,86)]};
+  assert.equal(M.signature([e]),M.signature([f]));
+  const rest={...f,days:[d("Rest at Tisarahla",null,99),...f.days]};
+  assert.notEqual(M.signature([e]),M.signature([rest]));
+  assert.equal(M.signature([e],true),M.signature([rest],true));
+  assert.notEqual(M.signature([e],true),M.signature([{...f,meeting:"present"}],true));
+  assert.notEqual(M.signature([e],true),M.signature([{...f,to:"walata"}],true));
+  assert.notEqual(M.signature([e],true),M.signature([{...f,days:[d("different",6,87),f.days[1]]}],true));
+  assert.equal(M.category("depart:1:1:8:0"),M.category("depart:1:1:10:1"));
+  assert.equal(M.category("local:1"),M.category("local:2"));
+  const a={seed:"a",episodes:[e],strict:M.signature([e]),route:M.signature([e],true)},b={seed:"a",episodes:[rest],strict:M.signature([rest]),route:M.signature([rest],true)};
+  const q=M.compareResources(a,b,true);
+  assert.deepEqual(q.channels.water,{cells:2,sum:4,abs:4,max:2});
+  assert.deepEqual(q.channels.cash,{cells:1,sum:-5,abs:5,max:5});
+  assert.deepEqual(q.channels.vigor,{cells:2,sum:-6,abs:6,max:3});
+  assert.throws(()=>M.compareResources(a,b,false));
+  assert.throws(()=>M.compareResources(a,{...b,seed:"other"},true));
+});
+test("XFER channel differences retain measured zero and equal pair weighting",()=>{
+  const M=require("../../research/04/strategy-phenotypes/matched-events.cjs");
+  const a=M.cellStats();
+  M.cell(a,null,5);M.cell(a,0,2);M.cell(a,5,null);M.cell(a,3,1);
+  assert.deepEqual(a,{cells:2,sum:0,abs:4,max:2});
+  const m=M.metric();M.addMetric(m,a);
+  const b=M.cellStats();M.cell(b,0,4);M.addMetric(m,b);M.addMetric(m,M.cellStats());
+  assert.equal(m.pairs,2);assert.equal(m.cells,3);assert.equal(m.signed,4);assert.equal(m.absolute,6);assert.equal(m.nonzero,2);assert.equal(m.max,4);
+});
+test("XFER matched-event replay preserves real outcomes, detects tampering and matches identical policies",()=>{
+  const M=require("../../research/04/strategy-phenotypes/matched-events.cjs");
+  const X=require("../../research/04/strategy-phenotypes/audit.cjs");
+  const ps=X.policies(A,E);
+  for(const seed of E.seeds)for(const p of ps.filter((_,i)=>i%63===0)){
+    const row=X.run(A,E,seed,p),a=M.replay(A,row),b=M.replay(A,row);
+    assert.deepEqual(a,b);assert.deepEqual(a.outcome,row.outcome);
+    assert.equal(a.episodes.reduce((n,x)=>n+x.days.length,0),row.outcome.days);
+    assert.equal(M.compareResources(a,b).channels.vigor.max,0);
+    assert.throws(()=>M.replay(A,{...row,outcome:{...row.outcome,net:row.outcome.net+1}}));
+  }
+});
