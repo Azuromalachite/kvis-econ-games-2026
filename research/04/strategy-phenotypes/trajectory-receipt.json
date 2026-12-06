@@ -1,0 +1,2435 @@
+{
+  "status": "exploratory",
+  "execution": "connector V8; native Node pending",
+  "engine": "a8f4f9a2f25789e59791d9628744274103e3dbae",
+  "adapter": "091457ea95c0688b8a9353c6f438f5f2c759519c",
+  "policySource": "897f13a3b7dee343efc3c6882015393e3e05a57d",
+  "cohortReceipt": "122492955a2c3ec8670b49f59ef6201f33593cad",
+  "results": {
+    "counts": {
+      "policies": 448,
+      "worlds": 31,
+      "runs": 13888,
+      "edges": 1856,
+      "clipped": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "phases": {
+      "setup": {
+        "actions": 13888,
+        "cash": {
+          "n": 0,
+          "sum": 0,
+          "gain": 0,
+          "tie": 0,
+          "loss": 0,
+          "mean": null
+        },
+        "condition": {
+          "n": 0,
+          "sum": 0,
+          "gain": 0,
+          "tie": 0,
+          "loss": 0,
+          "mean": null
+        },
+        "days": 486080,
+        "known": 0,
+        "waterPairs": 0,
+        "waterDown": 0,
+        "waterChange": 0,
+        "vigorPairs": 458304,
+        "vigorChange": -63488
+      },
+      "taghaza": {
+        "actions": 13888,
+        "cash": {
+          "n": 13888,
+          "sum": -127904,
+          "gain": 0,
+          "tie": 0,
+          "loss": 13888,
+          "mean": -9.209677419354838
+        },
+        "condition": {
+          "n": 13888,
+          "sum": -102928,
+          "gain": 0,
+          "tie": 0,
+          "loss": 13888,
+          "mean": -7.411290322580645
+        },
+        "days": 161728,
+        "known": 128128,
+        "waterPairs": 108864,
+        "waterDown": 108864,
+        "waterChange": -111552,
+        "vigorPairs": 131264,
+        "vigorChange": -90272
+      },
+      "taghaza-short": {
+        "actions": 2688,
+        "cash": {
+          "n": 2688,
+          "sum": 29568,
+          "gain": 2688,
+          "tie": 0,
+          "loss": 0,
+          "mean": 11
+        },
+        "condition": {
+          "n": 2688,
+          "sum": -5376,
+          "gain": 0,
+          "tie": 0,
+          "loss": 2688,
+          "mean": -2
+        },
+        "days": 18816,
+        "known": 10752,
+        "waterPairs": 5376,
+        "waterDown": 5376,
+        "waterChange": -8064,
+        "vigorPairs": 10752,
+        "vigorChange": 0
+      },
+      "halt": {
+        "actions": 13888,
+        "cash": {
+          "n": 13888,
+          "sum": -236096,
+          "gain": 0,
+          "tie": 0,
+          "loss": 13888,
+          "mean": -17
+        },
+        "condition": {
+          "n": 13888,
+          "sum": -34952,
+          "gain": 5120,
+          "tie": 760,
+          "loss": 8008,
+          "mean": -2.516705069124424
+        },
+        "days": 76384,
+        "known": 69440,
+        "waterPairs": 55552,
+        "waterDown": 55552,
+        "waterChange": -55552,
+        "vigorPairs": 55552,
+        "vigorChange": -83328
+      },
+      "meeting": {
+        "actions": 19416,
+        "cash": {
+          "n": 19416,
+          "sum": 0,
+          "gain": 0,
+          "tie": 19416,
+          "loss": 0,
+          "mean": 0
+        },
+        "condition": {
+          "n": 19416,
+          "sum": -57934,
+          "gain": 0,
+          "tie": 0,
+          "loss": 19416,
+          "mean": -2.9838277709105894
+        },
+        "days": 57934,
+        "known": 57934,
+        "waterPairs": 36047,
+        "waterDown": 36047,
+        "waterChange": -36047,
+        "vigorPairs": 36047,
+        "vigorChange": -36047
+      },
+      "returned": {
+        "actions": 15545,
+        "cash": {
+          "n": 5528,
+          "sum": -90708,
+          "gain": 0,
+          "tie": 0,
+          "loss": 5528,
+          "mean": -16.408827785817657
+        },
+        "condition": {
+          "n": 5528,
+          "sum": -19017,
+          "gain": 2095,
+          "tie": 0,
+          "loss": 3433,
+          "mean": -3.4401230101302462
+        },
+        "days": 29735,
+        "known": 27640,
+        "waterPairs": 22112,
+        "waterDown": 22112,
+        "waterChange": -22112,
+        "vigorPairs": 22112,
+        "vigorChange": -32264
+      },
+      "walata": {
+        "actions": 3871,
+        "cash": {
+          "n": 0,
+          "sum": 0,
+          "gain": 0,
+          "tie": 0,
+          "loss": 0,
+          "mean": null
+        },
+        "condition": {
+          "n": 0,
+          "sum": 0,
+          "gain": 0,
+          "tie": 0,
+          "loss": 0,
+          "mean": null
+        },
+        "days": 0,
+        "known": 0,
+        "waterPairs": 0,
+        "waterDown": 0,
+        "waterChange": 0,
+        "vigorPairs": 0,
+        "vigorChange": 0
+      },
+      "missed": {
+        "actions": 1385,
+        "cash": {
+          "n": 1385,
+          "sum": 0,
+          "gain": 0,
+          "tie": 1385,
+          "loss": 0,
+          "mean": 0
+        },
+        "condition": {
+          "n": 1385,
+          "sum": -4155,
+          "gain": 0,
+          "tie": 0,
+          "loss": 1385,
+          "mean": -3
+        },
+        "days": 4155,
+        "known": 4155,
+        "waterPairs": 2770,
+        "waterDown": 2770,
+        "waterChange": -2770,
+        "vigorPairs": 2770,
+        "vigorChange": -2770
+      }
+    },
+    "strata": {
+      "true/late": {
+        "worlds": 8,
+        "runs": 3584,
+        "arrival": {
+          "n": 3584,
+          "sum": 1196,
+          "gain": 1196,
+          "tie": 2388,
+          "loss": 0,
+          "mean": 0.33370535714285715
+        },
+        "net": {
+          "n": 3584,
+          "sum": -214551,
+          "gain": 472,
+          "tie": 14,
+          "loss": 3098,
+          "mean": -59.863560267857146
+        },
+        "days": {
+          "n": 3584,
+          "sum": 213356,
+          "gain": 3584,
+          "tie": 0,
+          "loss": 0,
+          "mean": 59.53013392857143
+        },
+        "retreats": {
+          "n": 3584,
+          "sum": 3614,
+          "gain": 2688,
+          "tie": 896,
+          "loss": 0,
+          "mean": 1.0083705357142858
+        },
+        "minCash": {
+          "n": 3584,
+          "sum": 49678,
+          "gain": 3398,
+          "tie": 186,
+          "loss": 0,
+          "mean": 13.861049107142858
+        },
+        "phases": {
+          "setup": {
+            "actions": 3584,
+            "cash": {
+              "n": 0,
+              "sum": 0,
+              "gain": 0,
+              "tie": 0,
+              "loss": 0,
+              "mean": null
+            },
+            "condition": {
+              "n": 0,
+              "sum": 0,
+              "gain": 0,
+              "tie": 0,
+              "loss": 0,
+              "mean": null
+            },
+            "days": 125440,
+            "known": 0,
+            "waterPairs": 0,
+            "waterDown": 0,
+            "waterChange": 0,
+            "vigorPairs": 118272,
+            "vigorChange": -16384
+          },
+          "taghaza": {
+            "actions": 3584,
+            "cash": {
+              "n": 3584,
+              "sum": -48384,
+              "gain": 0,
+              "tie": 0,
+              "loss": 3584,
+              "mean": -13.5
+            },
+            "condition": {
+              "n": 3584,
+              "sum": -33152,
+              "gain": 0,
+              "tie": 0,
+              "loss": 3584,
+              "mean": -9.25
+            },
+            "days": 34048,
+            "known": 28672,
+            "waterPairs": 21504,
+            "waterDown": 21504,
+            "waterChange": -23296,
+            "vigorPairs": 25088,
+            "vigorChange": -23296
+          },
+          "taghaza-short": {
+            "actions": 1792,
+            "cash": {
+              "n": 1792,
+              "sum": 19712,
+              "gain": 1792,
+              "tie": 0,
+              "loss": 0,
+              "mean": 11
+            },
+            "condition": {
+              "n": 1792,
+              "sum": -3584,
+              "gain": 0,
+              "tie": 0,
+              "loss": 1792,
+              "mean": -2
+            },
+            "days": 12544,
+            "known": 7168,
+            "waterPairs": 3584,
+            "waterDown": 3584,
+            "waterChange": -5376,
+            "vigorPairs": 7168,
+            "vigorChange": 0
+          },
+          "halt": {
+            "actions": 3584,
+            "cash": {
+              "n": 3584,
+              "sum": -60928,
+              "gain": 0,
+              "tie": 0,
+              "loss": 3584,
+              "mean": -17
+            },
+            "condition": {
+              "n": 3584,
+              "sum": -6784,
+              "gain": 1792,
+              "tie": 0,
+              "loss": 1792,
+              "mean": -1.8928571428571428
+            },
+            "days": 19712,
+            "known": 17920,
+            "waterPairs": 14336,
+            "waterDown": 14336,
+            "waterChange": -14336,
+            "vigorPairs": 14336,
+            "vigorChange": -21504
+          },
+          "meeting": {
+            "actions": 4810,
+            "cash": {
+              "n": 4810,
+              "sum": 0,
+              "gain": 0,
+              "tie": 4810,
+              "loss": 0,
+              "mean": 0
+            },
+            "condition": {
+              "n": 4810,
+              "sum": -15026,
+              "gain": 0,
+              "tie": 0,
+              "loss": 4810,
+              "mean": -3.123908523908524
+            },
+            "days": 15026,
+            "known": 15026,
+            "waterPairs": 9320,
+            "waterDown": 9320,
+            "waterChange": -9320,
+            "vigorPairs": 9320,
+            "vigorChange": -9320
+          },
+          "returned": {
+            "actions": 3614,
+            "cash": {
+              "n": 1226,
+              "sum": -19890,
+              "gain": 0,
+              "tie": 0,
+              "loss": 1226,
+              "mean": -16.223491027732464
+            },
+            "condition": {
+              "n": 1226,
+              "sum": -4157,
+              "gain": 456,
+              "tie": 0,
+              "loss": 770,
+              "mean": -3.390701468189233
+            },
+            "days": 6586,
+            "known": 6130,
+            "waterPairs": 4904,
+            "waterDown": 4904,
+            "waterChange": -4904,
+            "vigorPairs": 4904,
+            "vigorChange": -7100
+          },
+          "walata": {
+            "actions": 1196,
+            "cash": {
+              "n": 0,
+              "sum": 0,
+              "gain": 0,
+              "tie": 0,
+              "loss": 0,
+              "mean": null
+            },
+            "condition": {
+              "n": 0,
+              "sum": 0,
+              "gain": 0,
+              "tie": 0,
+              "loss": 0,
+              "mean": null
+            },
+            "days": 0,
+            "known": 0,
+            "waterPairs": 0,
+            "waterDown": 0,
+            "waterChange": 0,
+            "vigorPairs": 0,
+            "vigorChange": 0
+          }
+        }
+      },
+      "false/late": {
+        "worlds": 11,
+        "runs": 4928,
+        "arrival": {
+          "n": 4928,
+          "sum": 1719,
+          "gain": 1719,
+          "tie": 3209,
+          "loss": 0,
+          "mean": 0.34882305194805197
+        },
+        "net": {
+          "n": 4928,
+          "sum": -283775,
+          "gain": 715,
+          "tie": 20,
+          "loss": 4193,
+          "mean": -57.58421266233766
+        },
+        "days": {
+          "n": 4928,
+          "sum": 294152,
+          "gain": 4928,
+          "tie": 0,
+          "loss": 0,
+          "mean": 59.689935064935064
+        },
+        "retreats": {
+          "n": 4928,
+          "sum": 4993,
+          "gain": 3696,
+          "tie": 1232,
+          "loss": 0,
+          "mean": 1.0131899350649352
+        },
+        "minCash": {
+          "n": 4928,
+          "sum": 73360,
+          "gain": 4718,
+          "tie": 210,
+          "loss": 0,
+          "mean": 14.886363636363637
+        },
+        "phases": {
+          "setup": {
+            "actions": 4928,
+            "cash": {
+              "n": 0,
+              "sum": 0,
+              "gain": 0,
+              "tie": 0,
+              "loss": 0,
+              "mean": null
+            },
+            "condition": {
+              "n": 0,
+              "sum": 0,
+              "gain": 0,
+              "tie": 0,
+              "loss": 0,
+              "mean": null
+            },
+            "days": 172480,
+            "known": 0,
+            "waterPairs": 0,
+            "waterDown": 0,
+            "waterChange": 0,
+            "vigorPairs": 162624,
+            "vigorChange": -22528
+          },
+          "taghaza": {
+            "actions": 4928,
+            "cash": {
+              "n": 4928,
+              "sum": -32032,
+              "gain": 0,
+              "tie": 0,
+              "loss": 4928,
+              "mean": -6.5
+            },
+            "condition": {
+              "n": 4928,
+              "sum": -30800,
+              "gain": 0,
+              "tie": 0,
+              "loss": 4928,
+              "mean": -6.25
+            },
+            "days": 64064,
+            "known": 49280,
+            "waterPairs": 44352,
+            "waterDown": 44352,
+            "waterChange": -44352,
+            "vigorPairs": 54208,
+            "vigorChange": -32032
+          },
+          "halt": {
+            "actions": 4928,
+            "cash": {
+              "n": 4928,
+              "sum": -83776,
+              "gain": 0,
+              "tie": 0,
+              "loss": 4928,
+              "mean": -17
+            },
+            "condition": {
+              "n": 4928,
+              "sum": -14344,
+              "gain": 1408,
+              "tie": 440,
+              "loss": 3080,
+              "mean": -2.9107142857142856
+            },
+            "days": 27104,
+            "known": 24640,
+            "waterPairs": 19712,
+            "waterDown": 19712,
+            "waterChange": -19712,
+            "vigorPairs": 19712,
+            "vigorChange": -29568
+          },
+          "meeting": {
+            "actions": 6712,
+            "cash": {
+              "n": 6712,
+              "sum": 0,
+              "gain": 0,
+              "tie": 6712,
+              "loss": 0,
+              "mean": 0
+            },
+            "condition": {
+              "n": 6712,
+              "sum": -20881,
+              "gain": 0,
+              "tie": 0,
+              "loss": 6712,
+              "mean": -3.110995232419547
+            },
+            "days": 20881,
+            "known": 20881,
+            "waterPairs": 12937,
+            "waterDown": 12937,
+            "waterChange": -12937,
+            "vigorPairs": 12937,
+            "vigorChange": -12937
+          },
+          "returned": {
+            "actions": 4993,
+            "cash": {
+              "n": 1784,
+              "sum": -29136,
+              "gain": 0,
+              "tie": 0,
+              "loss": 1784,
+              "mean": -16.331838565022423
+            },
+            "condition": {
+              "n": 1784,
+              "sum": -6134,
+              "gain": 703,
+              "tie": 0,
+              "loss": 1081,
+              "mean": -3.438340807174888
+            },
+            "days": 9623,
+            "known": 8920,
+            "waterPairs": 7136,
+            "waterDown": 7136,
+            "waterChange": -7136,
+            "vigorPairs": 7136,
+            "vigorChange": -10500
+          },
+          "walata": {
+            "actions": 1719,
+            "cash": {
+              "n": 0,
+              "sum": 0,
+              "gain": 0,
+              "tie": 0,
+              "loss": 0,
+              "mean": null
+            },
+            "condition": {
+              "n": 0,
+              "sum": 0,
+              "gain": 0,
+              "tie": 0,
+              "loss": 0,
+              "mean": null
+            },
+            "days": 0,
+            "known": 0,
+            "waterPairs": 0,
+            "waterDown": 0,
+            "waterChange": 0,
+            "vigorPairs": 0,
+            "vigorChange": 0
+          }
+        }
+      },
+      "true/missed": {
+        "worlds": 4,
+        "runs": 1792,
+        "arrival": {
+          "n": 1792,
+          "sum": 240,
+          "gain": 240,
+          "tie": 1552,
+          "loss": 0,
+          "mean": 0.13392857142857142
+        },
+        "net": {
+          "n": 1792,
+          "sum": -138318,
+          "gain": 8,
+          "tie": 9,
+          "loss": 1775,
+          "mean": -77.18638392857143
+        },
+        "days": {
+          "n": 1792,
+          "sum": 108564,
+          "gain": 1792,
+          "tie": 0,
+          "loss": 0,
+          "mean": 60.582589285714285
+        },
+        "retreats": {
+          "n": 1792,
+          "sum": 2324,
+          "gain": 1792,
+          "tie": 0,
+          "loss": 0,
+          "mean": 1.296875
+        },
+        "minCash": {
+          "n": 1792,
+          "sum": 21464,
+          "gain": 1647,
+          "tie": 145,
+          "loss": 0,
+          "mean": 11.977678571428571
+        },
+        "phases": {
+          "setup": {
+            "actions": 1792,
+            "cash": {
+              "n": 0,
+              "sum": 0,
+              "gain": 0,
+              "tie": 0,
+              "loss": 0,
+              "mean": null
+            },
+            "condition": {
+              "n": 0,
+              "sum": 0,
+              "gain": 0,
+              "tie": 0,
+              "loss": 0,
+              "mean": null
+            },
+            "days": 62720,
+            "known": 0,
+            "waterPairs": 0,
+            "waterDown": 0,
+            "waterChange": 0,
+            "vigorPairs": 59136,
+            "vigorChange": -8192
+          },
+          "taghaza": {
+            "actions": 1792,
+            "cash": {
+              "n": 1792,
+              "sum": -24192,
+              "gain": 0,
+              "tie": 0,
+              "loss": 1792,
+              "mean": -13.5
+            },
+            "condition": {
+              "n": 1792,
+              "sum": -16576,
+              "gain": 0,
+              "tie": 0,
+              "loss": 1792,
+              "mean": -9.25
+            },
+            "days": 17024,
+            "known": 14336,
+            "waterPairs": 10752,
+            "waterDown": 10752,
+            "waterChange": -11648,
+            "vigorPairs": 12544,
+            "vigorChange": -11648
+          },
+          "taghaza-short": {
+            "actions": 896,
+            "cash": {
+              "n": 896,
+              "sum": 9856,
+              "gain": 896,
+              "tie": 0,
+              "loss": 0,
+              "mean": 11
+            },
+            "condition": {
+              "n": 896,
+              "sum": -1792,
+              "gain": 0,
+              "tie": 0,
+              "loss": 896,
+              "mean": -2
+            },
+            "days": 6272,
+            "known": 3584,
+            "waterPairs": 1792,
+            "waterDown": 1792,
+            "waterChange": -2688,
+            "vigorPairs": 3584,
+            "vigorChange": 0
+          },
+          "halt": {
+            "actions": 1792,
+            "cash": {
+              "n": 1792,
+              "sum": -30464,
+              "gain": 0,
+              "tie": 0,
+              "loss": 1792,
+              "mean": -17
+            },
+            "condition": {
+              "n": 1792,
+              "sum": -3392,
+              "gain": 896,
+              "tie": 0,
+              "loss": 896,
+              "mean": -1.8928571428571428
+            },
+            "days": 9856,
+            "known": 8960,
+            "waterPairs": 7168,
+            "waterDown": 7168,
+            "waterChange": -7168,
+            "vigorPairs": 7168,
+            "vigorChange": -10752
+          },
+          "meeting": {
+            "actions": 2564,
+            "cash": {
+              "n": 2564,
+              "sum": 0,
+              "gain": 0,
+              "tie": 2564,
+              "loss": 0,
+              "mean": 0
+            },
+            "condition": {
+              "n": 2564,
+              "sum": -7109,
+              "gain": 0,
+              "tie": 0,
+              "loss": 2564,
+              "mean": -2.7726209048361934
+            },
+            "days": 7109,
+            "known": 7109,
+            "waterPairs": 4472,
+            "waterDown": 4472,
+            "waterChange": -4472,
+            "vigorPairs": 4472,
+            "vigorChange": -4472
+          },
+          "returned": {
+            "actions": 2324,
+            "cash": {
+              "n": 772,
+              "sum": -12648,
+              "gain": 0,
+              "tie": 0,
+              "loss": 772,
+              "mean": -16.383419689119172
+            },
+            "condition": {
+              "n": 772,
+              "sum": -2816,
+              "gain": 256,
+              "tie": 0,
+              "loss": 516,
+              "mean": -3.6476683937823835
+            },
+            "days": 4116,
+            "known": 3860,
+            "waterPairs": 3088,
+            "waterDown": 3088,
+            "waterChange": -3088,
+            "vigorPairs": 3088,
+            "vigorChange": -4384
+          },
+          "walata": {
+            "actions": 240,
+            "cash": {
+              "n": 0,
+              "sum": 0,
+              "gain": 0,
+              "tie": 0,
+              "loss": 0,
+              "mean": null
+            },
+            "condition": {
+              "n": 0,
+              "sum": 0,
+              "gain": 0,
+              "tie": 0,
+              "loss": 0,
+              "mean": null
+            },
+            "days": 0,
+            "known": 0,
+            "waterPairs": 0,
+            "waterDown": 0,
+            "waterChange": 0,
+            "vigorPairs": 0,
+            "vigorChange": 0
+          },
+          "missed": {
+            "actions": 489,
+            "cash": {
+              "n": 489,
+              "sum": 0,
+              "gain": 0,
+              "tie": 489,
+              "loss": 0,
+              "mean": 0
+            },
+            "condition": {
+              "n": 489,
+              "sum": -1467,
+              "gain": 0,
+              "tie": 0,
+              "loss": 489,
+              "mean": -3
+            },
+            "days": 1467,
+            "known": 1467,
+            "waterPairs": 978,
+            "waterDown": 978,
+            "waterChange": -978,
+            "vigorPairs": 978,
+            "vigorChange": -978
+          }
+        }
+      },
+      "false/missed": {
+        "worlds": 8,
+        "runs": 3584,
+        "arrival": {
+          "n": 3584,
+          "sum": 716,
+          "gain": 716,
+          "tie": 2868,
+          "loss": 0,
+          "mean": 0.19977678571428573
+        },
+        "net": {
+          "n": 3584,
+          "sum": -251854,
+          "gain": 123,
+          "tie": 26,
+          "loss": 3435,
+          "mean": -70.27176339285714
+        },
+        "days": {
+          "n": 3584,
+          "sum": 218760,
+          "gain": 3584,
+          "tie": 0,
+          "loss": 0,
+          "mean": 61.03794642857143
+        },
+        "retreats": {
+          "n": 3584,
+          "sum": 4614,
+          "gain": 3584,
+          "tie": 0,
+          "loss": 0,
+          "mean": 1.2873883928571428
+        },
+        "minCash": {
+          "n": 3584,
+          "sum": 48214,
+          "gain": 3368,
+          "tie": 216,
+          "loss": 0,
+          "mean": 13.452566964285714
+        },
+        "phases": {
+          "setup": {
+            "actions": 3584,
+            "cash": {
+              "n": 0,
+              "sum": 0,
+              "gain": 0,
+              "tie": 0,
+              "loss": 0,
+              "mean": null
+            },
+            "condition": {
+              "n": 0,
+              "sum": 0,
+              "gain": 0,
+              "tie": 0,
+              "loss": 0,
+              "mean": null
+            },
+            "days": 125440,
+            "known": 0,
+            "waterPairs": 0,
+            "waterDown": 0,
+            "waterChange": 0,
+            "vigorPairs": 118272,
+            "vigorChange": -16384
+          },
+          "taghaza": {
+            "actions": 3584,
+            "cash": {
+              "n": 3584,
+              "sum": -23296,
+              "gain": 0,
+              "tie": 0,
+              "loss": 3584,
+              "mean": -6.5
+            },
+            "condition": {
+              "n": 3584,
+              "sum": -22400,
+              "gain": 0,
+              "tie": 0,
+              "loss": 3584,
+              "mean": -6.25
+            },
+            "days": 46592,
+            "known": 35840,
+            "waterPairs": 32256,
+            "waterDown": 32256,
+            "waterChange": -32256,
+            "vigorPairs": 39424,
+            "vigorChange": -23296
+          },
+          "halt": {
+            "actions": 3584,
+            "cash": {
+              "n": 3584,
+              "sum": -60928,
+              "gain": 0,
+              "tie": 0,
+              "loss": 3584,
+              "mean": -17
+            },
+            "condition": {
+              "n": 3584,
+              "sum": -10432,
+              "gain": 1024,
+              "tie": 320,
+              "loss": 2240,
+              "mean": -2.9107142857142856
+            },
+            "days": 19712,
+            "known": 17920,
+            "waterPairs": 14336,
+            "waterDown": 14336,
+            "waterChange": -14336,
+            "vigorPairs": 14336,
+            "vigorChange": -21504
+          },
+          "meeting": {
+            "actions": 5330,
+            "cash": {
+              "n": 5330,
+              "sum": 0,
+              "gain": 0,
+              "tie": 5330,
+              "loss": 0,
+              "mean": 0
+            },
+            "condition": {
+              "n": 5330,
+              "sum": -14918,
+              "gain": 0,
+              "tie": 0,
+              "loss": 5330,
+              "mean": -2.798874296435272
+            },
+            "days": 14918,
+            "known": 14918,
+            "waterPairs": 9318,
+            "waterDown": 9318,
+            "waterChange": -9318,
+            "vigorPairs": 9318,
+            "vigorChange": -9318
+          },
+          "returned": {
+            "actions": 4614,
+            "cash": {
+              "n": 1746,
+              "sum": -29034,
+              "gain": 0,
+              "tie": 0,
+              "loss": 1746,
+              "mean": -16.628865979381445
+            },
+            "condition": {
+              "n": 1746,
+              "sum": -5910,
+              "gain": 680,
+              "tie": 0,
+              "loss": 1066,
+              "mean": -3.3848797250859106
+            },
+            "days": 9410,
+            "known": 8730,
+            "waterPairs": 6984,
+            "waterDown": 6984,
+            "waterChange": -6984,
+            "vigorPairs": 6984,
+            "vigorChange": -10280
+          },
+          "walata": {
+            "actions": 716,
+            "cash": {
+              "n": 0,
+              "sum": 0,
+              "gain": 0,
+              "tie": 0,
+              "loss": 0,
+              "mean": null
+            },
+            "condition": {
+              "n": 0,
+              "sum": 0,
+              "gain": 0,
+              "tie": 0,
+              "loss": 0,
+              "mean": null
+            },
+            "days": 0,
+            "known": 0,
+            "waterPairs": 0,
+            "waterDown": 0,
+            "waterChange": 0,
+            "vigorPairs": 0,
+            "vigorChange": 0
+          },
+          "missed": {
+            "actions": 896,
+            "cash": {
+              "n": 896,
+              "sum": 0,
+              "gain": 0,
+              "tie": 896,
+              "loss": 0,
+              "mean": 0
+            },
+            "condition": {
+              "n": 896,
+              "sum": -2688,
+              "gain": 0,
+              "tie": 0,
+              "loss": 896,
+              "mean": -3
+            },
+            "days": 2688,
+            "known": 2688,
+            "waterPairs": 1792,
+            "waterDown": 1792,
+            "waterChange": -1792,
+            "vigorPairs": 1792,
+            "vigorChange": -1792
+          }
+        }
+      }
+    },
+    "paired": {
+      "true/late": {
+        "retry": {
+          "arrival": {
+            "n": 1792,
+            "sum": 300,
+            "gain": 300,
+            "tie": 1492,
+            "loss": 0,
+            "mean": 0.16741071428571427
+          },
+          "net": {
+            "n": 1792,
+            "sum": 1257,
+            "gain": 300,
+            "tie": 574,
+            "loss": 918,
+            "mean": 0.7014508928571429
+          },
+          "days": {
+            "n": 1792,
+            "sum": 9964,
+            "gain": 1218,
+            "tie": 574,
+            "loss": 0,
+            "mean": 5.560267857142857
+          },
+          "retreats": {
+            "n": 1792,
+            "sum": 926,
+            "gain": 922,
+            "tie": 870,
+            "loss": 0,
+            "mean": 0.5167410714285714
+          },
+          "minCash": {
+            "n": 1792,
+            "sum": -19890,
+            "gain": 0,
+            "tie": 574,
+            "loss": 1218,
+            "mean": -11.099330357142858
+          }
+        },
+        "wait": {
+          "arrival": {
+            "n": 1792,
+            "sum": 808,
+            "gain": 808,
+            "tie": 984,
+            "loss": 0,
+            "mean": 0.45089285714285715
+          },
+          "net": {
+            "n": 1792,
+            "sum": 66199,
+            "gain": 896,
+            "tie": 896,
+            "loss": 0,
+            "mean": 36.94140625
+          },
+          "days": {
+            "n": 1792,
+            "sum": -2076,
+            "gain": 526,
+            "tie": 896,
+            "loss": 370,
+            "mean": -1.1584821428571428
+          },
+          "retreats": {
+            "n": 1792,
+            "sum": -1178,
+            "gain": 0,
+            "tie": 896,
+            "loss": 896,
+            "mean": -0.6573660714285714
+          },
+          "minCash": {
+            "n": 1792,
+            "sum": 6338,
+            "gain": 370,
+            "tie": 1422,
+            "loss": 0,
+            "mean": 3.536830357142857
+          }
+        },
+        "rest": {
+          "arrival": {
+            "n": 1792,
+            "sum": -24,
+            "gain": 0,
+            "tie": 1768,
+            "loss": 24,
+            "mean": -0.013392857142857142
+          },
+          "net": {
+            "n": 1792,
+            "sum": -5231,
+            "gain": 50,
+            "tie": 37,
+            "loss": 1705,
+            "mean": -2.9190848214285716
+          },
+          "days": {
+            "n": 1792,
+            "sum": 1604,
+            "gain": 1715,
+            "tie": 3,
+            "loss": 74,
+            "mean": 0.8950892857142857
+          },
+          "retreats": {
+            "n": 1792,
+            "sum": -50,
+            "gain": 0,
+            "tie": 1742,
+            "loss": 50,
+            "mean": -0.027901785714285716
+          },
+          "minCash": {
+            "n": 1792,
+            "sum": -3166,
+            "gain": 74,
+            "tie": 37,
+            "loss": 1681,
+            "mean": -1.7667410714285714
+          }
+        },
+        "water": {
+          "arrival": {
+            "n": 1792,
+            "sum": 772,
+            "gain": 790,
+            "tie": 984,
+            "loss": 18,
+            "mean": 0.43080357142857145
+          },
+          "net": {
+            "n": 1792,
+            "sum": 60329,
+            "gain": 936,
+            "tie": 34,
+            "loss": 822,
+            "mean": 33.665736607142854
+          },
+          "days": {
+            "n": 1792,
+            "sum": -3124,
+            "gain": 472,
+            "tie": 764,
+            "loss": 556,
+            "mean": -1.7433035714285714
+          },
+          "retreats": {
+            "n": 1792,
+            "sum": -1258,
+            "gain": 0,
+            "tie": 856,
+            "loss": 936,
+            "mean": -0.7020089285714286
+          },
+          "minCash": {
+            "n": 1792,
+            "sum": 3630,
+            "gain": 482,
+            "tie": 34,
+            "loss": 1276,
+            "mean": 2.025669642857143
+          }
+        },
+        "load": {
+          "arrival": {
+            "n": 1792,
+            "sum": 10,
+            "gain": 10,
+            "tie": 1782,
+            "loss": 0,
+            "mean": 0.005580357142857143
+          },
+          "net": {
+            "n": 1792,
+            "sum": 2087,
+            "gain": 1704,
+            "tie": 0,
+            "loss": 88,
+            "mean": 1.1646205357142858
+          },
+          "days": {
+            "n": 1792,
+            "sum": 290,
+            "gain": 76,
+            "tie": 1716,
+            "loss": 0,
+            "mean": 0.16183035714285715
+          },
+          "retreats": {
+            "n": 1792,
+            "sum": 22,
+            "gain": 22,
+            "tie": 1770,
+            "loss": 0,
+            "mean": 0.012276785714285714
+          },
+          "minCash": {
+            "n": 1792,
+            "sum": 1180,
+            "gain": 1694,
+            "tie": 0,
+            "loss": 98,
+            "mean": 0.6584821428571429
+          }
+        },
+        "salt": {
+          "arrival": {
+            "n": 1792,
+            "sum": -42,
+            "gain": 0,
+            "tie": 1750,
+            "loss": 42,
+            "mean": -0.0234375
+          },
+          "net": {
+            "n": 1792,
+            "sum": 16147,
+            "gain": 663,
+            "tie": 0,
+            "loss": 1129,
+            "mean": 9.010602678571429
+          },
+          "days": {
+            "n": 1792,
+            "sum": -1132,
+            "gain": 22,
+            "tie": 1522,
+            "loss": 248,
+            "mean": -0.6316964285714286
+          },
+          "retreats": {
+            "n": 1792,
+            "sum": -86,
+            "gain": 0,
+            "tie": 1706,
+            "loss": 86,
+            "mean": -0.04799107142857143
+          },
+          "minCash": {
+            "n": 1792,
+            "sum": -6480,
+            "gain": 128,
+            "tie": 0,
+            "loss": 1664,
+            "mean": -3.6160714285714284
+          }
+        },
+        "pack": {
+          "arrival": {
+            "n": 4096,
+            "sum": -20,
+            "gain": 7,
+            "tie": 4062,
+            "loss": 27,
+            "mean": -0.0048828125
+          },
+          "net": {
+            "n": 4096,
+            "sum": -1107,
+            "gain": 1650,
+            "tie": 32,
+            "loss": 2414,
+            "mean": -0.270263671875
+          },
+          "days": {
+            "n": 4096,
+            "sum": -434,
+            "gain": 97,
+            "tie": 3860,
+            "loss": 139,
+            "mean": -0.10595703125
+          },
+          "retreats": {
+            "n": 4096,
+            "sum": -40,
+            "gain": 16,
+            "tie": 4024,
+            "loss": 56,
+            "mean": -0.009765625
+          },
+          "minCash": {
+            "n": 4096,
+            "sum": 922,
+            "gain": 1670,
+            "tie": 32,
+            "loss": 2394,
+            "mean": 0.22509765625
+          }
+        }
+      },
+      "false/late": {
+        "retry": {
+          "arrival": {
+            "n": 2464,
+            "sum": 487,
+            "gain": 487,
+            "tie": 1977,
+            "loss": 0,
+            "mean": 0.1976461038961039
+          },
+          "net": {
+            "n": 2464,
+            "sum": 6121,
+            "gain": 487,
+            "tie": 699,
+            "loss": 1278,
+            "mean": 2.4841720779220777
+          },
+          "days": {
+            "n": 2464,
+            "sum": 14488,
+            "gain": 1765,
+            "tie": 699,
+            "loss": 0,
+            "mean": 5.87987012987013
+          },
+          "retreats": {
+            "n": 2464,
+            "sum": 1297,
+            "gain": 1282,
+            "tie": 1182,
+            "loss": 0,
+            "mean": 0.5263798701298701
+          },
+          "minCash": {
+            "n": 2464,
+            "sum": -29136,
+            "gain": 0,
+            "tie": 699,
+            "loss": 1765,
+            "mean": -11.824675324675324
+          }
+        },
+        "wait": {
+          "arrival": {
+            "n": 2464,
+            "sum": 1077,
+            "gain": 1077,
+            "tie": 1387,
+            "loss": 0,
+            "mean": 0.43709415584415584
+          },
+          "net": {
+            "n": 2464,
+            "sum": 89229,
+            "gain": 1232,
+            "tie": 1232,
+            "loss": 0,
+            "mean": 36.21306818181818
+          },
+          "days": {
+            "n": 2464,
+            "sum": -3306,
+            "gain": 667,
+            "tie": 1232,
+            "loss": 565,
+            "mean": -1.3417207792207793
+          },
+          "retreats": {
+            "n": 2464,
+            "sum": -1643,
+            "gain": 0,
+            "tie": 1232,
+            "loss": 1232,
+            "mean": -0.666801948051948
+          },
+          "minCash": {
+            "n": 2464,
+            "sum": 9790,
+            "gain": 565,
+            "tie": 1899,
+            "loss": 0,
+            "mean": 3.9732142857142856
+          }
+        },
+        "rest": {
+          "arrival": {
+            "n": 2464,
+            "sum": -15,
+            "gain": 0,
+            "tie": 2449,
+            "loss": 15,
+            "mean": -0.006087662337662338
+          },
+          "net": {
+            "n": 2464,
+            "sum": -6611,
+            "gain": 43,
+            "tie": 53,
+            "loss": 2368,
+            "mean": -2.6830357142857144
+          },
+          "days": {
+            "n": 2464,
+            "sum": 2718,
+            "gain": 2406,
+            "tie": 0,
+            "loss": 58,
+            "mean": 1.1030844155844155
+          },
+          "retreats": {
+            "n": 2464,
+            "sum": -43,
+            "gain": 0,
+            "tie": 2421,
+            "loss": 43,
+            "mean": -0.0174512987012987
+          },
+          "minCash": {
+            "n": 2464,
+            "sum": -5358,
+            "gain": 58,
+            "tie": 53,
+            "loss": 2353,
+            "mean": -2.174512987012987
+          }
+        },
+        "water": {
+          "arrival": {
+            "n": 2464,
+            "sum": 1055,
+            "gain": 1066,
+            "tie": 1387,
+            "loss": 11,
+            "mean": 0.4281655844155844
+          },
+          "net": {
+            "n": 2464,
+            "sum": 82149,
+            "gain": 1264,
+            "tie": 53,
+            "loss": 1147,
+            "mean": 33.33969155844156
+          },
+          "days": {
+            "n": 2464,
+            "sum": -4180,
+            "gain": 632,
+            "tie": 1085,
+            "loss": 747,
+            "mean": -1.6964285714285714
+          },
+          "retreats": {
+            "n": 2464,
+            "sum": -1707,
+            "gain": 0,
+            "tie": 1200,
+            "loss": 1264,
+            "mean": -0.692775974025974
+          },
+          "minCash": {
+            "n": 2464,
+            "sum": 4628,
+            "gain": 643,
+            "tie": 53,
+            "loss": 1768,
+            "mean": 1.8782467532467533
+          }
+        },
+        "load": {
+          "arrival": {
+            "n": 2464,
+            "sum": -15,
+            "gain": 0,
+            "tie": 2449,
+            "loss": 15,
+            "mean": -0.006087662337662338
+          },
+          "net": {
+            "n": 2464,
+            "sum": -5071,
+            "gain": 43,
+            "tie": 120,
+            "loss": 2301,
+            "mean": -2.0580357142857144
+          },
+          "days": {
+            "n": 2464,
+            "sum": -516,
+            "gain": 0,
+            "tie": 2339,
+            "loss": 125,
+            "mean": -0.20941558441558442
+          },
+          "retreats": {
+            "n": 2464,
+            "sum": -43,
+            "gain": 0,
+            "tie": 2421,
+            "loss": 43,
+            "mean": -0.0174512987012987
+          },
+          "minCash": {
+            "n": 2464,
+            "sum": -3818,
+            "gain": 58,
+            "tie": 120,
+            "loss": 2286,
+            "mean": -1.5495129870129871
+          }
+        },
+        "salt": {
+          "arrival": {
+            "n": 2464,
+            "sum": -25,
+            "gain": 0,
+            "tie": 2439,
+            "loss": 25,
+            "mean": -0.010146103896103896
+          },
+          "net": {
+            "n": 2464,
+            "sum": 24939,
+            "gain": 924,
+            "tie": 0,
+            "loss": 1540,
+            "mean": 10.121347402597403
+          },
+          "days": {
+            "n": 2464,
+            "sum": -972,
+            "gain": 0,
+            "tie": 2224,
+            "loss": 240,
+            "mean": -0.3944805194805195
+          },
+          "retreats": {
+            "n": 2464,
+            "sum": -77,
+            "gain": 0,
+            "tie": 2387,
+            "loss": 77,
+            "mean": -0.03125
+          },
+          "minCash": {
+            "n": 2464,
+            "sum": -10182,
+            "gain": 102,
+            "tie": 0,
+            "loss": 2362,
+            "mean": -4.132305194805195
+          }
+        },
+        "pack": {
+          "arrival": {
+            "n": 5632,
+            "sum": -15,
+            "gain": 6,
+            "tie": 5605,
+            "loss": 21,
+            "mean": -0.0026633522727272725
+          },
+          "net": {
+            "n": 5632,
+            "sum": -762,
+            "gain": 2349,
+            "tie": 9,
+            "loss": 3274,
+            "mean": -0.13529829545454544
+          },
+          "days": {
+            "n": 5632,
+            "sum": -500,
+            "gain": 56,
+            "tie": 5426,
+            "loss": 150,
+            "mean": -0.08877840909090909
+          },
+          "retreats": {
+            "n": 5632,
+            "sum": -44,
+            "gain": 18,
+            "tie": 5552,
+            "loss": 62,
+            "mean": -0.0078125
+          },
+          "minCash": {
+            "n": 5632,
+            "sum": 835,
+            "gain": 2364,
+            "tie": 9,
+            "loss": 3259,
+            "mean": 0.14825994318181818
+          }
+        }
+      },
+      "true/missed": {
+        "retry": {
+          "arrival": {
+            "n": 896,
+            "sum": 240,
+            "gain": 240,
+            "tie": 656,
+            "loss": 0,
+            "mean": 0.26785714285714285
+          },
+          "net": {
+            "n": 896,
+            "sum": 3186,
+            "gain": 240,
+            "tie": 128,
+            "loss": 528,
+            "mean": 3.5558035714285716
+          },
+          "days": {
+            "n": 896,
+            "sum": 6420,
+            "gain": 768,
+            "tie": 128,
+            "loss": 0,
+            "mean": 7.165178571428571
+          },
+          "retreats": {
+            "n": 896,
+            "sum": 532,
+            "gain": 528,
+            "tie": 368,
+            "loss": 0,
+            "mean": 0.59375
+          },
+          "minCash": {
+            "n": 896,
+            "sum": -12648,
+            "gain": 0,
+            "tie": 128,
+            "loss": 768,
+            "mean": -14.116071428571429
+          }
+        },
+        "wait": {
+          "arrival": {
+            "n": 896,
+            "sum": 72,
+            "gain": 73,
+            "tie": 822,
+            "loss": 1,
+            "mean": 0.08035714285714286
+          },
+          "net": {
+            "n": 896,
+            "sum": 4630,
+            "gain": 74,
+            "tie": 820,
+            "loss": 2,
+            "mean": 5.167410714285714
+          },
+          "days": {
+            "n": 896,
+            "sum": 1038,
+            "gain": 446,
+            "tie": 448,
+            "loss": 2,
+            "mean": 1.1584821428571428
+          },
+          "retreats": {
+            "n": 896,
+            "sum": -74,
+            "gain": 0,
+            "tie": 822,
+            "loss": 74,
+            "mean": -0.08258928571428571
+          },
+          "minCash": {
+            "n": 896,
+            "sum": 26,
+            "gain": 2,
+            "tie": 892,
+            "loss": 2,
+            "mean": 0.029017857142857144
+          }
+        },
+        "rest": {
+          "arrival": {
+            "n": 896,
+            "sum": -28,
+            "gain": 0,
+            "tie": 868,
+            "loss": 28,
+            "mean": -0.03125
+          },
+          "net": {
+            "n": 896,
+            "sum": -3684,
+            "gain": 41,
+            "tie": 28,
+            "loss": 827,
+            "mean": -4.111607142857143
+          },
+          "days": {
+            "n": 896,
+            "sum": 600,
+            "gain": 817,
+            "tie": 8,
+            "loss": 71,
+            "mean": 0.6696428571428571
+          },
+          "retreats": {
+            "n": 896,
+            "sum": -36,
+            "gain": 5,
+            "tie": 850,
+            "loss": 41,
+            "mean": -0.04017857142857143
+          },
+          "minCash": {
+            "n": 896,
+            "sum": -1196,
+            "gain": 64,
+            "tie": 33,
+            "loss": 799,
+            "mean": -1.3348214285714286
+          }
+        },
+        "water": {
+          "arrival": {
+            "n": 896,
+            "sum": 48,
+            "gain": 73,
+            "tie": 798,
+            "loss": 25,
+            "mean": 0.05357142857142857
+          },
+          "net": {
+            "n": 896,
+            "sum": 1234,
+            "gain": 114,
+            "tie": 30,
+            "loss": 752,
+            "mean": 1.3772321428571428
+          },
+          "days": {
+            "n": 896,
+            "sum": 456,
+            "gain": 413,
+            "tie": 378,
+            "loss": 105,
+            "mean": 0.5089285714285714
+          },
+          "retreats": {
+            "n": 896,
+            "sum": -116,
+            "gain": 0,
+            "tie": 782,
+            "loss": 114,
+            "mean": -0.12946428571428573
+          },
+          "minCash": {
+            "n": 896,
+            "sum": -1176,
+            "gain": 68,
+            "tie": 30,
+            "loss": 798,
+            "mean": -1.3125
+          }
+        },
+        "load": {
+          "arrival": {
+            "n": 896,
+            "sum": 16,
+            "gain": 16,
+            "tie": 880,
+            "loss": 0,
+            "mean": 0.017857142857142856
+          },
+          "net": {
+            "n": 896,
+            "sum": 1716,
+            "gain": 830,
+            "tie": 0,
+            "loss": 66,
+            "mean": 1.9151785714285714
+          },
+          "days": {
+            "n": 896,
+            "sum": 256,
+            "gain": 68,
+            "tie": 828,
+            "loss": 0,
+            "mean": 0.2857142857142857
+          },
+          "retreats": {
+            "n": 896,
+            "sum": 12,
+            "gain": 17,
+            "tie": 874,
+            "loss": 5,
+            "mean": 0.013392857142857142
+          },
+          "minCash": {
+            "n": 896,
+            "sum": 368,
+            "gain": 814,
+            "tie": 0,
+            "loss": 82,
+            "mean": 0.4107142857142857
+          }
+        },
+        "salt": {
+          "arrival": {
+            "n": 896,
+            "sum": -84,
+            "gain": 0,
+            "tie": 812,
+            "loss": 84,
+            "mean": -0.09375
+          },
+          "net": {
+            "n": 896,
+            "sum": -3150,
+            "gain": 130,
+            "tie": 0,
+            "loss": 766,
+            "mean": -3.515625
+          },
+          "days": {
+            "n": 896,
+            "sum": -1104,
+            "gain": 14,
+            "tie": 669,
+            "loss": 213,
+            "mean": -1.2321428571428572
+          },
+          "retreats": {
+            "n": 896,
+            "sum": -40,
+            "gain": 12,
+            "tie": 832,
+            "loss": 52,
+            "mean": -0.044642857142857144
+          },
+          "minCash": {
+            "n": 896,
+            "sum": -2136,
+            "gain": 124,
+            "tie": 0,
+            "loss": 772,
+            "mean": -2.3839285714285716
+          }
+        },
+        "pack": {
+          "arrival": {
+            "n": 2048,
+            "sum": -35,
+            "gain": 7,
+            "tie": 1999,
+            "loss": 42,
+            "mean": -0.01708984375
+          },
+          "net": {
+            "n": 2048,
+            "sum": -2536,
+            "gain": 690,
+            "tie": 19,
+            "loss": 1339,
+            "mean": -1.23828125
+          },
+          "days": {
+            "n": 2048,
+            "sum": -415,
+            "gain": 66,
+            "tie": 1853,
+            "loss": 129,
+            "mean": -0.20263671875
+          },
+          "retreats": {
+            "n": 2048,
+            "sum": -21,
+            "gain": 22,
+            "tie": 1983,
+            "loss": 43,
+            "mean": -0.01025390625
+          },
+          "minCash": {
+            "n": 2048,
+            "sum": 488,
+            "gain": 727,
+            "tie": 20,
+            "loss": 1301,
+            "mean": 0.23828125
+          }
+        }
+      },
+      "false/missed": {
+        "retry": {
+          "arrival": {
+            "n": 1792,
+            "sum": 716,
+            "gain": 716,
+            "tie": 1076,
+            "loss": 0,
+            "mean": 0.39955357142857145
+          },
+          "net": {
+            "n": 1792,
+            "sum": 22130,
+            "gain": 716,
+            "tie": 72,
+            "loss": 1004,
+            "mean": 12.349330357142858
+          },
+          "days": {
+            "n": 1792,
+            "sum": 14472,
+            "gain": 1720,
+            "tie": 72,
+            "loss": 0,
+            "mean": 8.075892857142858
+          },
+          "retreats": {
+            "n": 1792,
+            "sum": 1030,
+            "gain": 1006,
+            "tie": 786,
+            "loss": 0,
+            "mean": 0.5747767857142857
+          },
+          "minCash": {
+            "n": 1792,
+            "sum": -29034,
+            "gain": 0,
+            "tie": 72,
+            "loss": 1720,
+            "mean": -16.202008928571427
+          }
+        },
+        "wait": {
+          "arrival": {
+            "n": 1792,
+            "sum": 270,
+            "gain": 270,
+            "tie": 1522,
+            "loss": 0,
+            "mean": 0.15066964285714285
+          },
+          "net": {
+            "n": 1792,
+            "sum": 18530,
+            "gain": 270,
+            "tie": 1520,
+            "loss": 2,
+            "mean": 10.340401785714286
+          },
+          "days": {
+            "n": 1792,
+            "sum": 2052,
+            "gain": 894,
+            "tie": 896,
+            "loss": 2,
+            "mean": 1.1450892857142858
+          },
+          "retreats": {
+            "n": 1792,
+            "sum": -272,
+            "gain": 0,
+            "tie": 1522,
+            "loss": 270,
+            "mean": -0.15178571428571427
+          },
+          "minCash": {
+            "n": 1792,
+            "sum": 18,
+            "gain": 2,
+            "tie": 1784,
+            "loss": 6,
+            "mean": 0.010044642857142858
+          }
+        },
+        "rest": {
+          "arrival": {
+            "n": 1792,
+            "sum": -32,
+            "gain": 0,
+            "tie": 1760,
+            "loss": 32,
+            "mean": -0.017857142857142856
+          },
+          "net": {
+            "n": 1792,
+            "sum": -6786,
+            "gain": 52,
+            "tie": 40,
+            "loss": 1700,
+            "mean": -3.786830357142857
+          },
+          "days": {
+            "n": 1792,
+            "sum": 1976,
+            "gain": 1708,
+            "tie": 26,
+            "loss": 58,
+            "mean": 1.1026785714285714
+          },
+          "retreats": {
+            "n": 1792,
+            "sum": -26,
+            "gain": 26,
+            "tie": 1714,
+            "loss": 52,
+            "mean": -0.014508928571428572
+          },
+          "minCash": {
+            "n": 1792,
+            "sum": -3918,
+            "gain": 58,
+            "tie": 66,
+            "loss": 1668,
+            "mean": -2.1863839285714284
+          }
+        },
+        "water": {
+          "arrival": {
+            "n": 1792,
+            "sum": 264,
+            "gain": 269,
+            "tie": 1518,
+            "loss": 5,
+            "mean": 0.14732142857142858
+          },
+          "net": {
+            "n": 1792,
+            "sum": 14146,
+            "gain": 315,
+            "tie": 66,
+            "loss": 1411,
+            "mean": 7.893973214285714
+          },
+          "days": {
+            "n": 1792,
+            "sum": 1444,
+            "gain": 864,
+            "tie": 799,
+            "loss": 129,
+            "mean": 0.8058035714285714
+          },
+          "retreats": {
+            "n": 1792,
+            "sum": -326,
+            "gain": 0,
+            "tie": 1477,
+            "loss": 315,
+            "mean": -0.18191964285714285
+          },
+          "minCash": {
+            "n": 1792,
+            "sum": -3882,
+            "gain": 62,
+            "tie": 66,
+            "loss": 1664,
+            "mean": -2.166294642857143
+          }
+        },
+        "load": {
+          "arrival": {
+            "n": 1792,
+            "sum": -32,
+            "gain": 0,
+            "tie": 1760,
+            "loss": 32,
+            "mean": -0.017857142857142856
+          },
+          "net": {
+            "n": 1792,
+            "sum": -5346,
+            "gain": 52,
+            "tie": 98,
+            "loss": 1642,
+            "mean": -2.9832589285714284
+          },
+          "days": {
+            "n": 1792,
+            "sum": -536,
+            "gain": 6,
+            "tie": 1644,
+            "loss": 142,
+            "mean": -0.29910714285714285
+          },
+          "retreats": {
+            "n": 1792,
+            "sum": -26,
+            "gain": 26,
+            "tie": 1714,
+            "loss": 52,
+            "mean": -0.014508928571428572
+          },
+          "minCash": {
+            "n": 1792,
+            "sum": -2478,
+            "gain": 58,
+            "tie": 124,
+            "loss": 1610,
+            "mean": -1.3828125
+          }
+        },
+        "salt": {
+          "arrival": {
+            "n": 1792,
+            "sum": -68,
+            "gain": 0,
+            "tie": 1724,
+            "loss": 68,
+            "mean": -0.03794642857142857
+          },
+          "net": {
+            "n": 1792,
+            "sum": 3550,
+            "gain": 392,
+            "tie": 0,
+            "loss": 1400,
+            "mean": 1.9810267857142858
+          },
+          "days": {
+            "n": 1792,
+            "sum": -1016,
+            "gain": 6,
+            "tie": 1528,
+            "loss": 258,
+            "mean": -0.5669642857142857
+          },
+          "retreats": {
+            "n": 1792,
+            "sum": -30,
+            "gain": 38,
+            "tie": 1686,
+            "loss": 68,
+            "mean": -0.016741071428571428
+          },
+          "minCash": {
+            "n": 1792,
+            "sum": -6846,
+            "gain": 98,
+            "tie": 0,
+            "loss": 1694,
+            "mean": -3.8203125
+          }
+        },
+        "pack": {
+          "arrival": {
+            "n": 4096,
+            "sum": -10,
+            "gain": 20,
+            "tie": 4046,
+            "loss": 30,
+            "mean": -0.00244140625
+          },
+          "net": {
+            "n": 4096,
+            "sum": 1008,
+            "gain": 1985,
+            "tie": 21,
+            "loss": 2090,
+            "mean": 0.24609375
+          },
+          "days": {
+            "n": 4096,
+            "sum": -286,
+            "gain": 98,
+            "tie": 3856,
+            "loss": 142,
+            "mean": -0.06982421875
+          },
+          "retreats": {
+            "n": 4096,
+            "sum": -24,
+            "gain": 50,
+            "tie": 3972,
+            "loss": 74,
+            "mean": -0.005859375
+          },
+          "minCash": {
+            "n": 4096,
+            "sum": 1958,
+            "gain": 1997,
+            "tie": 21,
+            "loss": 2078,
+            "mean": 0.47802734375
+          }
+        }
+      }
+    },
+    "hierarchy": [
+      {
+        "radius": 0.3,
+        "groups": 1,
+        "largest": [
+          448
+        ],
+        "leaders": [
+          {
+            "parent": 0,
+            "policy": 0,
+            "n": 448,
+            "descriptor": [
+              0.4185185185185187,
+              0.1845679012345679,
+              0.8381481481481484,
+              0.05000000000000002,
+              0.311111111111111,
+              0.3214285714285714,
+              0.08004115226337447
+            ]
+          }
+        ]
+      },
+      {
+        "radius": 0.15,
+        "groups": 1,
+        "largest": [
+          448
+        ],
+        "leaders": [
+          {
+            "parent": 0,
+            "policy": 0,
+            "n": 448,
+            "descriptor": [
+              0.4185185185185187,
+              0.1845679012345679,
+              0.8381481481481484,
+              0.05000000000000002,
+              0.311111111111111,
+              0.3214285714285714,
+              0.08004115226337447
+            ]
+          }
+        ]
+      },
+      {
+        "radius": 0.075,
+        "groups": 2,
+        "largest": [
+          248,
+          200
+        ],
+        "leaders": [
+          {
+            "parent": 0,
+            "policy": 0,
+            "n": 248,
+            "descriptor": [
+              0.4185185185185187,
+              0.1845679012345679,
+              0.8381481481481484,
+              0.05000000000000002,
+              0.311111111111111,
+              0.3214285714285714,
+              0.08004115226337447
+            ]
+          },
+          {
+            "parent": 0,
+            "policy": 1,
+            "n": 200,
+            "descriptor": [
+              0.16851851851851848,
+              0.309567901234568,
+              0.7607407407407407,
+              0.08703703703703705,
+              0.35411522633744846,
+              0.40380658436213995,
+              0.11193415637860085
+            ]
+          }
+        ]
+      }
+    ],
+    "diagnostic": {
+      "development": {
+        "n": 448,
+        "abstain": 0,
+        "meanDistance": 0.030262855929698955,
+        "maxDistance": 0.0655432632681447
+      },
+      "evaluation": {
+        "n": 448,
+        "abstain": 1,
+        "meanDistance": 0.03818521482063729,
+        "maxDistance": 0.08249770097882478
+      }
+    }
+  }
+}

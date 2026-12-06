@@ -157,3 +157,31 @@ test("XFER exact scenario grouping refuses seed and partition leakage",()=>{
   assert.throws(()=>X.partition(mock,engine,["first","first"]));
   assert.throws(()=>X.partition(mock,engine,["first","leak"]));
 });
+
+test("XFER trajectory changes do not bridge missing water or stage boundaries",()=>{
+  const T=require("../../research/04/strategy-phenotypes/trajectory.cjs");
+  const d=T.deltaRows([{stage:"a",water:5,vigor:80},{stage:"a",water:4,vigor:79},{stage:"a",water:null,vigor:78},{stage:"a",water:8,vigor:80},{stage:"b",water:3,vigor:70},{stage:"b",water:2,vigor:69}]);
+  assert.equal(d.days,6);assert.equal(d.known,5);assert.equal(d.waterPairs,2);assert.equal(d.waterDown,2);assert.equal(d.waterChange,-2);
+  assert.equal(d.vigorPairs,4);assert.equal(d.vigorChange,-1);
+  assert.throws(()=>T.deltaRows([{stage:"a",vigor:80}]));
+});
+test("XFER trajectory nesting and fixed-radius abstention have synthetic controls",()=>{
+  const T=require("../../research/04/strategy-phenotypes/trajectory.cjs");
+  const v=[0,.05,.2,.8].map(x=>Array(7).fill(x)),levels=T.nested(v);
+  assert.deepEqual(levels.map(x=>x.groups.length),[2,3,3]);
+  assert.deepEqual(levels[2].groups.map(x=>x.members),[[0,1],[2],[3]]);
+  assert.equal(T.nearest(Array(7).fill(.1),[v[0]],.075).abstain,true);
+  assert.equal(T.nearest(v[1],[v[0]],.075).abstain,false);
+  assert.throws(()=>T.nearest(v[0],[],.075));
+});
+test("XFER trajectory actual engine replay preserves outcomes and rejects tampering",()=>{
+  const T=require("../../research/04/strategy-phenotypes/trajectory.cjs");
+  const X=require("../../research/04/strategy-phenotypes/audit.cjs");
+  for(const seed of E.seeds)for(const p of X.policies(A,E).filter((_,i)=>i%63===0)){
+    const r=X.run(A,E,seed,p),t=T.replay(A,r);
+    assert.deepEqual(t.outcome,r.outcome);assert.equal(t.days,r.outcome.days);
+    assert.ok(t.known<=t.days);assert.ok(t.waterDown<=t.waterPairs);
+    assert.ok(t.minVigor>=0&&t.minVigor<=100);
+    assert.throws(()=>T.replay(A,{...r,outcome:{...r.outcome,net:r.outcome.net+1}}));
+  }
+});
