@@ -55,7 +55,7 @@ Each scene uses one reference from another act; none of the four comparison pane
 
 ## Validation at submission
 
-Original PNGs fetched and inspected in the repository connector, with chunk framing, dimensions, source identifiers and generator-family metadata checked. Playable reference art visually inspected. Notebook JSON structure, registered split and config references checked in the connector; no actual Colab GPU, dependency resolution, model loading, Python execution or browser validation claimed. GPU smoke run and review are outstanding. No gameplay or release changes.
+Original PNGs fetched and inspected in the repository connector, with chunk framing, dimensions, source identifiers and generator-family metadata checked. Playable reference art visually inspected. Notebook JSON structure, registered split and config references checked in the connector. A private initial T4 smoke run completed outside Git (see iteration log); independent blind review of that smoke remains outstanding, and further cloud runs are paused pending written contributor sign-off. Connector-side checks do not claim Colab dependency resolution, model loading, or browser validation of later notebook revisions. No gameplay or release changes.
 
 ## Exploratory iteration log (archived in Git history)
 
