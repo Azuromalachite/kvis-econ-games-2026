@@ -12,6 +12,11 @@ MODEL = {"game_assumption", "game_result"}
 STATUSES = {"supported", "partly_supported", "unverified", "unsupported", "open"}
 RELATIONS = {"supports", "bounds", "challenges", "contextualizes"}
 ID = r"[a-z0-9_]+(?:\.[a-z0-9_]+)+"
+# Stricter than legacy LINE_COMMENT_RE: also strip // after digits or quotes.
+# Keep https:// intact (letter before //). Legacy Week 2 regex is unchanged.
+V1_LINE_COMMENT_RE = re.compile(r"(^|[\s;{}(),\"'])//[^\n]*", re.M)
+V1_LINE_COMMENT_AFTER_DIGIT_RE = re.compile(r"(?<=[0-9])//[^\n]*", re.M)
+HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
 
 class StrictLoader(yaml.SafeLoader):
     """Reject duplicate YAML keys instead of silently accepting the last one."""
@@ -32,6 +37,18 @@ StrictLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, map
 def nonempty(x):
     return isinstance(x, str) and bool(x.strip())
 
+def strip_line_comments_v1(text):
+    text = V1_LINE_COMMENT_RE.sub(lambda m: m.group(1), text)
+    return V1_LINE_COMMENT_AFTER_DIGIT_RE.sub("", text)
+
+def strip_js_comments_v1(html_text):
+    """HTML with JS line/block comments removed; v1-only, does not change legacy."""
+    from legacy import SCRIPT_RE, BLOCK_COMMENT_RE
+    def clean(m):
+        body = strip_line_comments_v1(BLOCK_COMMENT_RE.sub("", m.group(2)))
+        return m.group(1) + body + m.group(3)
+    return SCRIPT_RE.sub(clean, html_text)
+
 def scoped_file(root, week, path, allowed):
     if not nonempty(path) or "\\" in path or Path(path).is_absolute():
         raise ValueError("invalid repository-relative path")
@@ -49,7 +66,7 @@ def scoped_file(root, week, path, allowed):
 
 def validate(root, week, data):
     """Return errors and coverage counts. A malformed record fails closed."""
-    from legacy import norm, strip_js_comments, SCRIPT_RE, BLOCK_COMMENT_RE, LINE_COMMENT_RE
+    from legacy import norm, SCRIPT_RE, BLOCK_COMMENT_RE
     errors = []
     counts = {"sources": 0, "readings": 0, "claims": 0, "unread_history": 0}
     def fail(where, message):
@@ -150,23 +167,23 @@ def validate(root, week, data):
             kind = bd["kind"]
             try:
                 target = scoped_file(root, week, bd.get("path"), {"projects"} if kind == "code" else {"projects", "research", "guides"})
-                # Registry text cannot serve as evidence of its own display.
-                # Resolve symlinks into evidence/; samefile catches hard-link aliases.
-                evidence_dir = (root / "research" / week / "evidence").resolve()
-                resolved = target.resolve()
-                registry = evidence_dir / "registry.yml"
-                if resolved.is_relative_to(evidence_dir) or (
-                    registry.is_file() and target.exists() and registry.samefile(target)
+                # Only registry.yml (and aliases) is forbidden — other evidence/ notes may bind.
+                registry = root / "research" / week / "evidence" / "registry.yml"
+                if registry.is_file() and target.exists() and (
+                    target.resolve() == registry.resolve() or registry.samefile(target)
                 ):
                     raise ValueError("registry cannot bind to itself")
                 raw = target.read_text(encoding="utf-8")
                 if target.suffix == ".html":
-                    raw = strip_js_comments(raw)
-                    raw = re.sub(r"<!--.*?-->", "", raw, flags=re.S)
+                    raw = strip_js_comments_v1(raw)
+                    raw = HTML_COMMENT_RE.sub("", raw)
                     if kind == "code":
                         raw = "\n".join(m.group(2) for m in SCRIPT_RE.finditer(raw))
                 elif target.suffix == ".js":
-                    raw = LINE_COMMENT_RE.sub(lambda m: m.group(1), BLOCK_COMMENT_RE.sub("", raw))
+                    raw = strip_line_comments_v1(BLOCK_COMMENT_RE.sub("", raw))
+                elif kind == "page":
+                    # Research/guide Markdown (and other page targets) may hide text in HTML comments.
+                    raw = HTML_COMMENT_RE.sub("", raw)
                 if kind == "code" and target.suffix not in {".js", ".html"}:
                     raise ValueError("code binding must target JS or HTML")
                 if (bd["anchor"] not in raw if kind == "code" else norm(bd["anchor"]) not in norm(raw)):

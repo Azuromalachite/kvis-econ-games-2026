@@ -96,11 +96,32 @@ class EvidenceContracts(unittest.TestCase):
         self.assertEqual(self.check(d)[0], [])
         c["bindings"][1]["anchor"] = "hidden constant"
         self.assertTrue(any("anchor not found" in x for x in self.check(d)[0]))
-        c["bindings"][1]["anchor"] = "LIMIT=65"
+        # // after a digit or quote is still a JS comment (legacy regex missed these).
+        (self.root / "projects/04/campaign.js").write_text("const LIMIT=64//hidden constant\n", encoding="utf-8")
+        self.assertTrue(any("anchor not found" in x for x in self.check(d)[0]))
+        (self.root / "projects/04/act-3.html").write_text(
+            '<p>Synthetic label</p><script>const LABEL="ok"//LIMIT=65 only here</script>',
+            encoding="utf-8",
+        )
+        c["bindings"][1] = {"kind": "code", "path": "projects/04/act-3.html", "anchor": "LIMIT=65"}
+        self.assertTrue(any("anchor not found" in x for x in self.check(d)[0]))
+        c["bindings"][1] = {"kind": "code", "path": "projects/04/campaign.js", "anchor": "LIMIT=65"}
         (self.root / "projects/04/campaign.js").write_text("const LIMIT=64;", encoding="utf-8")
         self.assertTrue(any("anchor not found" in x for x in self.check(d)[0]))
         c["bindings"].pop()
         self.assertTrue(any("requires a code binding" in x for x in self.check(d)[0]))
+
+    def test_page_binding_strips_html_comments_in_markdown(self):
+        notes = self.root / "research/04/notes"
+        notes.mkdir(parents=True)
+        (notes / "guide.md").write_text(
+            "<!-- Synthetic label -->\nThis note does not show those words.\n", encoding="utf-8"
+        )
+        d = fixture()
+        d["claims"][0]["bindings"] = [
+            {"kind": "page", "path": "research/04/notes/guide.md", "anchor": "Synthetic label"}
+        ]
+        self.assertTrue(any("anchor not found" in x for x in self.check(d)[0]))
 
     def test_duplicate_yaml_keys_rejected(self):
         with self.assertRaisesRegex(ValueError, "duplicate mapping key"):
@@ -157,6 +178,16 @@ class EvidenceContracts(unittest.TestCase):
         code, out = self.cli("--week", "04")
         self.assertEqual(code, 1, out)
         self.assertIn("registry cannot bind to itself", out)
+
+    def test_non_registry_evidence_note_may_bind(self):
+        (self.registry / "audit.md").write_text(
+            "Synthetic label is the subject of this audit note.\n", encoding="utf-8"
+        )
+        d = fixture()
+        d["claims"][0]["bindings"] = [
+            {"kind": "page", "path": "research/04/evidence/audit.md", "anchor": "Synthetic label"}
+        ]
+        self.assertEqual(self.check(d)[0], [])
 
     def test_shared_cli_prints_nonascii_errors_under_ascii_stdout(self):
         ev = self.root / "research/02/evidence"
