@@ -185,3 +185,31 @@ test("XFER trajectory actual engine replay preserves outcomes and rejects tamper
     assert.throws(()=>T.replay(A,{...r,outcome:{...r.outcome,net:r.outcome.net+1}}));
   }
 });
+
+test("PLAY-R15/R16 moderator fixtures preserve exact ledger, recovery prefix and outcomes",()=>{
+  const F=require("../../research/04/playability/learning-fixtures.cjs");
+  const win={};
+  for(const file of ["campaign.js","journey.js"])runInNewContext(readFileSync(new URL("../../projects/04/"+file,import.meta.url),"utf8"),{window:win});
+  const J=win.KVIS04.journey;
+  const rows=F.audit(A,J);
+  assert.deepEqual(rows.map(r=>[r.name,r.outcome.kind,r.outcome.net,r.outcome.days,r.moving,r.stationary,r.outcome.attempts]),[
+    ["ordinary","walata",-24,57,42,15,1],["cache","cache",-57,44,34,10,0],
+    ["close","halt",-76,58,43,15,1],["retry","walata",-43,68,50,18,2]
+  ]);
+  assert.equal(rows[3].idealSeconds,20);
+  assert.deepEqual(rows[2].steps.slice(0,5),rows[3].steps.slice(0,5));
+  const retreat=rows[3].steps.find(s=>s.id==="retreat").segments[0];
+  assert.deepEqual([retreat.leg,retreat.from,retreat.to,retreat.units],[2,1,0,3]);
+  const cache=rows[1].steps.at(-1).segments[0];
+  assert.deepEqual([cache.leg,cache.from,cache.to,cache.units],[1,.6,.3,3]);
+  for(const r of rows)for(const s of r.steps)for(const x of s.segments){
+    assert.equal(x.records.length,x.units);
+    assert.equal(Object.hasOwn(x,"event"),false);
+    assert.equal(Object.hasOwn(x,"seed"),false);
+    if(x.stationary)assert.equal(x.from,x.to);
+  }
+  const original=F.FIXTURES[3];
+  assert.throws(()=>F.replay(A,J,{...original,actions:original.actions.slice(0,-1)}),/Incomplete/);
+  assert.throws(()=>F.replay(A,J,{...original,actions:["close"]}),/Illegal/);
+  assert.throws(()=>F.replay(A,J,{...original,expected:["walata",0,68,50,2]}),/drift/);
+});
