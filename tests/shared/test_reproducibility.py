@@ -226,5 +226,59 @@ class Contracts(unittest.TestCase):
         self.assertTrue(any('checkout write' in e for e in q['errors']))
 
 
+    def test_measurement_and_render_keys(self):
+        q = rep.check_integrity(self.root, self.m)
+        k = rep.comparison_key(self.m, q)
+        m = copy.deepcopy(self.m); m['files'].reverse()
+        self.assertEqual(k, rep.comparison_key(m, q))
+        m['status'] = 'provenance-incomplete'; m['gaps'] = ['synthetic gap']
+        self.assertEqual(k, rep.comparison_key(m, q))
+        m['randomness']['seed_groups']['test'] = [4]
+        changed = rep.comparison_key(m, q)
+        self.assertNotEqual(k, changed)
+        with self.assertRaisesRegex(ValueError, 'measurement context mismatch'):
+            rep.require_same_measurement(k, changed)
+        rep.require_same_measurement(k, k)
+        bad = copy.deepcopy(q); bad['complete'] = False
+        with self.assertRaisesRegex(ValueError, 'complete input'):
+            rep.comparison_key(self.m, bad)
+        bad = copy.deepcopy(q); bad['files'][0]['sha256'] = '0' * 64
+        with self.assertRaisesRegex(ValueError, 'comparison pin mismatch'):
+            rep.comparison_key(self.m, bad)
+        spec = dict(metric='net', unit='coins', denominator='settled runs', axis='scenario', scale='linear', missing='exclude with count')
+        original = rep.render_key(k, spec)
+        self.assertNotEqual(original, rep.render_key(k, dict(spec, scale='log')))
+        spec.pop('missing')
+        with self.assertRaisesRegex(ValueError, 'explicit render'):
+            rep.render_key(k, spec)
+
+    def test_decision_audit_native_dispatch_and_reported_engine_hash(self):
+        model = self.root / 'projects/04/campaign.js'
+        runner = self.root / rep.DECISION
+        for file in (model, runner):
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_bytes(b'fixture\n')
+        m = copy.deepcopy(self.m)
+        m.update(study_id='w04-decision-audit', model='projects/04/campaign.js', harness=rep.DECISION)
+        m['files'] = [dict(path=f.relative_to(self.root).as_posix(), sha256=rep.digest(f.read_bytes())) for f in (model, runner)]
+        m['comparison'] = {'mode': 'json-fields', 'expected': {'results': [3]}}
+        real = subprocess.run
+        for correct in (True, False):
+            def fake(argv, *args, **kwargs):
+                if argv[0] == 'node':
+                    self.assertEqual(argv, ['node', rep.DECISION])
+                    output = dict(results=[3], runtime='v-fixture', engineSHA256=rep.digest(model.read_bytes()) if correct else '0' * 64)
+                    return subprocess.CompletedProcess(argv, 0, json.dumps(output).encode('utf-8'), b'')
+                return real(argv, *args, **kwargs)
+            with unittest.mock.patch.object(rep.subprocess, 'run', side_effect=fake):
+                receipt = rep.reproduce(self.root, m, self.root.parent / ('correct' if correct else 'bad'))
+            self.assertEqual(receipt['matched'], correct)
+            if correct:
+                self.assertEqual(receipt['runtime']['node'], 'v-fixture')
+                self.assertEqual(len(receipt['measurement_key']), 64)
+            else:
+                self.assertTrue(any('native engine hash mismatch' in e for e in receipt['errors']))
+
+
 if __name__ == '__main__':
     unittest.main()

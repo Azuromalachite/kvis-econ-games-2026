@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 WAGE = 'research/02/packages/2026-11-23-wage-food'
 ATLAS = 'research/04/current-atlas'
+DECISION = 'research/04/playability/decision-audit.mjs'
 PILOTS_REL = 'research/shared/reproducibility/pilots.json'
 HEX40 = re.compile(r'[0-9a-f]{40}\Z')
 HEX64 = re.compile(r'[0-9a-f]{64}\Z')
@@ -237,6 +238,43 @@ def _compare(expected, actual, tol, path, used):
         require(expected == actual, 'value mismatch at ' + path)
 
 
+# Separate equality of measurement context from evidence status and plot styling.
+# A key is a necessary comparability gate, not a certificate of scientific validity.
+MEASUREMENT_CONTRACT = 'kvis.measurement-context/1'
+
+
+def comparison_key(m, integrity):
+    validate(m)
+    require(integrity['complete'], 'complete input inventory required for comparison key')
+    require(integrity['study'] == m['study_id'], 'integrity study mismatch')
+    rows = integrity['files']
+    require(len(rows) == len(m['files']) and {f['path'] for f in rows} == {f['path'] for f in m['files']},
+            'comparison inventory mismatch')
+    for r in rows:
+        require(pin_ok(r['sha256'], HEX64), 'invalid measured digest')
+        f = next(f for f in m['files'] if f['path'] == r['path'])
+        for field in ('sha256', 'git_blob', 'bytes'):
+            require(field not in f or f[field] == r.get(field), 'comparison pin mismatch')
+    context = dict(contract=MEASUREMENT_CONTRACT, study=m['study_id'], model=m['model'],
+                   harness=m['harness'], randomness=m['randomness'], counts=m['counts'],
+                   accounting=m['accounting'], metrics=m['metrics'],
+                   inputs=sorted((r['path'], r['sha256']) for r in rows))
+    return digest(dump(context).encode('utf-8'))
+
+
+def require_same_measurement(left, right):
+    require(pin_ok(left, HEX64) and pin_ok(right, HEX64), 'invalid measurement key')
+    require(left == right, 'measurement context mismatch')
+
+
+def render_key(measurement_key, spec):
+    require(pin_ok(measurement_key, HEX64), 'invalid measurement key')
+    require(isinstance(spec, dict) and set(spec) == {'metric', 'unit', 'denominator', 'axis', 'scale', 'missing'},
+            'explicit render contract required')
+    require(all(isinstance(v, str) and v.strip() for v in spec.values()), 'invalid render specification')
+    return digest(dump(dict(contract='kvis.render/1', measurement=measurement_key, spec=spec)).encode('utf-8'))
+
+
 def runtime():
     return dict(python=sys.version, implementation=platform.python_implementation(), platform=platform.platform(),
                 dependency_policy='stdlib only; native pilot dependencies recorded by its manifest',
@@ -264,6 +302,11 @@ def reproduce(root, m, output):
     elif study == 'w04-current-atlas':
         require(m['harness'] == ATLAS + '/run.cjs', 'harness mismatch for w04-current-atlas')
         argv = ['node', ATLAS + '/run.cjs']
+    elif study == 'w04-decision-audit':
+        require(m['harness'] == DECISION and m['model'] == 'projects/04/campaign.js', 'harness/model mismatch for w04-decision-audit')
+        require(m['comparison']['mode'] == 'json-fields', 'decision audit requires json-fields comparison')
+        require(set(f['path'] for f in m['files']) == {DECISION, m['model']}, 'decision audit inventory mismatch')
+        argv = ['node', DECISION]
     else:
         raise ValueError('no approved pilot command')
     out.mkdir(parents=True, exist_ok=True)
@@ -271,7 +314,8 @@ def reproduce(root, m, output):
     rec = dict(study=study, status=m['status'], mode='author-or-operator rerun; not independent certification',
                time_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(), runtime=runtime(), argv=argv,
                contract_sha256=digest(dump(m).encode('utf-8')),
-               verifier_sha256=digest(Path(__file__).read_bytes()), inputs=pre, errors=[])
+               verifier_sha256=digest(Path(__file__).read_bytes()), inputs=pre, errors=[],
+               measurement_key=comparison_key(m, pre))
     try:
         p = subprocess.run(argv, cwd=root, capture_output=True, timeout=600)
         rec['exit_code'] = p.returncode
@@ -287,8 +331,14 @@ def reproduce(root, m, output):
         else:
             actual = load(out / 'stdout')
             compare(m['comparison']['expected'], actual, m['comparison'].get('absolute_tolerances'))
-            compare({f['path']: f['sha256'] for f in pre['files']}, actual['hashes'])
-            rec['runtime']['node'] = actual['node']
+            if study == 'w04-decision-audit':
+                model_hash = next(f['sha256'] for f in pre['files'] if f['path'] == m['model'])
+                require(actual['engineSHA256'] == model_hash, 'native engine hash mismatch')
+                require(isinstance(actual['runtime'], str) and bool(actual['runtime'].strip()), 'missing native runtime')
+                rec['runtime']['node'] = actual['runtime']
+            else:
+                compare({f['path']: f['sha256'] for f in pre['files']}, actual['hashes'])
+                rec['runtime']['node'] = actual['node']
     except (OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as exc:
         rec['errors'].append(str(exc))
     post = check_integrity(root, m)
@@ -308,7 +358,7 @@ def reproduce(root, m, output):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('mode', choices=['verify', 'reproduce'])
-    p.add_argument('study', choices=['w02-wage-food', 'w04-current-atlas'])
+    p.add_argument('study', choices=['w02-wage-food', 'w04-current-atlas', 'w04-decision-audit'])
     p.add_argument('--root', type=Path, default=ROOT)
     p.add_argument('--output', type=Path)
     try:
