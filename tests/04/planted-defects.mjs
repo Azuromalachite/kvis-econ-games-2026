@@ -194,6 +194,21 @@ const DEFECTS = [
     file: "journey.js",
     mutate: s => s.replace('if(parts.reduce((n,p)=>n+p.units,0)!==plan.mass)', 'if(false)'),
   },
+  {
+    name: "cinematic phase completion callback lost",
+    file: "dialogue.js",
+    mutate: s => s.replace("if (cinematic) options.onComplete();", ""),
+  },
+  {
+    name: "SVG cargo hidden property instead of attribute",
+    file: "camel.js",
+    mutate: s => s.replace('.toggleAttribute("hidden", !show)', '.hidden = !show'),
+  },
+  {
+    name: "meme mode ignores original rendering preference",
+    file: "camel.js",
+    mutate: s => s.replace("if (meme) return;", ""),
+  },
 ];
 
 let caught = 0;
