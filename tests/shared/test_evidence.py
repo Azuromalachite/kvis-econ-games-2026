@@ -1,6 +1,7 @@
 """Shared v1 contracts: synthetic fixtures only, no historical status upgrades."""
 import copy
 import importlib.util
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -135,6 +136,59 @@ class EvidenceContracts(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertIn("empty legacy registry", out)
         self.assertNotIn("all checked", out)
+
+    def test_registry_self_bind_rejects_symlink_and_hardlink_aliases(self):
+        lit = self.root / "research/04/literature"
+        lit.mkdir(parents=True)
+        registry = self.registry / "registry.yml"
+        d = fixture()
+        d["claims"][0]["bindings"] = [
+            {"kind": "page", "path": "research/04/literature/alias.yml", "anchor": "Synthetic observation"}
+        ]
+        registry.write_text(yaml.safe_dump(d), encoding="utf-8")
+        (lit / "alias.yml").symlink_to("../evidence/registry.yml")
+        code, out = self.cli("--week", "04")
+        self.assertEqual(code, 1, out)
+        self.assertIn("registry cannot bind to itself", out)
+        (lit / "alias.yml").unlink()
+        d["claims"][0]["bindings"][0]["path"] = "research/04/literature/hard.yml"
+        registry.write_text(yaml.safe_dump(d), encoding="utf-8")
+        os.link(registry, lit / "hard.yml")
+        code, out = self.cli("--week", "04")
+        self.assertEqual(code, 1, out)
+        self.assertIn("registry cannot bind to itself", out)
+
+    def test_shared_cli_prints_nonascii_errors_under_ascii_stdout(self):
+        ev = self.root / "research/02/evidence"
+        ev.mkdir(parents=True)
+        (self.root / "projects/02").mkdir(parents=True)
+        (self.root / "projects/02/index.html").write_text("<p>no match</p>", encoding="utf-8")
+        (self.root / "tests/02").mkdir(parents=True)
+        (ev / "sources.yml").write_text(
+            "sources:\n  - key: synth.src\n    access: full_text_read\n", encoding="utf-8"
+        )
+        (ev / "claims.yml").write_text(
+            "claims:\n"
+            "  - id: claim.synth.accent\n"
+            "    layer: documented\n"
+            "    status: supported\n"
+            "    statement: Synthetic\n"
+            "    sources: [synth.src]\n"
+            "    pages:\n"
+            "      - path: projects/02/index.html\n"
+            "        anchor: 'Potosí missing'\n",
+            encoding="utf-8",
+        )
+        env = {**os.environ, "PYTHONIOENCODING": "ascii"}
+        p = subprocess.run(
+            [sys.executable, str(SHARED / "check_evidence.py"), "--root", str(self.root), "--week", "02"],
+            text=True, encoding="utf-8", capture_output=True, env=env,
+        )
+        out = p.stdout + p.stderr
+        self.assertEqual(p.returncode, 1, out)
+        self.assertIn("FAILED", out)
+        self.assertIn("Potosí missing", out)
+        self.assertNotIn("UnicodeEncodeError", out)
 
 if __name__ == "__main__":
     unittest.main()

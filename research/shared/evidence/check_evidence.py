@@ -2,6 +2,7 @@
 """Offline entry point. Unregistered weeks are reported, never silently passed."""
 import argparse
 from pathlib import Path
+import sys
 import yaml
 import legacy
 import v1
@@ -62,4 +63,7 @@ def main():
     return status
 
 if __name__ == "__main__":
+    # Match the Week 2 / legacy.py wrappers: non-ASCII anchors on cp949/cp1252 consoles.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     raise SystemExit(main())

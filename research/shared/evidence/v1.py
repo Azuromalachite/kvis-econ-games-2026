@@ -151,7 +151,13 @@ def validate(root, week, data):
             try:
                 target = scoped_file(root, week, bd.get("path"), {"projects"} if kind == "code" else {"projects", "research", "guides"})
                 # Registry text cannot serve as evidence of its own display.
-                if target.parent.resolve().is_relative_to((root / "research" / week / "evidence").resolve()):
+                # Resolve symlinks into evidence/; samefile catches hard-link aliases.
+                evidence_dir = (root / "research" / week / "evidence").resolve()
+                resolved = target.resolve()
+                registry = evidence_dir / "registry.yml"
+                if resolved.is_relative_to(evidence_dir) or (
+                    registry.is_file() and target.exists() and registry.samefile(target)
+                ):
                     raise ValueError("registry cannot bind to itself")
                 raw = target.read_text(encoding="utf-8")
                 if target.suffix == ".html":
