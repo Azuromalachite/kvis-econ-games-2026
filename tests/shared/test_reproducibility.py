@@ -134,6 +134,20 @@ class Contracts(unittest.TestCase):
         self.assertTrue(rep.runtime()['python'])
         self.assertEqual(len(rep.runtime()['stdlib_source_sha256']['random.py']), 64)
 
+    def test_catalog_scoped_to_root(self):
+        """--root must use that checkout's pilots.json, not the invoking script's copy."""
+        cat_dir = self.root / 'research/shared/reproducibility'
+        cat_dir.mkdir(parents=True)
+        (cat_dir / 'pilots.json').write_text('{"other": {"manifest": "missing.json"}}\n', encoding='utf-8')
+        self.assertEqual(rep.catalog_path(self.root), (cat_dir / 'pilots.json').resolve())
+        with self.assertRaises(KeyError):
+            rep.manifest(self.root, 'w02-wage-food')
+        # Foreign catalog with a wrong wage blob must still be enforceable when passed explicitly,
+        # and the default path must not silently fall back to the module location.
+        foreign = Path(rep.__file__).resolve().parent / 'pilots.json'
+        self.assertTrue(foreign.is_file())
+        self.assertNotEqual(foreign.resolve(), rep.catalog_path(self.root))
+
 
 if __name__ == '__main__':
     unittest.main()

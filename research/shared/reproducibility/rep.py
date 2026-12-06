@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 WAGE = 'research/02/packages/2026-11-23-wage-food'
 ATLAS = 'research/04/current-atlas'
-PILOTS = Path(__file__).resolve().parent / 'pilots.json'
+PILOTS_REL = 'research/shared/reproducibility/pilots.json'
 HEX40 = re.compile(r'[0-9a-f]{40}\Z')
 HEX64 = re.compile(r'[0-9a-f]{64}\Z')
 
@@ -153,8 +153,13 @@ def adapt_wage(root, entry):
                 comparison={'mode': 'native-byte', 'outputs': [f['path'] for f in x['files'] if f['role'] == 'retained output']})
 
 
-def manifest(root, study, catalog=PILOTS):
-    e = load(catalog)[study]
+def catalog_path(root):
+    """Pilot registry is scoped to the selected checkout (--root), not the invoking script."""
+    return path_in(root, PILOTS_REL)
+
+
+def manifest(root, study, catalog=None):
+    e = load(catalog if catalog is not None else catalog_path(root))[study]
     return validate(adapt_wage(root, e) if study == 'w02-wage-food' else load(path_in(root, e['manifest'])))
 
 

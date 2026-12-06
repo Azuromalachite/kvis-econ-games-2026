@@ -22,7 +22,7 @@ From the repository root:
     python3 research/shared/reproducibility/rep.py verify w02-wage-food
     python3 research/shared/reproducibility/rep.py verify w04-current-atlas
 
-Verification reads metadata, hashes working-tree input/output bytes, and checks historical context via git show at the pinned commits. It does not execute the study. Exit 0 = all checks available and passed; 1 = error or mismatch; 2 = pinned context unavailable. An archive without Git history can therefore verify working-tree file bytes but cannot claim complete provenance. Use exact checkout bytes (including LF line endings); do not normalize away drift. A changed source file requires a new versioned study contract or checkout of the pinned revision, not adjustment of the old expected hash.
+Verification reads metadata, hashes working-tree input/output bytes, and checks historical context via git show at the pinned commits. It does not execute the study. Exit 0 = all checks available and passed; 1 = error or mismatch; 2 = pinned context unavailable. An archive without Git history can therefore verify working-tree file bytes but cannot claim complete provenance. Use exact checkout bytes (including LF line endings); do not normalize away drift. A changed source file requires a new versioned study contract or checkout of the pinned revision, not adjustment of the old expected hash. The pilot catalog is always `research/shared/reproducibility/pilots.json` under the selected `--root` (default: this repository), never the invoking script’s directory alone—so a foreign `rep.py` cannot ignore a corrupted or drifted catalog in the checkout under test.
 
 For actual execution, use distinct empty directories outside the checkout (Windows: substitute your own temp paths):
 
