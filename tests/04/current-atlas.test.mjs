@@ -89,3 +89,34 @@ test("named-seed oracles match README 18/16/6 local net cash and P.evaluate()/su
   assert.equal(byPolicy.oracle.arrivals,60);
   assert.equal(byPolicy.oracle.oracleGap,0);
 });
+
+test("XFER independent synthetic controls distinguish economic, path and duration effects",()=>{
+  const X=require("../../research/04/strategy-phenotypes/audit.cjs");
+  const row=(seed,net,arrival=1,days=60,path=["a"],extra={})=>({seed,path,outcome:{arrival,net,delivered:arrival,sold:arrival,unsold:0,reserve:0,days,...extra}});
+  const a=[row("a",5),row("b",15)],cosmetic=[row("a",5,1,60,["cosmetic-a"]),row("b",15)];
+  const c=X.contrasts(a,cosmetic);assert.equal(c.sameCore,2);assert.equal(c.samePath,1);
+  const meanMatched=X.contrasts(a,[row("a",15),row("b",5)]);
+  assert.equal(meanMatched.meanNet,0);assert.equal(meanMatched.sameCore,0);
+  assert.deepEqual(meanMatched.net,{gain:1,tie:0,loss:1});
+  const recovery=X.contrasts([row("a",5)],[row("a",5,1,68,["retreat","retry","a"],{attempts:2})]);
+  assert.equal(recovery.sameCore,1);assert.equal(recovery.samePath,0);assert.equal(recovery.earlier.loss,1);
+  const divergent=X.contrasts([row("a",5)],[row("a",-20,0)]);
+  assert.equal(divergent.arrival.loss,1);assert.equal(divergent.sameCore,0);
+  assert.throws(()=>X.contrasts(a,[row("b",5),row("a",15)]));
+  assert.equal(X.distance([0,null,1,null,0,null,0],[1,1,1,1,0,1,0]),.25);
+  assert.equal(X.distance([null,null,0,0,0,null,null],[1,1,0,0,0,1,1]),null);
+  assert.equal(X.neighbor({pack:"kit:plain:1:0",water:8},{pack:"kit:plain:1:1",water:8},E),true);
+  assert.equal(X.neighbor({pack:"kit:plain:1:0",water:8},{pack:"kit:heavy:1:0",water:8},E),false);
+  assert.equal(X.neighbor({pack:"kit:plain:1:0",water:8},{pack:"kit:plain:1:1",water:10},E),false);
+});
+test("XFER exact scenario grouping refuses seed and partition leakage",()=>{
+  const X=require("../../research/04/strategy-phenotypes/audit.cjs");
+  // Hand-constructed atlas fixture, independent of the actual engine and clustering.
+  const mock={root:seed=>({seed,phase:"setup"}),observation:s=>({phase:s.phase,value:s.value??null}),
+    legal:s=>s.phase==="terminal"?[]:[{id:"a",apply:()=>({phase:"terminal",value:s.seed==="other"?2:1})}]};
+  const engine={profile:s=>({heat:s==="leak"||s==="other",demand:"steady"}),drawRendezvous:s=>s==="leak"||s==="other"?"missed":"late"};
+  const q=X.partition(mock,engine,["first","duplicate","other"]);
+  assert.equal(q.groups.length,2);assert.equal(q.groups[0].members.length,2);
+  assert.throws(()=>X.partition(mock,engine,["first","first"]));
+  assert.throws(()=>X.partition(mock,engine,["first","leak"]));
+});
