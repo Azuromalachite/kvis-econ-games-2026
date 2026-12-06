@@ -128,6 +128,9 @@ function show(n, focus = true) {
       "<label class=\"check\"><input id=\"forage\" type=\"checkbox\"> " + Campaign.EXTRA_FORAGE.label + " · +" + Campaign.EXTRA_FORAGE.mass + " units, +" + Campaign.EXTRA_FORAGE.cost + " coin</label>" +
       "<dl><dt>Loaded</dt><dd id=\"mass\"></dd><dt>Coins remaining</dt><dd id=\"funds\"></dd><dt>Projected camel condition at Taghaza</dt><dd id=\"vigor\"></dd></dl>";
     controls.prepend(ledger);
+    const packing = document.createElement("section");
+    packing.className = "sr4-pack";
+    ledger.append(packing);
 
     const r = byId("res");
     const g = byId("goods");
@@ -152,6 +155,10 @@ function show(n, focus = true) {
       byId("funds").textContent = plan.funds + " / 60 coins";
       byId("vigor").textContent = plan.projectedVigor + " / 100";
       byId("kit-summary").textContent = kit ? kitSummary(kit) : "";
+      if (kit) Campaign.journey.renderPacking(packing, Campaign.journey.packing("act1", plan, [
+        {label:"Required kit",units:84},{label:"Reserve water and skins",units:reserve?24:0},
+        {label:"Trade cargo",units:kit.mass},{label:"Extra forage",units:extraForage?Campaign.EXTRA_FORAGE.mass:0}
+      ],plan.funds));
       feedback.textContent = Campaign.playability.planMessage(plan);
       feedback.classList.toggle("sr4-plan-ok", !plan.issues.length);
       return plan;
@@ -186,6 +193,16 @@ function show(n, focus = true) {
       next.href = "act-2.html?run=main";
       next.className = "sr4-action primary";
       next.textContent = "Continue to Act II · Taghaza";
+      next.addEventListener("click", e => {
+        if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        // The expedition is already committed and saved. Presentation is not a second departure.
+        const plan = Campaign.journey.segments("pack", run.days);
+        text.replaceChildren();
+        byId("title").textContent = "On the road to Taghaza";
+        Campaign.journey.mount(controls, plan, () => window.location.assign(next.href));
+      });
+      next.textContent = "Travel to Act II · Taghaza";
       choices.append(next);
     }
     choices.append(btn("Replay Act I", () => {
@@ -200,6 +217,7 @@ function show(n, focus = true) {
         byId("prediction-target").value = "";
         byId("prediction-reason").value = "";
         byId("prediction-feedback").textContent = "";
+        resetTarget();
         byId("act-story").hidden = true;
         byId("act-opening").hidden = false;
         byId("classroom-mode").focus();
@@ -213,48 +231,125 @@ const seedSelect = byId("route-seed");
 const customWrap = byId("custom-seed-wrap");
 const customInput = byId("custom-seed");
 const seedFeedback = byId("seed-feedback");
-
+const mode = byId("classroom-mode");
+const target = byId("prediction-target");
+const range = byId("prediction-range");
+const marker = byId("prediction-marker");
+const chartMin = Number(range.min), chartMax = Number(range.max);
+function svgX(n) { return 20 + 320*(n-chartMin)/(chartMax+1-chartMin); }
+function updateTarget() {
+  const valid = /^-?\d{1,4}$/.test(target.value.trim());
+  const n = valid ? Number(target.value) : null;
+  const inside = valid && n >= chartMin && n <= chartMax;
+  if (valid) range.value = String(Math.max(chartMin, Math.min(chartMax,n)));
+  if (inside) marker.removeAttribute("hidden");
+  else marker.setAttribute("hidden", "");
+  if (inside) {
+    marker.setAttribute("x1", String(svgX(n)));
+    marker.setAttribute("x2", String(svgX(n)));
+  }
+  byId("prediction-slider-value").textContent = valid
+    ? "Your target: " + n + " trial coins" + (inside ? "" : " (outside chart)")
+    : "Slider: " + range.value + " trial coins · no target selected";
+}
+function resetTarget() {
+  target.value = "";
+  range.value = "0";
+  updateTarget();
+}
+function useRange() {
+  target.value = range.value;
+  updateTarget();
+  byId("prediction-feedback").textContent = "";
+}
+range.addEventListener("input",useRange);
+byId("prediction-use-range").addEventListener("click",useRange);
+target.addEventListener("input",updateTarget);
+function resetPrediction() {
+  byId("prediction-arrival").value = "";
+  byId("prediction-reason").value = "";
+  byId("prediction-feedback").textContent = "";
+  resetTarget();
+}
+function renderReference() {
+  if (mode.value !== "student") return;
+  const ref = Campaign.classroom.predictionReference(seedSelect.value);
+  const peak = Math.max(...ref.bins.map(b=>b.returned+b.reached),1);
+  byId("prediction-reference-summary").textContent =
+    (ref.named ? seedSelect.options[seedSelect.selectedIndex].textContent.split(" · ")[0] + " reference" : "Custom seed · pooled Cedar, Flint and Copper reference (not a prediction for this seed)") +
+    ": modeled returns " + ref.min + " to " + (ref.max>0?"+":"") + ref.max + " trial coins.";
+  const bars = byId("prediction-bars"), counts = byId("prediction-bin-counts");
+  bars.replaceChildren(); counts.replaceChildren();
+  const list=document.createElement("dl");
+  for (const b of ref.bins) {
+    let y=116;
+    for (const [key,cls] of [["reached","sr4-ref-reached"],["returned","sr4-ref-returned"]]) {
+      const h=104*b[key]/peak;
+      y-=h;
+      if (!h) continue;
+      const rect=document.createElementNS("http://www.w3.org/2000/svg","rect");
+      rect.setAttribute("x",String(svgX(b.low)+1));
+      rect.setAttribute("width",String(svgX(b.high+1)-svgX(b.low)-2));
+      rect.setAttribute("y",String(y));rect.setAttribute("height",String(h));rect.setAttribute("class",cls);
+      bars.append(rect);
+    }
+    const dt=document.createElement("dt"),dd=document.createElement("dd");
+    dt.textContent=b.low+" to "+b.high;
+    dd.textContent=b.reached+" reached / "+b.returned+" ended early";
+    list.append(dt,dd);
+  }
+  counts.append(list);
+  updateTarget();
+}
 function syncSeedUI() {
   const isCustom = seedSelect.value === CUSTOM_SENTINEL;
   customWrap.hidden = !isCustom;
-  if (!isCustom) {
-    customInput.value = "";
-  }
+  if (!isCustom) customInput.value = "";
   seedFeedback.textContent = "";
 }
-
-seedSelect.addEventListener("change", syncSeedUI);
+seedSelect.addEventListener("change", () => {
+  syncSeedUI();
+  resetPrediction();
+  renderReference();
+});
 customInput.addEventListener("input", () => {
   seedFeedback.textContent = "";
+  resetPrediction();
 });
-
 // Pre-select preset or custom seed if launched via ?seed=... replay link.
 const querySeed = Campaign.normalizeSeed(new URLSearchParams(location.search).get("seed"));
 if (querySeed) {
-  if (Campaign.seeds.includes(querySeed)) {
-    seedSelect.value = querySeed;
-  } else {
+  if (Campaign.seeds.includes(querySeed)) seedSelect.value = querySeed;
+  else {
     seedSelect.value = CUSTOM_SENTINEL;
     customInput.value = querySeed;
   }
 }
 syncSeedUI();
-
-const mode = byId("classroom-mode");
 // Teacher links are suggestions, not assignment authorization or locked settings.
 const suggestedMode = new URLSearchParams(location.search).get("mode");
 if (["play", "student"].includes(suggestedMode)) mode.value = suggestedMode;
 function syncMode() {
   byId("classroom-prediction").hidden = mode.value !== "student";
   byId("prediction-feedback").textContent = "";
-  if (mode.value !== "student") {
-    for (const id of ["prediction-arrival", "prediction-target", "prediction-reason"]) byId(id).value = "";
-  }
+  if (mode.value !== "student") resetPrediction();
+  else renderReference();
 }
 mode.addEventListener("change", syncMode);
 syncMode();
 
 byId("begin").addEventListener("click", () => {
+  let chosen;
+  if (seedSelect.value === CUSTOM_SENTINEL) {
+    chosen = Campaign.normalizeSeed(customInput.value);
+    if (!chosen) {
+      seedFeedback.textContent = "Enter 1–24 lowercase letters, digits, or hyphens (starting with a letter or digit), e.g. team-7.";
+      customInput.focus();
+      return;
+    }
+  } else {
+    chosen = Campaign.normalizeSeed(seedSelect.value) || "cedar";
+  }
   let proposed;
   try {
     proposed = Campaign.classroom.prediction(mode.value, byId("prediction-arrival").value,
@@ -268,17 +363,6 @@ byId("begin").addEventListener("click", () => {
     return;
   }
   byId("prediction-feedback").textContent = "";
-  let chosen;
-  if (seedSelect.value === CUSTOM_SENTINEL) {
-    chosen = Campaign.normalizeSeed(customInput.value);
-    if (!chosen) {
-      seedFeedback.textContent = "Enter 1–24 lowercase letters, digits, or hyphens (starting with a letter or digit), e.g. team-7.";
-      customInput.focus();
-      return;
-    }
-  } else {
-    chosen = Campaign.normalizeSeed(seedSelect.value) || "cedar";
-  }
   activeSeed = chosen;
   classroomPrediction = proposed;
   Campaign.clear();

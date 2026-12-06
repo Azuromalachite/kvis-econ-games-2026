@@ -120,7 +120,7 @@ them by hand (rule 5). The only workflows are PR linters (title, size warning) i
 
 ## Agent guidance
 
-Quality bars and diff-level floor enforcement live in [CONSTRAINTS.md](CONSTRAINTS.md); run `node tests/floor-guard.mjs --base origin/main` alongside the game checks.
+Quality bars and diff-level floor enforcement live in [CONSTRAINTS.md](CONSTRAINTS.md); run `node tests/floor-guard.mjs --base origin/main` alongside the game checks. Optionally run the repo-wide hygiene guard `node tests/check-conflict-markers.mjs` (and its `--self-test`) after merges or when touching many files — hand-run like other game checks; it is not CI.
 
 [game-change-review](.claude/skills/game-change-review/SKILL.md) is the single workflow
 guide for agents: changes, review, checks that can fail, lean commits (rule 8), and
@@ -134,3 +134,13 @@ it and doesn't replace it:
 | --- | --- |
 | Deployment, visual redesign, browser/offline/print/accessibility checks | [game-release-validation](.claude/skills/game-release-validation/SKILL.md) |
 | Source-backed historical claims, dates, quantitative assumptions, evidence and asset rights | [historical-evidence-audit](.claude/skills/historical-evidence-audit/SKILL.md) |
+| Adversarial (Reviewer 3) review of teaching/historical research prose | [adversarial-research-review](.claude/skills/adversarial-research-review/SKILL.md) |
+
+**Independent review** (rule 7; nontrivial PRs) must satisfy all four conditions — see
+[game-change-review §Get an independent review](.claude/skills/game-change-review/SKILL.md#get-an-independent-review):
+artifact-only scope, re-derive at least one claim, record unverifiable gaps, no author
+self-certification.
+
+**New guards:** any new `tests/*` hygiene or contract guard must ship a planted failing
+case (`--self-test` or an equivalent planted-defect path) that exits non-zero on the
+defect and zero on a clean tree. A check that cannot fail proves nothing.

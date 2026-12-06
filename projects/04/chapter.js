@@ -216,6 +216,17 @@ function save() {
   return Campaign.save(run);
 }
 
+// Only call after the accepted action and trace have been saved. Refresh resumes
+// the existing phase, without replaying this presentation or reapplying the action.
+function travel(action, start, done) {
+  const plan = Campaign.journey.segments(action, run.days.slice(start));
+  text.replaceChildren();
+  chapterTitle.textContent = "On the caravan road";
+  view("place").textContent = "Journey record · committed";
+  Campaign.playability.hide(view("expedition-status"));
+  Campaign.journey.mount(controls, plan, done);
+}
+
 function continueGame(words, nextChapter) {
   if (save()) {
     link(words, finishUrl(nextChapter), true);
@@ -319,6 +330,9 @@ function loadout() {
   );
   form.elements.water.value = act2.water;
   form.elements.salt.value = act2.salt;
+  const packing = document.createElement("section");
+  packing.className = "sr4-pack";
+  form.append(packing);
   const feedback = statusBox();
 
   function refresh() {
@@ -326,6 +340,10 @@ function loadout() {
     const result = Campaign.saltPlan(run, act2.water, act2.salt);
     form.querySelector("[data-total]").textContent =
       result.mass + " / " + Campaign.MAX_LOAD + " load units · " + result.cash + " coins left before any emergency purchase.";
+    Campaign.journey.renderPacking(packing, Campaign.journey.packing("taghaza", result, [
+      {label:"Equipment and provisions",units:56},{label:"Crew water and containers",units:5*act2.water},
+      {label:"Salt slabs",units:19*act2.salt}
+    ],result.cash));
     feedback.textContent = Campaign.playability.planMessage(result);
     feedback.classList.toggle("sr4-plan-ok", !result.issues.length);
     return result;
@@ -338,11 +356,14 @@ function loadout() {
       feedback.textContent = "Idris: " + plan.issues.join(" ");
       return;
     }
+    const start = run.days.length;
     if (!Campaign.startTaghaza(run, act2.water, act2.salt)) return;
     Campaign.trace.append(run, "load", { water: act2.water, salt: act2.salt });
     save();
-    if (run.phase === "taghaza-short") waterShortage();
-    else goToTisarahla(false);
+    travel("load", start, () => {
+      if (run.phase === "taghaza-short") waterShortage();
+      else goToTisarahla(false);
+    });
   }, true);
 }
 
@@ -364,19 +385,22 @@ function waterShortage() {
   const feedback = statusBox();
 
   button("Agree to buy emergency water · 3 coins", () => {
+    const start = run.days.length;
     const res = Campaign.buyEmergencyWater(run);
     if (!res.ok) {
       feedback.textContent = "Idris: " + res.reason;
       return;
     }
     Campaign.trace.append(run, "buy-water");
-    goToTisarahla(true);
+    save();
+    travel("buy-water", start, () => goToTisarahla(true));
   }, true);
   button("Return to the caravan cache", () => {
+    const start = run.days.length;
     if (!Campaign.quitTaghaza(run)) return;
     Campaign.trace.append(run, "return-cache");
     save();
-    closeBeforeTisarahla();
+    travel("return-cache", start, closeBeforeTisarahla);
   });
 }
 
@@ -444,6 +468,9 @@ function agreements() {
   form.elements.letter.checked = act3.letter;
   form.elements.water.value = act3.water;
   form.elements.rest.checked = act3.rest;
+  const packing = document.createElement("section");
+  packing.className = "sr4-pack";
+  form.append(packing);
   const feedback = statusBox();
 
   function refresh() {
@@ -457,6 +484,10 @@ function agreements() {
     const projectedVigor = Math.min(100, run.vigor + (act3.rest ? 12 : 0));
     form.querySelector("[data-total]").textContent =
       plan.mass + " / " + Campaign.MAX_LOAD + " load units · " + plan.cash + " coins left · camel condition " + projectedVigor + " / 100.";
+    Campaign.journey.renderPacking(packing, Campaign.journey.packing("tisarahla", plan, [
+      {label:"Equipment and provisions",units:56},{label:"Crew water and containers",units:5*act3.water},
+      {label:"Salt slabs",units:19*run.salt}
+    ],plan.cash));
     feedback.textContent = Campaign.playability.planMessage(plan);
     feedback.classList.toggle("sr4-plan-ok", !plan.issues.length);
     return plan;
@@ -469,11 +500,12 @@ function agreements() {
       feedback.textContent = "Idris: " + plan.issues.join(" ");
       return;
     }
+    const start = run.days.length;
     const accepted = Campaign.depart(run, act3);
     if (accepted.issues.length) return;
     Campaign.trace.append(run, "depart", { ...act3 });
     save();
-    rendezvous();
+    travel("depart", start, rendezvous);
   }, true);
   if (run.phase === "returned") button("Close the expedition here", closeAtHalt);
   if (Campaign.feasibility) Campaign.feasibility.mount(controls, { cash: run.cash, vigor: run.vigor, salt: run.salt });
@@ -481,10 +513,11 @@ function agreements() {
 
 function rendezvous() {
   if (run.event === "on-time") {
+    const start = run.days.length;
     if (!Campaign.arrive(run)) return;
     Campaign.trace.append(run, "auto-arrive");
     save();
-    meetingSuccess(true);
+    travel("auto-arrive", start, () => meetingSuccess(true));
     return;
   }
   showScene(2, true);
@@ -492,6 +525,7 @@ function rendezvous() {
   line("Decision preview", Campaign.playability.waitingMessage(run.water));
   const feedback = statusBox();
   button("“Wait at the agreed point until night seven.”", () => {
+    const start = run.days.length;
     const issue = Campaign.wait(run);
     if (issue) {
       feedback.textContent = "Guide: " + issue + " Turn back while we can.";
@@ -499,8 +533,10 @@ function rendezvous() {
     }
     Campaign.trace.append(run, "wait");
     save();
-    if (run.phase === "missed") missed();
-    else meetingSuccess(false);
+    travel("wait", start, () => {
+      if (run.phase === "missed") missed();
+      else meetingSuccess(false);
+    });
   }, true);
   button("“Turn back with the guide while we have water.”", turnBack);
 }
@@ -518,10 +554,11 @@ function missed() {
 }
 
 function turnBack() {
+  const start = run.days.length;
   if (!Campaign.retreat(run)) return;
   Campaign.trace.append(run, "retreat");
   save();
-  backAtTisarahla();
+  travel("retreat", start, backAtTisarahla);
 }
 
 function backAtTisarahla() {

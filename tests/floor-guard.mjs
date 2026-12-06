@@ -87,9 +87,9 @@ const findings = [];
 const flag = (rule, where) => findings.push({ rule, where });
 const at = (l) => `${l.file}:${l.line}`;
 const atBase = (l) => `${l.oldPath}:${l.line} (removed)`;
-const isTest = (f) => /\.(test|spec)\.|_test\.|test_|planted-defects\.|floor-guard\./.test(f);
+const isTest = (f) => /\.(test|spec)\.|_test\.|test_|planted-defects\.|floor-guard\.|check-conflict-markers\./.test(f);
 const isConstraints = (f) => /(?:^|\/)CONSTRAINTS\.md$/.test(f);
-const isSelfGuard = (f) => f === "tests/floor-guard.mjs";
+const isSelfGuard = (f) => f === "tests/floor-guard.mjs" || f === "tests/check-conflict-markers.mjs";
 
 // 1. Silenced checker
 const SUPPRESSIONS = /@ts-ignore|@ts-nocheck|eslint-disable|biome-ignore|# *noqa|# *type: *ignore|istanbul ignore|nosemgrep|gitleaks:allow|Stryker disable/;
