@@ -148,8 +148,7 @@ if(require.main===module){
  vm.runInNewContext(source("research/04/strategy-phenotypes/audit.cjs","897f13a3b7dee343efc3c6882015393e3e05a57d"),{module:x,require:{}});
  const old=JSON.parse(source("research/04/strategy-phenotypes/receipt.json","122492955a2c3ec8670b49f59ef6201f33593cad")).results;
  const w={KVIS04:load(engine)};
- const classroom=fs.readFileSync(path.join(root,"projects/04/classroom.js"));
- hashes["projects/04/classroom.js"]=crypto.createHash("sha256").update(classroom).digest("hex");
- vm.runInNewContext(classroom.toString("utf8"),{window:w});
+ const classroom=source("projects/04/classroom.js","fc1a32f562760df0627d8eb402ade69255a6616a");
+ vm.runInNewContext(classroom,{window:w});
  console.log(JSON.stringify({runtime:process.version,hashes,results:audit(engine,load,m.exports,x.exports,old,w.KVIS04.classroom)},null,2));
 }
