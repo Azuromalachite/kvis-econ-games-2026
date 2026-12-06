@@ -72,7 +72,7 @@
         <figure class="sr4-prediction-reference">
           <figcaption id="prediction-chart-title">Possible net cash returns</figcaption>
           <p id="prediction-reference-summary"></p>
-          <p class="note" id="prediction-reference-note">Each bar counts completed legal decision paths, including early closures and local sale quantities. Bar heights are scaled within each scenario, not probabilities of student success or skill. No future Malli sale is counted. Net cash = cash at settlement minus funds advanced.</p>
+          <p class="sr4-help" id="prediction-reference-note">Each bar counts completed legal decision paths, including early closures and local sale quantities. Bar heights are scaled within each scenario, not probabilities of student success or skill. No future Malli sale is counted. Net cash = cash at settlement minus funds advanced.</p>
           <div class="sr4-reference-legend"><span class="sr4-ref-reached">Reached Walata</span><span class="sr4-ref-returned">Ended before Walata</span></div>
           <svg id="prediction-chart" viewBox="0 0 360 150" role="img" aria-labelledby="prediction-chart-title prediction-reference-summary" aria-describedby="prediction-reference-note">
             <g id="prediction-bars"></g>
@@ -84,13 +84,13 @@
         </figure>
         <label for="prediction-range">Where do you think your expedition will finish? (trial coins)</label>
         <input id="prediction-range" type="range" min="-100" max="19" step="1" value="0" aria-describedby="prediction-reference-note">
-        <p class="note" id="prediction-slider-value">Slider: 0 coins · no target selected</p>
+        <p class="sr4-help" id="prediction-slider-value" aria-live="polite">Slider: 0 trial coins · no target selected</p>
         <button type="button" id="prediction-use-range" class="sr4-action">Use slider value</button>
         <label for="prediction-target">Your predicted net cash return (whole trial coins; negative means loss)</label>
         <input id="prediction-target" type="text" inputmode="text" maxlength="5" autocomplete="off" placeholder="Move slider or enter a number" aria-describedby="prediction-target-note">
-        <p class="note" id="prediction-target-note">Choose a value yourself. You may type a target outside the displayed reference; the chart is not a guarantee.</p>
+        <p class="sr4-help" id="prediction-target-note">Choose a value yourself. You may type a target outside the displayed reference; the chart is not a guarantee.</p>
         <label for="prediction-reason">What do you expect to matter most, and why? (15–280 characters)</label>
-        <p class="note" id="prediction-clues">Consider water and the load limit, money left for emergencies, camel condition and rest, guide and messenger costs, timing of the water party, and salt prices. Pick one or two factors and explain how they might affect your journey or cash return.</p>
+        <p class="sr4-help" id="prediction-clues">Consider water and the load limit, money left for emergencies, camel condition and rest, guide and messenger costs, timing of the water party, and salt prices. Pick one or two factors and explain how they might affect your journey or cash return.</p>
         <textarea id="prediction-reason" minlength="15" maxlength="280" rows="3" autocomplete="off" aria-describedby="prediction-clues"></textarea>
         <p id="prediction-feedback" class="note" role="alert"></p>
       </div>
