@@ -7,6 +7,15 @@ Written quality contract for `kvis-econ-games`. No rule lives here without a run
 - **Hard-fail mid-task:** Floor guard (`tests/floor-guard.mjs`) and all fast plain-Node suites (`< 2 s` total).
 - **Measure-and-hold ratchet:** Week 4 WebP asset budget (`C2`) holds the measured baseline rather than allowing gradual bloat.
 - **Warn mid-task, required pre-PR:** Browser playthrough & responsive/print smoke checks.
+- **Optional hygiene (hand-run, not CI):** `node tests/check-conflict-markers.mjs` after merges or large multi-file edits; always prove new guards with `--self-test` or an equivalent planted defect (see below).
+
+## Guard self-test discipline
+
+Any new `tests/*` hygiene or contract guard must demonstrate a failing case: a `--self-test` (or planted-defect path) that exits non-zero on the planted defect and zero on a clean tree. Vacuous checks that only scan an empty scope, skip errors, or never assert are not allowed. Existing planted-defect suites (`tests/NN/planted-defects.mjs`) already follow this; extend the same norm to repo-wide tooling.
+
+## Iterative-loop contract
+
+Before a hillclimb, strategy sweep, parameter search or auto-fix loop, record answers to: (1) independent verification the loop does not optimise, (2) stop rule fixed in advance, (3) each pass adds information / plateau rule, (4) failures stay visible, (5) spend is bounded. Detail and rationale live in [game-change-review §Iterative loops](.claude/skills/game-change-review/SKILL.md#iterative-loops-before-a-hillclimb).
 
 ## Floor (always on, diff-scoped)
 
