@@ -154,6 +154,16 @@ const DEFECTS = [
     file: "trace.js",
     mutate: s => s.replace('Object.keys(v).length===keys.length&&', ''),
   },
+  {
+    name: "unknown crew water incorrectly shown as zero",
+    file: "playability.js",
+    mutate: s => s.replace("water:last?.water??null", "water:last?.water??0"),
+  },
+  {
+    name: "terminal ledger retains pre-sale resources",
+    file: "playability.js",
+    mutate: s => s.replace("host.hidden=true;", "host.hidden=false;"),
+  },
 ];
 
 let caught = 0;

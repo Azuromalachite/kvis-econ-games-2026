@@ -122,7 +122,7 @@ function show(n, focus = true) {
     ledger.className = "ledger";
     ledger.innerHTML =
       "<p><b>Required kit</b> · 84 load units and 32 coins (fees, base forage, basic water, and skins). Every cargo option fits with reserve water; extra forage hedges heavy-load camel strain but may exceed capacity or purse limits on the heaviest bundle.</p>" +
-      "<label class=\"check\"><input id=\"res\" type=\"checkbox\"> Pack reserve water and skins · +24 units, +8 coins</label>" +
+      "<label class=\"check\"><input id=\"res\" type=\"checkbox\"> Required: pack reserve water and skins · +24 units, +8 coins</label>" +
       "<label for=\"goods\">Trade cargo</label><select id=\"goods\"></select>" +
       "<p id=\"kit-summary\" class=\"sr4-kit-summary\"></p>" +
       "<label class=\"check\"><input id=\"forage\" type=\"checkbox\"> " + Campaign.EXTRA_FORAGE.label + " · +" + Campaign.EXTRA_FORAGE.mass + " units, +" + Campaign.EXTRA_FORAGE.cost + " coin</label>" +
@@ -152,7 +152,8 @@ function show(n, focus = true) {
       byId("funds").textContent = plan.funds + " / 60 coins";
       byId("vigor").textContent = plan.projectedVigor + " / 100";
       byId("kit-summary").textContent = kit ? kitSummary(kit) : "";
-      feedback.textContent = "";
+      feedback.textContent = Campaign.playability.planMessage(plan);
+      feedback.classList.toggle("sr4-plan-ok", !plan.issues.length);
       return plan;
     }
     r.onchange = update;

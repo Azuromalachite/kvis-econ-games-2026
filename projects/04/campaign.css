@@ -204,3 +204,13 @@ cite{display:block;margin:8px 0 10px;color:var(--muted);font-size:.92rem;font-st
 .sr4-trace input{width:100%;min-height:var(--kvis-control-min-size)}
 .sr4-trace ol{padding-left:1.4em}
 @media print{.sr4-trace{display:none!important}}
+
+/* PLAY-R04: in-flow, committed-state ledger. Not sticky; does not obscure decisions. */
+.sr4-live-ledger{margin:12px 0;padding:10px 12px;border:1px solid var(--sr4-border);background:var(--sr4-parchment);border-radius:4px;overflow-wrap:anywhere}
+.sr4-live-ledger[hidden]{display:none}
+.sr4-live-ledger h3{font-size:.95rem;margin:0 0 6px}
+.sr4-live-ledger dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;font-size:.85rem;margin:0}
+.sr4-live-ledger dt{color:var(--muted)}
+.sr4-live-ledger dd{margin:0;text-align:right;font-family:var(--f-mono)}
+.note.sr4-plan-ok{color:var(--ink);font-weight:500}
+@media print{.sr4-live-ledger{display:none!important}}
