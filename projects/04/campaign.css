@@ -284,3 +284,15 @@ cite{display:block;margin:8px 0 10px;color:var(--muted);font-size:.92rem;font-st
 .sr4-pack-shape.sr4-pack-3{fill:var(--sr4-art-4-0)}
 
 .sr4-route-order{font-size:.85rem;color:var(--ink);line-height:1.4}
+
+/* Sequential-focus Act I pilot. No overlay covers the original quadrant. */
+.sr4-scene-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;padding:12px clamp(16px,3vw,32px)}
+.sr4-scene-heading h2{font-family:var(--sr4-f-serif);font-size:1.5rem}
+.sr4-scene-heading #place{margin:0 0 0 auto;text-align:right;max-width:100%}
+.sr4-scene-caption{margin:0;padding:8px 16px;font-size:.85rem;color:var(--muted)}
+.sr4-review-scene{margin-bottom:12px}
+.sr4-more-options{margin:12px 0;color:var(--muted)}
+.sr4-more-options summary{cursor:pointer;min-height:var(--kvis-control-min-size);align-content:center}
+.sr4-more-options label{color:var(--ink)}
+.sr4-pack .sr4-grounded-camel{width:100%;max-width:480px;height:auto;max-height:none;display:block;margin:0 auto}
+@media print{.sr4-review-scene,.sr4-more-options{display:none!important}}

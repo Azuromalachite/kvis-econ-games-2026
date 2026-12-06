@@ -13,3 +13,15 @@
 .sr4-dialogue-transcript summary{cursor:pointer;min-height:var(--kvis-control-min-size);padding-block:10px;align-content:center;font-weight:600}
 .sr4-dialogue :focus-visible{outline:var(--kvis-focus-width) solid var(--ink);outline-offset:var(--kvis-focus-offset)}
 @media print{.sr4-dialogue{display:none!important}}
+
+/* Act I: full-quadrant image followed by a non-overlapping cinematic strip. */
+#cinematic-dialogue .sr4-cinematic{border:0;border-radius:0;margin:0;background:var(--sr4-cinema-bg);color:var(--sr4-cinema-text);display:grid;grid-template-columns:minmax(0,1fr);padding:clamp(12px,2.5vw,22px)}
+.sr4-cinematic .sr4-dialogue-speaker,.sr4-cinematic .sr4-dialogue-progress{color:var(--sr4-cinema-text)}
+.sr4-cinematic .sr4-dialogue-words{margin-bottom:8px}
+.sr4-cinematic .sr4-dialogue-nav{grid-template-columns:auto auto minmax(0,1fr) auto;gap:8px}
+.sr4-cinematic .sr4-dialogue-nav button{background:transparent;border:1px solid var(--sr4-cinema-text);color:var(--sr4-cinema-text);min-width:var(--kvis-control-min-size);min-height:var(--kvis-control-min-size)}
+.sr4-cinematic .sr4-dialogue-nav button:nth-child(-n+2){font-size:1.65rem;line-height:1;padding:0 12px}
+.sr4-cinematic .sr4-dialogue-transcript{border-color:var(--sr4-cinema-text)}
+.sr4-cinematic .sr4-dialogue-transcript b{color:var(--sr4-cinema-text)}
+.sr4-cinematic :focus-visible{outline-color:var(--sr4-cinema-text)}
+@media(max-width:520px){.sr4-cinematic .sr4-dialogue-nav{grid-template-columns:auto auto minmax(0,1fr)}.sr4-cinematic .sr4-dialogue-nav button:last-child{grid-column:1/-1;justify-self:start}}

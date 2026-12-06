@@ -65,3 +65,14 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1
   --sr4-art-3-0:#D5AD79; --sr4-art-3-1:#B18C9C; --sr4-art-3-2:#827DA8; --sr4-art-3-3:#50687C; --sr4-art-3-4:#273A4E;
   --sr4-art-4-0:#994B32; --sr4-art-4-1:#EFE2C7;
 }
+
+/* Fixed pigments for the approved Act I camel specimen and cinema register.
+   These are art colours, independent of the light/dark interface. */
+.sr4-cinematic{--sr4-cinema-bg:#192521;--sr4-cinema-text:#F5F2E8}
+.sr4-grounded-camel{
+  --sr4-camel-hide-light:#CFB58B;--sr4-camel-hide:#AD8A61;
+  --sr4-camel-cloth:#B9A07C;--sr4-camel-leather:#92734E;
+  --sr4-camel-outline:#735C43;--sr4-camel-dark:#504636;
+  --sr4-camel-forage:#788456;--sr4-camel-forage-dark:#526047;--sr4-camel-forage-light:#8C9666;
+  --sr4-camel-trade:#AE7860;--sr4-camel-water-light:#697A7D;--sr4-camel-water-dark:#454E50;
+}

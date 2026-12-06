@@ -89,7 +89,7 @@ function kitSummary(kit) {
 function show(n, focus = true) {
   const scene = story[n];
   const im = byId("art");
-  byId("place").textContent = scene.place;
+  byId("place").textContent = "Sijilmasa · " + scene.place;
   byId("title").textContent = scene.title;
   byId("art-caption").textContent = scene.art;
   im.alt = scene.alt;
@@ -101,7 +101,19 @@ function show(n, focus = true) {
   text.replaceChildren();
   controls.replaceChildren();
   const lines = n === 2 ? [["Idris", answer], ...scene.lines] : scene.lines;
-  Campaign.dialogue.mount(text, controls, lines);
+  const narrative = byId("narrative-phase"), decision = byId("decision-phase"), dialogue = byId("cinematic-dialogue");
+  narrative.hidden = false;
+  decision.hidden = true;
+  dialogue.replaceChildren();
+  Campaign.dialogue.mount(dialogue, controls, lines, {cinematic:true, onComplete() {
+    narrative.hidden = true;
+    decision.hidden = false;
+  }});
+  byId("review-scene").onclick = () => {
+    decision.hidden = true;
+    narrative.hidden = false;
+    byId("title").focus();
+  };
   const choices = document.createElement("div");
   choices.className = "choices";
   controls.append(choices);
@@ -155,10 +167,10 @@ function show(n, focus = true) {
       byId("funds").textContent = plan.funds + " / 60 coins";
       byId("vigor").textContent = plan.projectedVigor + " / 100";
       byId("kit-summary").textContent = kit ? kitSummary(kit) : "";
-      if (kit) Campaign.journey.renderPacking(packing, Campaign.journey.packing("act1", plan, [
+      if (kit) Campaign.camel.render(packing, Campaign.journey.packing("act1", plan, [
         {label:"Required kit",units:84},{label:"Reserve water and skins",units:reserve?24:0},
         {label:"Trade cargo",units:kit.mass},{label:"Extra forage",units:extraForage?Campaign.EXTRA_FORAGE.mass:0}
-      ],plan.funds));
+      ],plan.funds), kitId, byId("meme-camel").checked);
       feedback.textContent = Campaign.playability.planMessage(plan);
       feedback.classList.toggle("sr4-plan-ok", !plan.issues.length);
       return plan;
