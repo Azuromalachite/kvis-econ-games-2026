@@ -13,7 +13,7 @@ const repoRoot = process.env.WEEK4_REPO_ROOT || DEFAULT_REPO_ROOT;
 const MAX_WEBP_BYTES = 1_750_000;
 
 const HTML_FILES = ["index.html", "act-1.html", "act-2.html", "act-3.html", "act-4.html"];
-const JS_FILES = ["campaign.js", "act-1.js", "chapter.js", "feasibility.js", "artwork.js", "playability.js", "dialogue.js", "classroom.js", "trace.js"];
+const JS_FILES = ["campaign.js", "act-1.js", "chapter.js", "feasibility.js", "artwork.js", "playability.js", "dialogue.js", "classroom.js", "trace.js", "journey.js"];
 const ASSETS = ["sahara-opening.webp", "act-1-art.webp", "act-2-art.webp", "act-3-art.webp", "act-4-art.webp"];
 const TEXT_FILES = [...HTML_FILES, "campaign.css", "dialogue.css", ...JS_FILES];
 
@@ -691,4 +691,119 @@ test("playability assistance stays read-only and is wired to live decisions", ()
   assert.ok(ch.includes("Campaign.playability.waitingMessage(run.water)"));
   assert.ok(ch.includes("Campaign.playability.hide(view(\"expedition-status\"))"));
   assert.ok(ch.includes("below fallback minimum"));
+});
+
+test("Package B maps only committed ledger rows, including stationary, heat stop, reverse and retry",()=>{
+  const win={},ctx=vm.createContext({window:win});
+  for(const f of ["campaign.js","journey.js"])vm.runInContext(readFileSync(path.join(dir,f),"utf8"),ctx);
+  const C=win.KVIS04,J=C.journey;
+  function check(s,start,action,expected){
+    const before=JSON.stringify(s),p=J.segments(action,s.days.slice(start));
+    assert.deepEqual(JSON.parse(JSON.stringify(p.map(x=>[x.leg,x.from,x.to,x.units,x.stationary]))),expected);
+    assert.equal(p.reduce((n,x)=>n+x.units,0),s.days.length-start);
+    assert.equal(JSON.stringify(s),before);
+    assert.ok(p.every(x=>x.records.every(r=>Object.keys(r).sort().join()==="vigor,water")));
+    return p;
+  }
+  const c=C.create("cedar","plain");
+  check(c,0,"pack",[[0,0,1,25,false],[0,1,1,10,true]]);
+  let n=c.days.length;assert.equal(C.startTaghaza(c,10,1),true);
+  check(c,n,"load",[[1,0,.6,6,false]]);
+  const cache=JSON.parse(JSON.stringify(c));n=cache.days.length;assert.equal(C.quitTaghaza(cache),true);
+  const back=check(cache,n,"return-cache",[[1,.6,.3,3,false]]);
+  assert.equal(J.position(back[0],1),.3);assert.equal(J.position(back[0],0),.6);
+  n=c.days.length;assert.equal(C.buyEmergencyWater(c).ok,true);
+  check(c,n,"buy-water",[[1,.6,1,4,false],[1,1,1,3,true]]);
+  n=c.days.length;assert.equal(C.depart(c,{guide:true,letter:true,water:10,rest:true}).issues.length,0);
+  check(c,n,"depart",[[2,0,0,1,true],[2,0,1,5,false]]);
+  n=c.days.length;assert.equal(C.wait(c),null);
+  check(c,n,"wait",[[2,1,1,2,true],[3,0,1,2,false]]);
+  const co=C.create("copper","plain");n=co.days.length;assert.equal(C.startTaghaza(co,12,1),true);
+  check(co,n,"load",[[1,0,1,10,false],[1,1,1,3,true]]);
+  n=co.days.length;assert.equal(C.depart(co,{guide:true,letter:true,water:10,rest:false}).issues.length,0);
+  check(co,n,"depart",[[2,0,1,5,false]]);
+  n=co.days.length;assert.equal(C.wait(co),null);assert.equal(co.phase,"missed");
+  check(co,n,"wait",[[2,1,1,2,true]]);
+  n=co.days.length;assert.equal(C.retreat(co),true);
+  check(co,n,"retreat",[[2,1,0,3,false]]);
+  const fl=C.create("flint","plain");n=fl.days.length;assert.equal(C.startTaghaza(fl,12,1),true);
+  check(fl,n,"load",[[1,0,1,10,false],[1,1,1,3,true]]);
+  assert.equal(C.depart(fl,{guide:true,letter:true,water:10,rest:false}).issues.length,0);
+  assert.equal(C.retreat(fl),true);n=fl.days.length;
+  assert.equal(C.depart(fl,{guide:true,letter:true,water:10,rest:false}).issues.length,0);
+  check(fl,n,"depart",[[2,0,1,5,false]]);
+  n=fl.days.length;assert.equal(C.arrive(fl),true);
+  check(fl,n,"auto-arrive",[[3,0,1,2,false]]);
+  assert.throws(()=>J.segments("load",[{stage:"future event",water:0,vigor:1}]));
+  assert.throws(()=>J.segments("auto-arrive",fl.days.slice(n).concat(fl.days.slice(n))));
+  for(const rate of J.rates){let t=0;for(let i=0;i<1000;i++)t=J.advance(t,.05,25,rate);assert.equal(t,25*rate);}
+  assert.equal(J.advance(0,100,25,.4),.08);
+  const p=C.act1Plan(true,"plain",true);
+  const pack=J.packing("act1",p,[{label:"base",units:84},{label:"water",units:24},{label:"forage",units:C.EXTRA_FORAGE.mass}],p.funds);
+  assert.equal(pack.mass,p.mass);assert.equal(pack.free,C.MAX_LOAD-p.mass);
+  assert.throws(()=>J.packing("act1",p,[{label:"wrong",units:p.mass-1}],p.funds));
+  const over=C.saltPlan({cash:40},12,3);
+  assert.equal(J.packing("taghaza",over,[{label:"base",units:56},{label:"water",units:60},{label:"salt",units:57}],over.cash).free,-13);
+  assert.deepEqual(Object.keys(win),["KVIS04"]);
+});
+test("Package B travel controls pause, skip and continue exactly once without changing engine state",()=>{
+  let clock=0,seq=0;const frames=new Map();
+  function make(tag){
+    return {tag,children:[],events:{},attrs:{},style:{},value:"",checked:false,disabled:false,hidden:false,isConnected:true,textContent:"",
+      append(...n){this.children.push(...n)},replaceChildren(...n){this.children=n},
+      setAttribute(k,v){this.attrs[k]=v},addEventListener(k,fn){this.events[k]=fn},removeEventListener(k){delete this.events[k]},
+      focus(){},remove(){this.isConnected=false},getTotalLength(){return 100},getPointAtLength(n){return {x:n,y:10}},setPointerCapture(){}};
+  }
+  const reduced=make("media");reduced.matches=false;
+  const win=Object.assign(make("window"),{requestAnimationFrame(fn){const id=++seq;frames.set(id,fn);return id},cancelAnimationFrame(id){frames.delete(id)},matchMedia(){return reduced}});
+  const doc=Object.assign(make("document"),{createElement:make,createElementNS:(_ns,tag)=>make(tag)});
+  const ctx=vm.createContext({window:win,document:doc});
+  for(const f of ["campaign.js","journey.js"])vm.runInContext(readFileSync(path.join(dir,f),"utf8"),ctx);
+  const C=win.KVIS04,J=C.journey,run=C.create("cedar","plain"),before=JSON.stringify(run);
+  const plan=J.segments("pack",run.days);
+  function step(ms){clock+=ms;const jobs=[...frames];frames.clear();for(const [,fn] of jobs)fn(clock);}
+  function traverse(mode){
+    const host=make("div");let continued=0;
+    J.mount(host,plan,()=>continued++);
+    const all=e=>[e,...e.children.filter(x=>typeof x==="object").flatMap(all)];
+    const nodes=()=>all(host);
+    const [hold,auto,skip,next]=nodes().filter(n=>n.tag==="button");
+    const progress=nodes().find(n=>n.tag==="progress");
+    const ev={button:0,pointerId:7,preventDefault(){}};
+    if(mode==="manual"){
+      hold.events.pointerdown(ev);for(let i=0;i<25;i++)step(50);
+      assert.ok(progress.value>0);const old=progress.value;
+      hold.events.pointercancel(ev);step(5000);assert.equal(progress.value,old);assert.equal(frames.size,0);
+      hold.events.keydown({key:"ArrowRight",repeat:false,preventDefault(){}});step(50);step(50);
+      win.events.blur();assert.equal(frames.size,0);
+      hold.events.pointerdown(ev);step(50);doc.hidden=true;doc.events.visibilitychange();assert.equal(frames.size,0);doc.hidden=false;
+      hold.events.pointerdown(ev);for(let i=0;i<250;i++)step(50);
+    }else if(mode==="auto"){auto.events.click();for(let i=0;i<250;i++)step(50);}
+    else if(mode==="skip"){skip.events.click();}
+    else assert.equal(hold.disabled,true);
+    assert.equal(next.disabled,false);
+    next.events.click();
+    // skip jumps to the last segment, all other modes explicitly acknowledge the stationary stop.
+    if(mode!=="skip")next.events.click();
+    next.events.click();assert.equal(continued,1);assert.equal(frames.size,0);
+    assert.equal(JSON.stringify(run),before);
+  }
+  traverse("manual");traverse("auto");traverse("skip");reduced.matches=true;traverse("reduced");
+});
+test("Package B is local, read-only and wired after accepted trace/save",()=>{
+  const read=f=>readFileSync(path.join(dir,f),"utf8");
+  const j=read("journey.js"),a=read("act-1.js"),ch=read("chapter.js");
+  assert.ok(!/\b(?:sessionStorage|localStorage|fetch|XMLHttpRequest|drawRendezvous|profile|innerHTML)\b/.test(j.replace(/\/\/[^\n]*/g,"")));
+  assert.ok(!/\bC\.(?:create|depart|save|clear|wait|retreat|arrive)\s*\(/.test(j));
+  assert.ok(a.includes('Campaign.journey.segments("pack", run.days)'));
+  for(const name of ["load","buy-water","return-cache","depart","wait","auto-arrive","retreat"]){
+    const start=ch.indexOf('Campaign.trace.append(run, "'+name+'"'),end=ch.indexOf('travel("'+name+'"',start);
+    assert.ok(start>=0&&end>start&&ch.slice(start,end).includes("save();"));
+  }
+  for(const file of HTML_FILES.filter(f=>f!=="index.html")){
+    const html=read(file),i=html.indexOf('src="journey.js"');
+    assert.ok(i>html.indexOf('src="campaign.js"')&&i<html.indexOf(file==="act-1.html"?'src="act-1.js"':'src="chapter.js"'));
+  }
+  assert.equal((a.match(/Campaign\.journey\.renderPacking/g)||[]).length,1);
+  assert.equal((ch.match(/Campaign\.journey\.renderPacking/g)||[]).length,2);
 });
