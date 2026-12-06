@@ -124,6 +124,21 @@ const DEFECTS = [
     file: "dialogue.js",
     mutate: s => s.replace("if (finished) { index = 0; finished = false; render(); }", "if (finished) { index = 0; finished = false; controls.hidden = true; render(); }"),
   },
+  {
+    name: "student audit incorrectly allowed for practice",
+    file: "classroom.js",
+    mutate: s => s.replace("!run || run.practice || !run.classroom", "!run || !run.classroom"),
+  },
+  {
+    name: "student audit retains stale identified report after edits",
+    file: "classroom.js",
+    mutate: s => s.replace('input.addEventListener("input", invalidate)', 'input.addEventListener("input", () => { status.textContent = ""; })'),
+  },
+  {
+    name: "classroom module loaded after Act I",
+    file: "act-1.html",
+    mutate: s => s.replace('<script src="classroom.js" defer></script>\n<script src="act-1.js" defer></script>', '<script src="act-1.js" defer></script>\n<script src="classroom.js" defer></script>'),
+  },
 ];
 
 let caught = 0;

@@ -719,6 +719,8 @@ function expeditionCard(arrivalText, delivered, sold, cash, revenue, unsold, res
     notes.append(p);
   }
   card.append(notes);
+  // Student mode is presentation only; practice and legacy runs remain Play Only.
+  if (Campaign.classroom) Campaign.classroom.mount(card, run, { reached: run.phase === "walata", net: cash - run.funding });
   text.append(card);
 }
 

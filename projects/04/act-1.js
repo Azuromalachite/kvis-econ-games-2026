@@ -59,6 +59,7 @@ let reserve = false;
 let kitId = "plain";
 let extraForage = false;
 let activeSeed = "cedar";
+let classroomPrediction = null;
 
 function btn(words, fn, primary = false) {
   const b = document.createElement("button");
@@ -171,6 +172,7 @@ function show(n, focus = true) {
   if (n === 3) {
     const plan = Campaign.act1Plan(reserve, kitId, extraForage);
     const run = Campaign.create(activeSeed, kitId, false, extraForage);
+    if (classroomPrediction) run.classroom = { ...classroomPrediction };
     // Clear any prior run before saving the new expedition (AGENTS.md Rule 1).
     Campaign.clear();
     const saved = Campaign.save(run);
@@ -190,7 +192,16 @@ function show(n, focus = true) {
       kitId = "plain";
       extraForage = false;
       answer = "";
-      show(0);
+      if (classroomPrediction) {
+        classroomPrediction = null;
+        byId("prediction-arrival").value = "";
+        byId("prediction-target").value = "";
+        byId("prediction-reason").value = "";
+        byId("prediction-feedback").textContent = "";
+        byId("act-story").hidden = true;
+        byId("act-opening").hidden = false;
+        byId("classroom-mode").focus();
+      } else show(0);
     }));
   }
   if (focus) byId("title").focus();
@@ -227,7 +238,31 @@ if (querySeed) {
 }
 syncSeedUI();
 
+const mode = byId("classroom-mode");
+function syncMode() {
+  byId("classroom-prediction").hidden = mode.value !== "student";
+  byId("prediction-feedback").textContent = "";
+  if (mode.value !== "student") {
+    for (const id of ["prediction-arrival", "prediction-target", "prediction-reason"]) byId(id).value = "";
+  }
+}
+mode.addEventListener("change", syncMode);
+syncMode();
+
 byId("begin").addEventListener("click", () => {
+  let proposed;
+  try {
+    proposed = Campaign.classroom.prediction(mode.value, byId("prediction-arrival").value,
+      byId("prediction-target").value, byId("prediction-reason").value);
+  } catch (err) {
+    byId("prediction-feedback").textContent = err.message;
+    const arrival = byId("prediction-arrival"), target = byId("prediction-target"), reason = byId("prediction-reason");
+    if (!arrival.value) arrival.focus();
+    else if (!/^-?\d{1,4}$/.test(target.value.trim())) target.focus();
+    else reason.focus();
+    return;
+  }
+  byId("prediction-feedback").textContent = "";
   let chosen;
   if (seedSelect.value === CUSTOM_SENTINEL) {
     chosen = Campaign.normalizeSeed(customInput.value);
@@ -240,6 +275,7 @@ byId("begin").addEventListener("click", () => {
     chosen = Campaign.normalizeSeed(seedSelect.value) || "cedar";
   }
   activeSeed = chosen;
+  classroomPrediction = proposed;
   Campaign.clear();
   byId("act-opening").hidden = true;
   byId("act-story").hidden = false;

@@ -12,7 +12,7 @@ const repoRoot = process.env.WEEK4_REPO_ROOT || DEFAULT_REPO_ROOT;
 const MAX_WEBP_BYTES = 1_750_000;
 
 const HTML_FILES = ["index.html", "act-1.html", "act-2.html", "act-3.html", "act-4.html"];
-const JS_FILES = ["campaign.js", "act-1.js", "chapter.js", "feasibility.js", "artwork.js", "dialogue.js"];
+const JS_FILES = ["campaign.js", "act-1.js", "chapter.js", "feasibility.js", "artwork.js", "dialogue.js", "classroom.js"];
 const ASSETS = ["sahara-opening.webp", "act-1-art.webp", "act-2-art.webp", "act-3-art.webp", "act-4-art.webp"];
 const TEXT_FILES = [...HTML_FILES, "campaign.css", "dialogue.css", ...JS_FILES];
 
@@ -202,6 +202,97 @@ test("feasibility aid opens lazily and resets hypothetical resources without cha
   all(detail2).find(e=>e.name==="button").events.click();
   assert.equal(cash2.value,"45");assert.equal(vigor2.value,"30");
   assert.equal(status2.textContent,"0 of 4 plans allowed at 45 coins and 30/100 camel condition.");
+});
+
+test("classroom mode validates prediction, keeps practice separate, and prints only explicit local audit", () => {
+  const make = tag => ({ tag, children:[], events:{}, attrs:{}, value:"", hidden:false, textContent:"",
+    append(...nodes){this.children.push(...nodes);}, replaceChildren(...nodes){this.children=nodes;},
+    setAttribute(k,v){this.attrs[k]=v;}, addEventListener(k,fn){this.events[k]=fn;}, focus(){this.focused=true;}
+  });
+  let prints=0;
+  const win={print(){prints++;}}, doc={createElement:make};
+  const ctx=vm.createContext({window:win,document:doc});
+  for(const f of ["campaign.js","classroom.js"]) vm.runInContext(readFileSync(path.join(dir,f),"utf8"),ctx);
+  const C=win.KVIS04, S=C.classroom;
+  assert.equal(S.prediction("play","","",""),null);
+  assert.throws(()=>S.prediction("student","","0","a valid prediction"));
+  assert.throws(()=>S.prediction("student","reach","1e2","a valid prediction"));
+  assert.throws(()=>S.prediction("student","reach","0","short"));
+  const p=S.prediction("student","reach","-5","Water and liquidity matter.");
+  assert.equal(p.target,-5);
+  assert.equal(S.forRun({practice:true,classroom:p}),null);
+  assert.equal(S.forRun({practice:false,classroom:{...p,version:2}}),null);
+  assert.equal(S.forRun({practice:false,classroom:{...p,target:1.5}}),null);
+  const run=C.create("cedar","plain",false,false);
+  run.classroom=p;
+  const before=JSON.stringify(run);
+  const compare=S.compare(p,{reached:false,net:-12});
+  assert.equal(compare.arrivalMatched,false);assert.equal(compare.difference,-7);
+  assert.equal(S.auditFields("Learner","0012","A long enough reflection.").number,"0012");
+  assert.throws(()=>S.auditFields("","0012","A long enough reflection."));
+  assert.throws(()=>S.auditFields("Learner","0012","short"));
+  const card=make("section"), all=e=>[e,...e.children.flatMap(all)];
+  assert.equal(S.mount(card,{practice:true,classroom:p},{reached:false,net:0}),null);
+  assert.equal(S.mount(card,{}, {reached:false,net:0}),null);
+  for(const reached of [false,true]){
+    const host=make("section"), block=S.mount(host,run,{reached,net:-12});
+    const nodes=()=>all(block), [name,num]=nodes().filter(x=>x.tag==="input");
+    const reflection=nodes().find(x=>x.tag==="textarea");
+    const [prepare,clear]=nodes().filter(x=>x.tag==="button");
+    const report=nodes().find(x=>x.className==="sr4-audit-report");
+    const prior=prints;
+    prepare.events.click();assert.equal(prints,prior);assert.equal(report.hidden,true);assert.equal(name.focused,true);
+    name.value="<img src=x>";num.value="0012";reflection.value="I kept water for the return.";
+    prepare.events.click();assert.equal(prints,prior+1);assert.equal(report.hidden,false);
+    assert.ok(report.children.some(x=>x.textContent==="Student number: 0012"));
+    assert.ok(report.children.some(x=>x.textContent==="Student: <img src=x>"));
+    num.value="0013";num.events.input();assert.equal(report.hidden,true);assert.equal(report.children.length,0);
+    clear.events.click();assert.equal(name.value,"");assert.equal(num.value,"");assert.equal(reflection.value,"");
+    assert.equal(JSON.stringify(run),before);
+  }
+  assert.deepEqual(Object.keys(win).sort(),["KVIS04","print"]);
+});
+test("classroom wiring preserves script order and keeps identity local to the audit", () => {
+  for(const f of HTML_FILES.filter(x=>x!=="index.html")){
+    const html=readFileSync(path.join(dir,f),"utf8");
+    const c=html.indexOf('src="campaign.js"'), s=html.indexOf('src="classroom.js"'), end=html.indexOf(f==="act-1.html"?'src="act-1.js"':'src="chapter.js"');
+    assert.ok(c>=0&&c<s&&s<end);
+  }
+  const html=readFileSync(path.join(dir,"act-1.html"),"utf8");
+  assert.ok(html.includes('value="play" selected'));
+  const a=readFileSync(path.join(dir,"act-1.js"),"utf8");
+  assert.ok(a.indexOf("Campaign.classroom.prediction(")<a.indexOf("classroomPrediction = proposed;"));
+  const afterCatch=a.indexOf("catch (err)"), clearAfterOk=a.indexOf('byId("prediction-feedback").textContent = "";', afterCatch);
+  assert.ok(afterCatch>=0&&clearAfterOk>afterCatch&&clearAfterOk<a.indexOf("classroomPrediction = proposed;"));
+  const replayAt=a.indexOf("Replay Act I"), clearOnReplay=a.indexOf('byId("prediction-feedback").textContent = "";', replayAt);
+  assert.ok(replayAt>=0&&clearOnReplay>a.indexOf('byId("prediction-reason").value = "";', replayAt)&&
+    clearOnReplay<a.indexOf('byId("classroom-mode").focus()', replayAt));
+  assert.ok(a.includes("if (classroomPrediction) run.classroom = { ...classroomPrediction };"));
+  const ch=readFileSync(path.join(dir,"chapter.js"),"utf8");
+  assert.ok(ch.includes('Campaign.classroom.mount(card, run, { reached: run.phase === "walata", net: cash - run.funding });'));
+  const js=readFileSync(path.join(dir,"classroom.js"),"utf8");
+  assert.ok(!/\b(?:sessionStorage|localStorage|fetch|XMLHttpRequest|sendBeacon|innerHTML)\b/.test(js));
+});
+
+test("student prediction survives actual campaign save/load without altering engine outcomes or cleanup", () => {
+  const data=new Map(), win={};
+  const storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)};
+  const ctx=vm.createContext({window:win,sessionStorage:storage});
+  for(const f of ["campaign.js","classroom.js"]) vm.runInContext(readFileSync(path.join(dir,f),"utf8"),ctx);
+  const C=win.KVIS04, S=C.classroom;
+  const play=C.create("cedar","plain",false,false);
+  const student=C.create("cedar","plain",false,false);
+  student.classroom=S.prediction("student","reach","-5","Water and liquidity matter.");
+  assert.equal(C.save(student),true);
+  const restored=C.load("main");
+  assert.ok(restored);
+  assert.equal(JSON.stringify(S.forRun(restored)),JSON.stringify(student.classroom));
+  assert.equal(C.startTaghaza(restored,12,2),C.startTaghaza(play,12,2));
+  const {classroom,...withoutPrediction}=restored;
+  assert.equal(JSON.stringify(withoutPrediction),JSON.stringify(play));
+  assert.equal(C.clear(),true);
+  assert.equal(C.load("main"),null);
+  assert.equal(data.size,0);
 });
 
 test("dialogue pager advances, skips, replays and preserves choice state", () => {
