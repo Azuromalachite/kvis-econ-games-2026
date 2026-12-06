@@ -1,0 +1,3628 @@
+{
+  "status": "exploratory",
+  "execution": "connector V8; native CLI not executed",
+  "engineBlob": "a8f4f9a2f25789e59791d9628744274103e3dbae",
+  "adapterBlob": "091457ea95c0688b8a9353c6f438f5f2c759519c",
+  "named": {
+    "rows": [
+      {
+        "seed": "cedar",
+        "nodes": 3531,
+        "terminalPaths": 1583,
+        "uniqueParents": 1727,
+        "deadEnds": 0,
+        "actionEdges": 3530,
+        "root": {
+          "endCount": 424,
+          "arrival": true,
+          "closure": true,
+          "arrivalNet": 18,
+          "arrivalDays": 57,
+          "retry": true,
+          "next": 7,
+          "steps": 0
+        }
+      },
+      {
+        "seed": "flint",
+        "nodes": 3024,
+        "terminalPaths": 1482,
+        "uniqueParents": 1176,
+        "deadEnds": 0,
+        "actionEdges": 3023,
+        "root": {
+          "endCount": 336,
+          "arrival": true,
+          "closure": true,
+          "arrivalNet": 16,
+          "arrivalDays": 57,
+          "retry": true,
+          "next": 7,
+          "steps": 0
+        }
+      },
+      {
+        "seed": "copper",
+        "nodes": 5562,
+        "terminalPaths": 2351,
+        "uniqueParents": 2627,
+        "deadEnds": 0,
+        "actionEdges": 5561,
+        "root": {
+          "endCount": 753,
+          "arrival": true,
+          "closure": true,
+          "arrivalNet": 6,
+          "arrivalDays": 65,
+          "retry": true,
+          "next": 7,
+          "steps": 0
+        }
+      }
+    ],
+    "phases": {
+      "returned": {
+        "parents": 1857,
+        "branching": 645,
+        "actionEdges": 4034,
+        "arrivalReach": 617,
+        "terminalSignatureTotal": 6200
+      },
+      "meeting": {
+        "parents": 2269,
+        "branching": 859,
+        "actionEdges": 3128,
+        "arrivalReach": 1646,
+        "terminalSignatureTotal": 8886
+      },
+      "walata": {
+        "parents": 1128,
+        "branching": 658,
+        "actionEdges": 2427,
+        "arrivalReach": 1128,
+        "terminalSignatureTotal": 2427
+      },
+      "halt": {
+        "parents": 126,
+        "branching": 126,
+        "actionEdges": 504,
+        "arrivalReach": 126,
+        "terminalSignatureTotal": 3730
+      },
+      "taghaza-short": {
+        "parents": 42,
+        "branching": 42,
+        "actionEdges": 84,
+        "arrivalReach": 42,
+        "terminalSignatureTotal": 1345
+      },
+      "taghaza": {
+        "parents": 21,
+        "branching": 21,
+        "actionEdges": 126,
+        "arrivalReach": 21,
+        "terminalSignatureTotal": 3531
+      },
+      "setup": {
+        "parents": 3,
+        "branching": 3,
+        "actionEdges": 21,
+        "arrivalReach": 3,
+        "terminalSignatureTotal": 1513
+      },
+      "missed": {
+        "parents": 84,
+        "branching": 0,
+        "actionEdges": 84,
+        "arrivalReach": 76,
+        "terminalSignatureTotal": 707
+      }
+    },
+    "contrasts": {
+      "retreat-to-wait": {
+        "pairs": 859,
+        "pathPairs": 965,
+        "arrival": {
+          "gain": 609,
+          "tie": 250,
+          "loss": 0,
+          "na": 0
+        },
+        "closure": {
+          "gain": 0,
+          "tie": 84,
+          "loss": 775,
+          "na": 0
+        },
+        "retry": {
+          "gain": 0,
+          "tie": 682,
+          "loss": 177,
+          "na": 0
+        },
+        "next": {
+          "gain": 413,
+          "tie": 310,
+          "loss": 136,
+          "na": 0
+        },
+        "endCount": {
+          "gain": 383,
+          "tie": 319,
+          "loss": 157,
+          "na": 0
+        },
+        "arrivalNet": {
+          "gain": 166,
+          "tie": 75,
+          "loss": 1,
+          "na": 617
+        },
+        "earlierArrival": {
+          "gain": 166,
+          "tie": 0,
+          "loss": 76,
+          "na": 617
+        },
+        "relation": {
+          "disjoint": 858,
+          "overlap": 1
+        },
+        "witnesses": {
+          "arrival:gain": {
+            "seed": "cedar",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:0",
+              "emergency",
+              "depart:1:1:8:0",
+              "retreat",
+              "depart:1:1:10:0"
+            ],
+            "resources": {
+              "phase": "meeting",
+              "cash": 11,
+              "salt": 0,
+              "water": 5,
+              "vigor": 76,
+              "attempts": 2
+            },
+            "a": {
+              "id": "retreat",
+              "endCount": 1,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": false,
+              "next": 0,
+              "steps": null
+            },
+            "b": {
+              "id": "wait",
+              "endCount": 1,
+              "arrival": true,
+              "closure": false,
+              "arrivalNet": -87,
+              "arrivalDays": 65,
+              "retry": false,
+              "next": 0,
+              "steps": null
+            }
+          },
+          "next:loss": {
+            "seed": "cedar",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:0",
+              "emergency",
+              "depart:1:1:10:0"
+            ],
+            "resources": {
+              "phase": "meeting",
+              "cash": 26,
+              "salt": 0,
+              "water": 5,
+              "vigor": 84,
+              "attempts": 1
+            },
+            "a": {
+              "id": "retreat",
+              "endCount": 7,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -89,
+              "arrivalDays": 65,
+              "retry": true,
+              "next": 5,
+              "steps": 0
+            },
+            "b": {
+              "id": "wait",
+              "endCount": 1,
+              "arrival": true,
+              "closure": false,
+              "arrivalNet": -72,
+              "arrivalDays": 57,
+              "retry": false,
+              "next": 0,
+              "steps": null
+            }
+          },
+          "retry:loss": {
+            "seed": "cedar",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:0",
+              "emergency",
+              "depart:1:1:10:0"
+            ],
+            "resources": {
+              "phase": "meeting",
+              "cash": 26,
+              "salt": 0,
+              "water": 5,
+              "vigor": 84,
+              "attempts": 1
+            },
+            "a": {
+              "id": "retreat",
+              "endCount": 7,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -89,
+              "arrivalDays": 65,
+              "retry": true,
+              "next": 5,
+              "steps": 0
+            },
+            "b": {
+              "id": "wait",
+              "endCount": 1,
+              "arrival": true,
+              "closure": false,
+              "arrivalNet": -72,
+              "arrivalDays": 57,
+              "retry": false,
+              "next": 0,
+              "steps": null
+            }
+          },
+          "next:gain": {
+            "seed": "cedar",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:1",
+              "emergency",
+              "depart:1:1:8:0",
+              "retreat",
+              "depart:1:1:10:0"
+            ],
+            "resources": {
+              "phase": "meeting",
+              "cash": 6,
+              "salt": 1,
+              "water": 5,
+              "vigor": 76,
+              "attempts": 2
+            },
+            "a": {
+              "id": "retreat",
+              "endCount": 1,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": false,
+              "next": 0,
+              "steps": null
+            },
+            "b": {
+              "id": "wait",
+              "endCount": 2,
+              "arrival": true,
+              "closure": false,
+              "arrivalNet": -40,
+              "arrivalDays": 65,
+              "retry": false,
+              "next": 2,
+              "steps": 0
+            }
+          }
+        }
+      },
+      "returned:water-8-to-10": {
+        "pairs": 1002,
+        "pathPairs": 1018,
+        "arrival": {
+          "gain": 640,
+          "tie": 362,
+          "loss": 0,
+          "na": 0
+        },
+        "closure": {
+          "gain": 0,
+          "tie": 1002,
+          "loss": 0,
+          "na": 0
+        },
+        "retry": {
+          "gain": 0,
+          "tie": 960,
+          "loss": 42,
+          "na": 0
+        },
+        "next": {
+          "gain": 640,
+          "tie": 316,
+          "loss": 46,
+          "na": 0
+        },
+        "endCount": {
+          "gain": 646,
+          "tie": 326,
+          "loss": 30,
+          "na": 0
+        },
+        "arrivalNet": {
+          "gain": 73,
+          "tie": 0,
+          "loss": 289,
+          "na": 640
+        },
+        "earlierArrival": {
+          "gain": 73,
+          "tie": 289,
+          "loss": 0,
+          "na": 640
+        },
+        "relation": {
+          "disjoint": 971,
+          "overlap": 31
+        },
+        "witnesses": {
+          "arrival:gain": {
+            "seed": "cedar",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:0",
+              "emergency",
+              "depart:1:1:8:0",
+              "retreat"
+            ],
+            "resources": {
+              "phase": "returned",
+              "cash": 28,
+              "salt": 0,
+              "water": 0,
+              "vigor": 81,
+              "attempts": 1
+            },
+            "a": {
+              "id": "depart:1:1:8:0",
+              "endCount": 1,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": false,
+              "next": 0,
+              "steps": null
+            },
+            "b": {
+              "id": "depart:1:1:10:0",
+              "endCount": 2,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -87,
+              "arrivalDays": 65,
+              "retry": false,
+              "next": 2,
+              "steps": 0
+            }
+          },
+          "next:gain": {
+            "seed": "cedar",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:0",
+              "emergency",
+              "depart:1:1:8:0",
+              "retreat"
+            ],
+            "resources": {
+              "phase": "returned",
+              "cash": 28,
+              "salt": 0,
+              "water": 0,
+              "vigor": 81,
+              "attempts": 1
+            },
+            "a": {
+              "id": "depart:1:1:8:0",
+              "endCount": 1,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": false,
+              "next": 0,
+              "steps": null
+            },
+            "b": {
+              "id": "depart:1:1:10:0",
+              "endCount": 2,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -87,
+              "arrivalDays": 65,
+              "retry": false,
+              "next": 2,
+              "steps": 0
+            }
+          },
+          "retry:loss": {
+            "seed": "cedar",
+            "path": [
+              "kit:dates:1:0",
+              "salt:12:0",
+              "depart:1:1:8:0",
+              "retreat"
+            ],
+            "resources": {
+              "phase": "returned",
+              "cash": 30,
+              "salt": 0,
+              "water": 0,
+              "vigor": 78,
+              "attempts": 1
+            },
+            "a": {
+              "id": "depart:1:1:8:0",
+              "endCount": 2,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -98,
+              "arrivalDays": 71,
+              "retry": true,
+              "next": 2,
+              "steps": 1
+            },
+            "b": {
+              "id": "depart:1:1:10:0",
+              "endCount": 2,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -85,
+              "arrivalDays": 65,
+              "retry": false,
+              "next": 2,
+              "steps": 0
+            }
+          },
+          "next:loss": {
+            "seed": "flint",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:2",
+              "depart:1:1:8:0",
+              "retreat"
+            ],
+            "resources": {
+              "phase": "returned",
+              "cash": 21,
+              "salt": 2,
+              "water": 0,
+              "vigor": 77,
+              "attempts": 1
+            },
+            "a": {
+              "id": "depart:1:1:8:1",
+              "endCount": 5,
+              "arrival": true,
+              "closure": false,
+              "arrivalNet": 1,
+              "arrivalDays": 64,
+              "retry": false,
+              "next": 5,
+              "steps": 1
+            },
+            "b": {
+              "id": "depart:1:1:10:1",
+              "endCount": 4,
+              "arrival": true,
+              "closure": false,
+              "arrivalNet": -1,
+              "arrivalDays": 64,
+              "retry": false,
+              "next": 4,
+              "steps": 1
+            }
+          }
+        }
+      },
+      "returned:add-rest": {
+        "pairs": 981,
+        "pathPairs": 997,
+        "arrival": {
+          "gain": 0,
+          "tie": 956,
+          "loss": 25,
+          "na": 0
+        },
+        "closure": {
+          "gain": 0,
+          "tie": 981,
+          "loss": 0,
+          "na": 0
+        },
+        "retry": {
+          "gain": 0,
+          "tie": 947,
+          "loss": 34,
+          "na": 0
+        },
+        "next": {
+          "gain": 6,
+          "tie": 922,
+          "loss": 53,
+          "na": 0
+        },
+        "endCount": {
+          "gain": 10,
+          "tie": 881,
+          "loss": 90,
+          "na": 0
+        },
+        "arrivalNet": {
+          "gain": 0,
+          "tie": 10,
+          "loss": 624,
+          "na": 347
+        },
+        "earlierArrival": {
+          "gain": 0,
+          "tie": 10,
+          "loss": 624,
+          "na": 347
+        },
+        "relation": {
+          "disjoint": 946,
+          "overlap": 35
+        },
+        "witnesses": {
+          "arrival:loss": {
+            "seed": "cedar",
+            "path": [
+              "kit:dates:1:0",
+              "salt:12:0",
+              "depart:1:1:8:0",
+              "retreat"
+            ],
+            "resources": {
+              "phase": "returned",
+              "cash": 30,
+              "salt": 0,
+              "water": 0,
+              "vigor": 78,
+              "attempts": 1
+            },
+            "a": {
+              "id": "depart:1:1:8:0",
+              "endCount": 2,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -98,
+              "arrivalDays": 71,
+              "retry": true,
+              "next": 2,
+              "steps": 1
+            },
+            "b": {
+              "id": "depart:1:1:8:1",
+              "endCount": 1,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": false,
+              "next": 0,
+              "steps": null
+            }
+          },
+          "next:loss": {
+            "seed": "cedar",
+            "path": [
+              "kit:dates:1:0",
+              "salt:12:0",
+              "depart:1:1:8:0",
+              "retreat"
+            ],
+            "resources": {
+              "phase": "returned",
+              "cash": 30,
+              "salt": 0,
+              "water": 0,
+              "vigor": 78,
+              "attempts": 1
+            },
+            "a": {
+              "id": "depart:1:1:8:0",
+              "endCount": 2,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -98,
+              "arrivalDays": 71,
+              "retry": true,
+              "next": 2,
+              "steps": 1
+            },
+            "b": {
+              "id": "depart:1:1:8:1",
+              "endCount": 1,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": false,
+              "next": 0,
+              "steps": null
+            }
+          },
+          "retry:loss": {
+            "seed": "cedar",
+            "path": [
+              "kit:dates:1:0",
+              "salt:12:0",
+              "depart:1:1:8:0",
+              "retreat"
+            ],
+            "resources": {
+              "phase": "returned",
+              "cash": 30,
+              "salt": 0,
+              "water": 0,
+              "vigor": 78,
+              "attempts": 1
+            },
+            "a": {
+              "id": "depart:1:1:8:0",
+              "endCount": 2,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -98,
+              "arrivalDays": 71,
+              "retry": true,
+              "next": 2,
+              "steps": 1
+            },
+            "b": {
+              "id": "depart:1:1:8:1",
+              "endCount": 1,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": false,
+              "next": 0,
+              "steps": null
+            }
+          },
+          "next:gain": {
+            "seed": "copper",
+            "path": [
+              "kit:heavy:1:0",
+              "salt:10:0",
+              "emergency",
+              "depart:1:1:8:0",
+              "retreat"
+            ],
+            "resources": {
+              "phase": "returned",
+              "cash": 37,
+              "salt": 0,
+              "water": 0,
+              "vigor": 71,
+              "attempts": 1
+            },
+            "a": {
+              "id": "depart:1:1:8:0",
+              "endCount": 3,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -93,
+              "arrivalDays": 72,
+              "retry": true,
+              "next": 3,
+              "steps": 1
+            },
+            "b": {
+              "id": "depart:1:1:8:1",
+              "endCount": 5,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -93,
+              "arrivalDays": 72,
+              "retry": true,
+              "next": 5,
+              "steps": 1
+            }
+          }
+        }
+      },
+      "halt:water-8-to-10": {
+        "pairs": 252,
+        "pathPairs": 252,
+        "arrival": {
+          "gain": 8,
+          "tie": 239,
+          "loss": 5,
+          "na": 0
+        },
+        "closure": {
+          "gain": 0,
+          "tie": 252,
+          "loss": 0,
+          "na": 0
+        },
+        "retry": {
+          "gain": 0,
+          "tie": 238,
+          "loss": 14,
+          "na": 0
+        },
+        "next": {
+          "gain": 4,
+          "tie": 14,
+          "loss": 234,
+          "na": 0
+        },
+        "endCount": {
+          "gain": 195,
+          "tie": 30,
+          "loss": 27,
+          "na": 0
+        },
+        "arrivalNet": {
+          "gain": 160,
+          "tie": 0,
+          "loss": 76,
+          "na": 16
+        },
+        "earlierArrival": {
+          "gain": 160,
+          "tie": 76,
+          "loss": 0,
+          "na": 16
+        },
+        "relation": {
+          "overlap": 234,
+          "disjoint": 18
+        },
+        "witnesses": {
+          "next:loss": {
+            "seed": "cedar",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:0",
+              "emergency"
+            ],
+            "resources": {
+              "phase": "halt",
+              "cash": 43,
+              "salt": 0,
+              "water": 0,
+              "vigor": 89,
+              "attempts": 0
+            },
+            "a": {
+              "id": "depart:1:1:8:0",
+              "endCount": 7,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -87,
+              "arrivalDays": 65,
+              "retry": true,
+              "next": 5,
+              "steps": 1
+            },
+            "b": {
+              "id": "depart:1:1:10:0",
+              "endCount": 8,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -72,
+              "arrivalDays": 57,
+              "retry": true,
+              "next": 2,
+              "steps": 0
+            }
+          },
+          "arrival:gain": {
+            "seed": "cedar",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:2",
+              "emergency"
+            ],
+            "resources": {
+              "phase": "halt",
+              "cash": 33,
+              "salt": 2,
+              "water": 0,
+              "vigor": 86,
+              "attempts": 0
+            },
+            "a": {
+              "id": "depart:1:1:8:1",
+              "endCount": 2,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": true,
+              "next": 2,
+              "steps": 1
+            },
+            "b": {
+              "id": "depart:1:1:10:1",
+              "endCount": 6,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": 11,
+              "arrivalDays": 58,
+              "retry": false,
+              "next": 2,
+              "steps": 0
+            }
+          },
+          "retry:loss": {
+            "seed": "cedar",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:2",
+              "emergency"
+            ],
+            "resources": {
+              "phase": "halt",
+              "cash": 33,
+              "salt": 2,
+              "water": 0,
+              "vigor": 86,
+              "attempts": 0
+            },
+            "a": {
+              "id": "depart:1:1:8:1",
+              "endCount": 2,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": true,
+              "next": 2,
+              "steps": 1
+            },
+            "b": {
+              "id": "depart:1:1:10:1",
+              "endCount": 6,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": 11,
+              "arrivalDays": 58,
+              "retry": false,
+              "next": 2,
+              "steps": 0
+            }
+          },
+          "next:gain": {
+            "seed": "flint",
+            "path": [
+              "kit:trade:1:1",
+              "salt:12:2"
+            ],
+            "resources": {
+              "phase": "halt",
+              "cash": 31,
+              "salt": 2,
+              "water": 0,
+              "vigor": 90,
+              "attempts": 0
+            },
+            "a": {
+              "id": "depart:1:1:8:1",
+              "endCount": 1,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": false,
+              "next": 0,
+              "steps": null
+            },
+            "b": {
+              "id": "depart:1:1:10:1",
+              "endCount": 6,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": 9,
+              "arrivalDays": 58,
+              "retry": false,
+              "next": 2,
+              "steps": 0
+            }
+          },
+          "arrival:loss": {
+            "seed": "copper",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:2",
+              "emergency"
+            ],
+            "resources": {
+              "phase": "halt",
+              "cash": 33,
+              "salt": 2,
+              "water": 0,
+              "vigor": 86,
+              "attempts": 0
+            },
+            "a": {
+              "id": "depart:1:1:8:0",
+              "endCount": 8,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -2,
+              "arrivalDays": 65,
+              "retry": true,
+              "next": 4,
+              "steps": 1
+            },
+            "b": {
+              "id": "depart:1:1:10:0",
+              "endCount": 4,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": true,
+              "next": 2,
+              "steps": 0
+            }
+          }
+        }
+      },
+      "halt:add-rest": {
+        "pairs": 252,
+        "pathPairs": 252,
+        "arrival": {
+          "gain": 0,
+          "tie": 241,
+          "loss": 11,
+          "na": 0
+        },
+        "closure": {
+          "gain": 0,
+          "tie": 252,
+          "loss": 0,
+          "na": 0
+        },
+        "retry": {
+          "gain": 0,
+          "tie": 238,
+          "loss": 14,
+          "na": 0
+        },
+        "next": {
+          "gain": 4,
+          "tie": 219,
+          "loss": 29,
+          "na": 0
+        },
+        "endCount": {
+          "gain": 12,
+          "tie": 145,
+          "loss": 95,
+          "na": 0
+        },
+        "arrivalNet": {
+          "gain": 0,
+          "tie": 6,
+          "loss": 231,
+          "na": 15
+        },
+        "earlierArrival": {
+          "gain": 0,
+          "tie": 6,
+          "loss": 231,
+          "na": 15
+        },
+        "relation": {
+          "overlap": 234,
+          "disjoint": 18
+        },
+        "witnesses": {
+          "arrival:loss": {
+            "seed": "cedar",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:2",
+              "emergency"
+            ],
+            "resources": {
+              "phase": "halt",
+              "cash": 33,
+              "salt": 2,
+              "water": 0,
+              "vigor": 86,
+              "attempts": 0
+            },
+            "a": {
+              "id": "depart:1:1:8:0",
+              "endCount": 8,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -2,
+              "arrivalDays": 65,
+              "retry": true,
+              "next": 4,
+              "steps": 1
+            },
+            "b": {
+              "id": "depart:1:1:8:1",
+              "endCount": 2,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": true,
+              "next": 2,
+              "steps": 1
+            }
+          },
+          "next:loss": {
+            "seed": "cedar",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:2",
+              "emergency"
+            ],
+            "resources": {
+              "phase": "halt",
+              "cash": 33,
+              "salt": 2,
+              "water": 0,
+              "vigor": 86,
+              "attempts": 0
+            },
+            "a": {
+              "id": "depart:1:1:8:0",
+              "endCount": 8,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -2,
+              "arrivalDays": 65,
+              "retry": true,
+              "next": 4,
+              "steps": 1
+            },
+            "b": {
+              "id": "depart:1:1:8:1",
+              "endCount": 2,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": true,
+              "next": 2,
+              "steps": 1
+            }
+          },
+          "retry:loss": {
+            "seed": "cedar",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:2",
+              "emergency"
+            ],
+            "resources": {
+              "phase": "halt",
+              "cash": 33,
+              "salt": 2,
+              "water": 0,
+              "vigor": 86,
+              "attempts": 0
+            },
+            "a": {
+              "id": "depart:1:1:10:0",
+              "endCount": 7,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": 13,
+              "arrivalDays": 57,
+              "retry": true,
+              "next": 2,
+              "steps": 0
+            },
+            "b": {
+              "id": "depart:1:1:10:1",
+              "endCount": 6,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": 11,
+              "arrivalDays": 58,
+              "retry": false,
+              "next": 2,
+              "steps": 0
+            }
+          },
+          "next:gain": {
+            "seed": "cedar",
+            "path": [
+              "kit:heavy:1:0",
+              "salt:10:2",
+              "emergency"
+            ],
+            "resources": {
+              "phase": "halt",
+              "cash": 37,
+              "salt": 2,
+              "water": 0,
+              "vigor": 76,
+              "attempts": 0
+            },
+            "a": {
+              "id": "depart:1:1:8:0",
+              "endCount": 8,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": 0,
+              "arrivalDays": 66,
+              "retry": true,
+              "next": 3,
+              "steps": 1
+            },
+            "b": {
+              "id": "depart:1:1:8:1",
+              "endCount": 14,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": 0,
+              "arrivalDays": 66,
+              "retry": true,
+              "next": 5,
+              "steps": 1
+            }
+          }
+        }
+      },
+      "cache-to-emergency": {
+        "pairs": 42,
+        "pathPairs": 42,
+        "arrival": {
+          "gain": 42,
+          "tie": 0,
+          "loss": 0,
+          "na": 0
+        },
+        "closure": {
+          "gain": 0,
+          "tie": 42,
+          "loss": 0,
+          "na": 0
+        },
+        "retry": {
+          "gain": 42,
+          "tie": 0,
+          "loss": 0,
+          "na": 0
+        },
+        "next": {
+          "gain": 42,
+          "tie": 0,
+          "loss": 0,
+          "na": 0
+        },
+        "endCount": {
+          "gain": 42,
+          "tie": 0,
+          "loss": 0,
+          "na": 0
+        },
+        "arrivalNet": {
+          "gain": 0,
+          "tie": 0,
+          "loss": 0,
+          "na": 42
+        },
+        "earlierArrival": {
+          "gain": 0,
+          "tie": 0,
+          "loss": 0,
+          "na": 42
+        },
+        "relation": {
+          "disjoint": 42
+        },
+        "witnesses": {
+          "arrival:gain": {
+            "seed": "cedar",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:0"
+            ],
+            "resources": {
+              "phase": "taghaza-short",
+              "cash": 32,
+              "salt": 0,
+              "water": 4,
+              "vigor": 91,
+              "attempts": 0
+            },
+            "a": {
+              "id": "cache",
+              "endCount": 1,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": false,
+              "next": 0,
+              "steps": null
+            },
+            "b": {
+              "id": "emergency",
+              "endCount": 21,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -72,
+              "arrivalDays": 57,
+              "retry": true,
+              "next": 4,
+              "steps": 0
+            }
+          },
+          "next:gain": {
+            "seed": "cedar",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:0"
+            ],
+            "resources": {
+              "phase": "taghaza-short",
+              "cash": 32,
+              "salt": 0,
+              "water": 4,
+              "vigor": 91,
+              "attempts": 0
+            },
+            "a": {
+              "id": "cache",
+              "endCount": 1,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": false,
+              "next": 0,
+              "steps": null
+            },
+            "b": {
+              "id": "emergency",
+              "endCount": 21,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -72,
+              "arrivalDays": 57,
+              "retry": true,
+              "next": 4,
+              "steps": 0
+            }
+          },
+          "retry:gain": {
+            "seed": "cedar",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:0"
+            ],
+            "resources": {
+              "phase": "taghaza-short",
+              "cash": 32,
+              "salt": 0,
+              "water": 4,
+              "vigor": 91,
+              "attempts": 0
+            },
+            "a": {
+              "id": "cache",
+              "endCount": 1,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": false,
+              "next": 0,
+              "steps": null
+            },
+            "b": {
+              "id": "emergency",
+              "endCount": 21,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -72,
+              "arrivalDays": 57,
+              "retry": true,
+              "next": 4,
+              "steps": 0
+            }
+          }
+        }
+      },
+      "Taghaza-water-10-to-12": {
+        "pairs": 63,
+        "pathPairs": 63,
+        "arrival": {
+          "gain": 0,
+          "tie": 63,
+          "loss": 0,
+          "na": 0
+        },
+        "closure": {
+          "gain": 0,
+          "tie": 63,
+          "loss": 0,
+          "na": 0
+        },
+        "retry": {
+          "gain": 0,
+          "tie": 62,
+          "loss": 1,
+          "na": 0
+        },
+        "next": {
+          "gain": 42,
+          "tie": 21,
+          "loss": 0,
+          "na": 0
+        },
+        "endCount": {
+          "gain": 15,
+          "tie": 12,
+          "loss": 36,
+          "na": 0
+        },
+        "arrivalNet": {
+          "gain": 42,
+          "tie": 0,
+          "loss": 21,
+          "na": 0
+        },
+        "earlierArrival": {
+          "gain": 0,
+          "tie": 63,
+          "loss": 0,
+          "na": 0
+        },
+        "relation": {
+          "disjoint": 42,
+          "overlap": 21
+        },
+        "witnesses": {
+          "next:gain": {
+            "seed": "cedar",
+            "path": [
+              "kit:plain:1:0"
+            ],
+            "resources": {
+              "phase": "taghaza",
+              "cash": 44,
+              "salt": 0,
+              "water": 0,
+              "vigor": 97,
+              "attempts": 0
+            },
+            "a": {
+              "id": "salt:10:0",
+              "endCount": 22,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -72,
+              "arrivalDays": 57,
+              "retry": true,
+              "next": 2,
+              "steps": 0
+            },
+            "b": {
+              "id": "salt:12:0",
+              "endCount": 21,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -71,
+              "arrivalDays": 57,
+              "retry": true,
+              "next": 4,
+              "steps": 0
+            }
+          },
+          "retry:loss": {
+            "seed": "flint",
+            "path": [
+              "kit:heavy:1:0"
+            ],
+            "resources": {
+              "phase": "taghaza",
+              "cash": 39,
+              "salt": 0,
+              "water": 0,
+              "vigor": 87,
+              "attempts": 0
+            },
+            "a": {
+              "id": "salt:10:2",
+              "endCount": 18,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": 11,
+              "arrivalDays": 57,
+              "retry": true,
+              "next": 4,
+              "steps": 0
+            },
+            "b": {
+              "id": "salt:12:2",
+              "endCount": 14,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": 9,
+              "arrivalDays": 57,
+              "retry": false,
+              "next": 4,
+              "steps": 0
+            }
+          }
+        }
+      },
+      "Taghaza-add-slab": {
+        "pairs": 84,
+        "pathPairs": 84,
+        "arrival": {
+          "gain": 0,
+          "tie": 84,
+          "loss": 0,
+          "na": 0
+        },
+        "closure": {
+          "gain": 0,
+          "tie": 84,
+          "loss": 0,
+          "na": 0
+        },
+        "retry": {
+          "gain": 0,
+          "tie": 83,
+          "loss": 1,
+          "na": 0
+        },
+        "next": {
+          "gain": 0,
+          "tie": 84,
+          "loss": 0,
+          "na": 0
+        },
+        "endCount": {
+          "gain": 66,
+          "tie": 2,
+          "loss": 16,
+          "na": 0
+        },
+        "arrivalNet": {
+          "gain": 84,
+          "tie": 0,
+          "loss": 0,
+          "na": 0
+        },
+        "earlierArrival": {
+          "gain": 0,
+          "tie": 82,
+          "loss": 2,
+          "na": 0
+        },
+        "relation": {
+          "disjoint": 84
+        },
+        "witnesses": {
+          "retry:loss": {
+            "seed": "flint",
+            "path": [
+              "kit:heavy:1:0"
+            ],
+            "resources": {
+              "phase": "taghaza",
+              "cash": 39,
+              "salt": 0,
+              "water": 0,
+              "vigor": 87,
+              "attempts": 0
+            },
+            "a": {
+              "id": "salt:12:1",
+              "endCount": 20,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -29,
+              "arrivalDays": 57,
+              "retry": true,
+              "next": 4,
+              "steps": 0
+            },
+            "b": {
+              "id": "salt:12:2",
+              "endCount": 14,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": 9,
+              "arrivalDays": 57,
+              "retry": false,
+              "next": 4,
+              "steps": 0
+            }
+          }
+        }
+      },
+      "extra-forage": {
+        "pairs": 9,
+        "pathPairs": 9,
+        "arrival": {
+          "gain": 0,
+          "tie": 9,
+          "loss": 0,
+          "na": 0
+        },
+        "closure": {
+          "gain": 0,
+          "tie": 9,
+          "loss": 0,
+          "na": 0
+        },
+        "retry": {
+          "gain": 0,
+          "tie": 9,
+          "loss": 0,
+          "na": 0
+        },
+        "next": {
+          "gain": 0,
+          "tie": 9,
+          "loss": 0,
+          "na": 0
+        },
+        "endCount": {
+          "gain": 0,
+          "tie": 0,
+          "loss": 9,
+          "na": 0
+        },
+        "arrivalNet": {
+          "gain": 0,
+          "tie": 0,
+          "loss": 9,
+          "na": 0
+        },
+        "earlierArrival": {
+          "gain": 0,
+          "tie": 9,
+          "loss": 0,
+          "na": 0
+        },
+        "relation": {
+          "overlap": 6,
+          "disjoint": 3
+        },
+        "witnesses": {}
+      }
+    }
+  },
+  "custom": {
+    "rows": [
+      {
+        "seed": "play-opportunity-000",
+        "nodes": 3531,
+        "terminalPaths": 1583,
+        "uniqueParents": 1727,
+        "deadEnds": 0,
+        "actionEdges": 3530,
+        "root": {
+          "endCount": 424,
+          "arrival": true,
+          "closure": true,
+          "arrivalNet": 18,
+          "arrivalDays": 57,
+          "retry": true,
+          "next": 7,
+          "steps": 0
+        }
+      },
+      {
+        "seed": "play-opportunity-001",
+        "nodes": 5178,
+        "terminalPaths": 1710,
+        "uniqueParents": 2753,
+        "deadEnds": 0,
+        "actionEdges": 5177,
+        "root": {
+          "endCount": 292,
+          "arrival": true,
+          "closure": true,
+          "arrivalNet": -46,
+          "arrivalDays": 71,
+          "retry": true,
+          "next": 7,
+          "steps": 0
+        }
+      },
+      {
+        "seed": "play-opportunity-002",
+        "nodes": 5670,
+        "terminalPaths": 2402,
+        "uniqueParents": 2667,
+        "deadEnds": 0,
+        "actionEdges": 5669,
+        "root": {
+          "endCount": 766,
+          "arrival": true,
+          "closure": true,
+          "arrivalNet": 6,
+          "arrivalDays": 65,
+          "retry": true,
+          "next": 7,
+          "steps": 0
+        }
+      },
+      {
+        "seed": "play-opportunity-003",
+        "nodes": 4363,
+        "terminalPaths": 1615,
+        "uniqueParents": 2214,
+        "deadEnds": 0,
+        "actionEdges": 4362,
+        "root": {
+          "endCount": 544,
+          "arrival": true,
+          "closure": true,
+          "arrivalNet": 23,
+          "arrivalDays": 57,
+          "retry": true,
+          "next": 7,
+          "steps": 0
+        }
+      },
+      {
+        "seed": "play-opportunity-004",
+        "nodes": 6731,
+        "terminalPaths": 2875,
+        "uniqueParents": 2853,
+        "deadEnds": 0,
+        "actionEdges": 6730,
+        "root": {
+          "endCount": 824,
+          "arrival": true,
+          "closure": true,
+          "arrivalNet": 10,
+          "arrivalDays": 65,
+          "retry": true,
+          "next": 7,
+          "steps": 0
+        }
+      },
+      {
+        "seed": "play-opportunity-005",
+        "nodes": 3535,
+        "terminalPaths": 1314,
+        "uniqueParents": 1961,
+        "deadEnds": 0,
+        "actionEdges": 3534,
+        "root": {
+          "endCount": 336,
+          "arrival": true,
+          "closure": true,
+          "arrivalNet": 18,
+          "arrivalDays": 57,
+          "retry": true,
+          "next": 7,
+          "steps": 0
+        }
+      },
+      {
+        "seed": "play-opportunity-006",
+        "nodes": 3531,
+        "terminalPaths": 1583,
+        "uniqueParents": 1727,
+        "deadEnds": 0,
+        "actionEdges": 3530,
+        "root": {
+          "endCount": 424,
+          "arrival": true,
+          "closure": true,
+          "arrivalNet": 18,
+          "arrivalDays": 57,
+          "retry": true,
+          "next": 7,
+          "steps": 0
+        }
+      },
+      {
+        "seed": "play-opportunity-007",
+        "nodes": 5004,
+        "terminalPaths": 2253,
+        "uniqueParents": 1950,
+        "deadEnds": 0,
+        "actionEdges": 5003,
+        "root": {
+          "endCount": 731,
+          "arrival": true,
+          "closure": true,
+          "arrivalNet": 25,
+          "arrivalDays": 57,
+          "retry": true,
+          "next": 7,
+          "steps": 0
+        }
+      },
+      {
+        "seed": "play-opportunity-008",
+        "nodes": 2883,
+        "terminalPaths": 1239,
+        "uniqueParents": 1506,
+        "deadEnds": 0,
+        "actionEdges": 2882,
+        "root": {
+          "endCount": 334,
+          "arrival": true,
+          "closure": true,
+          "arrivalNet": 14,
+          "arrivalDays": 57,
+          "retry": true,
+          "next": 7,
+          "steps": 0
+        }
+      },
+      {
+        "seed": "play-opportunity-009",
+        "nodes": 3364,
+        "terminalPaths": 1425,
+        "uniqueParents": 1673,
+        "deadEnds": 0,
+        "actionEdges": 3363,
+        "root": {
+          "endCount": 286,
+          "arrival": true,
+          "closure": true,
+          "arrivalNet": 1,
+          "arrivalDays": 63,
+          "retry": true,
+          "next": 7,
+          "steps": 0
+        }
+      },
+      {
+        "seed": "play-opportunity-010",
+        "nodes": 3024,
+        "terminalPaths": 1482,
+        "uniqueParents": 1176,
+        "deadEnds": 0,
+        "actionEdges": 3023,
+        "root": {
+          "endCount": 336,
+          "arrival": true,
+          "closure": true,
+          "arrivalNet": 16,
+          "arrivalDays": 57,
+          "retry": true,
+          "next": 7,
+          "steps": 0
+        }
+      },
+      {
+        "seed": "play-opportunity-011",
+        "nodes": 3531,
+        "terminalPaths": 1583,
+        "uniqueParents": 1727,
+        "deadEnds": 0,
+        "actionEdges": 3530,
+        "root": {
+          "endCount": 424,
+          "arrival": true,
+          "closure": true,
+          "arrivalNet": 18,
+          "arrivalDays": 57,
+          "retry": true,
+          "next": 7,
+          "steps": 0
+        }
+      },
+      {
+        "seed": "play-opportunity-012",
+        "nodes": 2883,
+        "terminalPaths": 1239,
+        "uniqueParents": 1506,
+        "deadEnds": 0,
+        "actionEdges": 2882,
+        "root": {
+          "endCount": 334,
+          "arrival": true,
+          "closure": true,
+          "arrivalNet": 14,
+          "arrivalDays": 57,
+          "retry": true,
+          "next": 7,
+          "steps": 0
+        }
+      },
+      {
+        "seed": "play-opportunity-013",
+        "nodes": 3205,
+        "terminalPaths": 1409,
+        "uniqueParents": 1498,
+        "deadEnds": 0,
+        "actionEdges": 3204,
+        "root": {
+          "endCount": 369,
+          "arrival": true,
+          "closure": true,
+          "arrivalNet": 16,
+          "arrivalDays": 57,
+          "retry": true,
+          "next": 7,
+          "steps": 0
+        }
+      },
+      {
+        "seed": "play-opportunity-014",
+        "nodes": 3535,
+        "terminalPaths": 1314,
+        "uniqueParents": 1961,
+        "deadEnds": 0,
+        "actionEdges": 3534,
+        "root": {
+          "endCount": 336,
+          "arrival": true,
+          "closure": true,
+          "arrivalNet": 18,
+          "arrivalDays": 57,
+          "retry": true,
+          "next": 7,
+          "steps": 0
+        }
+      },
+      {
+        "seed": "play-opportunity-015",
+        "nodes": 4599,
+        "terminalPaths": 1900,
+        "uniqueParents": 2384,
+        "deadEnds": 0,
+        "actionEdges": 4598,
+        "root": {
+          "endCount": 443,
+          "arrival": true,
+          "closure": true,
+          "arrivalNet": 1,
+          "arrivalDays": 65,
+          "retry": true,
+          "next": 7,
+          "steps": 0
+        }
+      }
+    ],
+    "phases": {
+      "returned": {
+        "parents": 12296,
+        "branching": 3352,
+        "actionEdges": 23649,
+        "arrivalReach": 2280,
+        "terminalSignatureTotal": 33572
+      },
+      "meeting": {
+        "parents": 11962,
+        "branching": 5176,
+        "actionEdges": 17138,
+        "arrivalReach": 6123,
+        "terminalSignatureTotal": 43698
+      },
+      "walata": {
+        "parents": 4487,
+        "branching": 2596,
+        "actionEdges": 9724,
+        "arrivalReach": 4487,
+        "terminalSignatureTotal": 9724
+      },
+      "halt": {
+        "parents": 672,
+        "branching": 672,
+        "actionEdges": 2688,
+        "arrivalReach": 640,
+        "terminalSignatureTotal": 18393
+      },
+      "taghaza-short": {
+        "parents": 231,
+        "branching": 231,
+        "actionEdges": 462,
+        "arrivalReach": 230,
+        "terminalSignatureTotal": 6012
+      },
+      "taghaza": {
+        "parents": 112,
+        "branching": 112,
+        "actionEdges": 672,
+        "arrivalReach": 112,
+        "terminalSignatureTotal": 17093
+      },
+      "setup": {
+        "parents": 16,
+        "branching": 16,
+        "actionEdges": 112,
+        "arrivalReach": 16,
+        "terminalSignatureTotal": 7203
+      },
+      "missed": {
+        "parents": 1507,
+        "branching": 0,
+        "actionEdges": 1507,
+        "arrivalReach": 308,
+        "terminalSignatureTotal": 4228
+      }
+    },
+    "contrasts": {
+      "retreat-to-wait": {
+        "pairs": 5176,
+        "pathPairs": 6107,
+        "arrival": {
+          "gain": 3092,
+          "tie": 2082,
+          "loss": 2,
+          "na": 0
+        },
+        "closure": {
+          "gain": 0,
+          "tie": 1507,
+          "loss": 3669,
+          "na": 0
+        },
+        "retry": {
+          "gain": 0,
+          "tie": 4244,
+          "loss": 932,
+          "na": 0
+        },
+        "next": {
+          "gain": 1846,
+          "tie": 2633,
+          "loss": 697,
+          "na": 0
+        },
+        "endCount": {
+          "gain": 1728,
+          "tie": 2653,
+          "loss": 795,
+          "na": 0
+        },
+        "arrivalNet": {
+          "gain": 577,
+          "tie": 305,
+          "loss": 3,
+          "na": 4291
+        },
+        "earlierArrival": {
+          "gain": 577,
+          "tie": 0,
+          "loss": 308,
+          "na": 4291
+        },
+        "relation": {
+          "disjoint": 5093,
+          "overlap": 83
+        },
+        "witnesses": {
+          "arrival:gain": {
+            "seed": "play-opportunity-000",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:0",
+              "emergency",
+              "depart:1:1:8:0",
+              "retreat",
+              "depart:1:1:10:0"
+            ],
+            "resources": {
+              "phase": "meeting",
+              "cash": 11,
+              "salt": 0,
+              "water": 5,
+              "vigor": 76,
+              "attempts": 2
+            },
+            "a": {
+              "id": "retreat",
+              "endCount": 1,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": false,
+              "next": 0,
+              "steps": null
+            },
+            "b": {
+              "id": "wait",
+              "endCount": 1,
+              "arrival": true,
+              "closure": false,
+              "arrivalNet": -87,
+              "arrivalDays": 65,
+              "retry": false,
+              "next": 0,
+              "steps": null
+            }
+          },
+          "next:loss": {
+            "seed": "play-opportunity-000",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:0",
+              "emergency",
+              "depart:1:1:10:0"
+            ],
+            "resources": {
+              "phase": "meeting",
+              "cash": 26,
+              "salt": 0,
+              "water": 5,
+              "vigor": 84,
+              "attempts": 1
+            },
+            "a": {
+              "id": "retreat",
+              "endCount": 7,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -89,
+              "arrivalDays": 65,
+              "retry": true,
+              "next": 5,
+              "steps": 0
+            },
+            "b": {
+              "id": "wait",
+              "endCount": 1,
+              "arrival": true,
+              "closure": false,
+              "arrivalNet": -72,
+              "arrivalDays": 57,
+              "retry": false,
+              "next": 0,
+              "steps": null
+            }
+          },
+          "retry:loss": {
+            "seed": "play-opportunity-000",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:0",
+              "emergency",
+              "depart:1:1:10:0"
+            ],
+            "resources": {
+              "phase": "meeting",
+              "cash": 26,
+              "salt": 0,
+              "water": 5,
+              "vigor": 84,
+              "attempts": 1
+            },
+            "a": {
+              "id": "retreat",
+              "endCount": 7,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -89,
+              "arrivalDays": 65,
+              "retry": true,
+              "next": 5,
+              "steps": 0
+            },
+            "b": {
+              "id": "wait",
+              "endCount": 1,
+              "arrival": true,
+              "closure": false,
+              "arrivalNet": -72,
+              "arrivalDays": 57,
+              "retry": false,
+              "next": 0,
+              "steps": null
+            }
+          },
+          "next:gain": {
+            "seed": "play-opportunity-000",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:1",
+              "emergency",
+              "depart:1:1:8:0",
+              "retreat",
+              "depart:1:1:10:0"
+            ],
+            "resources": {
+              "phase": "meeting",
+              "cash": 6,
+              "salt": 1,
+              "water": 5,
+              "vigor": 76,
+              "attempts": 2
+            },
+            "a": {
+              "id": "retreat",
+              "endCount": 1,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": false,
+              "next": 0,
+              "steps": null
+            },
+            "b": {
+              "id": "wait",
+              "endCount": 2,
+              "arrival": true,
+              "closure": false,
+              "arrivalNet": -40,
+              "arrivalDays": 65,
+              "retry": false,
+              "next": 2,
+              "steps": 0
+            }
+          },
+          "arrival:loss": {
+            "seed": "play-opportunity-001",
+            "path": [
+              "kit:heavy:1:0",
+              "salt:10:0",
+              "depart:1:1:10:0",
+              "wait",
+              "retreat",
+              "depart:1:1:10:0"
+            ],
+            "resources": {
+              "phase": "meeting",
+              "cash": 16,
+              "salt": 0,
+              "water": 5,
+              "vigor": 68,
+              "attempts": 2
+            },
+            "a": {
+              "id": "retreat",
+              "endCount": 2,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -97,
+              "arrivalDays": 73,
+              "retry": true,
+              "next": 2,
+              "steps": 0
+            },
+            "b": {
+              "id": "wait",
+              "endCount": 1,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": false,
+              "next": 0,
+              "steps": null
+            }
+          }
+        }
+      },
+      "returned:water-8-to-10": {
+        "pairs": 5213,
+        "pathPairs": 5332,
+        "arrival": {
+          "gain": 3221,
+          "tie": 1952,
+          "loss": 40,
+          "na": 0
+        },
+        "closure": {
+          "gain": 0,
+          "tie": 5213,
+          "loss": 0,
+          "na": 0
+        },
+        "retry": {
+          "gain": 0,
+          "tie": 4993,
+          "loss": 220,
+          "na": 0
+        },
+        "next": {
+          "gain": 4263,
+          "tie": 767,
+          "loss": 183,
+          "na": 0
+        },
+        "endCount": {
+          "gain": 4333,
+          "tie": 752,
+          "loss": 128,
+          "na": 0
+        },
+        "arrivalNet": {
+          "gain": 135,
+          "tie": 0,
+          "loss": 586,
+          "na": 4492
+        },
+        "earlierArrival": {
+          "gain": 135,
+          "tie": 586,
+          "loss": 0,
+          "na": 4492
+        },
+        "relation": {
+          "disjoint": 5049,
+          "overlap": 164
+        },
+        "witnesses": {
+          "arrival:gain": {
+            "seed": "play-opportunity-000",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:0",
+              "emergency",
+              "depart:1:1:8:0",
+              "retreat"
+            ],
+            "resources": {
+              "phase": "returned",
+              "cash": 28,
+              "salt": 0,
+              "water": 0,
+              "vigor": 81,
+              "attempts": 1
+            },
+            "a": {
+              "id": "depart:1:1:8:0",
+              "endCount": 1,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": false,
+              "next": 0,
+              "steps": null
+            },
+            "b": {
+              "id": "depart:1:1:10:0",
+              "endCount": 2,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -87,
+              "arrivalDays": 65,
+              "retry": false,
+              "next": 2,
+              "steps": 0
+            }
+          },
+          "next:gain": {
+            "seed": "play-opportunity-000",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:0",
+              "emergency",
+              "depart:1:1:8:0",
+              "retreat"
+            ],
+            "resources": {
+              "phase": "returned",
+              "cash": 28,
+              "salt": 0,
+              "water": 0,
+              "vigor": 81,
+              "attempts": 1
+            },
+            "a": {
+              "id": "depart:1:1:8:0",
+              "endCount": 1,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": false,
+              "next": 0,
+              "steps": null
+            },
+            "b": {
+              "id": "depart:1:1:10:0",
+              "endCount": 2,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -87,
+              "arrivalDays": 65,
+              "retry": false,
+              "next": 2,
+              "steps": 0
+            }
+          },
+          "retry:loss": {
+            "seed": "play-opportunity-000",
+            "path": [
+              "kit:dates:1:0",
+              "salt:12:0",
+              "depart:1:1:8:0",
+              "retreat"
+            ],
+            "resources": {
+              "phase": "returned",
+              "cash": 30,
+              "salt": 0,
+              "water": 0,
+              "vigor": 78,
+              "attempts": 1
+            },
+            "a": {
+              "id": "depart:1:1:8:0",
+              "endCount": 2,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": true,
+              "next": 2,
+              "steps": 1
+            },
+            "b": {
+              "id": "depart:1:1:10:0",
+              "endCount": 2,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -85,
+              "arrivalDays": 65,
+              "retry": false,
+              "next": 2,
+              "steps": 0
+            }
+          },
+          "arrival:loss": {
+            "seed": "play-opportunity-001",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:0",
+              "depart:1:1:8:0",
+              "retreat"
+            ],
+            "resources": {
+              "phase": "returned",
+              "cash": 31,
+              "salt": 0,
+              "water": 0,
+              "vigor": 85,
+              "attempts": 1
+            },
+            "a": {
+              "id": "depart:1:1:8:0",
+              "endCount": 2,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -97,
+              "arrivalDays": 71,
+              "retry": true,
+              "next": 2,
+              "steps": 1
+            },
+            "b": {
+              "id": "depart:1:1:10:0",
+              "endCount": 2,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": false,
+              "next": 2,
+              "steps": 0
+            }
+          },
+          "next:loss": {
+            "seed": "play-opportunity-001",
+            "path": [
+              "kit:dates:1:0",
+              "salt:10:0",
+              "depart:1:1:8:0",
+              "retreat"
+            ],
+            "resources": {
+              "phase": "returned",
+              "cash": 32,
+              "salt": 0,
+              "water": 0,
+              "vigor": 82,
+              "attempts": 1
+            },
+            "a": {
+              "id": "depart:1:1:8:0",
+              "endCount": 4,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -96,
+              "arrivalDays": 71,
+              "retry": true,
+              "next": 4,
+              "steps": 1
+            },
+            "b": {
+              "id": "depart:1:1:10:0",
+              "endCount": 4,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -98,
+              "arrivalDays": 71,
+              "retry": true,
+              "next": 2,
+              "steps": 0
+            }
+          }
+        }
+      },
+      "returned:add-rest": {
+        "pairs": 5153,
+        "pathPairs": 5272,
+        "arrival": {
+          "gain": 0,
+          "tie": 5072,
+          "loss": 81,
+          "na": 0
+        },
+        "closure": {
+          "gain": 0,
+          "tie": 5153,
+          "loss": 0,
+          "na": 0
+        },
+        "retry": {
+          "gain": 0,
+          "tie": 4965,
+          "loss": 188,
+          "na": 0
+        },
+        "next": {
+          "gain": 10,
+          "tie": 4912,
+          "loss": 231,
+          "na": 0
+        },
+        "endCount": {
+          "gain": 17,
+          "tie": 4741,
+          "loss": 395,
+          "na": 0
+        },
+        "arrivalNet": {
+          "gain": 0,
+          "tie": 13,
+          "loss": 2133,
+          "na": 3007
+        },
+        "earlierArrival": {
+          "gain": 0,
+          "tie": 13,
+          "loss": 2133,
+          "na": 3007
+        },
+        "relation": {
+          "disjoint": 4973,
+          "overlap": 180
+        },
+        "witnesses": {
+          "next:loss": {
+            "seed": "play-opportunity-000",
+            "path": [
+              "kit:dates:1:0",
+              "salt:12:0",
+              "depart:1:1:8:0",
+              "retreat"
+            ],
+            "resources": {
+              "phase": "returned",
+              "cash": 30,
+              "salt": 0,
+              "water": 0,
+              "vigor": 78,
+              "attempts": 1
+            },
+            "a": {
+              "id": "depart:1:1:8:0",
+              "endCount": 2,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": true,
+              "next": 2,
+              "steps": 1
+            },
+            "b": {
+              "id": "depart:1:1:8:1",
+              "endCount": 1,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": false,
+              "next": 0,
+              "steps": null
+            }
+          },
+          "retry:loss": {
+            "seed": "play-opportunity-000",
+            "path": [
+              "kit:dates:1:0",
+              "salt:12:0",
+              "depart:1:1:8:0",
+              "retreat"
+            ],
+            "resources": {
+              "phase": "returned",
+              "cash": 30,
+              "salt": 0,
+              "water": 0,
+              "vigor": 78,
+              "attempts": 1
+            },
+            "a": {
+              "id": "depart:1:1:8:0",
+              "endCount": 2,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": true,
+              "next": 2,
+              "steps": 1
+            },
+            "b": {
+              "id": "depart:1:1:8:1",
+              "endCount": 1,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": false,
+              "next": 0,
+              "steps": null
+            }
+          },
+          "arrival:loss": {
+            "seed": "play-opportunity-001",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:0",
+              "depart:1:1:8:0",
+              "retreat"
+            ],
+            "resources": {
+              "phase": "returned",
+              "cash": 31,
+              "salt": 0,
+              "water": 0,
+              "vigor": 85,
+              "attempts": 1
+            },
+            "a": {
+              "id": "depart:1:1:8:0",
+              "endCount": 2,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -97,
+              "arrivalDays": 71,
+              "retry": true,
+              "next": 2,
+              "steps": 1
+            },
+            "b": {
+              "id": "depart:1:1:8:1",
+              "endCount": 1,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": false,
+              "next": 0,
+              "steps": null
+            }
+          },
+          "next:gain": {
+            "seed": "play-opportunity-002",
+            "path": [
+              "kit:heavy:1:0",
+              "salt:10:0",
+              "emergency",
+              "depart:1:1:8:0",
+              "retreat"
+            ],
+            "resources": {
+              "phase": "returned",
+              "cash": 37,
+              "salt": 0,
+              "water": 0,
+              "vigor": 71,
+              "attempts": 1
+            },
+            "a": {
+              "id": "depart:1:1:8:0",
+              "endCount": 4,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -95,
+              "arrivalDays": 74,
+              "retry": true,
+              "next": 3,
+              "steps": 1
+            },
+            "b": {
+              "id": "depart:1:1:8:1",
+              "endCount": 7,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -95,
+              "arrivalDays": 74,
+              "retry": true,
+              "next": 5,
+              "steps": 1
+            }
+          }
+        }
+      },
+      "halt:water-8-to-10": {
+        "pairs": 1344,
+        "pathPairs": 1344,
+        "arrival": {
+          "gain": 310,
+          "tie": 992,
+          "loss": 42,
+          "na": 0
+        },
+        "closure": {
+          "gain": 0,
+          "tie": 1344,
+          "loss": 0,
+          "na": 0
+        },
+        "retry": {
+          "gain": 0,
+          "tie": 1261,
+          "loss": 83,
+          "na": 0
+        },
+        "next": {
+          "gain": 32,
+          "tie": 83,
+          "loss": 1229,
+          "na": 0
+        },
+        "endCount": {
+          "gain": 1049,
+          "tie": 129,
+          "loss": 166,
+          "na": 0
+        },
+        "arrivalNet": {
+          "gain": 614,
+          "tie": 0,
+          "loss": 295,
+          "na": 435
+        },
+        "earlierArrival": {
+          "gain": 614,
+          "tie": 295,
+          "loss": 0,
+          "na": 435
+        },
+        "relation": {
+          "overlap": 1229,
+          "disjoint": 115
+        },
+        "witnesses": {
+          "next:loss": {
+            "seed": "play-opportunity-000",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:0",
+              "emergency"
+            ],
+            "resources": {
+              "phase": "halt",
+              "cash": 43,
+              "salt": 0,
+              "water": 0,
+              "vigor": 89,
+              "attempts": 0
+            },
+            "a": {
+              "id": "depart:1:1:8:0",
+              "endCount": 7,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -87,
+              "arrivalDays": 65,
+              "retry": true,
+              "next": 5,
+              "steps": 1
+            },
+            "b": {
+              "id": "depart:1:1:10:0",
+              "endCount": 8,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -72,
+              "arrivalDays": 57,
+              "retry": true,
+              "next": 2,
+              "steps": 0
+            }
+          },
+          "arrival:gain": {
+            "seed": "play-opportunity-000",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:2",
+              "emergency"
+            ],
+            "resources": {
+              "phase": "halt",
+              "cash": 33,
+              "salt": 2,
+              "water": 0,
+              "vigor": 86,
+              "attempts": 0
+            },
+            "a": {
+              "id": "depart:1:1:8:1",
+              "endCount": 2,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": true,
+              "next": 2,
+              "steps": 1
+            },
+            "b": {
+              "id": "depart:1:1:10:1",
+              "endCount": 6,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": 11,
+              "arrivalDays": 58,
+              "retry": false,
+              "next": 2,
+              "steps": 0
+            }
+          },
+          "retry:loss": {
+            "seed": "play-opportunity-000",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:2",
+              "emergency"
+            ],
+            "resources": {
+              "phase": "halt",
+              "cash": 33,
+              "salt": 2,
+              "water": 0,
+              "vigor": 86,
+              "attempts": 0
+            },
+            "a": {
+              "id": "depart:1:1:8:1",
+              "endCount": 2,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": true,
+              "next": 2,
+              "steps": 1
+            },
+            "b": {
+              "id": "depart:1:1:10:1",
+              "endCount": 6,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": 11,
+              "arrivalDays": 58,
+              "retry": false,
+              "next": 2,
+              "steps": 0
+            }
+          },
+          "arrival:loss": {
+            "seed": "play-opportunity-001",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:0"
+            ],
+            "resources": {
+              "phase": "halt",
+              "cash": 46,
+              "salt": 0,
+              "water": 0,
+              "vigor": 93,
+              "attempts": 0
+            },
+            "a": {
+              "id": "depart:1:1:8:0",
+              "endCount": 8,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -97,
+              "arrivalDays": 71,
+              "retry": true,
+              "next": 5,
+              "steps": 1
+            },
+            "b": {
+              "id": "depart:1:1:10:0",
+              "endCount": 12,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": true,
+              "next": 2,
+              "steps": 0
+            }
+          },
+          "next:gain": {
+            "seed": "play-opportunity-008",
+            "path": [
+              "kit:dates:1:1",
+              "salt:10:2",
+              "emergency"
+            ],
+            "resources": {
+              "phase": "halt",
+              "cash": 31,
+              "salt": 2,
+              "water": 0,
+              "vigor": 89,
+              "attempts": 0
+            },
+            "a": {
+              "id": "depart:1:1:8:1",
+              "endCount": 1,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": false,
+              "next": 0,
+              "steps": null
+            },
+            "b": {
+              "id": "depart:1:1:10:1",
+              "endCount": 6,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": 9,
+              "arrivalDays": 58,
+              "retry": false,
+              "next": 2,
+              "steps": 0
+            }
+          }
+        }
+      },
+      "halt:add-rest": {
+        "pairs": 1344,
+        "pathPairs": 1344,
+        "arrival": {
+          "gain": 0,
+          "tie": 1262,
+          "loss": 82,
+          "na": 0
+        },
+        "closure": {
+          "gain": 0,
+          "tie": 1344,
+          "loss": 0,
+          "na": 0
+        },
+        "retry": {
+          "gain": 0,
+          "tie": 1261,
+          "loss": 83,
+          "na": 0
+        },
+        "next": {
+          "gain": 16,
+          "tie": 1169,
+          "loss": 159,
+          "na": 0
+        },
+        "endCount": {
+          "gain": 39,
+          "tie": 783,
+          "loss": 522,
+          "na": 0
+        },
+        "arrivalNet": {
+          "gain": 0,
+          "tie": 16,
+          "loss": 1028,
+          "na": 300
+        },
+        "earlierArrival": {
+          "gain": 0,
+          "tie": 16,
+          "loss": 1028,
+          "na": 300
+        },
+        "relation": {
+          "overlap": 1229,
+          "disjoint": 115
+        },
+        "witnesses": {
+          "arrival:loss": {
+            "seed": "play-opportunity-000",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:2",
+              "emergency"
+            ],
+            "resources": {
+              "phase": "halt",
+              "cash": 33,
+              "salt": 2,
+              "water": 0,
+              "vigor": 86,
+              "attempts": 0
+            },
+            "a": {
+              "id": "depart:1:1:8:0",
+              "endCount": 8,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -2,
+              "arrivalDays": 65,
+              "retry": true,
+              "next": 4,
+              "steps": 1
+            },
+            "b": {
+              "id": "depart:1:1:8:1",
+              "endCount": 2,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": true,
+              "next": 2,
+              "steps": 1
+            }
+          },
+          "next:loss": {
+            "seed": "play-opportunity-000",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:2",
+              "emergency"
+            ],
+            "resources": {
+              "phase": "halt",
+              "cash": 33,
+              "salt": 2,
+              "water": 0,
+              "vigor": 86,
+              "attempts": 0
+            },
+            "a": {
+              "id": "depart:1:1:8:0",
+              "endCount": 8,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -2,
+              "arrivalDays": 65,
+              "retry": true,
+              "next": 4,
+              "steps": 1
+            },
+            "b": {
+              "id": "depart:1:1:8:1",
+              "endCount": 2,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": true,
+              "next": 2,
+              "steps": 1
+            }
+          },
+          "retry:loss": {
+            "seed": "play-opportunity-000",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:2",
+              "emergency"
+            ],
+            "resources": {
+              "phase": "halt",
+              "cash": 33,
+              "salt": 2,
+              "water": 0,
+              "vigor": 86,
+              "attempts": 0
+            },
+            "a": {
+              "id": "depart:1:1:10:0",
+              "endCount": 7,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": 13,
+              "arrivalDays": 57,
+              "retry": true,
+              "next": 2,
+              "steps": 0
+            },
+            "b": {
+              "id": "depart:1:1:10:1",
+              "endCount": 6,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": 11,
+              "arrivalDays": 58,
+              "retry": false,
+              "next": 2,
+              "steps": 0
+            }
+          },
+          "next:gain": {
+            "seed": "play-opportunity-000",
+            "path": [
+              "kit:heavy:1:0",
+              "salt:10:2",
+              "emergency"
+            ],
+            "resources": {
+              "phase": "halt",
+              "cash": 37,
+              "salt": 2,
+              "water": 0,
+              "vigor": 76,
+              "attempts": 0
+            },
+            "a": {
+              "id": "depart:1:1:8:0",
+              "endCount": 8,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": 0,
+              "arrivalDays": 66,
+              "retry": true,
+              "next": 3,
+              "steps": 1
+            },
+            "b": {
+              "id": "depart:1:1:8:1",
+              "endCount": 14,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": 0,
+              "arrivalDays": 66,
+              "retry": true,
+              "next": 5,
+              "steps": 1
+            }
+          }
+        }
+      },
+      "cache-to-emergency": {
+        "pairs": 231,
+        "pathPairs": 231,
+        "arrival": {
+          "gain": 230,
+          "tie": 1,
+          "loss": 0,
+          "na": 0
+        },
+        "closure": {
+          "gain": 0,
+          "tie": 231,
+          "loss": 0,
+          "na": 0
+        },
+        "retry": {
+          "gain": 228,
+          "tie": 3,
+          "loss": 0,
+          "na": 0
+        },
+        "next": {
+          "gain": 231,
+          "tie": 0,
+          "loss": 0,
+          "na": 0
+        },
+        "endCount": {
+          "gain": 231,
+          "tie": 0,
+          "loss": 0,
+          "na": 0
+        },
+        "arrivalNet": {
+          "gain": 0,
+          "tie": 0,
+          "loss": 0,
+          "na": 231
+        },
+        "earlierArrival": {
+          "gain": 0,
+          "tie": 0,
+          "loss": 0,
+          "na": 231
+        },
+        "relation": {
+          "disjoint": 231
+        },
+        "witnesses": {
+          "arrival:gain": {
+            "seed": "play-opportunity-000",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:0"
+            ],
+            "resources": {
+              "phase": "taghaza-short",
+              "cash": 32,
+              "salt": 0,
+              "water": 4,
+              "vigor": 91,
+              "attempts": 0
+            },
+            "a": {
+              "id": "cache",
+              "endCount": 1,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": false,
+              "next": 0,
+              "steps": null
+            },
+            "b": {
+              "id": "emergency",
+              "endCount": 21,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -72,
+              "arrivalDays": 57,
+              "retry": true,
+              "next": 4,
+              "steps": 0
+            }
+          },
+          "next:gain": {
+            "seed": "play-opportunity-000",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:0"
+            ],
+            "resources": {
+              "phase": "taghaza-short",
+              "cash": 32,
+              "salt": 0,
+              "water": 4,
+              "vigor": 91,
+              "attempts": 0
+            },
+            "a": {
+              "id": "cache",
+              "endCount": 1,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": false,
+              "next": 0,
+              "steps": null
+            },
+            "b": {
+              "id": "emergency",
+              "endCount": 21,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -72,
+              "arrivalDays": 57,
+              "retry": true,
+              "next": 4,
+              "steps": 0
+            }
+          },
+          "retry:gain": {
+            "seed": "play-opportunity-000",
+            "path": [
+              "kit:plain:1:0",
+              "salt:10:0"
+            ],
+            "resources": {
+              "phase": "taghaza-short",
+              "cash": 32,
+              "salt": 0,
+              "water": 4,
+              "vigor": 91,
+              "attempts": 0
+            },
+            "a": {
+              "id": "cache",
+              "endCount": 1,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": false,
+              "next": 0,
+              "steps": null
+            },
+            "b": {
+              "id": "emergency",
+              "endCount": 21,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -72,
+              "arrivalDays": 57,
+              "retry": true,
+              "next": 4,
+              "steps": 0
+            }
+          }
+        }
+      },
+      "Taghaza-water-10-to-12": {
+        "pairs": 336,
+        "pathPairs": 336,
+        "arrival": {
+          "gain": 0,
+          "tie": 332,
+          "loss": 4,
+          "na": 0
+        },
+        "closure": {
+          "gain": 0,
+          "tie": 336,
+          "loss": 0,
+          "na": 0
+        },
+        "retry": {
+          "gain": 0,
+          "tie": 334,
+          "loss": 2,
+          "na": 0
+        },
+        "next": {
+          "gain": 231,
+          "tie": 105,
+          "loss": 0,
+          "na": 0
+        },
+        "endCount": {
+          "gain": 72,
+          "tie": 57,
+          "loss": 207,
+          "na": 0
+        },
+        "arrivalNet": {
+          "gain": 230,
+          "tie": 0,
+          "loss": 88,
+          "na": 18
+        },
+        "earlierArrival": {
+          "gain": 0,
+          "tie": 318,
+          "loss": 0,
+          "na": 18
+        },
+        "relation": {
+          "disjoint": 231,
+          "overlap": 105
+        },
+        "witnesses": {
+          "next:gain": {
+            "seed": "play-opportunity-000",
+            "path": [
+              "kit:plain:1:0"
+            ],
+            "resources": {
+              "phase": "taghaza",
+              "cash": 44,
+              "salt": 0,
+              "water": 0,
+              "vigor": 97,
+              "attempts": 0
+            },
+            "a": {
+              "id": "salt:10:0",
+              "endCount": 22,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -72,
+              "arrivalDays": 57,
+              "retry": true,
+              "next": 2,
+              "steps": 0
+            },
+            "b": {
+              "id": "salt:12:0",
+              "endCount": 21,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -71,
+              "arrivalDays": 57,
+              "retry": true,
+              "next": 4,
+              "steps": 0
+            }
+          },
+          "arrival:loss": {
+            "seed": "play-opportunity-001",
+            "path": [
+              "kit:plain:1:0"
+            ],
+            "resources": {
+              "phase": "taghaza",
+              "cash": 44,
+              "salt": 0,
+              "water": 0,
+              "vigor": 97,
+              "attempts": 0
+            },
+            "a": {
+              "id": "salt:10:0",
+              "endCount": 24,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -97,
+              "arrivalDays": 71,
+              "retry": true,
+              "next": 4,
+              "steps": 0
+            },
+            "b": {
+              "id": "salt:12:0",
+              "endCount": 23,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": true,
+              "next": 4,
+              "steps": 0
+            }
+          },
+          "retry:loss": {
+            "seed": "play-opportunity-010",
+            "path": [
+              "kit:heavy:1:0"
+            ],
+            "resources": {
+              "phase": "taghaza",
+              "cash": 39,
+              "salt": 0,
+              "water": 0,
+              "vigor": 87,
+              "attempts": 0
+            },
+            "a": {
+              "id": "salt:10:2",
+              "endCount": 18,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": 11,
+              "arrivalDays": 57,
+              "retry": true,
+              "next": 4,
+              "steps": 0
+            },
+            "b": {
+              "id": "salt:12:2",
+              "endCount": 14,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": 9,
+              "arrivalDays": 57,
+              "retry": false,
+              "next": 4,
+              "steps": 0
+            }
+          }
+        }
+      },
+      "Taghaza-add-slab": {
+        "pairs": 448,
+        "pathPairs": 448,
+        "arrival": {
+          "gain": 0,
+          "tie": 435,
+          "loss": 13,
+          "na": 0
+        },
+        "closure": {
+          "gain": 0,
+          "tie": 448,
+          "loss": 0,
+          "na": 0
+        },
+        "retry": {
+          "gain": 0,
+          "tie": 440,
+          "loss": 8,
+          "na": 0
+        },
+        "next": {
+          "gain": 0,
+          "tie": 448,
+          "loss": 0,
+          "na": 0
+        },
+        "endCount": {
+          "gain": 278,
+          "tie": 10,
+          "loss": 160,
+          "na": 0
+        },
+        "arrivalNet": {
+          "gain": 419,
+          "tie": 0,
+          "loss": 0,
+          "na": 29
+        },
+        "earlierArrival": {
+          "gain": 0,
+          "tie": 415,
+          "loss": 4,
+          "na": 29
+        },
+        "relation": {
+          "disjoint": 448
+        },
+        "witnesses": {
+          "arrival:loss": {
+            "seed": "play-opportunity-001",
+            "path": [
+              "kit:plain:1:0"
+            ],
+            "resources": {
+              "phase": "taghaza",
+              "cash": 44,
+              "salt": 0,
+              "water": 0,
+              "vigor": 97,
+              "attempts": 0
+            },
+            "a": {
+              "id": "salt:10:0",
+              "endCount": 24,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -97,
+              "arrivalDays": 71,
+              "retry": true,
+              "next": 4,
+              "steps": 0
+            },
+            "b": {
+              "id": "salt:10:1",
+              "endCount": 23,
+              "arrival": false,
+              "closure": true,
+              "arrivalNet": null,
+              "arrivalDays": null,
+              "retry": true,
+              "next": 4,
+              "steps": 0
+            }
+          },
+          "retry:loss": {
+            "seed": "play-opportunity-008",
+            "path": [
+              "kit:heavy:1:0"
+            ],
+            "resources": {
+              "phase": "taghaza",
+              "cash": 39,
+              "salt": 0,
+              "water": 0,
+              "vigor": 87,
+              "attempts": 0
+            },
+            "a": {
+              "id": "salt:10:1",
+              "endCount": 14,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": -30,
+              "arrivalDays": 57,
+              "retry": true,
+              "next": 2,
+              "steps": 0
+            },
+            "b": {
+              "id": "salt:10:2",
+              "endCount": 15,
+              "arrival": true,
+              "closure": true,
+              "arrivalNet": 8,
+              "arrivalDays": 57,
+              "retry": false,
+              "next": 2,
+              "steps": 0
+            }
+          }
+        }
+      },
+      "extra-forage": {
+        "pairs": 48,
+        "pathPairs": 48,
+        "arrival": {
+          "gain": 0,
+          "tie": 48,
+          "loss": 0,
+          "na": 0
+        },
+        "closure": {
+          "gain": 0,
+          "tie": 48,
+          "loss": 0,
+          "na": 0
+        },
+        "retry": {
+          "gain": 0,
+          "tie": 48,
+          "loss": 0,
+          "na": 0
+        },
+        "next": {
+          "gain": 0,
+          "tie": 48,
+          "loss": 0,
+          "na": 0
+        },
+        "endCount": {
+          "gain": 0,
+          "tie": 0,
+          "loss": 48,
+          "na": 0
+        },
+        "arrivalNet": {
+          "gain": 0,
+          "tie": 0,
+          "loss": 48,
+          "na": 0
+        },
+        "earlierArrival": {
+          "gain": 0,
+          "tie": 48,
+          "loss": 0,
+          "na": 0
+        },
+        "relation": {
+          "overlap": 33,
+          "disjoint": 15
+        },
+        "witnesses": {}
+      }
+    }
+  }
+}
