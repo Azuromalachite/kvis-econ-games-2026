@@ -1,4 +1,4 @@
-"""Every rule in research/02/evidence/check_evidence.py must be able to fail.
+"""Every legacy rule in research/shared/evidence/legacy.py must be able to fail.
 
 Each case copies the repository to a temporary directory, plants one defect,
 and asserts the checker exits 1 **with that rule's message**. A healthy copy
@@ -22,7 +22,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-CHECKER = ROOT / "research" / "02" / "evidence" / "check_evidence.py"
+CHECKER = ROOT / "research" / "shared" / "evidence" / "legacy.py"
 C = "research/02/evidence/claims.yml"
 S = "research/02/evidence/sources.yml"
 G = "projects/02/index.html"
@@ -141,7 +141,7 @@ def fresh_copy(dst):
     if dst.exists():
         shutil.rmtree(dst)
     dst.mkdir(parents=True)
-    for rel in ("research/02", "tests/02", "projects/02"):
+    for rel in ("research/02", "tests/02", "projects/02", "research/shared/evidence"):
         shutil.copytree(ROOT / rel, dst / rel, ignore=shutil.ignore_patterns(".git", "__pycache__"))
 
 
