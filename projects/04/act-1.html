@@ -38,28 +38,14 @@
       <blockquote lang="ar" dir="rtl">«فوصلت إلى مدينة سجلماسة، وهي من أحسن المدن، وبها التمر الكثير الطيب.»</blockquote>
       <cite>Ibn Battuta · English rendering from the Arabic · <a href="https://www.liriocatolico.com.br/fr_kenny_op/obras/nwafra/nwibnbattuta/">Arabic web mirror</a></cite>
       <div class="ledger sr4-classroom-setup">
-        <label for="classroom-mode">Game mode</label>
+        <label for="classroom-mode">1 · Game mode</label>
         <select id="classroom-mode">
           <option value="play" selected>Play Only · no typing required</option>
           <option value="student">Student Mode · predict, simulate, reflect, print</option>
         </select>
-        <div id="classroom-prediction" hidden>
-          <p>Predict before you choose your load. The model is identical in both modes. Your prediction travels with the expedition; enter no personal information here.</p>
-          <label for="prediction-arrival">Will you reach Walata?</label>
-          <select id="prediction-arrival">
-            <option value="">Choose your prediction…</option>
-            <option value="reach">Reach Walata</option>
-            <option value="return">Return before Walata</option>
-          </select>
-          <label for="prediction-target">Target net cash return (whole trial coins; negative for a loss)</label>
-          <input id="prediction-target" type="text" inputmode="text" maxlength="5" autocomplete="off">
-          <label for="prediction-reason">What do you expect to matter most, and why? (15–280 characters)</label>
-          <textarea id="prediction-reason" minlength="15" maxlength="280" rows="3" autocomplete="off"></textarea>
-          <p id="prediction-feedback" class="note" role="alert"></p>
-        </div>
       </div>
       <div class="ledger">
-        <label for="route-seed">Expedition seed (deterministic route draws)</label>
+        <label for="route-seed">2 · Expedition seed / route conditions</label>
         <select id="route-seed">
           <option value="cedar">Cedar · hot crossing, delayed rendezvous</option>
           <option value="flint">Flint · cooler crossing, delayed first rendezvous</option>
@@ -71,7 +57,42 @@
           <input id="custom-seed" type="text" maxlength="24" autocomplete="off" placeholder="e.g. team-7">
         </div>
         <p id="seed-feedback" class="note" role="status"></p>
-        <p>Reuse the same seed across runs to compare provisioning strategies under identical desert conditions. Do not use names or student numbers as seeds; the seed is included in exported strategy files.</p>
+        <p>These are different route scenarios, not a ranked difficulty score. Reuse the same seed to compare strategies under identical keyed conditions. Do not use names or student numbers as seeds; the seed is included in exported strategy files.</p>
+      </div>
+      <div class="ledger sr4-classroom-setup" id="classroom-prediction" hidden>
+        <h3>3 · Your expedition prediction</h3>
+        <p>Predict before you choose your load. Both modes use the same model. Enter no personal information here.</p>
+        <p><b>Walata is not guaranteed.</b> A water shortage may lead to a safe return to the caravan cache; after a missed rendezvous you may have to close at Tisarahla instead of retrying.</p>
+        <label for="prediction-arrival">Will you reach Walata?</label>
+        <select id="prediction-arrival">
+          <option value="">Choose your prediction…</option>
+          <option value="reach">Reach Walata</option>
+          <option value="return">End the expedition before Walata</option>
+        </select>
+        <figure class="sr4-prediction-reference">
+          <figcaption id="prediction-chart-title">Possible net cash returns</figcaption>
+          <p id="prediction-reference-summary"></p>
+          <p class="sr4-help" id="prediction-reference-note">Each bar counts completed legal decision paths, including early closures and local sale quantities. Bar heights are scaled within each scenario, not probabilities of student success or skill. No future Malli sale is counted. Net cash = cash at settlement minus funds advanced.</p>
+          <div class="sr4-reference-legend"><span class="sr4-ref-reached">Reached Walata</span><span class="sr4-ref-returned">Ended before Walata</span></div>
+          <svg id="prediction-chart" viewBox="0 0 360 150" role="img" aria-labelledby="prediction-chart-title prediction-reference-summary" aria-describedby="prediction-reference-note">
+            <g id="prediction-bars"></g>
+            <line id="prediction-marker" class="sr4-ref-marker" x1="20" x2="20" y1="8" y2="116" hidden></line>
+            <path class="sr4-ref-axis" d="M20 116H340"></path>
+            <g class="sr4-ref-ticks"><text x="20" y="136" text-anchor="start">−100</text><text x="153.333" y="136" text-anchor="middle">−50</text><text x="286.667" y="136" text-anchor="middle">0</text><text x="340" y="136" text-anchor="end">+20</text></g>
+          </svg>
+          <details><summary>View exact bin counts</summary><div id="prediction-bin-counts"></div></details>
+        </figure>
+        <label for="prediction-range">Where do you think your expedition will finish? (trial coins)</label>
+        <input id="prediction-range" type="range" min="-100" max="19" step="1" value="0" aria-describedby="prediction-reference-note">
+        <p class="sr4-help" id="prediction-slider-value" aria-live="polite">Slider: 0 trial coins · no target selected</p>
+        <button type="button" id="prediction-use-range" class="sr4-action">Use slider value</button>
+        <label for="prediction-target">Your predicted net cash return (whole trial coins; negative means loss)</label>
+        <input id="prediction-target" type="text" inputmode="text" maxlength="5" autocomplete="off" placeholder="Move slider or enter a number" aria-describedby="prediction-target-note">
+        <p class="sr4-help" id="prediction-target-note">Choose a value yourself. You may type a target outside the displayed reference; the chart is not a guarantee.</p>
+        <label for="prediction-reason">What do you expect to matter most, and why? (15–280 characters)</label>
+        <p class="sr4-help" id="prediction-clues">Consider water and the load limit, money left for emergencies, camel condition and rest, guide and messenger costs, timing of the water party, and salt prices. Pick one or two factors and explain how they might affect your journey or cash return.</p>
+        <textarea id="prediction-reason" minlength="15" maxlength="280" rows="3" autocomplete="off" aria-describedby="prediction-clues"></textarea>
+        <p id="prediction-feedback" class="note" role="alert"></p>
       </div>
       <div class="choices">
         <button type="button" id="begin" class="sr4-action primary">Begin Act I</button>

@@ -214,3 +214,23 @@ cite{display:block;margin:8px 0 10px;color:var(--muted);font-size:.92rem;font-st
 .sr4-live-ledger dd{margin:0;text-align:right;font-family:var(--f-mono)}
 .note.sr4-plan-ok{color:var(--ink);font-weight:500}
 @media print{.sr4-live-ledger{display:none!important}}
+
+/* Student prediction: model-path histogram, not a student success forecast. */
+.sr4-help{margin:8px 0 0;color:var(--ink);font-size:.92rem;font-weight:400}
+.sr4-prediction-reference{margin:10px 0;padding:12px;border:1px solid var(--sr4-border);border-radius:6px;min-width:0}
+.sr4-prediction-reference figcaption{font-weight:700}
+.sr4-prediction-reference svg{display:block;width:100%;height:auto;max-width:520px;margin-inline:auto}
+.sr4-prediction-reference .sr4-ref-reached{fill:var(--good);stroke:var(--sr4-sand);stroke-width:1}
+.sr4-prediction-reference .sr4-ref-returned{fill:var(--accent);stroke:var(--sr4-sand);stroke-width:1}
+.sr4-reference-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem}
+.sr4-reference-legend span::before{content:"";display:inline-block;width:.85em;height:.85em;margin-right:6px;background:var(--good)}
+.sr4-reference-legend .sr4-ref-returned::before{background:var(--accent)}
+.sr4-ref-marker{stroke:var(--ink);stroke-width:2;stroke-dasharray:4 2}
+.sr4-ref-marker[hidden]{display:none}
+.sr4-ref-axis{fill:none;stroke:var(--muted);stroke-width:1}
+.sr4-ref-ticks{font-size:11px;fill:var(--ink)}
+.sr4-prediction-reference summary{cursor:pointer;min-height:var(--kvis-control-min-size);display:flex;align-items:center}
+.sr4-prediction-reference dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:4px 8px;font-size:.85rem}
+.sr4-prediction-reference dd{margin:0;text-align:right;overflow-wrap:anywhere}
+#prediction-range{display:block;width:100%;min-height:var(--kvis-control-min-size);accent-color:var(--accent);margin:0}
+#prediction-use-range{margin:8px 0 4px}
