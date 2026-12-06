@@ -32,3 +32,5 @@ EDU checks in `page.test.mjs` replay accepted actions through cache closure, pai
 PLAY-R04/05 page checks cover read-only resource snapshots, untracked water, terminal hiding, live engine guard messages and local script order. Two additional planted defects remove terminal hiding and misrepresent unknown water as zero. Browser and accessibility observations remain necessary.
 
 Student setup checks reproduce named-seed and pooled cash-reference bins from the actual atlas and exercise mode/seed/prediction order, explicit target selection, seed validation and resets.
+
+PLAY-R12B extends `current-atlas.test.mjs` with synthetic terminal-set/branch-depth checks and exact named-seed receipt parity. Run `node research/04/playability/opportunity-audit.cjs` for the full named/custom reproduction and source hash manifest; the test does not rerun the 16 custom seeds. See [opportunity protocol](../../research/04/playability/opportunity-protocol.md).
