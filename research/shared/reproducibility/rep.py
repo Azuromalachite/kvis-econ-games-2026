@@ -162,7 +162,9 @@ def catalog_path(root):
 
 def manifest(root, study, catalog=None):
     e = load(catalog if catalog is not None else catalog_path(root))[study]
-    return validate(adapt_wage(root, e) if study == 'w02-wage-food' else load(path_in(root, e['manifest'])))
+    m = validate(adapt_wage(root, e) if study == 'w02-wage-food' else load(path_in(root, e['manifest'])))
+    require(m['study_id'] == study, 'manifest study_id mismatch: ' + m['study_id'])
+    return m
 
 
 def check_integrity(root, m):
@@ -242,6 +244,13 @@ def runtime():
                                       for name, mod in [('random.py', random), ('statistics.py', statistics)]})
 
 
+def git_porcelain(root):
+    if not (root / '.git').exists():
+        return None
+    p = subprocess.run(['git', 'status', '--porcelain=v1', '-uall'], cwd=root, capture_output=True)
+    return p.stdout.decode('utf-8', 'replace') if p.returncode == 0 else None
+
+
 def reproduce(root, m, output):
     pre = check_integrity(root, m)
     require(pre['complete'], 'complete pinned inputs required before execution')
@@ -251,11 +260,14 @@ def reproduce(root, m, output):
     out.mkdir(parents=True, exist_ok=True)
     study = m['study_id']
     if study == 'w02-wage-food':
+        require(m['harness'] == WAGE + '/run.py', 'harness mismatch for w02-wage-food')
         argv = [sys.executable, WAGE + '/run.py', 'reproduce', '--output', str(out / 'native')]
     elif study == 'w04-current-atlas':
+        require(m['harness'] == ATLAS + '/run.cjs', 'harness mismatch for w04-current-atlas')
         argv = ['node', ATLAS + '/run.cjs']
     else:
         raise ValueError('no approved pilot command')
+    status_before = git_porcelain(root)
     rec = dict(study=study, status=m['status'], mode='author-or-operator rerun; not independent certification',
                time_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(), runtime=runtime(), argv=argv,
                contract_sha256=digest(dump(m).encode('utf-8')),
@@ -283,6 +295,9 @@ def reproduce(root, m, output):
     rec['post_inputs'] = post
     if not post['complete'] or post['files'] != pre['files']:
         rec['errors'].append('input drift during run')
+    status_after = git_porcelain(root)
+    if status_before is not None and status_after != status_before:
+        rec['errors'].append('unexpected checkout write during run')
     rec['outputs'] = [{'path': p.relative_to(out).as_posix(), 'sha256': digest(p.read_bytes())}
                       for p in sorted(out.rglob('*')) if p.is_file()]
     rec['matched'] = not rec['errors']

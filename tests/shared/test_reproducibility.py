@@ -59,6 +59,7 @@ class Contracts(unittest.TestCase):
         blob_id = m['context'][0]['git_blob']
         obj = self.root / '.git' / 'objects' / blob_id[:2] / blob_id[2:]
         self.assertTrue(obj.is_file())
+        obj.chmod(0o666)
         obj.unlink()
         q = rep.check_integrity(self.root, m)
         self.assertFalse(q['complete'])
@@ -92,8 +93,13 @@ class Contracts(unittest.TestCase):
         for path in ('../x', '/x', 'a/../x', 'C:/x', 'a\\b', 'a//b'):
             with self.subTest(path=path), self.assertRaises(ValueError): rep.path_in(self.root, path)
         outside = self.root.parent / 'outside'; outside.write_text('secret')
-        (self.root / 'link').symlink_to(outside)
-        with self.assertRaisesRegex(ValueError, 'escapes'): rep.path_in(self.root, 'link')
+        try:
+            (self.root / 'link').symlink_to(outside)
+        except OSError as exc:
+            if getattr(exc, 'winerror', None) != 1314:
+                raise
+        else:
+            with self.assertRaisesRegex(ValueError, 'escapes'): rep.path_in(self.root, 'link')
 
     def test_selected_json_exact_and_tolerance(self):
         e = {'rows': [{'n': 2, 'mean': 1.25}], 'flag': True}
@@ -180,25 +186,33 @@ class Contracts(unittest.TestCase):
         self.assertFalse(q['matched'])
         self.assertTrue(any('reproduced output' in e or 'No such file' in e for e in q['errors']))
 
-    def test_reproduce_honours_native_byte_mode(self):
-        """json-fields study_id must not certify native-byte without regenerating outputs."""
-        atlas = self.root / rep.ATLAS
-        atlas.mkdir(parents=True)
-        retained = self.root / 'retained.txt'
-        retained.write_bytes(b'pinned\n')
-        runner = atlas / 'run.cjs'
-        runner.write_text("console.log(JSON.stringify({ok:true,node:process.version,hashes:{}}));\n", encoding='utf-8')
+    def test_study_id_harness_pin_and_checkout_write_guard(self):
+        cat_dir = self.root / 'research/shared/reproducibility'
+        cat_dir.mkdir(parents=True)
+        bad = copy.deepcopy(self.m)
+        bad['study_id'] = 'w02-wage-food'
+        (cat_dir / 'bad.json').write_text(rep.dump(bad), encoding='utf-8')
+        (cat_dir / 'pilots.json').write_text(json.dumps({'w04-current-atlas': {'manifest': 'research/shared/reproducibility/bad.json'}}), encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'study_id mismatch'):
+            rep.manifest(self.root, 'w04-current-atlas')
+        # Harness path must match the approved pilot harness before execution.
+        with self.assertRaisesRegex(ValueError, 'harness mismatch'):
+            rep.reproduce(self.root, bad, self.root.parent / 'bad-harness')
+        # Unpinned checkout writes during native execution must fail matched.
+        folder = self.root / rep.WAGE
+        folder.mkdir(parents=True)
+        runner = folder / 'run.py'
+        retained = folder / 'summary.json'
+        retained.write_bytes(b'ok\n')
+        runner.write_text('from pathlib import Path\nimport sys\nout=Path(sys.argv[-1]); out.mkdir()\n(out/"summary.json").write_bytes(b"ok\\n")\nPath("untracked-leak.txt").write_text("leak", encoding="utf-8")\n', encoding='utf-8')
         m = copy.deepcopy(self.m)
-        m['study_id'] = 'w04-current-atlas'
+        m['study_id'] = 'w02-wage-food'
         m['harness'] = runner.relative_to(self.root).as_posix()
-        m['comparison'] = {'mode': 'native-byte', 'outputs': [retained.relative_to(self.root).as_posix()],
-                           'expected': {'ok': True}}
-        m['files'] = [dict(path=p.relative_to(self.root).as_posix(), sha256=rep.digest(p.read_bytes()))
-                      for p in (self.root / 'model.py', runner, retained)]
-        out = self.root.parent / 'mode-cross'
-        q = rep.reproduce(self.root, m, out)
+        m['comparison'] = {'mode': 'native-byte', 'outputs': [retained.relative_to(self.root).as_posix()]}
+        m['files'] = [dict(path=p.relative_to(self.root).as_posix(), sha256=rep.digest(p.read_bytes())) for p in (self.root/'model.py', runner, retained)]
+        q = rep.reproduce(self.root, m, self.root.parent / 'leak-out')
         self.assertFalse(q['matched'])
-        self.assertTrue(any('reproduced output' in e or 'No such file' in e for e in q['errors']))
+        self.assertTrue(any('checkout write' in e for e in q['errors']))
 
 
 if __name__ == '__main__':

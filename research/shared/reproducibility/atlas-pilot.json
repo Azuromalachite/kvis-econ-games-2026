@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "study_id": "w04-current-atlas",
-  "snapshot": "9da907aa7649881d6c4ad18aa7b27e679fb750f6",
+  "snapshot": "c8c62d5769f2ead4eb2a601de7a8ba0f6e723735",
   "status": "exploratory",
   "analysis_type": "Retrospective regression pilot against reviewed ORTH01/ORTH02 results; no new confirmatory experiment.",
   "prior_results_known": true,
@@ -226,11 +226,11 @@
     },
     {
       "path": "projects/04/act-1.js",
-      "git_blob": "ee614db1efa7539f1bdf375154e401568a038cc7"
+      "git_blob": "e822b12022a76cc3999eac5a97299e17bfd10818"
     },
     {
       "path": "projects/04/chapter.js",
-      "git_blob": "692a90fa3eec3054d5c62c2a88352578cbb5ed40"
+      "git_blob": "dc62d544dcc8e45858b562a382597c2055a58e09"
     },
     {
       "path": "projects/04/index.html",
@@ -238,27 +238,27 @@
     },
     {
       "path": "projects/04/act-1.html",
-      "git_blob": "ba4480fdf99c0c88331a4537859ecc043bf654e5"
+      "git_blob": "3039515c4dca97297754ce9b9e220f0efa1c0ac1"
     },
     {
       "path": "projects/04/act-2.html",
-      "git_blob": "9bfcfe67f99b5ec89711fc49b971d33237d87fdb"
+      "git_blob": "0729af90750888cb9c28b35a321b8c96dbf97f00"
     },
     {
       "path": "projects/04/act-3.html",
-      "git_blob": "49d716459d39a906f08f61f46507f5188a8ea83f"
+      "git_blob": "8d5118cb3c559ba6338641ae7113479d3b0bcb28"
     },
     {
       "path": "projects/04/act-4.html",
-      "git_blob": "59ffd912cac6d4f1af75562ea4697c2a3349a70d"
+      "git_blob": "28c8063846b77a86f64ccecda51881453c6d3b67"
     },
     {
       "path": "projects/04/campaign.css",
-      "git_blob": "d126c3902ffd083fbf22934d0f860019c89ed5aa"
+      "git_blob": "b93a9e43ebf45f3eeef1a51a6b4990ccc7b17b26"
     },
     {
       "path": "assets/theme.css",
-      "git_blob": "34611deb32331aa444170ef9e1df32959050ec54"
+      "git_blob": "42fdbfcdeae23e07619e8bd75334ce4c6184f31f"
     },
     {
       "path": "projects/04/sahara-opening.webp",
