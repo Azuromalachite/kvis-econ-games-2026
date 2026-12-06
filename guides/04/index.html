@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Salt-Road Apprentice · classroom walkthrough</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="guide.css">
+<script src="../../projects/04/campaign.js" defer></script>
+<script src="../../projects/04/trace.js" defer></script>
+<script src="tutorial.js" defer></script>
+</head>
+<body>
+<main class="wrap edu-guide">
+<header class="top"><a href="../../index.html">KVIS Economics Games</a><span>Week 4 · 1352 CE</span></header>
+<h1>Across the Sahara: predict, provision, negotiate, audit</h1>
+<p>Use these six steps alongside the game. The calculations use the playable model; the sample ledgers are hypothetical, not optimal strategies or historical observations. No login or network submission is needed.</p>
+<p><a class="btn" href="../../projects/04/index.html" target="_blank" rel="noopener">Open the game in a new tab</a></p>
+<nav aria-label="Walkthrough steps"><ol class="edu-nav">
+<li><a href="#setup">Set up</a></li><li><a href="#pack">Sijilmasa</a></li><li><a href="#salt">Taghaza</a></li><li><a href="#cross">Tisarahla</a></li><li><a href="#market">Walata</a></li><li><a href="#audit">Audit</a></li></ol></nav>
+<section class="panel" id="setup">
+<h2>1 · Choose your classroom setup</h2>
+<p>Play Only requires no extra typing. Student Mode records a prediction before play and compares it with the ending. Both use the same economic rules. At the ending, you may prepare an identified local print/PDF report; do not put names or student numbers into the seed, prediction or milestone notes.</p>
+<h3>Teacher setup link</h3>
+<p>Choose a named seed and suggested mode to share with the class. These are editable preferences, not enforced assignment settings or access credentials. For comparisons, ask learners to replay the same seed. Do not use a person's name or number as a seed.</p>
+<div class="edu-fields">
+<label>Scenario seed<select id="teacher-seed"><option>cedar</option><option>flint</option><option>copper</option></select></label>
+<label>Suggested mode<select id="teacher-mode"><option value="student">Student Mode</option><option value="play">Play Only</option></select></label>
+</div>
+<p><a class="btn" id="teacher-link" href="../../projects/04/act-1.html?mode=student&amp;seed=cedar">Open suggested setup</a></p>
+<label>Shareable link<input id="teacher-url" readonly></label>
+</section>
+<section class="panel" id="pack">
+<h2>2 · Sijilmasa: what can your camel carry?</h2>
+<p>Before committing, compare packing, liquidity and projected camel condition. Reserve water is required. Can a larger cargo reduce your ability to manage a later shock?</p>
+<div class="edu-fields">
+<label>Trade cargo<select id="pack-kit"></select></label>
+<label class="edu-check"><input type="checkbox" id="pack-water" checked> Pack reserve water</label>
+<label class="edu-check"><input type="checkbox" id="pack-forage"> Extra camel forage</label>
+</div><p id="pack-result" class="edu-output" role="status"></p>
+</section>
+<section class="panel" id="salt">
+<h2>3 · Taghaza: salt is not the only load</h2>
+<p>Try the same planning calculation with a hypothetical purse, without consuming or modifying a real expedition. Ibn Battuta reports enslaved salt workers at Taghaza; discuss whose costs and labor are not represented by the trial coin ledger.</p>
+<div class="edu-fields">
+<label>Hypothetical cash (coins)<input type="number" id="salt-cash" min="0" max="200" step="1" value="40"></label>
+<label>Crew water<select id="salt-water"><option>8</option><option selected>10</option><option>12</option></select></label>
+<label>Salt slabs<select id="salt-slabs"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></label>
+</div><p id="salt-result" class="edu-output" role="status"></p>
+</section>
+<section class="panel" id="cross">
+<h2>4 · Tisarahla: fund both services and protect the fallback</h2>
+<p>The guide remains with the party; the takshif carries correspondence ahead. Experiment with an illustrative ledger. The calculator evaluates departure eligibility, not the rendezvous outcome or a recommended plan.</p>
+<div class="edu-fields">
+<label>Cash (coins)<input type="number" id="cross-cash" min="0" max="200" step="1" value="20"></label>
+<label>Camel condition (0–100)<input type="number" id="cross-vigor" min="0" max="100" step="1" value="65"></label>
+<label>Salt slabs<select id="cross-salt"><option>0</option><option>1</option><option selected>2</option></select></label>
+<label>Water nights<select id="cross-water"><option>7</option><option selected>8</option><option>10</option></select></label>
+<label class="edu-check"><input type="checkbox" id="cross-guide" checked> Hire guide</label>
+<label class="edu-check"><input type="checkbox" id="cross-letter" checked> Hire takshif</label>
+<label class="edu-check"><input type="checkbox" id="cross-rest"> Rest one day</label>
+</div><p id="cross-result" class="edu-output" role="status"></p>
+</section>
+<section class="panel" id="market">
+<h2>5 · Walata: a higher future price is not necessarily higher realized return</h2>
+<p>Use a hypothetical arrival with two slabs, 30 coins and funding of 98 coins. A Malli commitment sets cash aside; the game does not simulate or realize those future sales.</p>
+<div class="edu-fields">
+<label>Slabs sold at Walata<select id="market-sold"><option>0</option><option>1</option><option>2</option></select></label>
+<label>Onward plan<select id="market-route"><option value="shared">Shared caravan</option><option value="guided">Hire a guide</option></select></label>
+</div><p id="market-result" class="edu-output" role="status"></p>
+</section>
+<section class="panel" id="audit">
+<h2>6 · Audit and compare your decisions</h2>
+<p>At any ending, examine the Expedition Card, the daily crossing record and the decision replay. Student Mode compares your initial prediction and allows a local identified print/PDF report. The separate strategy JSON omits identity fields and free-text reflections, but contains seed and choices; share only with permission. These self-reported model traces are not verified classroom attendance or grades.</p>
+<h3>Historical account or classroom model?</h3>
+<p>Classify each statement, then read the feedback. “Reported in source” means a specific account, not a universal law; “dated comparison” must not be applied directly to 1352 Mali.</p>
+<div id="quiz"></div><button class="btn" id="quiz-check" type="button">Check classifications</button><p id="quiz-score" role="status"></p>
+<p>Evidence: <a href="../../research/04/literature/source-register.md">Week 4 source register, S01/S02/S08</a>. Historical claims below are paraphrases of the register; no new reading or calibration claimed.</p>
+<h3>Matched-seed strategy comparison</h3>
+<p>Choose two strategy JSON files downloaded at an ending. Files are read locally in this tab; replay checks the current model and seed. A matched seed holds keyed scenario draws fixed for corresponding attempts, not decisions or number of attempts. No causal or statistical inference from two runs.</p>
+<div class="edu-fields"><label>Strategy A<input type="file" id="file-a" accept=".json,application/json"></label><label>Strategy B<input type="file" id="file-b" accept=".json,application/json"></label></div>
+<button class="btn" id="compare" type="button">Replay and compare</button><p id="compare-status" role="status"></p><div id="comparison"></div>
+</section>
+<footer><p>Game and evidence: <a href="../../projects/04/README.md">Week 4 design note</a> · <a href="../../LICENSE.md">CC BY-NC-SA 4.0</a>. All trial units and fictional characters are teaching abstractions. No image assets copied.</p></footer>
+</main>
+</body>
+</html>
