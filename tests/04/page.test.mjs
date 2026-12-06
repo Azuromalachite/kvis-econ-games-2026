@@ -13,7 +13,7 @@ const repoRoot = process.env.WEEK4_REPO_ROOT || DEFAULT_REPO_ROOT;
 const MAX_WEBP_BYTES = 1_750_000;
 
 const HTML_FILES = ["index.html", "act-1.html", "act-2.html", "act-3.html", "act-4.html"];
-const JS_FILES = ["campaign.js", "act-1.js", "chapter.js", "feasibility.js", "artwork.js", "playability.js", "dialogue.js", "classroom.js", "trace.js", "journey.js"];
+const JS_FILES = ["campaign.js", "act-1.js", "chapter.js", "feasibility.js", "artwork.js", "playability.js", "dialogue.js", "classroom.js", "trace.js", "journey.js", "camel.js"];
 const ASSETS = ["sahara-opening.webp", "act-1-art.webp", "act-2-art.webp", "act-3-art.webp", "act-4-art.webp"];
 const TEXT_FILES = [...HTML_FILES, "campaign.css", "dialogue.css", ...JS_FILES];
 
@@ -476,7 +476,7 @@ test("dialogue pilots preserve existing scene, decision and print boundaries", (
   assert.ok(css.includes("@media print{.sr4-dialogue{display:none!important}}"));
   const act1 = readFileSync(path.join(dir, "act-1.js"), "utf8"), chapter = readFileSync(path.join(dir, "chapter.js"), "utf8");
   assert.ok(act1.includes('n === 2 ? [["Idris", answer], ...scene.lines] : scene.lines'));
-  assert.ok(act1.includes("Campaign.dialogue.mount(text, controls, lines);"));
+  assert.ok(act1.includes("Campaign.dialogue.mount(dialogue, controls, lines, {cinematic:true, onComplete() {"));
   assert.ok(chapter.includes("controls.hidden = false;\n  if (paged && Campaign.dialogue) Campaign.dialogue.mount("));
   for (const anchor of ["showScene(0, true);","showScene(1, true, reply ?","showScene(2, true);","showScene(3, !early);","We honored our agreement. Now let’s get everyone back to water."]) assert.ok(chapter.includes(anchor));
   assert.ok(chapter.includes('line("Crew water", run.water +'));
@@ -880,4 +880,56 @@ test("Package B is local, read-only and wired after accepted trace/save",()=>{
   }
   assert.equal((a.match(/Campaign\.journey\.renderPacking/g)||[]).length,1);
   assert.equal((ch.match(/Campaign\.journey\.renderPacking/g)||[]).length,2);
+});
+
+test("Act I cinematic completion and replay preserve the decision while single lines require a continuation", () => {
+  let focus=null, completed=0;
+  const make=name=>({name,children:[],attrs:{},events:{},textContent:"",hidden:false,disabled:false,open:false,
+    append(...nodes){this.children.push(...nodes);},setAttribute(k,v){this.attrs[k]=v;},addEventListener(k,fn){this.events[k]=fn;},
+    querySelector(){return this.children[0];},focus(){focus=this;}});
+  const win={KVIS04:{}},ctx=vm.createContext({window:win,document:{createElement:make}});
+  vm.runInContext(readFileSync(path.join(dir,"dialogue.js"),"utf8"),ctx);
+  const host=make("div"),controls=make("div"),choice=make("button");controls.append(choice);
+  const panel=win.KVIS04.dialogue.mount(host,controls,[["Idris","A"],["Tariq","B"]],{cinematic:true,onComplete(){completed++;}});
+  const nav=panel.children[3],[back,next,bypass,replay]=nav.children;
+  assert.equal(controls.hidden,true);assert.equal(back.textContent,"‹");assert.equal(next.textContent,"›");
+  assert.equal(next.attrs["aria-label"],"Next dialogue line");
+  next.events.click();assert.equal(next.attrs["aria-label"],"Continue to choices");assert.equal(completed,0);
+  next.events.click();assert.equal(completed,1);assert.equal(controls.hidden,false);assert.equal(focus,choice);
+  replay.events.click();assert.equal(controls.hidden,false);assert.equal(panel.children[1].textContent,"A");
+  bypass.events.click();assert.equal(completed,2);assert.equal(controls.children[0],choice);
+  const single=win.KVIS04.dialogue.mount(host,controls,[["Idris","Single"]],{cinematic:true,onComplete(){completed++;}});
+  assert.equal(controls.hidden,true);single.children[3].children[1].events.click();assert.equal(completed,3);assert.equal(controls.hidden,false);
+});
+test("Act I grounded cargo attributes and legacy choice preserve authoritative packing data", () => {
+  const win={},groups=["water","dates","cloth","heavy","forage"];
+  let rendered=null,replaced=null,received=null;
+  const template={content:{firstElementChild:{cloneNode(){
+    const attrs=Object.fromEntries(groups.map(g=>[g,{hidden:true}]));
+    return {attrs,querySelector(sel){const name=sel.match(/"([^"]+)"/)[1];return {toggleAttribute(k,on){attrs[name][k]=on;}};}};
+  }}}};
+  const ctx=vm.createContext({window:win,document:{getElementById(){return template;}}});
+  vm.runInContext(readFileSync(path.join(dir,"campaign.js"),"utf8"),ctx);
+  const C=win.KVIS04;C.journey={renderPacking(host,p){received=p;rendered={original:true,replaceWith(fig){replaced=fig;}};}};
+  vm.runInContext(readFileSync(path.join(dir,"camel.js"),"utf8"),ctx);
+  const host={querySelector(){return rendered;}};
+  for(const kit of C.kits)for(const water of [false,true])for(const forage of [false,true]){
+    const plan=C.act1Plan(water,kit.id,forage),p={parts:[{units:84},{units:water?24:0},{units:kit.mass},{units:forage?14:0}],mass:plan.mass,remaining:plan.funds};
+    const before=JSON.stringify(p);replaced=null;C.camel.render(host,p,kit.id,false);
+    assert.equal(received,p);assert.ok(replaced);
+    const expected={water,dates:kit.id!=="plain",cloth:["trade","heavy"].includes(kit.id),heavy:kit.id==="heavy",forage};
+    for(const [k,v] of Object.entries(expected))assert.equal(replaced.attrs[k].hidden,!v);
+    replaced=null;C.camel.render(host,p,kit.id,true);assert.equal(replaced,null);assert.equal(rendered.original,true);
+    assert.equal(received,p);assert.equal(JSON.stringify(p),before);
+  }
+  const html=readFileSync(path.join(dir,"act-1.html"),"utf8");
+  assert.ok(html.includes('<details class="sr4-more-options">'));
+  assert.ok(html.includes('<input id="meme-camel" type="checkbox">'));
+  assert.ok(html.indexOf('id="meme-camel"')<html.indexOf('id="begin"'));
+  assert.ok(html.indexOf('src="journey.js"')<html.indexOf('src="camel.js"')&&html.indexOf('src="camel.js"')<html.indexOf('src="act-1.js"'));
+  assert.ok(html.includes('id="grounded-camel-template"'));
+  for(const g of groups)assert.ok(html.includes('data-cargo="'+g+'" hidden'));
+  assert.ok(html.includes('<div class="art"><img id="art" src="act-1-art.webp" alt=""></div>'));
+  assert.ok(html.indexOf('id="cinematic-dialogue"')>html.indexOf('id="art"'));
+  assert.ok(html.includes('id="decision-phase" hidden'));
 });
