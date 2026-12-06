@@ -182,6 +182,29 @@ cite{display:block;margin:8px 0 10px;color:var(--muted);font-size:.92rem;font-st
   .sr4-strata svg{max-width:330px}
 }
 
+/* Classroom workflow uses the existing ledger and theme tokens. */
+.sr4-classroom-setup textarea,.sr4-audit-fields input,.sr4-audit-fields textarea{
+  display:block;width:100%;min-width:0;box-sizing:border-box;min-height:var(--kvis-control-min-size);
+  font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--sr4-border);border-radius:4px;padding:8px;
+}
+.sr4-classroom-setup textarea,.sr4-audit-fields textarea{min-height:88px;resize:vertical}
+.sr4-classroom{margin-top:16px;border-top:1px solid var(--sr4-border);padding-top:12px;overflow-wrap:anywhere}
+.sr4-classroom dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin:8px 0}
+.sr4-classroom dt{color:var(--muted)}
+.sr4-classroom dd{margin:0;text-align:right;font-weight:600}
+.sr4-audit-fields{min-width:0;border:1px solid var(--sr4-border);border-radius:4px;padding:12px;margin:12px 0;display:grid;gap:8px}
+.sr4-audit-fields label{display:grid;gap:4px;font-weight:600}
+.sr4-audit-fields legend{font-weight:700}
+.sr4-audit-report{border-top:1px solid var(--sr4-border);padding-top:10px;white-space:pre-wrap}
+@media print{.sr4-audit-fields{display:none!important}.sr4-audit-report[hidden]{display:none!important}}
+
+.sr4-trace{margin:12px 0;border:1px solid var(--sr4-border);border-radius:4px;padding:10px;overflow-wrap:anywhere}
+.sr4-trace summary{cursor:pointer;font-weight:700;min-height:var(--kvis-control-min-size);align-content:center}
+.sr4-trace label{display:grid;gap:4px}
+.sr4-trace input{width:100%;min-height:var(--kvis-control-min-size)}
+.sr4-trace ol{padding-left:1.4em}
+@media print{.sr4-trace{display:none!important}}
+
 /* PLAY-R04: in-flow, committed-state ledger. Not sticky; does not obscure decisions. */
 .sr4-live-ledger{margin:12px 0;padding:10px 12px;border:1px solid var(--sr4-border);background:var(--sr4-parchment);border-radius:4px;overflow-wrap:anywhere}
 .sr4-live-ledger[hidden]{display:none}

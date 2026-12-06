@@ -115,6 +115,46 @@ const DEFECTS = [
     mutate: s => s.replace('"use strict";', '"use strict"; const leak = typeof sessionStorage !== "undefined" && sessionStorage.getItem("kvis04:main");'),
   },
   {
+    name: "dialogue skip fails to reveal choices",
+    file: "dialogue.js",
+    mutate: s => s.replace('const skip = button("Skip to choices", () => complete(true));', 'const skip = button("Skip to choices", () => render());'),
+  },
+  {
+    name: "dialogue replay relocks economic choices",
+    file: "dialogue.js",
+    mutate: s => s.replace("if (finished) { index = 0; finished = false; render(); }", "if (finished) { index = 0; finished = false; controls.hidden = true; render(); }"),
+  },
+  {
+    name: "student audit incorrectly allowed for practice",
+    file: "classroom.js",
+    mutate: s => s.replace("!run || run.practice || !run.classroom", "!run || !run.classroom"),
+  },
+  {
+    name: "student audit retains stale identified report after edits",
+    file: "classroom.js",
+    mutate: s => s.replace('input.addEventListener("input", invalidate)', 'input.addEventListener("input", () => { status.textContent = ""; })'),
+  },
+  {
+    name: "classroom module loaded after Act I",
+    file: "act-1.html",
+    mutate: s => s.replace('<script src="classroom.js" defer></script>\n<script src="act-1.js" defer></script>', '<script src="act-1.js" defer></script>\n<script src="classroom.js" defer></script>'),
+  },
+  {
+    name: "EDU trace drops accepted wait decision",
+    file: "chapter.js",
+    mutate: s => s.replace('Campaign.trace.append(run, "wait");', ''),
+  },
+  {
+    name: "EDU trace accepts mismatched scenario seeds",
+    file: "trace.js",
+    mutate: s => s.replace('a.trace.model!==b.trace.model||a.trace.seed!==b.trace.seed', 'a.trace.model!==b.trace.model'),
+  },
+  {
+    name: "EDU trace accepts arbitrary extra top-level data",
+    file: "trace.js",
+    mutate: s => s.replace('Object.keys(v).length===keys.length&&', ''),
+  },
+  {
     name: "unknown crew water incorrectly shown as zero",
     file: "playability.js",
     mutate: s => s.replace("water:last?.water??null", "water:last?.water??0"),
