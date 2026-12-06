@@ -67,6 +67,8 @@ function mount(host,plan,onContinue){
   const panel=node("section");panel.className="sr4-journey";panel.setAttribute("aria-label","Committed caravan journey");
   const heading=node("h3");heading.tabIndex=-1;
   const desc=node("p","Schematic route · not to geographic scale. Tisarahla’s exact location is uncertain. Camp and cache are model sites.");
+  const routeOrder=node("p","Route order: Sijilmasa → Taghaza → Tisarahla → meeting point → Walata.");
+  routeOrder.className="sr4-route-order";
   const m=map(),progress=node("progress"),counter=node("p"),resources=node("p");
   progress.setAttribute("aria-label","Presentation progress");
   const status=node("p");status.setAttribute("role","status");
@@ -80,7 +82,7 @@ function mount(host,plan,onContinue){
   prefs.append(rateLabel,focusLabel);
   const hold=button("Hold to travel"),auto=button("Auto travel"),skip=button("Skip presentation"),next=button("Continue");
   next.className="sr4-action primary";
-  panel.append(heading,desc,m.svg,progress,counter,resources,prefs,controls,status);host.replaceChildren(panel);host.hidden=false;
+  panel.append(heading,desc,m.svg,routeOrder,progress,counter,resources,prefs,controls,status);host.replaceChildren(panel);host.hidden=false;
   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
   let index=0,elapsed=0,rate=.4,mode=null,frame=null,last=null,done=false,continued=false,geometry=true,pointer=null,key=null;
   function stop(){
