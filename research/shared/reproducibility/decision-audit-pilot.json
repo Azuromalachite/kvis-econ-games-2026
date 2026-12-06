@@ -58,14 +58,20 @@
   ],
   "context": [
     {
-      "role": "pre-registration",
+      "role": "historical record",
       "path": "research/04/playability/protocol.md",
       "commit": "c8c62d5769f2ead4eb2a601de7a8ba0f6e723735",
       "git_blob": "1aea775feb4a0940d7f1670bea9a97453d35860b"
+    },
+    {
+      "role": "pre-registration",
+      "path": "research/shared/reproducibility/README.md",
+      "commit": "bdb22ff9f435925bbaa6c279290d6adcc5b6e78f",
+      "git_blob": "5fe8036a357b5621d1c00ffcd1b1c02892556c44"
     }
   ],
   "gaps": [
-    "Protocol is a retrospective context record, not proof of pre-registration before original PLAY-R12 execution.",
+    "Earlier PLAY-R12 protocol is retrospective context; new prospective native rerun protocol discloses all prior results.",
     "Native Node reproduction receipt and independent review pending."
   ],
   "comparison": {
