@@ -15,6 +15,7 @@
 <script src="dialogue.js" defer></script>
 <script src="trace.js" defer></script>
 <script src="journey.js" defer></script>
+<script src="camel.js" defer></script>
 <script src="classroom.js" defer></script>
 <script src="act-1.js" defer></script>
 </head>
@@ -95,6 +96,11 @@
         <textarea id="prediction-reason" minlength="15" maxlength="280" rows="3" autocomplete="off" aria-describedby="prediction-clues"></textarea>
         <p id="prediction-feedback" class="note" role="alert"></p>
       </div>
+      <details class="sr4-more-options">
+        <summary>More options</summary>
+        <label class="check"><input id="meme-camel" type="checkbox"> Meme camel mode</label>
+        <p class="sr4-help">Use the original playful packing silhouette in Act I. This changes appearance only.</p>
+      </details>
       <div class="choices">
         <button type="button" id="begin" class="sr4-action primary">Begin Act I</button>
       </div>
@@ -102,15 +108,55 @@
   </section>
 
   <section class="novel" id="act-story" hidden>
-    <div class="art"><img id="art" src="act-1-art.webp" alt=""><p id="art-caption"></p></div>
-    <figure class="sr4-threshold" data-sr4-art="1"></figure>
-    <div class="scene">
-      <div id="place"></div>
-      <h2 id="title" tabindex="-1"></h2>
+    <header class="sr4-scene-heading"><h2 id="title" tabindex="-1"></h2><p id="place"></p></header>
+    <div id="narrative-phase">
+      <div class="art"><img id="art" src="act-1-art.webp" alt=""></div>
+      <div id="cinematic-dialogue" aria-live="polite"></div>
+      <figure class="sr4-threshold" data-sr4-art="1"></figure>
+      <p id="art-caption" class="sr4-scene-caption"></p>
+    </div>
+    <div class="scene" id="decision-phase" hidden>
+      <button class="sr4-action sr4-review-scene" id="review-scene" type="button">‹ Review scene</button>
       <div id="text" aria-live="polite"></div>
       <div id="controls"></div>
     </div>
   </section>
+
+  <!-- Original schematic illustration from the approved V4 study. Pigments in shared theme. -->
+  <template id="grounded-camel-template">
+    <svg class="sr4-pack-camel sr4-grounded-camel" viewBox="0 0 480 292" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="sr4-camel-body" x1="0" x2=".5" y1="0" y2="1"><stop stop-color="var(--sr4-camel-hide-light)"/><stop offset="1" stop-color="var(--sr4-camel-hide)"/></linearGradient>
+        <linearGradient id="sr4-camel-bag" x1="0" y1="0" x2="1" y2="1"><stop stop-color="var(--sr4-camel-cloth)"/><stop offset="1" stop-color="var(--sr4-camel-leather)"/></linearGradient>
+        <pattern id="sr4-camel-weave" width="16" height="12" patternUnits="userSpaceOnUse"><path d="M0 6L8 0l8 6-8 6Z M6 6l2-2 2 2-2 2Z" fill="none" stroke="var(--sr4-art-1-0)" stroke-width=".9"/></pattern>
+      </defs>
+      <ellipse cx="223" cy="267" rx="163" ry="5" fill="var(--sr4-art-2-3)" opacity=".13"/>
+      <g stroke="var(--sr4-camel-outline)" stroke-width="1.2" stroke-linejoin="round"><path d="M142 142Q137 164 145 186L130 213l-11 43-13 4q-4 5 2 7h22l3-12 18-42 15-25 1-37Z M294 146Q298 168 292 188l-5 36 8 33 16 4q5 4 0 7h-25l-4-11-11-32 5-45-4-32Z" fill="var(--sr4-camel-leather)"/><path d="M141 103Q160 91 179 99l28 18-5 53-58 4q-12-24-12-48Z" fill="var(--sr4-art-2-3)"/></g>
+      <g stroke="var(--sr4-camel-outline)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M119 113Q101 126 96 150l-2 26-6 21 2 6 10-14 3-29 9-22 12-9Z" fill="var(--sr4-camel-hide)"/><path d="M88 191q-10 6-9 18l8-5-1 7 10-12Z" fill="var(--sr4-camel-outline)"/>
+        <path d="M116 119Q123 107 151 101q26-4 40-12 18-45 41-47 18 0 33 34 15 20 44 28 14-3 25-21 15-25 26-57 8-15 22-16l11 4 3 11 18 5q9 3 7 10l-10 5-18-1-11 6q-9 31-10 57-3 22-22 43l-10 18-32 6-25-5q-36 3-69-1l-27-3-38 4q-27-4-35-29-4-22 2-40Z M131 146q-2 22 13 36l-17 28-13 45-12 5q-4 4 3 7h24l3-12 16-42 17-27q10-20 6-39 M307 150q10 16 5 36l1 31-5 41 16 2q6 3 3 7h-25l-5-9 2-43-5-29-12-26" fill="url(#sr4-camel-body)"/>
+        <path d="M378 17q-8-10-13-7l2 12 8 3" fill="var(--sr4-camel-hide)"/><path d="M393 24q3-3 5 0" fill="none" stroke="var(--sr4-camel-dark)" stroke-width="2"/><path d="M414 38l-15 1 M345 126q19-22 24-55 M128 152q12 9 25 8M307 160l-11 8" fill="none"/>
+      </g>
+      <g stroke="var(--sr4-camel-outline)" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M157 97q36-26 77-22 34 6 63 30l-7 66-36 10-65-2-31-17Z" fill="var(--sr4-camel-dark)"/><path d="M161 99q42-19 77-15l49 19-8 67-101-2Z" fill="var(--sr4-camel-cloth)"/>
+        <path d="M164 144l117 5-3 15-108-3Z" fill="var(--sr4-art-1-1)"/><path d="M166 146l113 5-1 9-108-3Z" fill="url(#sr4-camel-weave)"/>
+        <path d="M176 167l-1 8M184 167l-1 8M192 167l-1 8M200 167l-1 8M208 167l-1 8M216 167l-1 8M224 167l-1 8M232 167l-1 8M240 167l-1 8M248 167l-1 8M256 167l-1 8M264 167l-1 8M272 167l-1 8" stroke-width="1.4"/>
+        <path d="M167 94q25-9 60-9 33 1 57 14" fill="none" stroke-width="6"/><path d="M181 94l-7 60M271 94l-4 59" stroke-width="4"/><path d="M190 83l-4-12 8-6 9 14M259 86l3-12 7 1 4 14" fill="var(--sr4-camel-leather)"/>
+        <path d="M199 101q10-6 44-3l18 6-3 44q-13 11-43 8l-18-6Z" fill="url(#sr4-camel-bag)"/><path d="M198 105l61-2-5 16-50 1Z" fill="var(--sr4-camel-hide-light)"/><path d="M202 127l53-1-1 15-52 1Z" fill="var(--sr4-art-4-0)"/><path d="M203 128l51-1-1 13-50 1Z" fill="url(#sr4-camel-weave)"/><path d="M211 101l-1 17M249 100l-2 18" stroke-width="2.8"/><path d="M212 120h4m31-1h4" stroke="var(--sr4-camel-hide-light)" stroke-width="2"/>
+      </g>
+      <!-- Forage sits on the rear rail, below and behind the hump, as approved. -->
+      <g data-cargo="forage" hidden stroke-linecap="round" stroke-linejoin="round">
+        <path d="M133 101L177 99L188 88" fill="none" stroke="var(--sr4-camel-outline)" stroke-width="4"/>
+        <path d="M132 87Q132 77 143 75L178 77Q189 78 190 88L187 97L142 98Q132 97 132 87Z" fill="var(--sr4-camel-forage)" stroke="var(--sr4-camel-forage-dark)" stroke-width="1.5"/>
+        <ellipse cx="142" cy="87" rx="9" ry="11" fill="var(--sr4-camel-forage-light)" stroke="var(--sr4-camel-forage-dark)"/><path d="M142 80q-7 2-5 9 3 6 7 3 4-4-1-6 M151 80l32 2M151 86l34 1M151 92l32-1" stroke="var(--sr4-camel-hide-light)" stroke-width="1.2" fill="none"/><path d="M160 77l-2 22 7 5 12-9M179 78l-1 19 6 4 7-10" stroke="var(--sr4-camel-outline)" stroke-width="2.6" fill="none"/>
+      </g>
+      <g data-cargo="dates" hidden stroke="var(--sr4-camel-outline)" stroke-width="1.5"><path d="M158 86q-15 8-16 29l-3 23q3 12 22 16l22-3q12-7 10-29l-2-29-8-10-12 2Z" fill="var(--sr4-camel-cloth)"/><path d="M161 89q9 4 22-1M147 119q19 6 43 0M151 142q10 4 27 3 M170 91l-5 60" fill="none"/></g>
+      <g data-cargo="cloth" hidden stroke="var(--sr4-camel-outline)" stroke-width="1.5"><path d="M179 79l7-20 67 1 19 13-7 19-73 3Z" fill="var(--sr4-camel-trade)"/><path d="M188 61l10 17 68-4M199 78l-5 16M201 82l58-4M210 65l-9 14M240 64l-7 12" stroke="var(--sr4-camel-hide-light)" stroke-width="2" fill="none"/><path d="M196 61l-4 32M253 61l-5 31" stroke-width="3"/></g>
+      <g data-cargo="heavy" hidden stroke="var(--sr4-camel-outline)" stroke-width="1.3"><path d="M140 106q-14 1-21 13l-3 28q0 11 22 15l22-6 2-34-7-13Z" fill="var(--sr4-camel-leather)"/><path d="M124 117l29-4M120 141q17 4 37-1M137 115l-5 43" fill="none" stroke-width="2"/></g>
+      <g data-cargo="water" hidden stroke="var(--sr4-camel-water-dark)" stroke-width="1.5" stroke-linejoin="round"><path d="M267 100l4-9 6 1 3 12 5 11q12 15 7 31-4 14-17 13-18-2-19-17-2-11 10-29Z" fill="var(--sr4-camel-water-light)"/><path d="M287 102l5-8 5 2 2 11q15 14 13 28-2 17-16 18-12-1-15-14-2-11 5-24Z" fill="var(--sr4-art-3-3)"/><path d="M268 104l12-1M289 106l10 0M273 91l1-12M294 96l-5-13" fill="none" stroke="var(--sr4-camel-outline)" stroke-width="2.6"/><path d="M264 140q3 12 16 12M291 137q2 9 11 9" fill="none" stroke="var(--sr4-art-1-0)" stroke-width="1"/></g>
+      <g fill="none" stroke="var(--sr4-camel-outline)" stroke-linecap="round"><path d="M276 105q-10 39-3 59l8 8M181 101q2 43 11 63l-2 10 M275 164q-19 18-42 14" stroke-width="2.8"/><path d="M381 21q13 12 28 11M390 16l1 30M408 32l3 9M391 46q-1 44-27 69-13 13-27 11" stroke-width="2"/><circle cx="390" cy="35" r="3" stroke="var(--sr4-camel-hide-light)" stroke-width="1.5"/></g><path d="M332 127l2 9m2-9 2 8m2-10 3 7" stroke="var(--sr4-art-4-0)" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </template>
 
   <details class="sr4-glossary">
     <summary>Historical glossary &amp; unit key</summary>
