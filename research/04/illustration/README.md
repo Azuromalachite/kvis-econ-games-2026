@@ -72,3 +72,7 @@ The supplied initial T4 archive contained three successful 768×512, 15-step gen
 ## Follow-up: crisp-v4 (ILL-R11A, R13A, R19A)
 
 [Open crisp-v4 in Colab](https://colab.research.google.com/github/Azuromalachite/kvis-econ-games-2026/blob/research/04-illustration-colab/research/04/illustration/crisp-v4-colab.ipynb) · [Experimental design, literature and compatibility blockers](crisp-v4.md). Four matched SDXL/RealVisXL checkpoint arms, two official StyleID-port pilots, and two optional StyleStudio arms (permission and memory gate). Default six planned outputs; optional teacher pilot needs separate confirmation. New execution unverified; no artwork or game changes.
+
+## Follow-up: crisp-v5 (ILL-R13C, R13D, R13E)
+
+[Open crisp-v5 in Colab](https://colab.research.google.com/github/Azuromalachite/kvis-econ-games-2026/blob/research/04-illustration-colab/research/04/illustration/crisp-v5-colab.ipynb) · [Design, literature and validation receipts](crisp-v5.md). v4 T4 archive verified (six completed arms); new 2×2 StyleID mechanism ablation, higher-res chunked attention, pre/post Lab chroma matching, legacy memory/export control. Default nine outputs plus content; optional exact v4 content replay and cross-chapter check. CPU diagnostic tests passed; new GPU run unverified.
