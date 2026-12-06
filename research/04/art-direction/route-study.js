@@ -7,7 +7,7 @@ const road={};for(const [key,d] of Object.entries(O.paths))road[key]=el("path",{
 const trace=el("path",{fill:"none","stroke-width":7},$("routes"));
 for(let i=0;i<12;i++)el("path",{d:"M680 "+(90+i*11)+" Q780 "+(45+i*13)+" 880 "+(130+i*13)+" T1000 "+(160+i*13),"stroke-width":1.5},$("ridges"));
 function xy(position,key){const q=O.locate(position,key),path=road[q.path];return path.getPointAtLength(q.fraction*path.getTotalLength());}
-for(const [name,pos,dx,dy] of [["Sijilmasa",0,0,-36],["Taghaza",25,-20,-30],["Tisarahla ?",35,-10,-30],["Meeting point",40,-15,42],["Walata",42,-10,38]]){
+for(const [name,pos,dx,dy] of [["Sijilmasa",0,0,-36],["Taghaza",25,-20,-30],["Tisarahla ?",35,-10,-30],["Meeting point",40,-45,42],["Walata",42,14,42]]){
  const p=xy(pos);el("circle",{cx:p.x,cy:p.y,r:8,fill:"var(--surface)",stroke:"var(--ink)","stroke-width":3},$("nodes"));const t=el("text",{x:p.x+dx,y:p.y+dy,"text-anchor":pos>38?"end":"middle"},$("nodes"));t.textContent=name;
 }
 let run=null,queue=[],active=null,mover=null,manual=false,automatic=false,last=null,frame=null;
