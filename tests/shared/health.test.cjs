@@ -10,6 +10,7 @@ test("Week 4 ownership contract detects forbidden API and order drift",()=>{
  for(const [file,mutate,expect] of [
   ["playability.js",s=>s+"\nC.drawRendezvous('cedar',1);","unowned engine access"],
   ["classroom.js",s=>s+"\nC['save']({});","computed engine access"],
+  ["journey.js",s=>s+"\nC.save({});","unowned engine access"],
   ["trace.js",s=>s+"\nC.save({});","unowned engine access"],
   ["artwork.js",s=>s+"\nlocalStorage.getItem('x');","storage/network token"],
   ["act-1.html",s=>s.replace('<script src="campaign.js" defer></script>',''),"must precede"],

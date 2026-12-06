@@ -7,9 +7,10 @@ const owners={
   "feasibility.js":{layer:"presentation",deps:["campaign.js"],api:["agreement","MIN_VIGOR","MAX_LOAD","formatSalt","feasibility"]},
   "playability.js":{layer:"presentation",deps:["campaign.js"],api:["formatSalt","playability"]},
   "classroom.js":{layer:"presentation",deps:["campaign.js"],api:["classroom"]},
+  "journey.js":{layer:"presentation",deps:["campaign.js"],api:["MAX_LOAD","journey"]},
   "trace.js":{layer:"replay",deps:["campaign.js"],api:["kits","normalizeSeed","act1Plan","create","startTaghaza","buyEmergencyWater","quitTaghaza","depart","wait","retreat","arrive","market","trace"]},
-  "act-1.js":{layer:"controller",deps:["campaign.js","artwork.js","playability.js","dialogue.js","trace.js","classroom.js"]},
-  "chapter.js":{layer:"controller",deps:["campaign.js","artwork.js","playability.js","trace.js","classroom.js"]}
+  "act-1.js":{layer:"controller",deps:["campaign.js","artwork.js","playability.js","dialogue.js","trace.js","classroom.js","journey.js"]},
+  "chapter.js":{layer:"controller",deps:["campaign.js","artwork.js","playability.js","trace.js","classroom.js","journey.js"]}
 };
 const pages=["index.html","act-1.html","act-2.html","act-3.html","act-4.html"];
 function architecture(files){
@@ -66,7 +67,7 @@ function snapshot(run,files,withChecks=false){
   let arch;
   try{arch={value:architecture(files),reason:null};}catch(e){arch=unavailable(String(e.message||e));}
   const checks={};
-  const commands={floor:["node","tests/floor-guard.mjs","--base","origin/main"],week4:["node","--test","tests/04/page.test.mjs","tests/04/engine.test.mjs"],atlas:["node","--test","tests/04/current-atlas.test.mjs"],reproduction:["python3","-m","unittest","discover","-s","tests/shared","-p","test_reproducibility.py"]};
+  const commands={floor:["node","tests/floor-guard.mjs","--base","origin/main"],markers:["node","tests/check-conflict-markers.mjs"],week4:["node","--test","tests/04/page.test.mjs","tests/04/engine.test.mjs"],atlas:["node","--test","tests/04/current-atlas.test.mjs"],reproduction:["python3","-m","unittest","discover","-s","tests/shared","-p","test_reproducibility.py"]};
   for(const [k,args] of Object.entries(commands)){
     if(!withChecks){checks[k]=unavailable("checks not requested");continue;}
     const r=run(args);checks[k]=r&&Number.isInteger(r.status)?{value:{exit:r.status,passed:r.status===0},reason:null}:unavailable(r?.reason||"process unavailable");
@@ -83,10 +84,13 @@ if(require.main===module){
  const args=process.argv.slice(2);
  if(args.some(x=>!["--checks","--architecture"].includes(x))){console.error("Unknown option");process.exit(2);}
  const files={};for(const n of [...Object.keys(owners),...pages]){
-   try{files[n]=fs.readFileSync(path.join(root,"projects/04",n),"utf8");}catch{}
+   try{files[n]=fs.readFileSync(path.join(root,"projects/04",n),"utf8");}catch(_err){files[n]=undefined;}
  }
  if(args.includes("--architecture")){const errors=architecture(files);console.log(JSON.stringify({errors},null,2));process.exit(errors.length?1:0);}
  const run=argv=>{
+   if(argv[0]==="node"&&argv[1]==="tests/check-conflict-markers.mjs"&&!fs.existsSync(path.join(root,argv[1]))){
+     return {status:null,stdout:"",reason:"canonical conflict-marker checker unavailable"};
+   }
    const p=cp.spawnSync(argv[0],argv.slice(1),{cwd:root,encoding:"utf8",timeout:120000,maxBuffer:16*1024*1024});
    return {status:p.status,stdout:p.stdout,reason:p.error?.message??(p.status===0?null:"exit "+p.status)};
  };
