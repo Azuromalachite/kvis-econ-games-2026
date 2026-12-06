@@ -14,7 +14,7 @@ This note was written while drafting the Monsoon Navigator depth-and-liquidity p
 | Parties | Khalaf b. Isaac b. Bundār, in Aden, writing for Ḥalfon b. Netanel ha-Levi, in Bharuch. The English description names Bharuch; the Places field and the Hebrew description give only "India" |
 | Edition | Goitein, Friedman and Ashur, *India Book* IV, as cited on the record. The volume was not checked |
 | Translations | English digital translation by Marina Rustow; Hebrew translation by the editors |
-| Reading status | **Relevant translation passages read; manuscript not independently translated.** Read: English translation recto lines 15–35, and the transcription and Hebrew translation of lines 17 and 33. Not read: the rest of the transcription and Hebrew, the verso, the edition's commentary, and the companion letter the record says it was sent with (IV, 21) |
+| Reading status | **Relevant translation passages read; manuscript not independently translated.** Read: English translation recto lines 5–6 and 9 (Aden price examples below) and lines 15–35; transcription and Hebrew translation of lines 17 and 33. Not read: the rest of the transcription and Hebrew, the verso, the edition's commentary, and the companion letter the record says it was sent with (IV, 21) |
 
 ## What it supports for Monsoon Navigator
 
@@ -31,7 +31,7 @@ This note was written while drafting the Monsoon Navigator depth-and-liquidity p
 
 ## What it does not support
 
-- **Rates.** There is no rate per unit, per month or per tonne. The account gives totals for one year's business, with no quantities or durations to divide by.
+- **Rates for depth/liquidity modelling.** Lines 15–35 give annual totals without a rate per month or per tonne to divide by. Separately, English recto lines 5–6 do give pepper quantities and per-bahār rates (see Aden price examples). Those lines still supply no storage, capacity, recovery or settlement rate for the depth-and-liquidity pre-registration.
 - **Market behaviour.** Nothing on market capacity, price impact, recovery of demand, or settlement delay.
 - **Unsold goods.** It doesn't say why goods remained: unsold, held back, or awaiting shipment.
 - **Generalisation.** It is one account by one agent in one port (Aden, 1130s). It describes neither the game's other ports nor its period.
@@ -56,10 +56,17 @@ The English figures read as transcription slips. This affects no use of the sour
 ## Aden price examples
 
 The market ledger uses Marina Rustow's English translation of the recto, lines 5–6
-and 9, together with the record's description of the currency. The account gives
-two pepper valuations of 36 and 37 Malikī dinars per bahār and credits 31 fūṭas
-at 15 dinars and 19 qīrāṭs. These are observations from one merchant's account
-in Aden around 1134. They supply no conversion to game D or paired Calicut price.
+and 9, together with the record's description of the currency (the lines themselves
+say dinar; the record description supplies Malikī). In that English:
+
+- Line 5: credit for 6 bahār of pepper at 37 dinar per bahār (value 222 dinars).
+- Line 6: credit for 6 bahārs and 166 raṭls of pepper after a discount (Goitein) /
+  weight reduction (Friedman), at 36 dinars per bahār (value 236 dinars).
+- Line 9: credit for 31 fūṭas — 15 dinars and 19 qīrāṭs.
+
+These are observations from one merchant's account in Aden around 1134. They
+supply no conversion to game D or paired Calicut price. The page ledger must keep
+these original quantities and units; it must not paraphrase them as game “lots”.
 
 - Şevket Pamuk, [*Prices in the Ottoman Empire, 1469–1914*](https://www.cambridge.org/core/journals/international-journal-of-middle-east-studies/article/abs/prices-in-the-ottoman-empire-14691914/E73150A57D16E1184E2EB33626E1B2E1),
   pp. 452–459 (relevant sections read), illustrates keeping commodity, currency
