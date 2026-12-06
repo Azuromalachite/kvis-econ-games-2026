@@ -92,7 +92,7 @@ const DEFECTS = [
   {
     name: "dialogue skip fails to reveal choices",
     file: "dialogue.js",
-    mutate: s => s.replace("unlocked = true; controls.hidden = false;", "unlocked = true; controls.hidden = true;"),
+    mutate: s => s.replace('const skip = button("Skip to choices", () => complete(true));', 'const skip = button("Skip to choices", () => render());'),
   },
   {
     name: "dialogue replay relocks economic choices",
