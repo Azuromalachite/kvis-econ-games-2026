@@ -50,7 +50,7 @@ function summarizeTree(raw){
     const bytes=Number(m[1]);if(!Number.isSafeInteger(bytes))throw Error("invalid byte count");
     return {path:m[2],bytes};
   });
-  const groups={};
+  const groups=Object.create(null);
   for(const f of files){const kind=f.path.split("/")[0];const g=groups[kind]??(groups[kind]={files:0,bytes:0});g.files++;g.bytes+=f.bytes;}
   return {files:files.length,bytes:files.reduce((a,b)=>a+b.bytes,0),groups,largest:files.sort((a,b)=>b.bytes-a.bytes||(a.path<b.path?-1:a.path>b.path?1:0)).slice(0,10)};
 }
