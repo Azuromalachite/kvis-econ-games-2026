@@ -1,13 +1,13 @@
 {
   "status": "exploratory",
-  "execution": "connector V8; native runtime and independent reproduction pending",
+  "execution": "connector V8; native runtime and independent reproduction pending; exact results repeated after native-wrapper-only pin fix",
   "inputs": {
     "projects/04/campaign.js": "a8f4f9a2f25789e59791d9628744274103e3dbae",
     "research/04/current-atlas/model.js": "091457ea95c0688b8a9353c6f438f5f2c759519c",
     "research/04/strategy-phenotypes/audit.cjs": "897f13a3b7dee343efc3c6882015393e3e05a57d",
     "research/04/strategy-phenotypes/receipt.json": "122492955a2c3ec8670b49f59ef6201f33593cad",
     "projects/04/classroom.js": "fc1a32f562760df0627d8eb402ade69255a6616a",
-    "research/04/viability/audit.cjs": "d206c21b914e5a620c851774a6c8b88a88545fb8"
+    "research/04/viability/audit.cjs": "7077d646dcc1988feb37708d9ee64da90f642310"
   },
   "results": {
     "named": {
