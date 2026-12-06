@@ -693,6 +693,80 @@ test("playability assistance stays read-only and is wired to live decisions", ()
   assert.ok(ch.includes("below fallback minimum"));
 });
 
+test("student return reference exactly matches named local histories including early closure", () => {
+  const win={};const ctx=vm.createContext({window:win});
+  for(const f of ["campaign.js","classroom.js"])vm.runInContext(readFileSync(path.join(dir,f),"utf8"),ctx);
+  const C=win.KVIS04,S=C.classroom,module={exports:{}};
+  vm.runInNewContext(readFileSync(path.join(repoRoot,"research/04/current-atlas/model.js"),"utf8"),{module});
+  const atlas=module.exports(C),pool=Array.from({length:12},()=>[0,0]);let globalMin=Infinity,globalMax=-Infinity;
+  for(const seed of C.seeds){
+    const ref=S.predictionReference(seed),bins=Array.from({length:12},()=>[0,0]);let min=Infinity,max=-Infinity;
+    atlas.walk(seed,(_s,_path,_a,o)=>{
+      if(!o)return;
+      assert.ok(o.kind!=="dead-end"&&o.kind!=="onward");
+      assert.ok(Number.isInteger(o.net)&&o.net>=-100&&o.net<20);
+      bins[Math.floor((o.net+100)/10)][o.arrival]++;
+      min=Math.min(min,o.net);max=Math.max(max,o.net);
+    },true);
+    assert.equal(ref.named,true);assert.equal(ref.min,min);assert.equal(ref.max,max);
+    assert.equal(ref.bins.length,12);
+    assert.ok(bins.some(b=>b[0]>0)&&bins.some(b=>b[1]>0));
+    for(let i=0;i<12;i++){
+      const b=ref.bins[i];assert.equal(b.low,-100+10*i);assert.equal(b.high,-91+10*i);
+      assert.equal(b.returned,bins[i][0]);assert.equal(b.reached,bins[i][1]);
+      pool[i][0]+=bins[i][0];pool[i][1]+=bins[i][1];
+    }
+    globalMin=Math.min(min,globalMin);globalMax=Math.max(max,globalMax);
+  }
+  for(const seed of ["team-7","__custom__","constructor"]){
+    const ref=S.predictionReference(seed);assert.equal(ref.named,false);
+    assert.equal(ref.min,globalMin);assert.equal(ref.max,globalMax);
+    assert.equal(JSON.stringify(ref.bins.map(b=>[b.returned,b.reached])),JSON.stringify(pool));
+  }
+});
+test("student setup orders seed before prediction and requires an explicit target", () => {
+  const html=readFileSync(path.join(dir,"act-1.html"),"utf8");
+  const mode=html.indexOf('id="classroom-mode"'),seed=html.indexOf('id="route-seed"'),prediction=html.indexOf('id="classroom-prediction"');
+  assert.ok(mode>=0&&mode<seed&&seed<prediction);
+  assert.ok(html.includes('aria-describedby="prediction-clues"'));
+  assert.ok(html.includes('type="range" min="-100" max="19" step="1"'));
+  const els=new Map();
+  function make(tag){return {tag,value:"",hidden:false,events:{},children:[],attrs:{},textContent:"",
+    setAttribute(k,v){this.attrs[k]=v;},removeAttribute(k){delete this.attrs[k];},append(...x){this.children.push(...x);},replaceChildren(...x){this.children=x;},
+    addEventListener(k,fn){this.events[k]=fn;},focus(){this.focused=true;}};}
+  const byId=id=>{if(!els.has(id))els.set(id,make(id));return els.get(id);};
+  byId("classroom-mode").value="play";
+  const s=byId("route-seed");s.value="cedar";s.selectedIndex=0;s.options=[{textContent:"Cedar · hot crossing"},{textContent:"Flint · cooler crossing"},{textContent:"Copper · hot crossing"}];
+  const range=byId("prediction-range");range.min="-100";range.max="19";range.value="0";
+  const win={},doc={getElementById:byId,createElement:make,createElementNS:(_ns,tag)=>make(tag)};
+  const ctx=vm.createContext({window:win,document:doc,location:{search:""},URLSearchParams});
+  for(const f of ["campaign.js","classroom.js","act-1.js"])vm.runInContext(readFileSync(path.join(dir,f),"utf8"),ctx);
+  assert.equal(byId("classroom-prediction").hidden,true);
+  byId("classroom-mode").value="student";byId("classroom-mode").events.change();
+  assert.equal(byId("classroom-prediction").hidden,false);
+  assert.equal(byId("prediction-target").value,"");
+  assert.ok(Object.hasOwn(byId("prediction-marker").attrs,"hidden"));
+  assert.ok(byId("prediction-reference-summary").textContent.includes("Cedar"));
+  assert.ok(byId("prediction-bars").children.length>0);
+  byId("prediction-use-range").events.click();
+  assert.equal(byId("prediction-target").value,"0");
+  assert.equal(Object.hasOwn(byId("prediction-marker").attrs,"hidden"),false);
+  range.value="-45";range.events.input();assert.equal(byId("prediction-target").value,"-45");
+  byId("prediction-target").value="25";byId("prediction-target").events.input();
+  assert.ok(Object.hasOwn(byId("prediction-marker").attrs,"hidden"));assert.equal(range.value,"19");
+  byId("prediction-arrival").value="reach";byId("prediction-reason").value="Water and cash matter.";
+  s.value="flint";s.selectedIndex=1;s.events.change();
+  assert.equal(byId("prediction-target").value,"");assert.equal(byId("prediction-arrival").value,"");assert.equal(byId("prediction-reason").value,"");
+  assert.ok(byId("prediction-reference-summary").textContent.includes("Flint"));
+  s.value="__custom__";s.events.change();
+  assert.ok(byId("prediction-reference-summary").textContent.includes("pooled"));
+  byId("begin").events.click();assert.equal(byId("custom-seed").focused,true);
+  byId("custom-seed").value="team-7";byId("custom-seed").events.input();
+  byId("begin").events.click();assert.equal(byId("prediction-arrival").focused,true);
+  byId("classroom-mode").value="play";byId("classroom-mode").events.change();
+  assert.equal(byId("classroom-prediction").hidden,true);assert.equal(byId("prediction-target").value,"");
+});
+
 test("Package B maps only committed ledger rows, including stationary, heat stop, reverse and retry",()=>{
   const win={},ctx=vm.createContext({window:win});
   for(const f of ["campaign.js","journey.js"])vm.runInContext(readFileSync(path.join(dir,f),"utf8"),ctx);

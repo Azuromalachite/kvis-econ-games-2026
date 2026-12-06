@@ -165,6 +165,21 @@ const DEFECTS = [
     mutate: s => s.replace("host.hidden=true;", "host.hidden=false;"),
   },
   {
+    name: "return reference drops early-closure counts",
+    file: "classroom.js",
+    mutate: s => s.replace("returned: rows.reduce((n,r)=>n+r.bins[i][0],0)", "returned: 0"),
+  },
+  {
+    name: "student target silently preselected",
+    file: "act-1.js",
+    mutate: s => s.replace('function syncMode() {','function syncMode() {\n  target.value = "0";'),
+  },
+  {
+    name: "seed change retains stale prediction",
+    file: "act-1.js",
+    mutate: s => s.replace("syncSeedUI();\n  resetPrediction();\n  renderReference();","syncSeedUI();\n  renderReference();"),
+  },
+  {
     name: "journey retreat drawn outward instead of reverse",
     file: "journey.js",
     mutate: s => s.replace('take(["Return to Tisarahla"],3,2,1,0', 'take(["Return to Tisarahla"],3,2,0,1'),
