@@ -268,3 +268,24 @@ test("classroom wiring preserves script order and keeps identity local to the au
   const js=readFileSync(path.join(dir,"classroom.js"),"utf8");
   assert.ok(!/\b(?:sessionStorage|localStorage|fetch|XMLHttpRequest|sendBeacon|innerHTML)\b/.test(js));
 });
+
+test("student prediction survives actual campaign save/load without altering engine outcomes or cleanup", () => {
+  const data=new Map(), win={};
+  const storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)};
+  const ctx=vm.createContext({window:win,sessionStorage:storage});
+  for(const f of ["campaign.js","classroom.js"]) vm.runInContext(readFileSync(path.join(dir,f),"utf8"),ctx);
+  const C=win.KVIS04, S=C.classroom;
+  const play=C.create("cedar","plain",false,false);
+  const student=C.create("cedar","plain",false,false);
+  student.classroom=S.prediction("student","reach","-5","Water and liquidity matter.");
+  assert.equal(C.save(student),true);
+  const restored=C.load("main");
+  assert.ok(restored);
+  assert.equal(JSON.stringify(S.forRun(restored)),JSON.stringify(student.classroom));
+  assert.equal(C.startTaghaza(restored,12,2),C.startTaghaza(play,12,2));
+  const {classroom,...withoutPrediction}=restored;
+  assert.equal(JSON.stringify(withoutPrediction),JSON.stringify(play));
+  assert.equal(C.clear(),true);
+  assert.equal(C.load("main"),null);
+  assert.equal(data.size,0);
+});
