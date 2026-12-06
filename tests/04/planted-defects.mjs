@@ -109,6 +109,11 @@ const DEFECTS = [
     file: "artwork.js",
     mutate: s => s.replace('width:8,height:8,transform:"rotate(45 "+x+" "+y+")",fill,"data-center-diamond"', 'width:4,height:4,transform:"rotate(45 "+x+" "+y+")",fill,"data-center-diamond"'),
   },
+  {
+    name: "sessionStorage read leaked into artwork.js",
+    file: "artwork.js",
+    mutate: s => s.replace('"use strict";', '"use strict"; const leak = typeof sessionStorage !== "undefined" && sessionStorage.getItem("kvis04:main");'),
+  },
 ];
 
 let caught = 0;

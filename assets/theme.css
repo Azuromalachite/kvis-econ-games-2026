@@ -4,7 +4,9 @@
    first, then adds game-specific tokens and rules in its inline <style>.
    Original source: the design tokens of projects/02 (Frost and Silver).
    The marked foundations are also inlined into Atlas by its upstream builder;
-   colours and layout components below are not exported to Atlas. */
+   colours, layout components, and scoped fixed graphic palettes below are not
+   exported to Atlas. Game-specific fixed art palettes live here scoped to their
+   game's artwork classes so per-game CSS files remain free of hard-coded hex. */
 /* KVIS foundations:begin */
 /* Shared KVIS foundations. CC BY-NC-SA 4.0; source and terms:
    https://github.com/Azuromalachite/kvis-econ-games-2026/blob/main/LICENSE.md */

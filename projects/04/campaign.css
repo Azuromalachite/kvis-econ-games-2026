@@ -114,7 +114,7 @@ cite{display:block;margin:8px 0 10px;color:var(--muted);font-size:.92rem;font-st
 .campaign-nav{display:flex;gap:14px;flex-wrap:wrap}
 
 @media(max-width:780px){
-  .novel{grid-template-columns:1fr}
+  .novel{grid-template-columns:minmax(0,1fr)}
   .art{min-height:0;aspect-ratio:3/2}
 }
 
@@ -162,26 +162,36 @@ cite{display:block;margin:8px 0 10px;color:var(--muted);font-size:.92rem;font-st
 .sr4-feas-controls input{width:100%;min-height:var(--kvis-control-min-size);accent-color:var(--ice)}
 
 /* Stratigraphic Chromatics — separate companion artwork, never behind controls. */
-.sr4-art-column{min-width:0;align-self:start}
+.novel > .art{grid-column:1;grid-row:1}
+.novel > .scene{grid-column:2;grid-row:1 / span 2}
+.novel > .sr4-motif{grid-column:1;grid-row:2;align-self:start;border-bottom:1px solid var(--sr4-border);border-right:1px solid var(--sr4-border)}
 .sr4-motif,.sr4-strata{margin:0;min-width:0;color:var(--ink);background:var(--surface)}
 .sr4-motif{padding:16px;display:grid;gap:8px;justify-items:center;border-top:1px solid var(--sr4-border)}
 .sr4-motif-picture{width:100%;display:grid;justify-items:center}
 .sr4-motif-picture svg{display:block;width:100%;max-width:280px;height:auto;max-height:280px;overflow:hidden}
 .sr4-motif figcaption{font-family:var(--f-mono);font-size:.72rem;line-height:1.45;text-align:center;max-width:46ch}
 .sr4-motif-selector{display:grid;gap:4px;font-size:.82rem;max-width:100%;width:min(100%,280px)}
-.sr4-motif-selector select{width:100%;min-width:0;max-width:100%;min-height:var(--kvis-control-min-size);font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--sr4-border);border-radius:4px;padding:4px 8px}
+.sr4-motif-selector select{width:100%;min-width:0;max-width:100%;min-height:var(--kvis-control-min-size);font:inherit;color:var(--ink);background:var(--surface);border:1px solid color-mix(in srgb,var(--ink) 45%,var(--line));border-radius:4px;padding:4px 8px}
 .sr4-strata{padding:12px;margin-top:16px;border:1px solid var(--sr4-border);border-radius:4px;break-inside:avoid}
 .sr4-strata figcaption{font-family:var(--sr4-f-serif);font-size:1.1rem;font-weight:600}
 .sr4-strata svg{display:block;width:100%;max-width:510px;height:auto;margin:8px auto;overflow:hidden}
-.sr4-strata .sr4-strata-legend{font-family:var(--f-mono);font-size:.75rem;overflow-wrap:anywhere}
+.sr4-strata .sr4-strata-legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-family:var(--f-mono);font-size:.75rem;overflow-wrap:anywhere}
+.sr4-strata-chip{display:inline-flex;align-items:center;gap:6px}
+.sr4-strata-swatch{width:12px;height:12px;border-radius:2px;border:1px solid color-mix(in srgb,var(--ink) 40%,var(--line));flex:none}
+.sr4-strata-swatch[data-phase-swatch="0"]{background:var(--sr4-art-2-4)}
+.sr4-strata-swatch[data-phase-swatch="1"]{background:var(--sr4-art-1-1)}
+.sr4-strata-swatch[data-phase-swatch="2"]{background:var(--sr4-art-2-3)}
+.sr4-strata-swatch[data-phase-swatch="3"]{background:var(--sr4-art-3-3)}
+.sr4-strata-swatch[data-phase-swatch="4"]{background:var(--sr4-art-4-0)}
 @media(max-width:780px){
-  /* Prioritize decisions after the existing painting; companion artwork follows the scene. */
-  .sr4-art-column{display:contents}
-  .sr4-motif{grid-row:3;padding:12px}
+  /* Semantic DOM order (.art -> .scene -> .sr4-motif) matches mobile visual & focus order. */
+  .novel > .art,.novel > .scene,.novel > .sr4-motif{grid-column:1;grid-row:auto;border-right:0;border-bottom:0}
+  .sr4-motif{padding:12px}
   .sr4-motif-picture svg{max-width:220px;max-height:220px}
 }
 @media print{
-  .sr4-art-column,.sr4-motif{display:none!important}
+  .sr4-motif{display:none!important}
   .sr4-strata{border:1px solid var(--ink);print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .sr4-strata-swatch{print-color-adjust:exact;-webkit-print-color-adjust:exact}
   .sr4-strata svg{max-width:330px}
 }

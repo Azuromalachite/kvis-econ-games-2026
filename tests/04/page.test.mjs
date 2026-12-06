@@ -287,8 +287,21 @@ test("chapter motifs render independently of gameplay, using theme palette token
     assert.equal((html.match(/class="art"><img/g)||[]).length,act===1?2:1);
   }
   const js=readFileSync(path.join(dir,"artwork.js"),"utf8");
-  assert.ok(!/\b(?:sessionStorage|localStorage|fetch|drawRendezvous|profile|save|clear|depart|wait|retreat|arrive)\s*\(/.test(js));
+  assert.ok(!/\b(?:sessionStorage|localStorage)\b/.test(js));
+  assert.ok(!/\b(?:fetch|drawRendezvous|profile|load|save|clear|depart|wait|retreat|arrive)\s*\(/.test(js));
   assert.ok(!/\b(?:rgb|rgba|hsl|hsla)\s*\(/i.test(js));
+  // Unique clipPath IDs across repeated Act II mounts + Act I selector synchronization
+  const secondTaghaza=Object.assign(make("figure"),{dataset:{sr4Art:"2"}});
+  win.KVIS04.artwork.mount(secondTaghaza,2);
+  const clipIds1=all(mineral).filter(n=>n.name==="clipPath").map(n=>n.attrs.id);
+  const clipIds2=all(secondTaghaza).filter(n=>n.name==="clipPath").map(n=>n.attrs.id);
+  assert.equal(clipIds1.length,8);assert.equal(clipIds2.length,8);
+  assert.ok(clipIds1.every(id=>!clipIds2.includes(id)));
+  const act1a=all(hosts[0]).find(n=>n.name==="select"),act1b=all(hosts[1]).find(n=>n.name==="select");
+  act1a.value="1";act1a.events.change();
+  assert.equal(act1b.value,"1");
+  act1a.value="0";act1a.events.change();
+  assert.equal(act1b.value,"0");
 });
 
 test("expedition strata conserve ordered ledger days including retries, unknown water and early closure", () => {
@@ -309,24 +322,30 @@ test("expedition strata conserve ordered ledger days including retries, unknown 
   const early=JSON.parse(JSON.stringify(copper.days));
   assert.equal(C.depart(copper,{guide:true,letter:true,water:10,rest:false}).issues.length,0);
   assert.equal(C.wait(copper),null);assert.equal(copper.phase,"walata");
-  for(const days of [[],early,copper.days,[{stage:"Unknown stage",water:null,vigor:80}]]){
+  for(const days of [[],early,copper.days,[{stage:"Unknown stage",water:null,vigor:80}],[{stage:null,water:null,vigor:70}]]){
     const before=JSON.stringify(days),fig=A.strata(days);
     const marks=all(fig).filter(n=>"data-ledger-day" in n.attrs);
     assert.equal(marks.length,days.length);
     for(const [i,d] of days.entries()){
       const m=marks[i];assert.equal(m.attrs["data-ledger-day"],String(i+1));
-      assert.equal(m.attrs["data-phase"],String(A.phase(d.stage)));
-      assert.equal(m.attrs["data-return"],d.stage.startsWith("Return to ")?"yes":"no");
-      assert.ok(m.children.find(n=>n.name==="title").textContent.includes("water "+(d.water===null?"untracked":d.water)));
-      assert.equal(m.children.filter(n=>n.name==="path").length,1);
+      const stage=typeof d.stage==="string"?d.stage:"";
+      assert.equal(m.attrs["data-phase"],String(A.phase(stage)));
+      assert.equal(m.attrs["data-return"],stage.startsWith("Return to ")?"yes":"no");
+      assert.ok(m.children.find(n=>n.name==="title").textContent.includes("water "+(d.water===null?"untracked":d.water+" nights")));
+      const paths=m.children.filter(n=>n.name==="path");
+      assert.equal(paths.length,1);
+      const sw=Number(paths[0].attrs["stroke-width"]);
+      assert.ok(Number.isFinite(sw)&&sw>0&&sw<=12);
+      if(stage.startsWith("Return to "))assert.equal(paths[0].attrs["stroke-dasharray"],"4 3");
     }
     assert.equal(JSON.stringify(days),before);
     assert.ok(fig.children[0].textContent.includes(days.length+" recorded days"));
+    if(days.length)assert.ok(all(fig).some(n=>"data-phase-swatch" in n.attrs));
   }
   assert.ok(!all(A.strata(early)).some(n=>n.attrs["data-phase"]==="4"));
   assert.equal(all(A.strata(copper.days)).filter(n=>n.attrs["data-phase"]==="4").length,2);
   assert.equal(all(A.strata(copper.days)).filter(n=>n.attrs["data-return"]==="yes").length,3);
   const code=readFileSync(path.join(dir,"chapter.js"),"utf8");
-  assert.ok(code.includes("card.append(ledgerBox, Campaign.artwork.strata(run.days), crossingRecord());"));
+  assert.ok(code.includes("if (Campaign.artwork) card.append(Campaign.artwork.strata(run.days));"));
   assert.ok(code.includes('\"beforeprint\"'));
 });
