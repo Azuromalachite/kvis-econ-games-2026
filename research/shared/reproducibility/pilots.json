@@ -1,0 +1,10 @@
+{
+  "w02-wage-food": {
+    "manifest": "research/02/packages/2026-11-23-wage-food/manifest.json",
+    "manifest_blob": "7ce3bfcca27edcb30b704afe72be32e03f76354c",
+    "snapshot": "9da907aa7649881d6c4ad18aa7b27e679fb750f6"
+  },
+  "w04-current-atlas": {
+    "manifest": "research/shared/reproducibility/atlas-pilot.json"
+  }
+}
