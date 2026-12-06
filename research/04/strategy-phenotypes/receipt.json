@@ -1,0 +1,1237 @@
+{
+  "status": "exploratory",
+  "execution": "connector V8, native Node pending",
+  "engine": "a8f4f9a2f25789e59791d9628744274103e3dbae",
+  "adapter": "091457ea95c0688b8a9353c6f438f5f2c759519c",
+  "results": {
+    "worlds": {
+      "raw": {
+        "development": 42,
+        "evaluation": 6
+      },
+      "families": {
+        "steady/true/late": {
+          "split": "development",
+          "seeds": 6,
+          "unique": 3
+        },
+        "strong/true/late": {
+          "split": "development",
+          "seeds": 2,
+          "unique": 2
+        },
+        "steady/false/late": {
+          "split": "development",
+          "seeds": 6,
+          "unique": 5
+        },
+        "weak/true/missed": {
+          "split": "evaluation",
+          "seeds": 2,
+          "unique": 2
+        },
+        "strong/false/late": {
+          "split": "development",
+          "seeds": 3,
+          "unique": 2
+        },
+        "weak/true/late": {
+          "split": "development",
+          "seeds": 10,
+          "unique": 3
+        },
+        "weak/false/missed": {
+          "split": "development",
+          "seeds": 2,
+          "unique": 2
+        },
+        "steady/false/missed": {
+          "split": "development",
+          "seeds": 4,
+          "unique": 3
+        },
+        "strong/false/missed": {
+          "split": "development",
+          "seeds": 4,
+          "unique": 3
+        },
+        "steady/true/missed": {
+          "split": "evaluation",
+          "seeds": 3,
+          "unique": 1
+        },
+        "weak/false/late": {
+          "split": "development",
+          "seeds": 5,
+          "unique": 4
+        },
+        "strong/true/missed": {
+          "split": "evaluation",
+          "seeds": 1,
+          "unique": 1
+        }
+      },
+      "groups": [
+        {
+          "seed": "xfer-world-000",
+          "split": "development",
+          "family": "steady/true/late",
+          "members": [
+            "xfer-world-000"
+          ],
+          "nodes": 3443
+        },
+        {
+          "seed": "xfer-world-001",
+          "split": "development",
+          "family": "strong/true/late",
+          "members": [
+            "xfer-world-001"
+          ],
+          "nodes": 3985
+        },
+        {
+          "seed": "xfer-world-002",
+          "split": "development",
+          "family": "steady/false/late",
+          "members": [
+            "xfer-world-002"
+          ],
+          "nodes": 3813
+        },
+        {
+          "seed": "xfer-world-003",
+          "split": "evaluation",
+          "family": "weak/true/missed",
+          "members": [
+            "xfer-world-003"
+          ],
+          "nodes": 3300
+        },
+        {
+          "seed": "xfer-world-004",
+          "split": "development",
+          "family": "strong/false/late",
+          "members": [
+            "xfer-world-004",
+            "xfer-world-010"
+          ],
+          "nodes": 3374
+        },
+        {
+          "seed": "xfer-world-005",
+          "split": "development",
+          "family": "weak/true/late",
+          "members": [
+            "xfer-world-005",
+            "xfer-world-034",
+            "xfer-world-037"
+          ],
+          "nodes": 2796
+        },
+        {
+          "seed": "xfer-world-006",
+          "split": "development",
+          "family": "steady/false/late",
+          "members": [
+            "xfer-world-006",
+            "xfer-world-041"
+          ],
+          "nodes": 3751
+        },
+        {
+          "seed": "xfer-world-007",
+          "split": "development",
+          "family": "weak/false/missed",
+          "members": [
+            "xfer-world-007"
+          ],
+          "nodes": 4122
+        },
+        {
+          "seed": "xfer-world-008",
+          "split": "development",
+          "family": "steady/false/missed",
+          "members": [
+            "xfer-world-008"
+          ],
+          "nodes": 5091
+        },
+        {
+          "seed": "xfer-world-009",
+          "split": "development",
+          "family": "weak/true/late",
+          "members": [
+            "xfer-world-009",
+            "xfer-world-018",
+            "xfer-world-031"
+          ],
+          "nodes": 2554
+        },
+        {
+          "seed": "xfer-world-011",
+          "split": "development",
+          "family": "steady/false/missed",
+          "members": [
+            "xfer-world-011"
+          ],
+          "nodes": 4463
+        },
+        {
+          "seed": "xfer-world-012",
+          "split": "development",
+          "family": "strong/false/late",
+          "members": [
+            "xfer-world-012"
+          ],
+          "nodes": 5133
+        },
+        {
+          "seed": "xfer-world-013",
+          "split": "development",
+          "family": "steady/true/late",
+          "members": [
+            "xfer-world-013",
+            "xfer-world-045"
+          ],
+          "nodes": 3087
+        },
+        {
+          "seed": "xfer-world-014",
+          "split": "evaluation",
+          "family": "weak/true/missed",
+          "members": [
+            "xfer-world-014"
+          ],
+          "nodes": 3665
+        },
+        {
+          "seed": "xfer-world-015",
+          "split": "development",
+          "family": "steady/false/late",
+          "members": [
+            "xfer-world-015"
+          ],
+          "nodes": 3289
+        },
+        {
+          "seed": "xfer-world-016",
+          "split": "development",
+          "family": "steady/true/late",
+          "members": [
+            "xfer-world-016",
+            "xfer-world-017",
+            "xfer-world-023"
+          ],
+          "nodes": 3381
+        },
+        {
+          "seed": "xfer-world-019",
+          "split": "development",
+          "family": "strong/false/missed",
+          "members": [
+            "xfer-world-019",
+            "xfer-world-046"
+          ],
+          "nodes": 6511
+        },
+        {
+          "seed": "xfer-world-020",
+          "split": "evaluation",
+          "family": "steady/true/missed",
+          "members": [
+            "xfer-world-020",
+            "xfer-world-029",
+            "xfer-world-047"
+          ],
+          "nodes": 4631
+        },
+        {
+          "seed": "xfer-world-021",
+          "split": "development",
+          "family": "steady/false/missed",
+          "members": [
+            "xfer-world-021",
+            "xfer-world-043"
+          ],
+          "nodes": 5123
+        },
+        {
+          "seed": "xfer-world-022",
+          "split": "development",
+          "family": "weak/false/late",
+          "members": [
+            "xfer-world-022"
+          ],
+          "nodes": 3167
+        },
+        {
+          "seed": "xfer-world-024",
+          "split": "development",
+          "family": "strong/true/late",
+          "members": [
+            "xfer-world-024"
+          ],
+          "nodes": 4067
+        },
+        {
+          "seed": "xfer-world-025",
+          "split": "development",
+          "family": "strong/false/missed",
+          "members": [
+            "xfer-world-025"
+          ],
+          "nodes": 6639
+        },
+        {
+          "seed": "xfer-world-026",
+          "split": "development",
+          "family": "weak/false/late",
+          "members": [
+            "xfer-world-026",
+            "xfer-world-038"
+          ],
+          "nodes": 3087
+        },
+        {
+          "seed": "xfer-world-027",
+          "split": "development",
+          "family": "steady/false/late",
+          "members": [
+            "xfer-world-027"
+          ],
+          "nodes": 3845
+        },
+        {
+          "seed": "xfer-world-028",
+          "split": "development",
+          "family": "steady/false/late",
+          "members": [
+            "xfer-world-028"
+          ],
+          "nodes": 3780
+        },
+        {
+          "seed": "xfer-world-030",
+          "split": "evaluation",
+          "family": "strong/true/missed",
+          "members": [
+            "xfer-world-030"
+          ],
+          "nodes": 5571
+        },
+        {
+          "seed": "xfer-world-032",
+          "split": "development",
+          "family": "weak/true/late",
+          "members": [
+            "xfer-world-032",
+            "xfer-world-033",
+            "xfer-world-035",
+            "xfer-world-039"
+          ],
+          "nodes": 2897
+        },
+        {
+          "seed": "xfer-world-036",
+          "split": "development",
+          "family": "strong/false/missed",
+          "members": [
+            "xfer-world-036"
+          ],
+          "nodes": 4618
+        },
+        {
+          "seed": "xfer-world-040",
+          "split": "development",
+          "family": "weak/false/late",
+          "members": [
+            "xfer-world-040"
+          ],
+          "nodes": 2823
+        },
+        {
+          "seed": "xfer-world-042",
+          "split": "development",
+          "family": "weak/false/missed",
+          "members": [
+            "xfer-world-042"
+          ],
+          "nodes": 4122
+        },
+        {
+          "seed": "xfer-world-044",
+          "split": "development",
+          "family": "weak/false/late",
+          "members": [
+            "xfer-world-044"
+          ],
+          "nodes": 3167
+        }
+      ]
+    },
+    "counts": {
+      "policies": 448,
+      "developmentWorlds": 27,
+      "evaluationWorlds": 4,
+      "policyRuns": 13888,
+      "uniqueDevelopmentPaths": 334,
+      "uniqueEvaluationPaths": 330,
+      "leaders": 30
+    },
+    "held": {
+      "same": 259,
+      "changed": 53,
+      "abstain": 22
+    },
+    "clusters": [
+      {
+        "leader": 0,
+        "feat": [
+          0,
+          0,
+          null,
+          0,
+          0.5,
+          0,
+          0.6750000000000003
+        ],
+        "grammarPolicies": 28,
+        "uniqueDevelopmentPaths": 14,
+        "leaderDev": {
+          "arrival": 0,
+          "net": -72.88888888888889
+        },
+        "leaderEvaluation": {
+          "arrival": 0,
+          "net": -75
+        }
+      },
+      {
+        "leader": 1,
+        "feat": [
+          0,
+          0,
+          null,
+          1,
+          0.5,
+          0,
+          0.6750000000000003
+        ],
+        "grammarPolicies": 26,
+        "uniqueDevelopmentPaths": 13,
+        "leaderDev": {
+          "arrival": 0.25925925925925924,
+          "net": -74.4074074074074
+        },
+        "leaderEvaluation": {
+          "arrival": 0.25,
+          "net": -77
+        }
+      },
+      {
+        "leader": 4,
+        "feat": [
+          0,
+          1,
+          null,
+          0,
+          0.5,
+          0,
+          0.6750000000000003
+        ],
+        "grammarPolicies": 28,
+        "uniqueDevelopmentPaths": 14,
+        "leaderDev": {
+          "arrival": 0,
+          "net": -74.88888888888889
+        },
+        "leaderEvaluation": {
+          "arrival": 0,
+          "net": -77
+        }
+      },
+      {
+        "leader": 5,
+        "feat": [
+          0,
+          1,
+          null,
+          1,
+          0.5,
+          0,
+          0.6750000000000003
+        ],
+        "grammarPolicies": 24,
+        "uniqueDevelopmentPaths": 12,
+        "leaderDev": {
+          "arrival": 0.25925925925925924,
+          "net": -78.4074074074074
+        },
+        "leaderEvaluation": {
+          "arrival": 0.25,
+          "net": -81
+        }
+      },
+      {
+        "leader": 8,
+        "feat": [
+          1,
+          0,
+          0,
+          0,
+          0.5,
+          0,
+          0.6750000000000003
+        ],
+        "grammarPolicies": 18,
+        "uniqueDevelopmentPaths": 18,
+        "leaderDev": {
+          "arrival": 0,
+          "net": -74.88888888888889
+        },
+        "leaderEvaluation": {
+          "arrival": 0,
+          "net": -77
+        }
+      },
+      {
+        "leader": 11,
+        "feat": [
+          1,
+          0,
+          1,
+          0.2962962962962963,
+          0.5,
+          0,
+          0.6750000000000003
+        ],
+        "grammarPolicies": 22,
+        "uniqueDevelopmentPaths": 22,
+        "leaderDev": {
+          "arrival": 1,
+          "net": -27.925925925925927
+        },
+        "leaderEvaluation": {
+          "arrival": 0.75,
+          "net": -55
+        }
+      },
+      {
+        "leader": 13,
+        "feat": [
+          1,
+          1,
+          0,
+          1,
+          0.5,
+          0,
+          0.6750000000000003
+        ],
+        "grammarPolicies": 8,
+        "uniqueDevelopmentPaths": 8,
+        "leaderDev": {
+          "arrival": 0.25925925925925924,
+          "net": -82.4074074074074
+        },
+        "leaderEvaluation": {
+          "arrival": 0.25,
+          "net": -85
+        }
+      },
+      {
+        "leader": 14,
+        "feat": [
+          1,
+          1,
+          1,
+          0,
+          0.5,
+          0,
+          0.6750000000000003
+        ],
+        "grammarPolicies": 23,
+        "uniqueDevelopmentPaths": 23,
+        "leaderDev": {
+          "arrival": 0.7037037037037037,
+          "net": -40.2962962962963
+        },
+        "leaderEvaluation": {
+          "arrival": 0,
+          "net": -79
+        }
+      },
+      {
+        "leader": 16,
+        "feat": [
+          0,
+          0,
+          null,
+          0,
+          0.5,
+          1,
+          0.6750000000000003
+        ],
+        "grammarPolicies": 28,
+        "uniqueDevelopmentPaths": 14,
+        "leaderDev": {
+          "arrival": 0,
+          "net": -74
+        },
+        "leaderEvaluation": {
+          "arrival": 0,
+          "net": -74
+        }
+      },
+      {
+        "leader": 17,
+        "feat": [
+          0,
+          0,
+          null,
+          1,
+          0.5,
+          1,
+          0.6750000000000003
+        ],
+        "grammarPolicies": 26,
+        "uniqueDevelopmentPaths": 13,
+        "leaderDev": {
+          "arrival": 0.25925925925925924,
+          "net": -75.51851851851852
+        },
+        "leaderEvaluation": {
+          "arrival": 0.25,
+          "net": -76
+        }
+      },
+      {
+        "leader": 20,
+        "feat": [
+          0,
+          1,
+          null,
+          0,
+          0.5,
+          1,
+          0.6750000000000003
+        ],
+        "grammarPolicies": 28,
+        "uniqueDevelopmentPaths": 14,
+        "leaderDev": {
+          "arrival": 0,
+          "net": -76
+        },
+        "leaderEvaluation": {
+          "arrival": 0,
+          "net": -76
+        }
+      },
+      {
+        "leader": 21,
+        "feat": [
+          0,
+          1,
+          null,
+          1,
+          0.5,
+          1,
+          0.6750000000000003
+        ],
+        "grammarPolicies": 20,
+        "uniqueDevelopmentPaths": 10,
+        "leaderDev": {
+          "arrival": 0.25925925925925924,
+          "net": -79.51851851851852
+        },
+        "leaderEvaluation": {
+          "arrival": 0.25,
+          "net": -80
+        }
+      },
+      {
+        "leader": 25,
+        "feat": [
+          1,
+          0,
+          0,
+          1,
+          0.5,
+          1,
+          0.6750000000000003
+        ],
+        "grammarPolicies": 11,
+        "uniqueDevelopmentPaths": 11,
+        "leaderDev": {
+          "arrival": 0.25925925925925924,
+          "net": -79.51851851851852
+        },
+        "leaderEvaluation": {
+          "arrival": 0.25,
+          "net": -80
+        }
+      },
+      {
+        "leader": 26,
+        "feat": [
+          1,
+          0,
+          1,
+          0,
+          0.5,
+          1,
+          0.6750000000000003
+        ],
+        "grammarPolicies": 21,
+        "uniqueDevelopmentPaths": 21,
+        "leaderDev": {
+          "arrival": 0.7037037037037037,
+          "net": -39.407407407407405
+        },
+        "leaderEvaluation": {
+          "arrival": 0,
+          "net": -76
+        }
+      },
+      {
+        "leader": 28,
+        "feat": [
+          1,
+          1,
+          0,
+          0,
+          0.5,
+          1,
+          0.6750000000000003
+        ],
+        "grammarPolicies": 15,
+        "uniqueDevelopmentPaths": 14,
+        "leaderDev": {
+          "arrival": 0,
+          "net": -78
+        },
+        "leaderEvaluation": {
+          "arrival": 0,
+          "net": -78
+        }
+      },
+      {
+        "leader": 31,
+        "feat": [
+          1,
+          1,
+          1,
+          0.2962962962962963,
+          0.5,
+          1,
+          0.6750000000000003
+        ],
+        "grammarPolicies": 22,
+        "uniqueDevelopmentPaths": 21,
+        "leaderDev": {
+          "arrival": 1,
+          "net": -31.62962962962963
+        },
+        "leaderEvaluation": {
+          "arrival": 0.75,
+          "net": -58
+        }
+      },
+      {
+        "leader": 41,
+        "feat": [
+          0.8518518518518519,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0.6750000000000003
+        ],
+        "grammarPolicies": 13,
+        "uniqueDevelopmentPaths": 13,
+        "leaderDev": {
+          "arrival": 0.25925925925925924,
+          "net": -71.66666666666667
+        },
+        "leaderEvaluation": {
+          "arrival": 0.25,
+          "net": -73.25
+        }
+      },
+      {
+        "leader": 44,
+        "feat": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0.6750000000000003
+        ],
+        "grammarPolicies": 13,
+        "uniqueDevelopmentPaths": 13,
+        "leaderDev": {
+          "arrival": 0,
+          "net": -81.88888888888889
+        },
+        "leaderEvaluation": {
+          "arrival": 0,
+          "net": -84
+        }
+      },
+      {
+        "leader": 45,
+        "feat": [
+          1,
+          0.6481481481481481,
+          0,
+          0.7037037037037037,
+          1,
+          0,
+          0.6750000000000003
+        ],
+        "grammarPolicies": 7,
+        "uniqueDevelopmentPaths": 7,
+        "leaderDev": {
+          "arrival": 0.18518518518518517,
+          "net": -76.25925925925925
+        },
+        "leaderEvaluation": {
+          "arrival": 0,
+          "net": -84
+        }
+      },
+      {
+        "leader": 56,
+        "feat": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0.6750000000000003
+        ],
+        "grammarPolicies": 13,
+        "uniqueDevelopmentPaths": 13,
+        "leaderDev": {
+          "arrival": 0,
+          "net": -81
+        },
+        "leaderEvaluation": {
+          "arrival": 0,
+          "net": -81
+        }
+      },
+      {
+        "leader": 61,
+        "feat": [
+          0.5,
+          0.5,
+          0,
+          1,
+          1,
+          1,
+          0.6750000000000003
+        ],
+        "grammarPolicies": 6,
+        "uniqueDevelopmentPaths": 5,
+        "leaderDev": {
+          "arrival": 0.25925925925925924,
+          "net": -73.37037037037037
+        },
+        "leaderEvaluation": {
+          "arrival": 0.25,
+          "net": -74.25
+        }
+      },
+      {
+        "leader": 93,
+        "feat": [
+          1,
+          1,
+          0,
+          1,
+          0.5,
+          1,
+          0.7624999999999997
+        ],
+        "grammarPolicies": 6,
+        "uniqueDevelopmentPaths": 6,
+        "leaderDev": {
+          "arrival": 0.25925925925925924,
+          "net": -84.51851851851852
+        },
+        "leaderEvaluation": {
+          "arrival": 0.25,
+          "net": -85
+        }
+      },
+      {
+        "leader": 111,
+        "feat": [
+          0.8518518518518519,
+          0.8518518518518519,
+          1,
+          0.2962962962962963,
+          1,
+          0,
+          0.7624999999999997
+        ],
+        "grammarPolicies": 6,
+        "uniqueDevelopmentPaths": 6,
+        "leaderDev": {
+          "arrival": 0.7777777777777778,
+          "net": -13.444444444444445
+        },
+        "leaderEvaluation": {
+          "arrival": 0,
+          "net": -85
+        }
+      },
+      {
+        "leader": 251,
+        "feat": [
+          0.9629629629629629,
+          0,
+          1,
+          0.2962962962962963,
+          1,
+          1,
+          0.8999999999999996
+        ],
+        "grammarPolicies": 7,
+        "uniqueDevelopmentPaths": 7,
+        "leaderDev": {
+          "arrival": 0.9259259259259259,
+          "net": 1.9259259259259258
+        },
+        "leaderEvaluation": {
+          "arrival": 0.5,
+          "net": -50
+        }
+      },
+      {
+        "leader": 309,
+        "feat": [
+          0,
+          0.8333333333333334,
+          null,
+          1,
+          1,
+          1,
+          0.9125000000000004
+        ],
+        "grammarPolicies": 6,
+        "uniqueDevelopmentPaths": 3,
+        "leaderDev": {
+          "arrival": 0.25925925925925924,
+          "net": -71.25925925925925
+        },
+        "leaderEvaluation": {
+          "arrival": 0.25,
+          "net": -72.5
+        }
+      },
+      {
+        "leader": 317,
+        "feat": [
+          1,
+          0.7962962962962963,
+          0,
+          0.6666666666666666,
+          1,
+          1,
+          0.9125000000000004
+        ],
+        "grammarPolicies": 5,
+        "uniqueDevelopmentPaths": 5,
+        "leaderDev": {
+          "arrival": 0.18518518518518517,
+          "net": -75.81481481481481
+        },
+        "leaderEvaluation": {
+          "arrival": 0,
+          "net": -91.25
+        }
+      },
+      {
+        "leader": 357,
+        "feat": [
+          0,
+          0.8888888888888888,
+          null,
+          0.8888888888888888,
+          1,
+          0,
+          1
+        ],
+        "grammarPolicies": 6,
+        "uniqueDevelopmentPaths": 3,
+        "leaderDev": {
+          "arrival": 0.2222222222222222,
+          "net": -73
+        },
+        "leaderEvaluation": {
+          "arrival": 0,
+          "net": -90.75
+        }
+      },
+      {
+        "leader": 362,
+        "feat": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "grammarPolicies": 5,
+        "uniqueDevelopmentPaths": 5,
+        "leaderDev": {
+          "arrival": 0.7037037037037037,
+          "net": -12.592592592592593
+        },
+        "leaderEvaluation": {
+          "arrival": 0,
+          "net": -82.25
+        }
+      },
+      {
+        "leader": 382,
+        "feat": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "grammarPolicies": 5,
+        "uniqueDevelopmentPaths": 5,
+        "leaderDev": {
+          "arrival": 0.7037037037037037,
+          "net": -15.703703703703704
+        },
+        "leaderEvaluation": {
+          "arrival": 0,
+          "net": -83.25
+        }
+      },
+      {
+        "leader": 433,
+        "feat": [
+          0,
+          0.09259259259259259,
+          null,
+          0.6666666666666666,
+          1,
+          1,
+          0.9875000000000005
+        ],
+        "grammarPolicies": 2,
+        "uniqueDevelopmentPaths": 1,
+        "leaderDev": {
+          "arrival": 0.18518518518518517,
+          "net": -69.48148148148148
+        },
+        "leaderEvaluation": {
+          "arrival": 0,
+          "net": -86.75
+        }
+      }
+    ],
+    "graph": {
+      "edges": 1856,
+      "devCoreNeutral": 116,
+      "evalCoreNeutral": 185,
+      "bothCoreNeutral": 116,
+      "devPathNeutral": 114,
+      "evalPathNeutral": 118,
+      "devNeutralEvalDifferent": 0,
+      "byAxis": {
+        "retry": {
+          "edges": 224,
+          "devArrival": {
+            "gain": 1503,
+            "tie": 4545,
+            "loss": 0
+          },
+          "evalArrival": {
+            "gain": 240,
+            "tie": 656,
+            "loss": 0
+          },
+          "devNet": {
+            "gain": 1503,
+            "tie": 1345,
+            "loss": 3200
+          },
+          "evalNet": {
+            "gain": 240,
+            "tie": 128,
+            "loss": 528
+          },
+          "devNeutral": 2,
+          "evalNeutral": 6
+        },
+        "wait": {
+          "edges": 224,
+          "devArrival": {
+            "gain": 2155,
+            "tie": 3893,
+            "loss": 0
+          },
+          "evalArrival": {
+            "gain": 73,
+            "tie": 822,
+            "loss": 1
+          },
+          "devNet": {
+            "gain": 2398,
+            "tie": 3648,
+            "loss": 2
+          },
+          "evalNet": {
+            "gain": 74,
+            "tie": 820,
+            "loss": 2
+          },
+          "devNeutral": 112,
+          "evalNeutral": 176
+        },
+        "rest": {
+          "edges": 224,
+          "devArrival": {
+            "gain": 0,
+            "tie": 5977,
+            "loss": 71
+          },
+          "evalArrival": {
+            "gain": 0,
+            "tie": 868,
+            "loss": 28
+          },
+          "devNet": {
+            "gain": 145,
+            "tie": 130,
+            "loss": 5773
+          },
+          "evalNet": {
+            "gain": 41,
+            "tie": 28,
+            "loss": 827
+          },
+          "devNeutral": 1,
+          "evalNeutral": 1
+        },
+        "water": {
+          "edges": 224,
+          "devArrival": {
+            "gain": 2125,
+            "tie": 3889,
+            "loss": 34
+          },
+          "evalArrival": {
+            "gain": 73,
+            "tie": 798,
+            "loss": 25
+          },
+          "devNet": {
+            "gain": 2515,
+            "tie": 153,
+            "loss": 3380
+          },
+          "evalNet": {
+            "gain": 114,
+            "tie": 30,
+            "loss": 752
+          },
+          "devNeutral": 1,
+          "evalNeutral": 2
+        },
+        "load": {
+          "edges": 224,
+          "devArrival": {
+            "gain": 10,
+            "tie": 5991,
+            "loss": 47
+          },
+          "evalArrival": {
+            "gain": 16,
+            "tie": 880,
+            "loss": 0
+          },
+          "devNet": {
+            "gain": 1799,
+            "tie": 218,
+            "loss": 4031
+          },
+          "evalNet": {
+            "gain": 830,
+            "tie": 0,
+            "loss": 66
+          },
+          "devNeutral": 0,
+          "evalNeutral": 0
+        },
+        "salt": {
+          "edges": 224,
+          "devArrival": {
+            "gain": 0,
+            "tie": 5913,
+            "loss": 135
+          },
+          "evalArrival": {
+            "gain": 0,
+            "tie": 812,
+            "loss": 84
+          },
+          "devNet": {
+            "gain": 1979,
+            "tie": 0,
+            "loss": 4069
+          },
+          "evalNet": {
+            "gain": 130,
+            "tie": 0,
+            "loss": 766
+          },
+          "devNeutral": 0,
+          "evalNeutral": 0
+        },
+        "pack": {
+          "edges": 512,
+          "devArrival": {
+            "gain": 33,
+            "tie": 13713,
+            "loss": 78
+          },
+          "evalArrival": {
+            "gain": 7,
+            "tie": 1999,
+            "loss": 42
+          },
+          "devNet": {
+            "gain": 5984,
+            "tie": 62,
+            "loss": 7778
+          },
+          "evalNet": {
+            "gain": 690,
+            "tie": 19,
+            "loss": 1339
+          },
+          "devNeutral": 0,
+          "evalNeutral": 0
+        }
+      },
+      "witness": null
+    }
+  }
+}
