@@ -181,8 +181,8 @@ def check_integrity(root, m):
             errors.append(str(exc))
     context = []
     for c in m['context']:
-        path_in(root, c['path'])
         try:
+            path_in(root, c['path'])
             p = subprocess.run(['git', 'show', c['commit'] + ':' + c['path']], cwd=root, capture_output=True)
             if p.returncode:
                 # Missing commit / missing blob → unavailable (exit 2). Path never in tree → error (exit 1).
@@ -257,7 +257,6 @@ def reproduce(root, m, output):
     out = output.resolve()
     require(not out.is_relative_to(root.resolve()), 'output must be outside checkout')
     require(not out.exists() or (out.is_dir() and not any(out.iterdir())), 'output directory must be empty')
-    out.mkdir(parents=True, exist_ok=True)
     study = m['study_id']
     if study == 'w02-wage-food':
         require(m['harness'] == WAGE + '/run.py', 'harness mismatch for w02-wage-food')
@@ -267,6 +266,7 @@ def reproduce(root, m, output):
         argv = ['node', ATLAS + '/run.cjs']
     else:
         raise ValueError('no approved pilot command')
+    out.mkdir(parents=True, exist_ok=True)
     status_before = git_porcelain(root)
     rec = dict(study=study, status=m['status'], mode='author-or-operator rerun; not independent certification',
                time_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(), runtime=runtime(), argv=argv,

@@ -5,6 +5,7 @@ import json
 import subprocess
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 SPEC = importlib.util.spec_from_file_location('rep', Path(__file__).resolve().parents[2] / 'research/shared/reproducibility/rep.py')
@@ -182,9 +183,17 @@ class Contracts(unittest.TestCase):
         m['files'] = [dict(path=p.relative_to(self.root).as_posix(), sha256=rep.digest(p.read_bytes()))
                       for p in (self.root / 'model.py', runner, retained)]
         out = self.root.parent / 'mode-cross'
-        q = rep.reproduce(self.root, m, out)
+        real_run = subprocess.run
+        def fake_run(argv, *args, **kwargs):
+            if argv and argv[0] == 'node':
+                return subprocess.CompletedProcess(argv, 0, b'{"ok":true,"node":"v0","hashes":{}}\n', b'')
+            return real_run(argv, *args, **kwargs)
+        with unittest.mock.patch.object(rep.subprocess, 'run', side_effect=fake_run):
+            q = rep.reproduce(self.root, m, out)
+        self.assertEqual(q.get('exit_code'), 0)
         self.assertFalse(q['matched'])
         self.assertTrue(any('reproduced output' in e or 'No such file' in e for e in q['errors']))
+        self.assertTrue(any('retained.txt' in e for e in q['errors']))
 
     def test_study_id_harness_pin_and_checkout_write_guard(self):
         cat_dir = self.root / 'research/shared/reproducibility'
@@ -196,8 +205,10 @@ class Contracts(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'study_id mismatch'):
             rep.manifest(self.root, 'w04-current-atlas')
         # Harness path must match the approved pilot harness before execution.
+        bad_out = self.root.parent / 'bad-harness'
         with self.assertRaisesRegex(ValueError, 'harness mismatch'):
-            rep.reproduce(self.root, bad, self.root.parent / 'bad-harness')
+            rep.reproduce(self.root, bad, bad_out)
+        self.assertFalse(bad_out.exists())
         # Unpinned checkout writes during native execution must fail matched.
         folder = self.root / rep.WAGE
         folder.mkdir(parents=True)
