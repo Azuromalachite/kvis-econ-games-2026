@@ -196,6 +196,7 @@ function show(n, focus = true) {
         byId("prediction-arrival").value = "";
         byId("prediction-target").value = "";
         byId("prediction-reason").value = "";
+        byId("prediction-feedback").textContent = "";
         byId("act-story").hidden = true;
         byId("act-opening").hidden = false;
         byId("classroom-mode").focus();
@@ -260,6 +261,7 @@ byId("begin").addEventListener("click", () => {
     else reason.focus();
     return;
   }
+  byId("prediction-feedback").textContent = "";
   let chosen;
   if (seedSelect.value === CUSTOM_SENTINEL) {
     chosen = Campaign.normalizeSeed(customInput.value);

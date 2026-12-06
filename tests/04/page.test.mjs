@@ -262,6 +262,11 @@ test("classroom wiring preserves script order and keeps identity local to the au
   assert.ok(html.includes('value="play" selected'));
   const a=readFileSync(path.join(dir,"act-1.js"),"utf8");
   assert.ok(a.indexOf("Campaign.classroom.prediction(")<a.indexOf("classroomPrediction = proposed;"));
+  const afterCatch=a.indexOf("catch (err)"), clearAfterOk=a.indexOf('byId("prediction-feedback").textContent = "";', afterCatch);
+  assert.ok(afterCatch>=0&&clearAfterOk>afterCatch&&clearAfterOk<a.indexOf("classroomPrediction = proposed;"));
+  const replayAt=a.indexOf("Replay Act I"), clearOnReplay=a.indexOf('byId("prediction-feedback").textContent = "";', replayAt);
+  assert.ok(replayAt>=0&&clearOnReplay>a.indexOf('byId("prediction-reason").value = "";', replayAt)&&
+    clearOnReplay<a.indexOf('byId("classroom-mode").focus()', replayAt));
   assert.ok(a.includes("if (classroomPrediction) run.classroom = { ...classroomPrediction };"));
   const ch=readFileSync(path.join(dir,"chapter.js"),"utf8");
   assert.ok(ch.includes('Campaign.classroom.mount(card, run, { reached: run.phase === "walata", net: cash - run.funding });'));
