@@ -106,9 +106,11 @@ function mount(host,plan,onContinue){
     }catch(err){geometry=false;m.svg.setAttribute("hidden","");follow.disabled=true;status.textContent="Map geometry unavailable; text presentation is still available.";}
   }
   function completeStep(){
+    const focused=document.activeElement;
     stop();done=true;paint(1);hold.disabled=auto.disabled=true;next.disabled=false;
     next.textContent=index===plan.length-1?"Continue to scene":"Continue journey record";
     status.textContent="Recorded segment complete. Continue when ready.";
+    if(focused===hold||focused===auto)next.focus();
   }
   function setup(){
     stop();done=false;elapsed=0;const s=plan[index];heading.textContent=s.label;
@@ -125,7 +127,7 @@ function mount(host,plan,onContinue){
   }
   function start(which){if(done||reduced.matches||plan[index].stationary||document.hidden)return;stop();mode=which;auto.textContent=which==="auto"?"Pause auto":"Auto travel";frame=window.requestAnimationFrame(tick);}
   auto.addEventListener("click",()=>{if(mode==="auto")stop();else start("auto");});
-  hold.addEventListener("pointerdown",e=>{if(e.button!==0||hold.disabled)return;e.preventDefault();hold.focus();start("hold");pointer=e.pointerId;try{hold.setPointerCapture(pointer);}catch{}});
+  hold.addEventListener("pointerdown",e=>{if(e.button!==0||hold.disabled)return;e.preventDefault();hold.focus();start("hold");pointer=e.pointerId;if(typeof hold.setPointerCapture==="function"){try{hold.setPointerCapture(pointer);}catch(_err){pointer=e.pointerId;}}});
   for(const event of ["pointerup","pointercancel","lostpointercapture"])hold.addEventListener(event,e=>{if(pointer===e.pointerId)stop();});
   hold.addEventListener("keydown",e=>{if(![" ","ArrowRight"].includes(e.key)||hold.disabled)return;e.preventDefault();if(!e.repeat){start("hold");key=e.key;}});
   hold.addEventListener("keyup",e=>{if(e.key===key){e.preventDefault();stop();}});
