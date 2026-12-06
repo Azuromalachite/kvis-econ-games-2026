@@ -2,6 +2,21 @@
 "use strict";
 // Presentation-only classroom workflow. No network, identity storage or engine transitions.
 const C = window.KVIS04;
+// Reference snapshot: all legal completed local-settlement histories, including early closure.
+// Engine blob a8f4f9a2f25789e59791d9628744274103e3dbae; atlas adapter 091457ea95c0688b8a9353c6f438f5f2c759519c.
+// Bins [-100,-91], ... [10,19]; columns [did not reach Walata, reached Walata].
+// Structural counts, not probabilities or personalized forecasts.
+const REFERENCE = {"cedar":{"min":-98,"max":18,"bins":[[336,182],[274,121],[112,56],[33,8],[14,0],[2,124],[0,46],[0,46],[0,1],[0,42],[0,8],[0,28]]},"flint":{"min":-98,"max":16,"bins":[[0,358],[46,207],[107,52],[15,3],[0,0],[0,244],[0,85],[0,39],[0,0],[0,76],[0,25],[0,24]]},"copper":{"min":-98,"max":6,"bins":[[435,422],[470,194],[186,10],[74,0],[14,0],[6,167],[0,110],[0,1],[0,0],[0,56],[0,50],[0,0]]}};
+function predictionReference(seed) {
+  const named = Object.hasOwn(REFERENCE, seed);
+  const rows = named ? [REFERENCE[seed]] : Object.values(REFERENCE);
+  const bins = Array.from({length:12}, (_,i)=>({
+    low: -100 + 10*i, high: -91 + 10*i,
+    returned: rows.reduce((n,r)=>n+r.bins[i][0],0),
+    reached: rows.reduce((n,r)=>n+r.bins[i][1],0)
+  }));
+  return {named, min: Math.min(...rows.map(r=>r.min)), max: Math.max(...rows.map(r=>r.max)), bins};
+}
 function prediction(mode, arrival, target, reason) {
   if (mode === "play") return null;
   if (mode !== "student") throw new Error("Choose a game mode.");
@@ -127,5 +142,5 @@ function mount(card, run, actual) {
   card.append(block);
   return block;
 }
-C.classroom = { prediction, forRun, auditFields, compare, mount };
+C.classroom = { predictionReference, prediction, forRun, auditFields, compare, mount };
 })();
