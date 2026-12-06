@@ -262,3 +262,5 @@ cite{display:block;margin:8px 0 10px;color:var(--muted);font-size:.92rem;font-st
 .sr4-pack-shape.sr4-pack-1{fill:var(--sr4-art-3-3)}
 .sr4-pack-shape.sr4-pack-2{fill:var(--sr4-art-1-1)}
 .sr4-pack-shape.sr4-pack-3{fill:var(--sr4-art-4-0)}
+
+.sr4-route-order{font-size:.85rem;color:var(--ink);line-height:1.4}
