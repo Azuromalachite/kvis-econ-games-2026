@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Salt-Road Apprentice · Act I</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600..900&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&display=swap">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="campaign.css">
+<link rel="stylesheet" href="dialogue.css">
+<script src="campaign.js" defer></script>
+<script src="artwork.js" defer></script>
+<script src="dialogue.js" defer></script>
+<script src="act-1.js" defer></script>
+</head>
+<body>
+<a class="sr4-skip" href="#act-main">Skip to scene</a>
+<main id="act-main" class="sr4-main">
+  <header class="sr4-header">
+    <div>
+      <span class="sr4-stamp">The Salt-Road Apprentice · Act I</span>
+      <h1>The Name on the Ledger</h1>
+    </div>
+    <p>Sijilmasa, 1352</p>
+  </header>
+
+  <section class="novel" id="act-opening">
+    <div class="art"><img src="act-1-art.webp" alt="Earthen courtyard in Sijilmasa" style="left:0;top:0"><p>Sijilmasa · fictional reconstruction</p></div>
+    <figure class="sr4-threshold" data-sr4-art="1"></figure>
+    <div class="scene">
+      <div class="sr4-stamp">From the Riḥla</div>
+      <h2>Sijilmasa</h2>
+      <blockquote lang="en">“I reached the city of Sijilmasa. It is one of the finest cities, with dates in abundance and of excellent quality.”</blockquote>
+      <blockquote lang="ar" dir="rtl">«فوصلت إلى مدينة سجلماسة، وهي من أحسن المدن، وبها التمر الكثير الطيب.»</blockquote>
+      <cite>Ibn Battuta · English rendering from the Arabic · <a href="https://www.liriocatolico.com.br/fr_kenny_op/obras/nwafra/nwibnbattuta/">Arabic web mirror</a></cite>
+      <div class="ledger">
+        <label for="route-seed">Expedition seed (deterministic route draws)</label>
+        <select id="route-seed">
+          <option value="cedar">Cedar · hot crossing, delayed rendezvous</option>
+          <option value="flint">Flint · cooler crossing, delayed first rendezvous</option>
+          <option value="copper">Copper · hot crossing, missed first rendezvous</option>
+          <option value="__custom__">Custom seed…</option>
+        </select>
+        <div id="custom-seed-wrap" hidden>
+          <label for="custom-seed">Custom seed (1–24 lowercase letters, digits, or hyphens)</label>
+          <input id="custom-seed" type="text" maxlength="24" autocomplete="off" placeholder="e.g. team-7">
+        </div>
+        <p id="seed-feedback" class="note" role="status"></p>
+        <p>Reuse the same seed across runs to compare provisioning strategies under identical desert conditions.</p>
+      </div>
+      <div class="choices">
+        <button type="button" id="begin" class="sr4-action primary">Begin Act I</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="novel" id="act-story" hidden>
+    <div class="art"><img id="art" src="act-1-art.webp" alt=""><p id="art-caption"></p></div>
+    <figure class="sr4-threshold" data-sr4-art="1"></figure>
+    <div class="scene">
+      <div id="place"></div>
+      <h2 id="title" tabindex="-1"></h2>
+      <div id="text" aria-live="polite"></div>
+      <div id="controls"></div>
+    </div>
+  </section>
+
+  <details class="sr4-glossary">
+    <summary>Historical glossary &amp; unit key</summary>
+    <dl>
+      <dt>Riḥla (الرحلة)</dt><dd>Ibn Battuta’s 14th-century Arabic travel narrative (compiled with Ibn Juzayy).</dd>
+      <dt>Mithqal</dt><dd>Medieval gold weight unit quoted in Ibn Battuta’s prices (gameplay accounting uses fictional trial coins).</dd>
+      <dt>Camel-load</dt><dd>Two salt slabs equal one camel-load in Ibn Battuta’s Taghaza account; the 160-unit limit is a model assumption.</dd>
+      <dt>Tisarahla (Gibb: Tasarahla)</dt><dd>Water halt south of Taghaza where the advance messenger was dispatched.</dd>
+      <dt>Walata / Iwalatan</dt><dd>Northernmost Sahelian entrepôt of Mali on the 1352 crossing (two months from Sijilmasa).</dd>
+      <dt>Massufa &amp; Takshif</dt><dd>Saharan Berber group named by Ibn Battuta; a <i>takshif</i> was a Massufa messenger hired to ride ahead with letters arranging a water party.</dd>
+      <dt>Malli</dt><dd>The city Ibn Battuta calls Mali’s capital (~24 days brisk travel beyond Walata; exact modern site remains debated).</dd>
+    </dl>
+  </details>
+
+  <footer class="sr4-footer">
+    <p class="campaign-nav"><a href="index.html">Prologue</a><a href="../../index.html">Hub</a></p>
+    <p>The family, apprenticeship trial, and all trial values are fictional. Ibn Battuta records buying camels and four months’ forage at Sijilmasa before departing with a caravan. <a href="https://sourcebooks.web.fordham.edu/source/1354-ibnbattuta.asp">Read the travel account</a>.</p>
+  </footer>
+</main>
+</body>
+</html>

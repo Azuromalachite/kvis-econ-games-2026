@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KVIS Econ Games 2026</title>
-<meta name="description" content="Three browser economics games for the classroom: Silk Road Expedition Simulator, Frost &amp; Silver and Monsoon Navigator.">
+<meta name="description" content="Four browser economics games for the classroom: Silk Road Expedition Simulator, Frost &amp; Silver, Monsoon Navigator and The Salt-Road Apprentice.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <link rel="stylesheet" href="assets/theme.css">
@@ -14,10 +14,10 @@ h1.mark{font-size:clamp(26px,5.5vw,38px);line-height:1.05}
 .top .sub{margin:0}
 main{display:grid;gap:16px}
 .lede{color:var(--muted);font-size:15px;max-width:64ch;margin:0}
-/* One column on phones; three from 720px, where subgrid lines up the era, title, description, tags and buttons across the cards. */
+/* One column on phones; two from 720px, where subgrid lines up the era, title, description, tags and buttons across the four cards. */
 .games{display:grid;grid-template-columns:1fr;gap:16px}
 @media (min-width:720px){
-  .games{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .games{grid-template-columns:repeat(2,minmax(0,1fr))}
   .game{grid-row:span 5;grid-template-rows:subgrid}
 }
 .game p{margin:0}
@@ -43,7 +43,7 @@ footer p{margin:0;max-width:90ch}
   </header>
 
   <main>
-    <p class="lede">Three games, numbered by the week they belong to. Each one runs in the browser, with nothing to install and no account to make. Pick a week and press Play.</p>
+    <p class="lede">Four games, numbered by the week they belong to. Each one runs in the browser, with nothing to install and no account to make. Pick a week and press Play.</p>
 
     <section class="games" aria-label="Games">
       <article class="panel game">
@@ -74,6 +74,17 @@ footer p{margin:0;max-width:90ch}
         <p class="tag">trade · Indian Ocean · risk management</p>
         <div class="actions">
           <a class="btn play" href="projects/03/index.html">Play<span class="sr"> Monsoon Navigator</span></a>
+          <a class="guide" href="guides/03/index.html">First time? Interactive walkthrough<span class="sr"> for Monsoon Navigator</span></a>
+        </div>
+      </article>
+
+      <article class="panel game">
+        <p class="era"><span class="wk">Week 4</span> · 1352 CE</p>
+        <h2>The Salt-Road Apprentice</h2>
+        <p class="desc">Cross the Sahara from Sijilmasa through Taghaza and Tisarahla to Walata. Balance water, salt slabs and camel condition, contract guides and advance messengers, and decide whether to sell at Walata or fund the road to Malli.</p>
+        <p class="tag">provisioning · Sahara · market choice</p>
+        <div class="actions">
+          <a class="btn play" href="projects/04/index.html">Play<span class="sr"> The Salt-Road Apprentice</span></a>
         </div>
       </article>
     </section>
@@ -81,7 +92,7 @@ footer p{margin:0;max-width:90ch}
 
   <footer>
     <p>© 2026 Amnuayvit Thitibordin. Collaborators: Thanakrit Wongsatit, Guntitat Sawadwuthikul. Frost &amp; Silver is Thanakrit Wongsatit’s adaptation of Amnuayvit Thitibordin’s original. Each game carries its own credits and licence notice.</p>
-    <p>Licensed CC BY-NC-SA 4.0; Silk Road Expedition Simulator and Monsoon Navigator add a Commercial Derivative Exception. Full terms: <a href="https://github.com/Azuromalachite/kvis-econ-games-2026/blob/main/LICENSE.md">LICENSE.md</a>. Source: <a href="https://github.com/Azuromalachite/kvis-econ-games-2026">github.com/Azuromalachite/kvis-econ-games-2026</a>.</p>
+    <p>Licensed CC BY-NC-SA 4.0; Silk Road Expedition Simulator, Frost &amp; Silver and Monsoon Navigator each add a Commercial Derivative Exception that applies to that game alone. Full terms: <a href="https://github.com/Azuromalachite/kvis-econ-games-2026/blob/main/LICENSE.md">LICENSE.md</a>. Source: <a href="https://github.com/Azuromalachite/kvis-econ-games-2026">github.com/Azuromalachite/kvis-econ-games-2026</a>.</p>
   </footer>
 </div>
 </body>

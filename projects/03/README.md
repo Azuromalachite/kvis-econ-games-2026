@@ -62,22 +62,24 @@ Use the [reference prototype and its review notes](https://github.com/Antooooon1
 ## Generated page (approved exception, PR #5, 2026-11-22)
 
 `projects/03/index.html` is built by
-[`scripts/build-prototype.mjs` at `5f47eb4`](https://github.com/Antooooon125/Week3-monsoon-navigator/blob/5f47eb4e6c957ad242f5ff897899cc068371110f/scripts/build-prototype.mjs)
-(Antooooon125/Week3-monsoon-navigator, branch `docs/aden-historical-ledger`), with the shared
-foundations of this repository's `assets/theme.css` inlined. The builder copies the
-game's inline engine verbatim from that tree's `index.html` (the game at `ba2f279`).
-The Atlas market shows a [historical ledger at Aden](../../research/03/literature/2026-11-23-pgp9063-reading-note.md#aden-price-examples).
+[`scripts/build-prototype.mjs` at `6144915`](https://github.com/Antooooon125/Week3-monsoon-navigator/blob/614491507a87199bd7d5ac0372195615199edadd/scripts/build-prototype.mjs)
+(Antooooon125/Week3-monsoon-navigator, branch `feat/atlas-turning-points`, cut from `cc9b8c7`, which is tagged
+`kvis-atlas-2026-11-25-itcz`), with the shared
+foundations of this repository's `assets/theme.css` inlined. `6144915` is to be tagged
+upstream as `kvis-atlas-2026-11-25-turning-points`, so the pin survives that branch; until the
+tag exists, the full commit above is the pin. The builder copies the game's inline
+engine verbatim from that tree's `index.html` (the game at `ba2f279`).
 
-The foundation block comes from `assets/theme.css` at KVIS commit `f4e0d66e3f7372bf9ff82bf5805446e0dd78d234`.
-Put a checkout of that KVIS commit beside an upstream checkout of `5f47eb4`, both with
+The foundation block comes from `assets/theme.css` at KVIS commit `d83fd9f2fea2e0489a8c6b24be6f3594fef0c1d9`.
+Put a checkout of that KVIS commit beside an upstream checkout of `6144915`, both with
 LF line endings, and run in the upstream checkout:
 
 ```
-node scripts/build-prototype.mjs --shared-theme ../kvis-econ-games-2026/assets/theme.css --shared-theme-revision f4e0d66e3f7372bf9ff82bf5805446e0dd78d234
+node scripts/build-prototype.mjs --shared-theme ../kvis-econ-games-2026/assets/theme.css --shared-theme-revision d83fd9f2fea2e0489a8c6b24be6f3594fef0c1d9
 ```
 
 Commit the resulting `prototype.html` unchanged as `projects/03/index.html`, and record its hash here.
-Generated page SHA-256: `8b9a4de41989c8a218c30a9add16bc89f83ef53b6c4916ceb783b8d06297e4db`
+Generated page SHA-256: `b4f590f10401808b4b83bb40e9c48dedbb9f2154de528fe52f97417d12f877fa`
 
 The packaging test fails unless the page has exactly this hash, so a hand-merged page cannot pass. That test is the real guarantee. `.gitattributes` also marks the page `-merge`, but Git applies that only in a checkout whose `.gitattributes` already has the line; a branch made before it can still merge two builds silently. Resolve any merge of this page by rebuilding.
 
@@ -111,7 +113,8 @@ Atlas rebuild.
 **Before replacing the page:**
 - Run all the [`tests/03/README.md`](../../tests/03/README.md) checks, including
   `tests/03/packaging.test.mjs`, the seeded event-card check
-  `tests/03/atlas-events.test.mjs` ("Missing state" above), the sea-lane check and the
+  `tests/03/atlas-events.test.mjs` ("Missing state" above), the risk-and-timing check
+  `tests/03/atlas-hazards.test.mjs`, the sea-lane check and the
   browser market check.
 - Compare the page side by side with `ff74d45` and list every visual difference.
 - Check 375 px, desktop and print.

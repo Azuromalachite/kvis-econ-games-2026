@@ -25,6 +25,7 @@ projects/
   03/README.md            That game's rules (Atlas direction, build pin, licences)
 guides/
   02/index.html           A guided first playthrough of Frost & Silver.
+  03/index.html           An interactive walkthrough of Monsoon Navigator.
 .nojekyll                 Disables Jekyll so GitHub Pages serves files as-is
 ```
 
@@ -55,4 +56,4 @@ README for what is checked and how to run it.
 
 ## License
 
-One file, [LICENSE.md](LICENSE.md), covers the repository: repository material is CC BY-NC-SA 4.0; each game has its own section, and Silk Road Expedition Simulator's and Monsoon Navigator's sections each add a Commercial Derivative Exception that applies to that game alone.
+One file, [LICENSE.md](LICENSE.md), covers the repository: repository material is CC BY-NC-SA 4.0; each game has its own section, and Silk Road Expedition Simulator's, Frost & Silver's and Monsoon Navigator's sections each add a Commercial Derivative Exception that applies to that game alone.

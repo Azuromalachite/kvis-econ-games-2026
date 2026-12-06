@@ -14,7 +14,7 @@ This note was written while drafting the Monsoon Navigator depth-and-liquidity p
 | Parties | Khalaf b. Isaac b. Bundār, in Aden, writing for Ḥalfon b. Netanel ha-Levi, in Bharuch. The English description names Bharuch; the Places field and the Hebrew description give only "India" |
 | Edition | Goitein, Friedman and Ashur, *India Book* IV, as cited on the record. The volume was not checked |
 | Translations | English digital translation by Marina Rustow; Hebrew translation by the editors |
-| Reading status | **Relevant translation passages read; manuscript not independently translated.** Read: English translation recto lines 5–6 and 9 (Aden price examples below) and lines 15–35; transcription and Hebrew translation of lines 17 and 33. Not read: the rest of the transcription and Hebrew, the verso, the edition's commentary, and the companion letter the record says it was sent with (IV, 21) |
+| Reading status | **Relevant translation passages read; manuscript not independently translated.** Read: English translation, Judaeo-Arabic transcription, and Hebrew translation of recto lines 5–9 (follow-up below); English translation recto lines 15–35; transcription and Hebrew translation of lines 17 and 33. Not read: the rest of the transcription and Hebrew, the verso, the edition's commentary, and the companion letter the record says it was sent with (IV, 21) |
 
 ## What it supports for Monsoon Navigator
 
@@ -31,7 +31,7 @@ This note was written while drafting the Monsoon Navigator depth-and-liquidity p
 
 ## What it does not support
 
-- **Rates for depth/liquidity modelling.** Lines 15–35 give annual totals without a rate per month or per tonne to divide by. Separately, English recto lines 5–6 do give pepper quantities and per-bahār rates (see Aden price examples). Those lines still supply no storage, capacity, recovery or settlement rate for the depth-and-liquidity pre-registration.
+- **Rates for depth/liquidity modelling.** Lines 15–35 give annual totals without a rate per month or per tonne to divide by. Separately, recto lines 5–7 do give pepper quantities and per-bahār valuations (see the dated follow-up below). Those lines still supply no storage, capacity, recovery or settlement rate for the depth-and-liquidity pre-registration.
 - **Market behaviour.** Nothing on market capacity, price impact, recovery of demand, or settlement delay.
 - **Unsold goods.** It doesn't say why goods remained: unsold, held back, or awaiting shipment.
 - **Generalisation.** It is one account by one agent in one port (Aden, 1130s). It describes neither the game's other ports nor its period.
@@ -53,27 +53,18 @@ On the record as read, two numerals in the English translation disagree with bot
 
 The English figures read as transcription slips. This affects no use of the source in this repository.
 
-## Aden price examples
+## Follow-up, 6 December 2026 — Aden price examples (lines 5–9)
 
-The market ledger uses Marina Rustow's English translation of the recto, lines 5–6
-and 9, together with the record's description of the currency (the lines themselves
-say dinar; the record description supplies Malikī). In that English:
+Recto lines 5–9 were checked across Marina Rustow's English translation, the Judaeo-Arabic transcription, and the Hebrew translation, together with the PGP catalogue description (lines 5–9 themselves say only "dinar"; the catalogue description supplies "Malikī"):
 
-- Line 5: credit for 6 bahār of pepper at 37 dinar per bahār (value 222 dinars).
-- Line 6: credit for 6 bahārs and 166 raṭls of pepper after a discount (Goitein) /
-  weight reduction (Friedman), at 36 dinars per bahār (value 236 dinars).
-- Line 9: credit for 31 fūṭas — 15 dinars and 19 qīrāṭs.
+- **Line 5:** credit for `6 bahār` of pepper at `37` dinars per bahār (`222` dinars).
+- **Line 6:** credit for `6 bahārs and 166 raṭls` of pepper after a discount (Goitein) / weight reduction (Friedman), at `36` dinars per bahār (`236` dinars).
+- **Line 7:** credit for `10 bahārs` of pepper — the English translation reads `307` dinars, whereas both the Judaeo-Arabic transcription and the Hebrew translation read **`370`** dinars. The catalogue summary ("pepper (828 out of 1469 dinars)") equals `222 + 236 + 370`, confirming `370`. Thus the account records **three** pepper valuations around `36–37` dinars per bahār (not two).
+- **Line 9:** credit for `31 fūṭas` — `15` dinars and `19 qīrāṭs`.
 
-These are observations from one merchant's account in Aden around 1134. They
-supply no conversion to game D or paired Calicut price. The page ledger must keep
-these original quantities and units; it must not paraphrase them as game “lots”.
+These are observations from one merchant's account in Aden around 1134. They supply no conversion to game `D` or paired Calicut price. Any future Week 3 UI exhibit rebuilt upstream from `Antooooon125/Week3-monsoon-navigator#15` on top of `6144915` must keep these original quantities and units (never paraphrasing them as game "lots") and must not link the unregistered Pamuk DOI (`projects/03/index.html` is generated upstream and is left untouched here).
 
-- Şevket Pamuk, [*Prices in the Ottoman Empire, 1469–1914*](https://www.cambridge.org/core/journals/international-journal-of-middle-east-studies/article/abs/prices-in-the-ottoman-empire-14691914/E73150A57D16E1184E2EB33626E1B2E1),
-  pp. 452–459 (relevant sections read), illustrates keeping commodity, currency
-  and silver-content measures explicit. The Istanbul consumer index supplies no
-  Week 3 cargo price.
-- Duarte Barbosa, [*A Description of the Coasts of East Africa and Malabar*](https://www.victoriainstitutions.com/books/read.php?book=barbosa),
-  Henry E. J. Stanley translation (1866), pepper passage (read), reports
-  200–230 fanams per bahal in Calicut and lists export duty separately.
-  This early-sixteenth-century quotation is a later comparison, outside the
-  game's composite c. 1000–1450 setting.
+### Comparative limits (not conversions)
+
+- **Pamuk (2004):** See the dedicated [Pamuk reading note](2026-11-24-pamuk-2004-reading-note.md) (`AGENTS.md` Rule 8 — one home per document), which records the methodological scope, unregistered DOI (404), and working Cambridge Core URL.
+- **Duarte Barbosa (1518 / Stanley 1866):** *A Description of the Coasts of East Africa and Malabar in the Beginning of the Sixteenth Century*, trans. Henry E. J. Stanley (Hakluyt Society, 1866), around pp. 370–371 ([readable text](https://www.victoriainstitutions.com/books/read.php?book=barbosa); pepper passage read in PR #35), reports `200–230 fanoes` per bahal in Calicut and lists export duty separately. This early-sixteenth-century quotation is a later comparison outside the game's composite c. 1000–1450 setting.
