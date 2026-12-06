@@ -111,7 +111,7 @@ function audit(A,E,X,T,S,old,prior){
   const size=n*(n+1)/2;
   for(const view of ["stage","recovery"]){
     const vs=p[view],raw=p[view+"Rows"].map(x=>encode(x,view)),cache=Array(size);
-    const totals={event:0,support:0,value:0,full:0},shared={pairs:0,comparable:0,zeroUnion:0,lowWorlds:0,lowCells:0,lowOverlap:0,sumCells:0,sumOverlap:0,sumWorlds:0,comparableDistance:0,exactStructural:0,exactStructuralComparable:0,exactStructuralDifferent:0},witness=null;
+    const totals={event:0,support:0,value:0,full:0},shared={pairs:0,comparable:0,zeroUnion:0,lowWorlds:0,lowCells:0,lowOverlap:0,sumCells:0,sumOverlap:0,sumWorlds:0,comparableDistance:0,exactStructural:0,exactStructuralComparable:0,exactStructuralDifferent:0};let witness=null;
     for(let i=0;i<n;i++)for(let j=0;j<=i;j++){
       const d=decomposition(vs[i],vs[j],view),c=common(raw[i],raw[j]);
       check(Math.abs(d.full-S.distance(vs[i],vs[j]))<1e-12,"distance decomposition mismatch");
