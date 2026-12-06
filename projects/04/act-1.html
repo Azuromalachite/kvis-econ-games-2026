@@ -8,8 +8,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600..900&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&display=swap">
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="campaign.css">
+<link rel="stylesheet" href="dialogue.css">
 <script src="campaign.js" defer></script>
 <script src="artwork.js" defer></script>
+<script src="playability.js" defer></script>
+<script src="dialogue.js" defer></script>
+<script src="trace.js" defer></script>
+<script src="classroom.js" defer></script>
 <script src="act-1.js" defer></script>
 </head>
 <body>
@@ -32,6 +37,27 @@
       <blockquote lang="en">“I reached the city of Sijilmasa. It is one of the finest cities, with dates in abundance and of excellent quality.”</blockquote>
       <blockquote lang="ar" dir="rtl">«فوصلت إلى مدينة سجلماسة، وهي من أحسن المدن، وبها التمر الكثير الطيب.»</blockquote>
       <cite>Ibn Battuta · English rendering from the Arabic · <a href="https://www.liriocatolico.com.br/fr_kenny_op/obras/nwafra/nwibnbattuta/">Arabic web mirror</a></cite>
+      <div class="ledger sr4-classroom-setup">
+        <label for="classroom-mode">Game mode</label>
+        <select id="classroom-mode">
+          <option value="play" selected>Play Only · no typing required</option>
+          <option value="student">Student Mode · predict, simulate, reflect, print</option>
+        </select>
+        <div id="classroom-prediction" hidden>
+          <p>Predict before you choose your load. The model is identical in both modes. Your prediction travels with the expedition; enter no personal information here.</p>
+          <label for="prediction-arrival">Will you reach Walata?</label>
+          <select id="prediction-arrival">
+            <option value="">Choose your prediction…</option>
+            <option value="reach">Reach Walata</option>
+            <option value="return">Return before Walata</option>
+          </select>
+          <label for="prediction-target">Target net cash return (whole trial coins; negative for a loss)</label>
+          <input id="prediction-target" type="text" inputmode="text" maxlength="5" autocomplete="off">
+          <label for="prediction-reason">What do you expect to matter most, and why? (15–280 characters)</label>
+          <textarea id="prediction-reason" minlength="15" maxlength="280" rows="3" autocomplete="off"></textarea>
+          <p id="prediction-feedback" class="note" role="alert"></p>
+        </div>
+      </div>
       <div class="ledger">
         <label for="route-seed">Expedition seed (deterministic route draws)</label>
         <select id="route-seed">
@@ -45,7 +71,7 @@
           <input id="custom-seed" type="text" maxlength="24" autocomplete="off" placeholder="e.g. team-7">
         </div>
         <p id="seed-feedback" class="note" role="status"></p>
-        <p>Reuse the same seed across runs to compare provisioning strategies under identical desert conditions.</p>
+        <p>Reuse the same seed across runs to compare provisioning strategies under identical desert conditions. Do not use names or student numbers as seeds; the seed is included in exported strategy files.</p>
       </div>
       <div class="choices">
         <button type="button" id="begin" class="sr4-action primary">Begin Act I</button>
