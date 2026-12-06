@@ -89,6 +89,16 @@ const DEFECTS = [
     file: "act-3.html",
     mutate: s => s.replace('<script src="campaign.js" defer></script>\n<script src="feasibility.js" defer></script>', '<script src="feasibility.js" defer></script>\n<script src="campaign.js" defer></script>'),
   },
+  {
+    name: "dialogue skip fails to reveal choices",
+    file: "dialogue.js",
+    mutate: s => s.replace("unlocked = true; controls.hidden = false;", "unlocked = true; controls.hidden = true;"),
+  },
+  {
+    name: "dialogue replay relocks economic choices",
+    file: "dialogue.js",
+    mutate: s => s.replace("if (finished) { index = 0; finished = false; render(); }", "if (finished) { index = 0; finished = false; controls.hidden = true; render(); }"),
+  },
 ];
 
 let caught = 0;
