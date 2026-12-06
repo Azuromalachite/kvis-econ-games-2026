@@ -64,3 +64,7 @@ Serve the repository root and open [run_model_check.html](run_model_check.html) 
 The strategy, sensitivity and weather-selection tools and alternative models are under [research/02](../../research/02/README.md). They load the current Week 2 page; rerunning them on a later game revision yields a new result, not the old report automatically reproduced.
 
 **Not covered by the headless checks:** actual browser layout, keyboard focus, animation/timers, pop-up behavior, clipboard interactions, font rendering or printed pagination. No changes to those features are made by this migration.
+
+### Shared evidence checker
+
+The existing Week 2 command delegates to the shared legacy implementation; the v0.1 registry and inherited mutation contracts remain unchanged. See [shared evidence foundation](../../research/shared/evidence/README.md) for version dispatch, common schema and additional synthetic checks. Run `python3 -m unittest discover -s tests/shared -p test_evidence.py -v` alongside the existing evidence suite when changing shared validation.
