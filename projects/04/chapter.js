@@ -175,6 +175,9 @@ function frame(i) {
 
 function showScene(i) {
   frame(i);
+  if (chapter === 3 && Campaign.artwork && Campaign.artwork.setAtmosphere) {
+    Campaign.artwork.setAtmosphere(3, i === 2 ? "night" : "day");
+  }
   const [place, title, caption, lines] = act.chapters[i];
   view("place").textContent = place;
   chapterTitle.textContent = title;

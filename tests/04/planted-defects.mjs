@@ -90,7 +90,7 @@ const DEFECTS = [
     mutate: s => s.replace('<script src="campaign.js" defer></script>\n<script src="feasibility.js" defer></script>', '<script src="feasibility.js" defer></script>\n<script src="campaign.js" defer></script>'),
   },
   {
-    name: "geometric motif omitted from Act IV",
+    name: "geometric threshold omitted from Act IV",
     file: "act-4.html",
     mutate: s => s.replace('data-sr4-art="4"', 'data-sr4-art="0"'),
   },
@@ -102,12 +102,12 @@ const DEFECTS = [
   {
     name: "chromatic interference clip detached from its mineral bed",
     file: "artwork.js",
-    mutate: s => s.replace('path(clip,band.d,"currentColor");', 'path(clip,bands[0].d,"currentColor");'),
+    mutate: s => s.replace('path(clip, band.d, "currentColor");', 'path(clip, bands[0].d, "currentColor");'),
   },
   {
     name: "Walata central diamonds shrunk below original module size",
     file: "artwork.js",
-    mutate: s => s.replace('width:8,height:8,transform:"rotate(45 "+x+" "+y+")",fill,"data-center-diamond"', 'width:4,height:4,transform:"rotate(45 "+x+" "+y+")",fill,"data-center-diamond"'),
+    mutate: s => s.replace('width: 8, height: 8, transform: "rotate(45 " + x + " " + y + ")", fill, "data-center-diamond"', 'width: 4, height: 4, transform: "rotate(45 " + x + " " + y + ")", fill, "data-center-diamond"'),
   },
   {
     name: "sessionStorage read leaked into artwork.js",

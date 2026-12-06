@@ -58,8 +58,8 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1
 .btn:disabled{opacity:.5;cursor:wait}
 
 /* Week 4 artwork pigments — fixed contemporary graphic palette, not UI text colors.
-   Scoped to the Week 4 artwork hosts; dark and print retain the intended composition. */
-.sr4-motif,.sr4-strata{
+   Scoped to the Week 4 threshold & strata hosts; dark and print retain the intended composition. */
+.sr4-threshold,.sr4-strata{
   --sr4-art-1-0:#EEE4CF; --sr4-art-1-1:#315A53;
   --sr4-art-2-0:#F5F2E8; --sr4-art-2-1:#DED6C5; --sr4-art-2-2:#CBBBA1; --sr4-art-2-3:#998773; --sr4-art-2-4:#665347;
   --sr4-art-3-0:#D5AD79; --sr4-art-3-1:#B18C9C; --sr4-art-3-2:#827DA8; --sr4-art-3-3:#50687C; --sr4-art-3-4:#273A4E;
