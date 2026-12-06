@@ -75,7 +75,7 @@ function mount(host,plan,onContinue){
   function button(label,fn){const b=node("button",label);b.type="button";b.className="sr4-action";if(fn)b.addEventListener("click",fn);controls.append(b);return b;}
   const rateLabel=node("label","Active pacing ");const rateSelect=node("select");
   for(const n of rates){const o=node("option",n+" seconds per modeled day/night");o.value=String(n);rateSelect.append(o);}
-  rateSelect.value=".4";rateSelect.value=String(rates[0]);rateLabel.append(rateSelect);
+  rateSelect.value=String(rates[0]);rateLabel.append(rateSelect);
   const focusLabel=node("label","Follow camel ");const follow=node("input");follow.type="checkbox";focusLabel.append(follow);
   prefs.append(rateLabel,focusLabel);
   const hold=button("Hold to travel"),auto=button("Auto travel"),skip=button("Skip presentation"),next=button("Continue");
@@ -86,7 +86,7 @@ function mount(host,plan,onContinue){
   function stop(){
     mode=null;last=null;pointer=null;key=null;if(frame!==null)window.cancelAnimationFrame(frame);frame=null;auto.textContent="Auto travel";
   }
-  function cleanup(){stop();window.removeEventListener("blur",stop);document.removeEventListener("visibilitychange",visibility);window.removeEventListener("pagehide",cleanup);reduced.removeEventListener("change",motion);}
+  function cleanup(){stop();window.removeEventListener("blur",stop);document.removeEventListener("visibilitychange",visibility);window.removeEventListener("pagehide",stop);reduced.removeEventListener("change",motion);}
   function visibility(){if(document.hidden)stop();}
   function paint(p){
     const s=plan[index],n=Math.min(s.units,Math.floor(p*s.units+1e-8));progress.max=s.units;progress.value=n;
@@ -101,7 +101,7 @@ function mount(host,plan,onContinue){
       const lo=Math.min(s.from,position(s,p))*length,span=Math.abs(position(s,p)-s.from)*length;
       m.active.setAttribute("d",paths[s.leg]);m.active.setAttribute("stroke-dasharray","0 "+lo+" "+span+" "+(length+1));m.active.setAttribute("stroke-dashoffset","0");
       m.svg.setAttribute("viewBox",follow.checked&&!reduced.matches?(Math.max(0,Math.min(620,q.x-190))+" "+Math.max(0,Math.min(310,q.y-95))+" 380 190"):"0 0 1000 500");
-    }catch(err){geometry=false;m.svg.hidden=true;follow.disabled=true;status.textContent="Map geometry unavailable; text presentation is still available.";}
+    }catch(err){geometry=false;m.svg.setAttribute("hidden","");follow.disabled=true;status.textContent="Map geometry unavailable; text presentation is still available.";}
   }
   function completeStep(){
     stop();done=true;paint(1);hold.disabled=auto.disabled=true;next.disabled=false;
@@ -133,7 +133,7 @@ function mount(host,plan,onContinue){
   rateSelect.addEventListener("change",()=>{const chosen=Number(rateSelect.value);if(!rates.includes(chosen))return;stop();elapsed=elapsed/rate*chosen;rate=chosen;});
   follow.addEventListener("change",()=>paint(done?1:elapsed/(plan[index].units*rate)));
   function motion(){if(reduced.matches){follow.checked=false;completeStep();follow.disabled=true;}else if(!done){follow.disabled=!geometry;}}
-  window.addEventListener("blur",stop);document.addEventListener("visibilitychange",visibility);window.addEventListener("pagehide",cleanup);reduced.addEventListener("change",motion);
+  window.addEventListener("blur",stop);document.addEventListener("visibilitychange",visibility);window.addEventListener("pagehide",stop);reduced.addEventListener("change",motion);
   setup();
 }
 // Packing uses authoritative plan totals and a component decomposition checked against them.
@@ -147,9 +147,14 @@ function renderPacking(host,p){
   const bar=node("div");bar.className="sr4-pack-bar";bar.setAttribute("aria-hidden","true");
   const denom=Math.max(p.max,p.mass);
   for(const [i,part] of p.parts.entries()){if(!part.units)continue;const b=node("span");b.className="sr4-pack-part sr4-pack-"+i;b.style.width=(100*part.units/denom)+"%";bar.append(b);}
-  const legend=node("dl");for(const part of p.parts)legend.append(node("dt",part.label),node("dd",part.units+" units"));
+  const limit=node("span");limit.className="sr4-pack-limit";limit.style.left=(100*p.max/denom)+"%";bar.append(limit);
+  const legend=node("dl");for(const [i,part] of p.parts.entries()){const dt=node("dt");const swatch=node("span");swatch.className="sr4-pack-key sr4-pack-"+i;swatch.setAttribute("aria-hidden","true");dt.append(swatch,part.label);legend.append(dt,node("dd",part.units+" units"));}
   if(p.free<0)summary.className="sr4-pack-over";
-  host.replaceChildren(title,summary,bar,legend);
+  const camel=svgNode("svg",{viewBox:"0 0 160 64",class:"sr4-pack-camel","aria-hidden":"true",focusable:"false"});
+  camel.append(svgNode("path",{d:"M12 34 Q9 16 16 9 L24 6 L31 10 L28 17 L23 19 L27 31 Q37 39 52 28 Q65 11 78 29 Q92 11 106 29 L123 33 L136 29 L143 36 L134 42 L128 40 L122 61 L115 61 L119 42 L61 42 L54 61 L47 61 L50 42 L32 42 L25 56 L18 56 L23 38 Z",class:"sr4-pack-camel-body"}));
+  let left=42;
+  for(const [i,part] of p.parts.entries()){if(!part.units)continue;const width=78*part.units/denom;camel.append(svgNode("rect",{x:left,y:21,width,height:12,rx:1,class:"sr4-pack-shape sr4-pack-"+i}));left+=width;}
+  host.replaceChildren(title,summary,camel,bar,legend);
 }
 C.journey={segments,advance,position,mount,packing,renderPacking,rates:[...rates]};
 })();
