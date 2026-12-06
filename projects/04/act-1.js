@@ -128,6 +128,9 @@ function show(n, focus = true) {
       "<label class=\"check\"><input id=\"forage\" type=\"checkbox\"> " + Campaign.EXTRA_FORAGE.label + " · +" + Campaign.EXTRA_FORAGE.mass + " units, +" + Campaign.EXTRA_FORAGE.cost + " coin</label>" +
       "<dl><dt>Loaded</dt><dd id=\"mass\"></dd><dt>Coins remaining</dt><dd id=\"funds\"></dd><dt>Projected camel condition at Taghaza</dt><dd id=\"vigor\"></dd></dl>";
     controls.prepend(ledger);
+    const packing = document.createElement("section");
+    packing.className = "sr4-pack";
+    ledger.append(packing);
 
     const r = byId("res");
     const g = byId("goods");
@@ -152,6 +155,10 @@ function show(n, focus = true) {
       byId("funds").textContent = plan.funds + " / 60 coins";
       byId("vigor").textContent = plan.projectedVigor + " / 100";
       byId("kit-summary").textContent = kit ? kitSummary(kit) : "";
+      if (kit) Campaign.journey.renderPacking(packing, Campaign.journey.packing("act1", plan, [
+        {label:"Required kit",units:84},{label:"Reserve water and skins",units:reserve?24:0},
+        {label:"Trade cargo",units:kit.mass},{label:"Extra forage",units:extraForage?Campaign.EXTRA_FORAGE.mass:0}
+      ],plan.funds));
       feedback.textContent = Campaign.playability.planMessage(plan);
       feedback.classList.toggle("sr4-plan-ok", !plan.issues.length);
       return plan;
@@ -186,6 +193,16 @@ function show(n, focus = true) {
       next.href = "act-2.html?run=main";
       next.className = "sr4-action primary";
       next.textContent = "Continue to Act II · Taghaza";
+      next.addEventListener("click", e => {
+        if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        // The expedition is already committed and saved. Presentation is not a second departure.
+        const plan = Campaign.journey.segments("pack", run.days);
+        text.replaceChildren();
+        byId("title").textContent = "On the road to Taghaza";
+        Campaign.journey.mount(controls, plan, () => window.location.assign(next.href));
+      });
+      next.textContent = "Travel to Act II · Taghaza";
       choices.append(next);
     }
     choices.append(btn("Replay Act I", () => {
