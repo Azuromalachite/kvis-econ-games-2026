@@ -2,6 +2,7 @@
 "use strict";
 // Scene-local presentation only: no engine calls, persistence or timers.
 function mount(host, controls, lines) {
+  if (!lines.length) { controls.hidden = false; return null; }
   const create = (tag, className, words) => {
     const el = document.createElement(tag);
     if (className) el.className = className;
