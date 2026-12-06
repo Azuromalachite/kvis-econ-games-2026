@@ -203,3 +203,92 @@ test("feasibility aid opens lazily and resets hypothetical resources without cha
   assert.equal(cash2.value,"45");assert.equal(vigor2.value,"30");
   assert.equal(status2.textContent,"0 of 4 plans allowed at 45 coins and 30/100 camel condition.");
 });
+
+test("dialogue pager advances, skips, replays and preserves choice state", () => {
+  let focus = null;
+  const make = name => ({
+    name, children: [], attrs: {}, events: {}, textContent: "", hidden: false, disabled: false, open: false,
+    append(...nodes) { this.children.push(...nodes); },
+    setAttribute(k,v) { this.attrs[k] = v; },
+    addEventListener(k,fn) { this.events[k] = fn; },
+    querySelector() { return this.children.find(n => n.name === "button"); },
+    focus() { focus = this; }
+  });
+  const win = {};
+  const ctx = vm.createContext({window:win, document:{createElement:make}});
+  for (const file of ["campaign.js","dialogue.js"]) vm.runInContext(readFileSync(path.join(dir,file),"utf8"),ctx);
+  assert.deepEqual(Object.keys(win),["KVIS04"]);
+  const lines = Object.freeze([["Mother","First line"],["Narrator","<literal text>"],["Tariq","Last line"]].map(Object.freeze));
+  const host = make("div"), controls = make("div"), choice = make("button");
+  let actions = 0;
+  choice.addEventListener("click",()=>actions++);
+  controls.append(choice);
+  const mount = () => win.KVIS04.dialogue.mount(host,controls,lines);
+  const panel = mount(), [speaker,words,progress,nav,transcript] = panel.children, [back,next,skip] = nav.children;
+  assert.equal(panel.attrs["aria-label"],"Scene dialogue");
+  assert.equal(controls.hidden,true);
+  assert.equal(speaker.textContent,"Mother");
+  assert.equal(words.textContent,"First line");
+  assert.equal(progress.textContent,"1 / 3");
+  assert.equal(back.disabled,true);
+  assert.equal(next.type,"button");assert.equal(skip.type,"button");
+  next.events.click();
+  assert.equal(speaker.textContent,"Narrator");
+  assert.equal(words.textContent,"<literal text>");
+  assert.equal(controls.hidden,true);
+  back.events.click();
+  assert.equal(progress.textContent,"1 / 3");
+  next.events.click();next.events.click();
+  assert.equal(next.textContent,"Continue to choices");
+  assert.equal(controls.hidden,true);
+  next.events.click();
+  assert.equal(controls.hidden,false);
+  assert.equal(focus,choice);
+  assert.equal(next.textContent,"Replay dialogue");
+  assert.equal(actions,0);
+  next.events.click();
+  assert.equal(progress.textContent,"1 / 3");
+  assert.equal(controls.hidden,false,"replay must not relock choices");
+  assert.equal(controls.children[0],choice);
+  const again = mount(), newNav = again.children[3];
+  assert.equal(controls.hidden,true,"new multi-line scene resets presentation");
+  newNav.children[2].events.click();
+  assert.equal(controls.hidden,false,"skip must unlock choices");
+  assert.equal(again.children[4].open,true);
+  assert.deepEqual(again.children[4].children.slice(1).map(row=>[row.children[0].textContent,row.children[1]]),lines.map(([who,word])=>[who+" ",word]));
+  assert.equal(actions,0);
+  choice.events.click();assert.equal(actions,1);
+  assert.equal(win.KVIS04.dialogue.mount(host,controls,[["Idris","Single line"]]).children.length,3);
+  assert.equal(controls.hidden,false,"single line needs no extra click");
+  assert.equal(win.KVIS04.dialogue.mount(host,controls,[]),null);
+  assert.equal(controls.hidden,false,"empty lines cannot block gameplay");
+});
+
+test("dialogue pilots preserve existing scene, decision and print boundaries", () => {
+  for (const act of [1,2,3,4]) {
+    const html = readFileSync(path.join(dir,"act-"+act+".html"),"utf8");
+    const script = html.indexOf('src="dialogue.js"'), style = html.indexOf('href="dialogue.css"');
+    if (act === 1 || act === 3) {
+      assert.ok(script > html.indexOf('src="campaign.js"'));
+      assert.ok(script < html.indexOf(act===1?'src="act-1.js"':'src="chapter.js"'));
+      assert.ok(style > html.indexOf('href="campaign.css"'));
+      assert.ok(html.includes('id="text" aria-live="polite"'));
+    } else { assert.equal(script,-1); assert.equal(style,-1); }
+  }
+  const js = readFileSync(path.join(dir,"dialogue.js"),"utf8"), css = readFileSync(path.join(dir,"dialogue.css"),"utf8");
+  new vm.Script(js);
+  assert.ok(!js.includes("\r") && !css.includes("\r"));
+  assert.ok(!/#[0-9a-f]{3,8}\b|\b(?:rgb|rgba|hsl|hsla)\s*\(/i.test(js+css));
+  assert.ok(!/\b(?:sessionStorage|localStorage|fetch|setTimeout|setInterval|innerHTML|drawRendezvous|profile|save|clear|depart|wait|retreat|arrive)\b/.test(js));
+  assert.ok(css.includes("#controls[hidden]{display:none!important}"));
+  assert.ok(css.includes("@media print{.sr4-dialogue{display:none!important}}"));
+  const act1 = readFileSync(path.join(dir,"act-1.js"),"utf8"), chapter = readFileSync(path.join(dir,"chapter.js"),"utf8");
+  assert.ok(act1.includes('n === 2 ? [["Idris", answer], ...scene.lines] : scene.lines'));
+  assert.ok(act1.includes("Campaign.dialogue.mount(text, controls, lines);"));
+  assert.ok(chapter.includes("controls.hidden = false;\n  if (paged) Campaign.dialogue.mount("));
+  for (const anchor of ["showScene(0, true);","showScene(1, true, reply ?","showScene(2, true);","showScene(3, !early);","We honored our agreement. Now let’s get everyone back to water."]) assert.ok(chapter.includes(anchor));
+  assert.ok(chapter.includes('line("Crew water", run.water +'));
+  assert.ok(chapter.includes('line("Expedition ledger", run.days.length +'));
+  assert.ok(chapter.includes('quotePair(act.en, act.ar);'));
+  assert.ok(chapter.includes('"closing-letter"'));
+});
