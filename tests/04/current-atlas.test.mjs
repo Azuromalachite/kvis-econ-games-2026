@@ -234,3 +234,46 @@ test("XFER aligned replay identifies actual retreat/retry and closure, rejects t
   const row=X.run(A,E,"cedar",ps[0]);
   assert.throws(()=>S.replay(A,T,{...row,outcome:{...row.outcome,net:row.outcome.net+1}}));
 });
+
+test("XFER ablation separates coverage and measured magnitude with exact additive accounting",()=>{
+  const Z=require("../../research/04/strategy-phenotypes/ablation.cjs");
+  const S=require("../../research/04/strategy-phenotypes/aligned.cjs");
+  const a=[Array.from({length:13},()=>({coverage:1,value:0}))];
+  const b=JSON.parse(JSON.stringify(a));
+  b[0][0].value=1;b[0][3]={coverage:.5,value:.6};
+  b[0][4]={coverage:0,value:null};
+  const d=Z.decomposition(a,b,"stage");
+  assert.ok(Math.abs(d.event-1/13)<1e-12);
+  assert.ok(Math.abs(d.support-1.5/13)<1e-12);
+  assert.ok(Math.abs(d.value-.3/13)<1e-12);
+  assert.ok(Math.abs(d.full-S.distance(a,b))<1e-12);
+  assert.ok(Math.abs(d.structural-2.5/13)<1e-12);
+  assert.equal(Z.decomposition(a,a,"stage").full,0);
+  assert.ok(Math.abs(Z.decomposition(b,a,"stage").full-d.full)<1e-12);
+});
+test("XFER common support compares the same world, rejects insufficient overlap and retains zero",()=>{
+  const Z=require("../../research/04/strategy-phenotypes/ablation.cjs");
+  const a=[[0,.5,NaN],[.2,NaN,.4]],b=[[.2,.5,.9],[.2,.9,.4]];
+  const x=Z.common(a,b);
+  assert.equal(x.shared,4);assert.equal(x.union,6);assert.equal(x.worlds,2);
+  assert.ok(Math.abs(x.d-.05)<1e-12);
+  assert.deepEqual(x,Z.common(b,a));
+  assert.equal(Z.common(a,a).d,0);
+  assert.equal(Z.common([[0,1],[NaN,NaN]],[[NaN,NaN],[0,1]]).d,null);
+  assert.equal(Z.common([[0,1,2],[NaN,NaN,NaN]],[[0,1,2],[NaN,NaN,NaN]]).d,null);
+  const p=[[0,1,1,1,1,1,1,1,1],[0,1,NaN,NaN,NaN,NaN,NaN,NaN,NaN]];
+  const q=[[0,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN],[0,1,1,1,1,1,1,1,1]];
+  assert.equal(Z.common(p,q).shared,3);assert.equal(Z.common(p,q).d,null);
+  assert.equal(Z.common([[0],[0]],[[0],[0]]).d,null);
+  const a0=Z.assign(3,(i,j)=>i===2||j===2?null:i===j?0:.1,.075);
+  assert.deepEqual(a0.labels,[0,1,null]);
+});
+test("XFER complementary partition information is conditional on jointly assigned policies",()=>{
+  const Z=require("../../research/04/strategy-phenotypes/ablation.cjs");
+  const a=Z.information([0,1,2,3,9],[0,0,1,1,null],[0,1,0,1,0]);
+  assert.equal(a.n,4);assert.equal(a.h,2);assert.equal(a.hs,1);assert.equal(a.hr,1);assert.equal(a.hj,0);
+  assert.equal(a.resourceIncrement,1);assert.equal(a.structuralIncrement,1);
+  assert.equal(a.structuralSameResourceDifferent,2);assert.equal(a.resourceSameStructuralDifferent,2);
+  assert.equal(a.structuralSplitBehaviorDifferent,2);assert.equal(a.resourceSplitBehaviorDifferent,2);
+  assert.equal(Z.information([1,1],[0,1],[0,1]).resourceIncrement,0);
+});
