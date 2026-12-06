@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0",
+  "study_id": "w04-decision-audit",
+  "snapshot": "c8c62d5769f2ead4eb2a601de7a8ba0f6e723735",
+  "status": "exploratory",
+  "analysis_type": "Retrospective reproduction target for merged PLAY-R12; no new confirmatory analysis",
+  "prior_results_known": true,
+  "runtime_reference": {
+    "original": "connector V8, exact version unavailable",
+    "native": "Node standard library"
+  },
+  "randomness": {
+    "algorithm": "FNV-1a + mulberry32 keyed draws; named presets",
+    "pairing": "Each named seed exhaustively enumerated; no probability over histories",
+    "seed_groups": {
+      "named": [
+        "cedar",
+        "flint",
+        "copper"
+      ]
+    }
+  },
+  "counts": {
+    "named": {
+      "attempted": 3,
+      "completed": 3,
+      "failed": 0,
+      "excluded": 0,
+      "denominator": 3
+    }
+  },
+  "model": "projects/04/campaign.js",
+  "harness": "research/04/playability/decision-audit.mjs",
+  "accounting": "Deduplicated post-load decision states, terminal options, singletons and explicit closures; no player-frequency or playability score",
+  "metrics": {
+    "uniqueStates": {
+      "unit": "states"
+    },
+    "actionCounts": {
+      "unit": "states by legal action count"
+    },
+    "forcedRetreat": {
+      "unit": "non-auto meeting states"
+    },
+    "initialPlanCounts": {
+      "unit": "initial halt histories by legal departure count"
+    }
+  },
+  "files": [
+    {
+      "path": "projects/04/campaign.js",
+      "git_blob": "a8f4f9a2f25789e59791d9628744274103e3dbae"
+    },
+    {
+      "path": "research/04/playability/decision-audit.mjs",
+      "git_blob": "9822f543314fa36b31481902a8b8c7e502c12a4a"
+    }
+  ],
+  "context": [
+    {
+      "role": "pre-registration",
+      "path": "research/04/playability/protocol.md",
+      "commit": "c8c62d5769f2ead4eb2a601de7a8ba0f6e723735",
+      "git_blob": "1aea775feb4a0940d7f1670bea9a97453d35860b"
+    }
+  ],
+  "gaps": [
+    "Protocol is a retrospective context record, not proof of pre-registration before original PLAY-R12 execution.",
+    "Native Node reproduction receipt and independent review pending."
+  ],
+  "comparison": {
+    "mode": "json-fields",
+    "expected": {
+      "modelBlob": "a8f4f9a2f25789e59791d9628744274103e3dbae",
+      "results": [
+        {
+          "seed": "cedar",
+          "packings": 7,
+          "loads": 42,
+          "shortages": 21,
+          "emergencyFeasible": 21,
+          "initialHalts": 42,
+          "initialBlocked": 0,
+          "states": {
+            "taghaza-short": 21,
+            "halt": 40,
+            "taghaza-returned": 21,
+            "meeting": 529,
+            "returned": 523,
+            "walata": 255
+          },
+          "actionCounts": {
+            "1": 765,
+            "2": 362,
+            "3": 27,
+            "4": 91,
+            "5": 130,
+            "6": 8
+          },
+          "departures": {
+            "0": 371,
+            "1": 23,
+            "2": 4,
+            "3": 21,
+            "4": 144
+          },
+          "localDominatedPlans": 0,
+          "legalPlans": 670,
+          "lateOrMissedMeeting": 523,
+          "forcedRetreat": 274,
+          "autoArrival": 6,
+          "terminalOptions": 1148,
+          "capped": 0,
+          "deadEnds": 0,
+          "uniqueStates": 1389,
+          "initialPlanCounts": {
+            "4": 42
+          }
+        },
+        {
+          "seed": "flint",
+          "packings": 7,
+          "loads": 42,
+          "shortages": 0,
+          "emergencyFeasible": 0,
+          "initialHalts": 42,
+          "initialBlocked": 0,
+          "states": {
+            "halt": 41,
+            "meeting": 481,
+            "returned": 146,
+            "walata": 307
+          },
+          "actionCounts": {
+            "1": 191,
+            "2": 191,
+            "3": 19,
+            "4": 101,
+            "5": 135,
+            "6": 3
+          },
+          "departures": {
+            "0": 14,
+            "1": 16,
+            "3": 21,
+            "4": 136
+          },
+          "localDominatedPlans": 0,
+          "legalPlans": 623,
+          "lateOrMissedMeeting": 146,
+          "forcedRetreat": 73,
+          "autoArrival": 335,
+          "terminalOptions": 885,
+          "capped": 0,
+          "deadEnds": 0,
+          "uniqueStates": 975,
+          "initialPlanCounts": {
+            "4": 42
+          }
+        },
+        {
+          "seed": "copper",
+          "packings": 7,
+          "loads": 42,
+          "shortages": 21,
+          "emergencyFeasible": 21,
+          "initialHalts": 42,
+          "initialBlocked": 0,
+          "states": {
+            "taghaza-short": 21,
+            "halt": 42,
+            "taghaza-returned": 21,
+            "meeting": 920,
+            "returned": 927,
+            "missed": 82,
+            "walata": 383
+          },
+          "actionCounts": {
+            "1": 1332,
+            "2": 609,
+            "3": 17,
+            "4": 118,
+            "5": 245
+          },
+          "departures": {
+            "0": 613,
+            "1": 53,
+            "2": 17,
+            "3": 36,
+            "4": 250
+          },
+          "localDominatedPlans": 0,
+          "legalPlans": 1195,
+          "lateOrMissedMeeting": 845,
+          "forcedRetreat": 436,
+          "autoArrival": 75,
+          "terminalOptions": 1725,
+          "capped": 0,
+          "deadEnds": 0,
+          "uniqueStates": 2396,
+          "initialPlanCounts": {
+            "4": 42
+          }
+        }
+      ]
+    }
+  }
+}
