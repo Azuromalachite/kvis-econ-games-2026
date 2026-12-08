@@ -10,6 +10,11 @@ const testsDir = fileURLToPath(new URL(".", import.meta.url));
 
 const DEFECTS = [
   {
+    name: "student export accepts mismatched receipt email",
+    file: "result-export.js",
+    mutate: s => s.replace('if (values.email.trim() !== values.confirmEmail.trim())', 'if (false)'),
+  },
+  {
     name: "hard-coded hex colour in campaign.css",
     file: "campaign.css",
     mutate: s => s + "\n.bad{color:#123456}\n",

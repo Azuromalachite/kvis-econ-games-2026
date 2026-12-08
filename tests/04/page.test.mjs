@@ -13,7 +13,7 @@ const repoRoot = process.env.WEEK4_REPO_ROOT || DEFAULT_REPO_ROOT;
 const MAX_WEBP_BYTES = 1_750_000;
 
 const HTML_FILES = ["index.html", "act-1.html", "act-2.html", "act-3.html", "act-4.html"];
-const JS_FILES = ["campaign.js", "act-1.js", "chapter.js", "feasibility.js", "artwork.js", "playability.js", "dialogue.js", "classroom.js", "trace.js", "journey.js"];
+const JS_FILES = ["campaign.js", "act-1.js", "chapter.js", "feasibility.js", "artwork.js", "playability.js", "dialogue.js", "classroom.js", "trace.js", "journey.js", "result-export.js"];
 const ASSETS = ["sahara-opening.webp", "act-1-art.webp", "act-2-art.webp", "act-3-art.webp", "act-4-art.webp"];
 const TEXT_FILES = [...HTML_FILES, "campaign.css", "dialogue.css", ...JS_FILES];
 
@@ -269,8 +269,10 @@ test("classroom wiring preserves script order and keeps identity local to the au
   assert.ok(replayAt>=0&&clearOnReplay>a.indexOf('byId("prediction-reason").value = "";', replayAt)&&
     clearOnReplay<a.indexOf('byId("classroom-mode").focus()', replayAt));
   assert.ok(a.includes("if (classroomPrediction) run.classroom = { ...classroomPrediction };"));
+  assert.match(a, /if \(run\.classroom\) run\.classroom\.exportRunId = window\.crypto\?\.randomUUID\?\.\(\);/);
   const ch=readFileSync(path.join(dir,"chapter.js"),"utf8");
   assert.ok(ch.includes('Campaign.classroom.mount(card, run, { reached: run.phase === "walata", net: cash - run.funding });'));
+  assert.match(ch, /if \(trace && Campaign\.classroom\?\.forRun\(run\)\) Campaign\.resultExport\?\.mount\(card, run\.classroom\.exportRunId, trace\.trace\);/);
   const js=readFileSync(path.join(dir,"classroom.js"),"utf8");
   assert.ok(!/\b(?:sessionStorage|localStorage|fetch|XMLHttpRequest|sendBeacon|innerHTML)\b/.test(js));
 });
@@ -288,12 +290,65 @@ test("student prediction survives actual campaign save/load without altering eng
   const restored=C.load("main");
   assert.ok(restored);
   assert.equal(JSON.stringify(S.forRun(restored)),JSON.stringify(student.classroom));
+  restored.classroom.exportRunId = "d66d4ef5-4676-4d97-9303-96a3e9ad46a2";
+  assert.equal(C.save(restored), true);
+  assert.equal(C.load("main").classroom.exportRunId, restored.classroom.exportRunId);
   assert.equal(C.startTaghaza(restored,12,2),C.startTaghaza(play,12,2));
   const {classroom,...withoutPrediction}=restored;
   assert.equal(JSON.stringify(withoutPrediction),JSON.stringify(play));
   assert.equal(C.clear(),true);
   assert.equal(C.load("main"),null);
   assert.equal(data.size,0);
+});
+
+test("Week 4 export confirms the recipient and retries the same run without sending data twice after save", async () => {
+  class Element {
+    children = [];
+    listeners = {};
+    append(...children) { this.children.push(...children); }
+    addEventListener(name, listener) { this.listeners[name] = listener; }
+    setAttribute() { return undefined; }
+    reset() { this.cleared = true; }
+  }
+  const win = { KVIS04: {} }, requests = [];
+  const values = { code: "123456", name: "Invented Student", student: "0032", email: "student@example.test",
+    confirmEmail: "different@example.test", reflection: "The water ledger shows the purchase." };
+  const receipt = "05425408-6904-432f-84cd-511a5ef54989";
+  const ctx = vm.createContext({ window: win, document: { createElement: () => new Element() }, AbortSignal,
+    FormData: class { constructor() { return Object.entries(values); } },
+    async fetch(url, options) {
+      requests.push({ url, options });
+      if (requests.length === 1) throw new Error("Connection lost after save");
+      return { ok: true, json: async () => ({ receipt }) };
+    }
+  });
+  vm.runInContext(readFileSync(path.join(dir, "result-export.js"), "utf8"), ctx);
+  const host = new Element(), run = "d66d4ef5-4676-4d97-9303-96a3e9ad46a2", trace = { version: 1 };
+  win.KVIS04.resultExport.mount(host, undefined, trace);
+  assert.equal(host.children.length, 0);
+  win.KVIS04.resultExport.mount(host, run, trace);
+  const [form] = host.children, [fieldset, status] = form.children;
+  const submit = () => form.listeners.submit({ preventDefault() {} });
+  await submit();
+  assert.equal(requests.length, 0);
+  assert.match(status.textContent, /addresses differ/);
+  values.confirmEmail = values.email;
+  await submit();
+  assert.match(status.textContent, /save could not be confirmed/i);
+  await submit();
+  await submit();
+  assert.equal(requests.length, 2);
+  assert.equal(requests[0].options.body, requests[1].options.body);
+  assert.equal(requests[0].url, "https://kvis-econ-games-recording.onrender.com/submit");
+  assert.equal(requests[0].options.credentials, "omit");
+  assert.deepEqual(JSON.parse(requests[0].options.body), { ...values, run, trace: JSON.stringify(trace) });
+  assert.match(status.textContent, new RegExp(receipt));
+  assert.equal(fieldset.hidden, true);
+  assert.equal(form.cleared, true);
+  for (const act of [2, 3, 4]) {
+    const page = readFileSync(path.join(dir, `act-${act}.html`), "utf8");
+    assert.match(page, /src="classroom\.js" defer><\/script>\s*<script src="result-export\.js" defer><\/script>\s*<script src="chapter\.js"/);
+  }
 });
 
 test("EDU trace replays actual accepted actions across all endings without changing the expedition", () => {

@@ -181,6 +181,7 @@ function show(n, focus = true) {
     const plan = Campaign.act1Plan(reserve, kitId, extraForage);
     const run = Campaign.create(activeSeed, kitId, false, extraForage);
     if (classroomPrediction) run.classroom = { ...classroomPrediction };
+    if (run.classroom) run.classroom.exportRunId = window.crypto?.randomUUID?.();
     Campaign.trace.begin(run);
     // Clear any prior run before saving the new expedition (AGENTS.md Rule 1).
     Campaign.clear();
