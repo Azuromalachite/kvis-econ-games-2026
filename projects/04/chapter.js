@@ -770,12 +770,13 @@ function expeditionCard(arrivalText, delivered, sold, cash, revenue, unsold, res
     notes.append(p);
   }
   card.append(notes);
-  Campaign.trace.mount(card, Campaign.trace.complete(run, {
+  const trace = Campaign.trace.complete(run, {
     reached: run.phase === "walata", delivered, sold, held: unsold, revenue, cash,
     funding: run.funding, net: cash - run.funding, reserve, days: run.days.length
-  }));
-  // Student mode is presentation only; practice and legacy runs remain Play Only.
+  });
+  Campaign.trace.mount(card, trace);
   if (Campaign.classroom) Campaign.classroom.mount(card, run, { reached: run.phase === "walata", net: cash - run.funding });
+  if (trace && Campaign.classroom?.forRun(run)) Campaign.resultExport?.mount(card, run.classroom.exportRunId, trace.trace);
   text.append(card);
 }
 
