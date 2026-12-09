@@ -17,8 +17,12 @@ Record choices that commit resources, take on risk, or change the plan. Treat ev
 
 Use versioned JSON with a server-issued run ID, game and rules version, start and finish times, completion status, and ordered decision events. Each event carries a sequence number, server receipt time, choice, relevant visible context, and resulting changes. Label any browser-reported active duration as an estimate. The server starts the run, validates each recorded choice in order against the game rules, and derives the final outcome from accepted decisions. The teacher's Results and Decisions views join by run ID.
 
+The server binds the run to the authorized class assignment and initializes the resources and scenario using the pinned game rules. It owns the prices, random outcomes, visible options, and resulting balances. The browser sends the intended choice and step number. The server checks that choice against its current state and returns only the context visible at that step. It keeps future random outcomes private.
+
+Record the accepted action and state transition together with one durable record per run and step. Identical retries return the recorded outcome. Reject changed choices for accepted steps and out-of-order actions. On timeout or refresh, let the authorized browser recover the last confirmed state and retry the pending step without applying it twice. If the service is unavailable, let the player retry or switch to a separate offline Practice Ledger. Practice records remain local and cannot be submitted as verified runs.
+
 ## Pilot and review
 
-Start with the Week 4 emergency-water decision. Record what the student could see, whether they bought water or turned back, and the resulting balance. Verify that a valid choice is accepted, an out-of-sequence or duplicate action cannot change the run twice, and a run has a valid ending before it can be submitted. Server records establish which actions the server accepted. Student identity and whether a person or a script made those choices are separate questions.
+Start with the Week 4 emergency-water decision. Record what the student could see, whether they bought water or turned back, and the resulting balance. Test a purchase followed by a dropped response and refresh. Confirm that the server applies it once, restores the last confirmed state, and rejects a modified retry or browser-supplied balance. A run needs a valid ending before it can be submitted. Server records establish which actions the server accepted. Student identity and whether a person or a script made those choices are separate questions.
 
 The final submission form, student identifiers, receipts, email retries, and operating budget belong to Issue 2.
