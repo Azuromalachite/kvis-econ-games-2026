@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Five Markets · KVIS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fcf3d8;background:#102d30;font:16px system-ui;display:flex;height:100dvh;flex-direction:column}
+nav{display:flex;align-items:center;flex-wrap:wrap;padding:8px 2%;gap:8px;background:#091f23;border-bottom:1px solid #45605d}
+button,select{background:#18373b;color:inherit;padding:8px 11px;font:inherit;border:1px solid #698381;border-radius:5px;cursor:pointer}
+select{margin-right:auto;max-width:100%}button[aria-pressed=true],#go{background:#f2c474;color:#142c2d}input{accent-color:#f2c474;width:100px;vertical-align:middle}
+main{margin:auto;width:min(830px,90%);padding:4vh 0;overflow:auto}h1{font:normal clamp(42px,6vw,78px)/1.05 Georgia;margin:24px 0}
+small{color:#f2c474;letter-spacing:.16em}p{max-width:640px;line-height:1.6;color:#c4d6d2;font-size:18px}#go{margin:15px 0;font-weight:650}iframe{width:100%;flex:1;min-height:0;border:0;background:white}button:focus-visible,select:focus-visible{outline:3px solid white}#note{color:#f2c474;font-size:15px} @media(max-width:720px){nav{font-size:13px}select{width:100%}button{padding:6px}input{width:72px}}
+</style>
+<nav aria-label="Game and audio controls"><select aria-label="Week" id="week"><option>01 · Silk Road Expedition Simulator</option><option>02 · Frost &amp; Silver</option><option>03 · Monsoon Navigator</option><option>04 · The Salt-Road Apprentice</option><option>05 · The Peasant’s Dilemma</option></select>
+<button id="music" aria-pressed="false">Music off</button><button id="fx" aria-pressed="false">Effects off</button><label>Volume <input id="vol" type="range" min="0" max="100" value="40"></label><button id="mute">Silence</button><button id="home" hidden>Exit</button></nav>
+<main id="intro"><small>KVIS / GLOBAL HISTORY</small><h1 id="title"></h1><p id="details"></p><button id="go">Play game</button> <button id="sample">Hear effect</button><p id="note">Choose a week above. Music and effects start off. Changing games closes the current run.</p><p>Original instrumental interpretations for the classroom. These recordings are modern compositions.</p></main><iframe id="frame" title="History game" hidden allow="autoplay"></iframe><span role="status" id="msg"></span>
+<script src="assets/player.js"></script></html>
